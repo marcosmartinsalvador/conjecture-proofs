@@ -9,6 +9,7 @@
 | Source | [*Unsolved Problems in Group Theory. The Kourovka Notebook*, No. 21, edited by E. I. Khukhro and V. D. Mazurov, arXiv:1401.0300v50 (November 2026), problem 20.52, posed by D. MacHale](https://arxiv.org/abs/1401.0300) |
 | Machine check | Lean 4.36.0 with Mathlib v4.36.0; accepted on 2026-11-27 |
 | New? | Fairly sure; the proof is short. See [is it new?](#is-it-new) |
+| Registry | [PALOMAR-2026-11-27-000085](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000085&version=1) on the Palomar registry, registered on 2026-11-27. Palomar checked the proof again itself; its review is automated, not a mathematician's. The registered files are in [conjecture-proofs-palomar](https://github.com/marcosmartinsalvador/conjecture-proofs-palomar/tree/cc2c9abe671ff1219cd8d573aeac3436ff1dd176/kourovka_20_52_class_deficiency) |
 
 ## In plain words
 

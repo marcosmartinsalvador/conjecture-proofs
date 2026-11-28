@@ -9,6 +9,7 @@
 | Source | [V. N. Schvöllner, "The Δ property: a bridge between split graphs and Number Theory", arXiv:2605.25264v1 (24 May 2026). The conjecture is already in the author's 2025 thesis (arXiv:2507.13479)](https://arxiv.org/abs/2605.25264) |
 | Machine check | Lean 4.36.0 with Mathlib v4.36.0; accepted on 2026-11-26 |
 | New? | Fairly sure. See [is it new?](#is-it-new) |
+| Registry | [PALOMAR-2026-11-28-000096](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000096&version=1) on the Palomar registry, registered on 2026-11-28. Palomar checked the proof again itself; its review is automated, not a mathematician's. The registered files are in [conjecture-proofs-palomar](https://github.com/marcosmartinsalvador/conjecture-proofs-palomar/tree/0790af31e119212df2f03ecaf0a7127960bdece7/delta_primitive_two_primes) |
 
 ## In plain words
 
