@@ -9,6 +9,7 @@
 | Source | [P. Horak, I. Semaev, "Inconsistency Probability of Sparse Equations over F2", arXiv:2603.24890v1 (26 March 2026), the conjecture of the last subsection](https://arxiv.org/abs/2603.24890) |
 | Machine check | Lean 4.36.0 with Mathlib v4.36.0; accepted on 2026-11-26 |
 | New? | Fairly sure. See [is it new?](#is-it-new) |
+| Registry | [PALOMAR-2026-11-28-000107](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000107&version=1) on the Palomar registry, registered on 2026-11-28. Palomar checked the proof again itself; its review is automated, not a mathematician's. The registered files are in [conjecture-proofs-palomar](https://github.com/marcosmartinsalvador/conjecture-proofs-palomar/tree/0790af31e119212df2f03ecaf0a7127960bdece7/cycle_consistency_probability) |
 
 ## In plain words
 
