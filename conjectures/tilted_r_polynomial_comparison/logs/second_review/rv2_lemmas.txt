@@ -1,0 +1,33 @@
+$ python3 rv2_lemmas.py 3
+n=3 sequences a: 27, instances (a, k, u, v): 258
+       0 failures  C1 length is fixed by weight
+       0 failures  Lemma 1
+       0 failures  Lemma 2 (6019 minimal paths among the random ones)
+       0 failures  C3 rank formula
+       0 failures  Lemma 6(i)
+       0 failures  Lemma 6(ii)
+       0 failures  Lemma 6(iii)
+       0 failures  Lemma 7(i)
+       0 failures  Lemma 7(ii), every v
+$ python3 rv2_lemmas.py 4
+n=4 sequences a: 256, instances (a, k, u, v): 19932
+       0 failures  C1 length is fixed by weight
+       0 failures  Lemma 1
+       0 failures  Lemma 2 (7410 minimal paths among the random ones)
+       0 failures  C3 rank formula
+       0 failures  Lemma 6(i)
+       0 failures  Lemma 6(ii)
+       0 failures  Lemma 6(iii)
+       0 failures  Lemma 7(i)
+       0 failures  Lemma 7(ii), every v
+$ python3 rv2_lemmas.py 5 60
+n=5 sequences a: 60, instances (a, k, u, v): 52023
+       0 failures  C1 length is fixed by weight
+       0 failures  Lemma 1
+       0 failures  Lemma 2 (25750 minimal paths among the random ones)
+       0 failures  C3 rank formula
+       0 failures  Lemma 6(i)
+       0 failures  Lemma 6(ii)
+       0 failures  Lemma 6(iii)
+       0 failures  Lemma 7(i)
+       0 failures  Lemma 7(ii), every v

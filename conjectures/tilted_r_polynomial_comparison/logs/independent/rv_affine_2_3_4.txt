@@ -1,0 +1,9 @@
+length formula against word length on the ball of radius 9: 19 elements, 0 failures
+n=2: mu = (3, -3), required <mu,alpha> >= 6
+n=2 pairs=4 (u,v,x) triples=6: affine R-polynomial != path formula: 0; depends on x: 0; l(w(v)) - l(w(u)) != l(u,v): 0
+length formula against word length on the ball of radius 9: 136 elements, 0 failures
+n=3: mu = (12, 0, -12), required <mu,alpha> >= 12
+n=3 pairs=36 (u,v,x) triples=102: affine R-polynomial != path formula: 0; depends on x: 0; l(w(v)) - l(w(u)) != l(u,v): 0
+length formula against word length on the ball of radius 9: 589 elements, 0 failures
+n=4: mu = (33, 11, -11, -33), required <mu,alpha> >= 21
+n=4 pairs=576 (u,v,x) triples=3768: affine R-polynomial != path formula: 0; depends on x: 0; l(w(v)) - l(w(u)) != l(u,v): 0

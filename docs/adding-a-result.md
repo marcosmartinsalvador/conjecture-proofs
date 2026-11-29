@@ -42,6 +42,30 @@ start with a letter and contain only letters, digits and underscores.
 - `rank` orders the front page, most significant first. Renumber when a new result
   belongs above existing ones.
 
+## A result proved on paper only
+
+Use Lean whenever the mathematics allows it. A result may be listed without a Lean
+proof only when Mathlib does not reach its objects and formalising them would cost far
+more than the result is worth. Then:
+
+- `result.json` has `"label": "written"` and `"machine_checked": false`. The index
+  script lists such a result in a table of its own, "Proved on paper, not
+  machine-checked", and never counts it among the results checked in Lean.
+- The folder holds `PROOF.md`, a complete proof, in place of `Statement.lean` and
+  `Proof.lean`. It must not hold those two files.
+- `PROOF.md` lists every statement it takes from the literature, and says for each
+  whether it is refereed.
+- The folder holds programs that test the statement and the steps of the proof on small
+  cases, wherever that is possible, with their outputs.
+- On the page, the section "Machine check" is replaced by "How it was checked". It
+  starts by saying that there is no machine check, and why.
+- If the result settles conjectures of two papers, the second goes in an optional
+  `"more_sources"` list of `{"source": ..., "url": ...}`.
+
+Before it is merged, step 1 below is replaced by this: a session that did not write
+the proof has read it line by line trying to break it, has compared each theorem with
+its source, hypotheses and all, and has rerun the programs or written its own.
+
 ## The page (`README.md`)
 
 Use the same sections as the existing pages, in the same order:

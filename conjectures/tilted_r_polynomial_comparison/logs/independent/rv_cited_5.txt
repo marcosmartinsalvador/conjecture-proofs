@@ -1,0 +1,20 @@
+n=5: sequences a tested: 201; comparable triples (u,v,a): 151847
+       0 failures  C1a all shortest paths from u to v have one weight
+       0 failures  C1b every path has weight >= wt(u,v)
+       0 failures  C1c l(u,v) = l(v) - l(u) + <2rho, wt(u,v)>
+       0 failures  C2a wt(u,v) = depth formula
+       0 failures  C2b Lemma 3.9: A <=_r B iff the path is lowest at x = r
+       0 failures  C2c (W): depth = N_r(B) - N_r(A)
+       0 failures  C2d initial-segment form of <=_r
+       0 failures  C3a Corollary 3.11 agrees with Definition 3.8
+       0 failures  C3b antisymmetry
+       0 failures  C3c transitivity
+       0 failures  C3d l(u,v) = l_a(v) - l_a(u)
+       0 failures  C4 w in [u,v] iff u <~_a w <~_a v
+       0 failures  C5 lifting
+       0 failures  C6a flatten removes exactly one jump
+       0 failures  C6b Lemma 3.31: u <~_flatten(a) v and u flattenable
+       0 failures  C6c Des_a(v) empty implies v flattenable (step (4) of section 4)
+       0 failures  C6d no jumps and Des_a(v) empty implies u = v
+       0 failures  S  x <= y in [u,v] implies x <~_a y
+TOTAL FAILURES 0

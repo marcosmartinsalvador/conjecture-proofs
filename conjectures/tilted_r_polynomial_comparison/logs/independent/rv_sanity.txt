@@ -1,0 +1,16 @@
+HY Example 4.16 as printed: l = 8, wt = (1, 1, 0, 0, 0), path formula = (1, -6, 17, -30, 36, -30, 17, -6, 1)
+HY Example 4.16 inverses: l = 10, wt = (0, 1, 1, 1, 0), path formula = (1, -5, 11, -14, 12, -10, 12, -14, 11, -5, 1)
+n=4: 576 pairs; unmutated mismatches: 0
+(a) not a reflection ordering: 152
+(b) paths of every weight: 336
+(c) inverse permutations: 146
+(d) rule (3) with the cases exchanged: 552
+pairs with nonzero polynomial: 576 of 576; nonconstant: 552; pairs with wt(u,v) != 0 (not a classical Bruhat pair): 363
+HY Example 4.16 as printed: l = 8, wt = (1, 1, 0, 0, 0), path formula = (1, -6, 17, -30, 36, -30, 17, -6, 1)
+HY Example 4.16 inverses: l = 10, wt = (0, 1, 1, 1, 0), path formula = (1, -5, 11, -14, 12, -10, 12, -14, 11, -5, 1)
+n=3: 36 pairs; unmutated mismatches: 0
+(a) not a reflection ordering: 9
+(b) paths of every weight: 9
+(c) inverse permutations: 4
+(d) rule (3) with the cases exchanged: 30
+pairs with nonzero polynomial: 36 of 36; nonconstant: 30; pairs with wt(u,v) != 0 (not a classical Bruhat pair): 17

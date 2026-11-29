@@ -1,0 +1,4 @@
+length formula against word length on the ball of radius 7: 1709 elements, 0 failures
+n=6: mu = (120, 72, 24, -24, -72, -120), required <mu,alpha> >= 48
+n=6 pairs=150 (u,v,x) triples=300: affine R-polynomial != path formula: 0; depends on x: 0; l(w(v)) - l(w(u)) != l(u,v): 0
+HY Example 4.16 with their mu and x = u: (1, -6, 17, -30, 36, -30, 17, -6, 1)

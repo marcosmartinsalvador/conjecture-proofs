@@ -1,0 +1,4 @@
+n=3: 2 reflection orderings. Part 1, product depends on the ordering: 0. Part 2, coefficient != weighted path sum for the reversed ordering: 0.
+Part 3, weights up to 4 in each coordinate, 6 start points: marked-path counts depend on the ordering: 0; Claim 2 (marked = plain at minimal weight) failures: 0.
+n=4: 16 reflection orderings. Part 1, product depends on the ordering: 0. Part 2, coefficient != weighted path sum for the reversed ordering: 0.
+Part 3, weights up to 2 in each coordinate, 24 start points: marked-path counts depend on the ordering: 0; Claim 2 (marked = plain at minimal weight) failures: 0.
