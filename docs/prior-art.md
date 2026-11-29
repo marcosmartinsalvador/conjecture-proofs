@@ -28,7 +28,8 @@ check on 27 November before release, against:
   `isitsolved.com` and Left to Solve (`GuillaumeBAUD-coder/open-math-agents`).
 
 Results on problems from an established list had a further search of their own,
-described on their page.
+described on their page. A result added after 27 November 2026 gives the dates of its
+searches on its own page.
 
 ## What could not be searched
 

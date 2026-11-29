@@ -1,0 +1,13 @@
+{
+  "slug": "unfair_zero_one_polynomial",
+  "title": "The unfair 0-1 polynomial conjecture: the case of at most four coefficients other than 0 and 1",
+  "kind": "partial",
+  "outcome": "One small case proved; the conjecture is still open",
+  "summary": "The conjecture holds when the two factors together have at most four coefficients that are neither 0 nor 1.",
+  "source": "L. Ghidelli, \"Progress on the unfair 0-1-polynomials conjecture using linear recurrences and numerical analysis\", arXiv:2209.09843 (20 September 2022), Conjecture 1.2. The same question is MathOverflow question 339137 and, in its probabilistic form, Problem 28 of Ben Green's \"100 open problems\".",
+  "url": "https://arxiv.org/abs/2209.09843",
+  "label": "lean",
+  "checked": "2026-11-27",
+  "rank": 11,
+  "new": "less sure"
+}

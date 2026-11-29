@@ -3,6 +3,17 @@
 What was added, corrected or reclassified, newest first. Nothing is removed from this
 file.
 
+## 2026-11-29
+
+- **The unfair 0-1 polynomial conjecture, a small case**: accepted by the checker on 27
+  November and reviewed. Listed as a partial result; the conjecture stays open. The
+  case: the two factors together have at most four coefficients other than 0 and 1.
+  - Graded "less sure" to be new: the MathOverflow page of the problem could not be
+    read, and the first steps of the proof were already in a paper of 10 November 2026.
+  - The search for earlier work was made on 27 November and repeated on 29 November.
+    Between the two, another public project (Left to Solve) published machine-checked
+    proofs of other small cases of the same conjecture; none of them is this case.
+
 ## 2026-11-27
 
 - **Final check before release.** Every result called new was searched again for
