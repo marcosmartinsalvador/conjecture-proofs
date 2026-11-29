@@ -3,6 +3,23 @@
 What was added, corrected or reclassified, newest first. Nothing is removed from this
 file.
 
+## 2026-11-29
+
+- **Flag layered families of triples**: accepted by the checker and reviewed. Listed as
+  a partial result, and it is a follow-up to someone else's disproof. The conjecture of
+  Benedetti and Menara (arXiv:2611.08071, Conjecture 7.1) was disproved earlier the same
+  evening by the GitHub user `rterzini` (pull request 112799 of
+  `lefttosolve2/open-math-agents`), with one family of triples. The result here says how
+  far the conjecture fails: for triples, by a factor that comes arbitrarily close to 2.
+  - This is the first page that also has statements proved on paper only, next to the
+    machine-checked one. The page says which is which.
+  - Correction during review: the first write-up also claimed an upper bound (at most
+    2m − 4 layers for triples) as new. That was wrong. The review found Salem
+    Levinstein's note of 25 November 2026 (`s66lem/conjectures`, Zenodo record
+    24536099), which already has the stronger 2m − 5. The claim was removed, and the
+    bound is credited to him.
+  - The eleven known results each moved down one place in the order.
+
 ## 2026-11-27
 
 - **Final check before release.** Every result called new was searched again for
