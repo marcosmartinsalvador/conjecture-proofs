@@ -30,6 +30,10 @@ check on 27 November before release, against:
 Results on problems from an established list had a further search of their own,
 described on their page.
 
+Results added after 27 November 2026 were searched on the day they were added. Their
+pages say when, and where. Since 28 November 2026 the Left to Solve repository is
+`lefttosolve2/open-math-agents`.
+
 ## What could not be searched
 
 - No citation index and no journal database (MathSciNet, zbMATH, Google Scholar) was

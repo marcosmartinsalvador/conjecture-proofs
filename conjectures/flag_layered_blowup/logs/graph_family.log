@@ -1,0 +1,8 @@
+B=2 T=32: n=27 vertices, 72 edges, 32 layers, layers/n = 1.1852, 2n - layers = 22
+B=3 T=108: n=77 vertices, 360 edges, 108 layers, layers/n = 1.4026, 2n - layers = 46
+B=4 T=256: n=167 vertices, 1120 edges, 256 layers, layers/n = 1.5329, 2n - layers = 78
+B=5 T=500: n=309 vertices, 2700 edges, 500 layers, layers/n = 1.6181, 2n - layers = 118
+B=6 T=864: n=515 vertices, 5544 edges, 864 layers, layers/n = 1.6777, 2n - layers = 166
+B=7 T=1372: n=797 vertices, 10192 edges, 1372 layers, layers/n = 1.7215, 2n - layers = 222
+B=8 T=2048: n=1167 vertices, 17280 edges, 2048 layers, layers/n = 1.7549, 2n - layers = 286
+ALL OK

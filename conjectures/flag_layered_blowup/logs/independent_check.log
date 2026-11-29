@@ -1,0 +1,33 @@
+control K4 labelling (1-layered, 4 layers, not flag): (4, 6, 4, True, True, False)
+control path with a gap (not 1-layered): (4, 3, 3, True, False, True)
+control boundary of a tetrahedron (not flag): (4, 4, 1, True, True, False)
+A. Proposition 2: 270 pairs (B, T) checked: 1-layered, exactly T layers, vertex and edge bounds
+B. B=2 T=  5 s= 1:    18 vertices,      11 triples,     5 layers; conjectured bound    16; flag True, 1-layered True; layers/vertices 0.278; 1 blocks, block inequalities True
+B. B=2 T=  5 s= 2:    25 vertices,      44 triples,    11 layers; conjectured bound    23; flag True, 1-layered True; layers/vertices 0.440; 2 blocks, block inequalities True
+B. B=2 T=  5 s= 4:    39 vertices,     176 triples,    23 layers; conjectured bound    37; flag True, 1-layered True; layers/vertices 0.590; 2 blocks, block inequalities True
+B. B=2 T= 12 s= 3:    63 vertices,     243 triples,    38 layers; conjectured bound    61; flag True, 1-layered True; layers/vertices 0.603; 2 blocks, block inequalities True
+B. B=3 T=  9 s= 2:    52 vertices,     120 triples,    19 layers; conjectured bound    50; flag True, 1-layered True; layers/vertices 0.365; 2 blocks, block inequalities True
+B. B=3 T=  9 s= 5:    85 vertices,     750 triples,    49 layers; conjectured bound    83; flag True, 1-layered True; layers/vertices 0.576; 2 blocks, block inequalities True
+B. B=3 T= 20 s= 4:   143 vertices,    1072 triples,    83 layers; conjectured bound   141; flag True, 1-layered True; layers/vertices 0.580; 2 blocks, block inequalities True
+B. B=4 T= 13 s= 3:   102 vertices,     513 triples,    41 layers; conjectured bound   100; flag True, 1-layered True; layers/vertices 0.402; 2 blocks, block inequalities True
+B. B=4 T= 13 s= 7:   162 vertices,    2793 triples,    97 layers; conjectured bound   160; flag True, 1-layered True; layers/vertices 0.599; 2 blocks, block inequalities True
+B. B=5 T= 30 s= 6:   324 vertices,    5832 triples,   185 layers; conjectured bound   322; flag True, 1-layered True; layers/vertices 0.571; 2 blocks, block inequalities True
+B. B=2 T=  1 s= 3:    14 vertices,      18 triples,     5 layers; conjectured bound    12; flag True, 1-layered True; layers/vertices 0.357; 1 blocks, block inequalities True
+B. B=3 T=  2 s= 4:    35 vertices,     112 triples,    11 layers; conjectured bound    33; flag True, 1-layered True; layers/vertices 0.314; 2 blocks, block inequalities True
+C. Theorem 1: 145 blow-ups of 37 bases (ranks 1 to 4, most of them not flag): all flag, 1-layered, with n*s+f vertices and s(t+q-1)-q+1 layers
+   random bases found: 32
+D. K4 blow-up with s = 6: (30, 216, 29, True, True, True)  its cone: (31, 216, 29, True, True, True)  bound for r = 4, m = 31: 28
+   double cone (r = 5, m = 32, bound 28): (32, 216, 29, True, True, True)
+F. Theorem 3 with B = ceil(m^(1/4)), s = B^2, T the largest with g(T) <= m:
+   m=     2000: B=  7 s=   49 T=    31, base n=    31 f=     230 ->      1749 vertices (<= m),       1567 layers; 2m - layers =      2433; claimed lower bound 521; layers/m = 0.7835; m^(3/4) = 299
+   m=    10000: B= 10 s=  100 T=   116, base n=    83 f=    1213 ->      9513 vertices (<= m),      11699 layers; 2m - layers =      8301; claimed lower bound 9199; layers/m = 1.1699; m^(3/4) = 1000
+   m=   100000: B= 18 s=  324 T=   459, base n=   277 f=    8479 ->     98227 vertices (<= m),     149039 layers; 2m - layers =     50961; claimed lower bound 140746; layers/m = 1.4904; m^(3/4) = 5623
+   m=  1000000: B= 32 s= 1024 T=  1660, base n=   919 f=   53925 ->    994981 vertices (<= m),    1700863 layers; 2m - layers =    299137; claimed lower bound 1673235; layers/m = 1.7009; m^(3/4) = 31623
+   m= 10000000: B= 57 s= 3249 T=  5622, base n=  2974 f=  323216 ->   9985742 vertices (<= m),   18269126 layers; 2m - layers =   1730874; claimed lower bound 18180603; layers/m = 1.8269; m^(3/4) = 177828
+   example B=4 T=151 s=55: 8359 layers on 6216 vertices (PROOF.md says 8359 on 6216)
+   example B=40 T=3200 s=1600: 5121599 layers on 2879960 vertices (PROOF.md says 5121599 on 2879960)
+ALL OK
+
+real	0m8.171s
+user	0m8.044s
+sys	0m0.096s

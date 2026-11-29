@@ -1,0 +1,99 @@
+K4 (4 layers)                      s=1:    10 vertices,      6 members,    4 layers (conjectured bound    8)  ok
+K4 (4 layers)                      s=2:    14 vertices,     24 members,    9 layers (conjectured bound   12)  ok
+K4 (4 layers)                      s=3:    18 vertices,     54 members,   14 layers (conjectured bound   16)  ok
+K4 (4 layers)                      s=4:    22 vertices,     96 members,   19 layers (conjectured bound   20)  ok
+K4 (4 layers)                      s=6:    30 vertices,    216 members,   29 layers (conjectured bound   28)  ok
+K4 (4 layers)                      s=7:    34 vertices,    294 members,   34 layers (conjectured bound   32)  ok
+rank 2, 5 vertices, 5 layers       s=1:    15 vertices,     10 members,    5 layers (conjectured bound   13)  ok
+rank 2, 5 vertices, 5 layers       s=2:    20 vertices,     40 members,   11 layers (conjectured bound   18)  ok
+rank 2, 5 vertices, 5 layers       s=3:    25 vertices,     90 members,   17 layers (conjectured bound   23)  ok
+rank 2, 5 vertices, 5 layers       s=4:    30 vertices,    160 members,   23 layers (conjectured bound   28)  ok
+rank 2, 5 vertices, 5 layers       s=6:    40 vertices,    360 members,   35 layers (conjectured bound   38)  ok
+rank 2, 5 vertices, 5 layers       s=7:    45 vertices,    490 members,   41 layers (conjectured bound   43)  ok
+rank 2, 6 vertices, 7 layers       s=1:    21 vertices,     15 members,    7 layers (conjectured bound   19)  ok
+rank 2, 6 vertices, 7 layers       s=2:    27 vertices,     60 members,   15 layers (conjectured bound   25)  ok
+rank 2, 6 vertices, 7 layers       s=3:    33 vertices,    135 members,   23 layers (conjectured bound   31)  ok
+rank 2, 6 vertices, 7 layers       s=4:    39 vertices,    240 members,   31 layers (conjectured bound   37)  ok
+rank 2, 6 vertices, 7 layers       s=6:    51 vertices,    540 members,   47 layers (conjectured bound   49)  ok
+rank 2, 6 vertices, 7 layers       s=7:    57 vertices,    735 members,   55 layers (conjectured bound   55)  ok
+rank 2, 7 vertices, 8 layers       s=1:    28 vertices,     21 members,    8 layers (conjectured bound   26)  ok
+rank 2, 7 vertices, 8 layers       s=2:    35 vertices,     84 members,   17 layers (conjectured bound   33)  ok
+rank 2, 7 vertices, 8 layers       s=3:    42 vertices,    189 members,   26 layers (conjectured bound   40)  ok
+rank 2, 7 vertices, 8 layers       s=4:    49 vertices,    336 members,   35 layers (conjectured bound   47)  ok
+rank 2, 7 vertices, 8 layers       s=6:    63 vertices,    756 members,   53 layers (conjectured bound   61)  ok
+rank 2, 7 vertices, 8 layers       s=7:    70 vertices,   1029 members,   62 layers (conjectured bound   68)  ok
+rank 3, 5 vertices, 4 layers       s=1:    13 vertices,      8 members,    4 layers (conjectured bound   10)  ok
+rank 3, 5 vertices, 4 layers       s=2:    18 vertices,     64 members,   10 layers (conjectured bound   15)  ok
+rank 3, 5 vertices, 4 layers       s=3:    23 vertices,    216 members,   16 layers (conjectured bound   20)  ok
+rank 3, 5 vertices, 4 layers       s=4:    28 vertices,    512 members,   22 layers (conjectured bound   25)  ok
+rank 3, 5 vertices, 4 layers       s=6:    38 vertices,   1728 members,   34 layers (conjectured bound   35)  ok
+rank 3, 5 vertices, 4 layers       s=7:    43 vertices,   2744 members,   40 layers (conjectured bound   40)  ok
+rank 3, 6 vertices, 6 layers       s=1:    26 vertices,     20 members,    6 layers (conjectured bound   23)  ok
+rank 3, 6 vertices, 6 layers       s=2:    32 vertices,    160 members,   14 layers (conjectured bound   29)  ok
+rank 3, 6 vertices, 6 layers       s=3:    38 vertices,    540 members,   22 layers (conjectured bound   35)  ok
+rank 3, 6 vertices, 6 layers       s=4:    44 vertices,   1280 members,   30 layers (conjectured bound   41)  ok
+rank 3, 6 vertices, 6 layers       s=6:    56 vertices,   4320 members,   46 layers (conjectured bound   53)  ok
+rank 3, 6 vertices, 6 layers       s=7:    62 vertices,   6860 members,   54 layers (conjectured bound   59)  ok
+rank 1, 5 singletons               s=1:    10 vertices,      5 members,    5 layers (conjectured bound    9)  ok
+rank 1, 5 singletons               s=2:    15 vertices,     10 members,   10 layers (conjectured bound   14)  ok
+rank 1, 5 singletons               s=3:    20 vertices,     15 members,   15 layers (conjectured bound   19)  ok
+rank 1, 5 singletons               s=4:    25 vertices,     20 members,   20 layers (conjectured bound   24)  ok
+rank 1, 5 singletons               s=6:    35 vertices,     30 members,   30 layers (conjectured bound   34)  ok
+rank 1, 5 singletons               s=7:    40 vertices,     35 members,   35 layers (conjectured bound   39)  ok
+rank 1, two singletons in a layer  s=1:     6 vertices,      3 members,    2 layers (conjectured bound    5)  ok
+rank 1, two singletons in a layer  s=2:     9 vertices,      6 members,    4 layers (conjectured bound    8)  ok
+rank 1, two singletons in a layer  s=3:    12 vertices,      9 members,    6 layers (conjectured bound   11)  ok
+rank 1, two singletons in a layer  s=4:    15 vertices,     12 members,    8 layers (conjectured bound   14)  ok
+rank 1, two singletons in a layer  s=6:    21 vertices,     18 members,   12 layers (conjectured bound   20)  ok
+rank 1, two singletons in a layer  s=7:    24 vertices,     21 members,   14 layers (conjectured bound   23)  ok
+path with 4 edges                  s=1:     9 vertices,      4 members,    4 layers (conjectured bound    7)  ok
+path with 4 edges                  s=2:    14 vertices,     16 members,    9 layers (conjectured bound   12)  ok
+path with 4 edges                  s=3:    19 vertices,     36 members,   14 layers (conjectured bound   17)  ok
+path with 4 edges                  s=4:    24 vertices,     64 members,   19 layers (conjectured bound   22)  ok
+path with 4 edges                  s=6:    34 vertices,    144 members,   29 layers (conjectured bound   32)  ok
+path with 4 edges                  s=7:    39 vertices,    196 members,   34 layers (conjectured bound   37)  ok
+cone over K4                       s=1:    11 vertices,      6 members,    4 layers (conjectured bound    8)  ok
+cone over K4                       s=2:    16 vertices,     48 members,   10 layers (conjectured bound   13)  ok
+cone over K4                       s=3:    21 vertices,    162 members,   16 layers (conjectured bound   18)  ok
+cone over K4                       s=4:    26 vertices,    384 members,   22 layers (conjectured bound   23)  ok
+cone over K4                       s=6:    36 vertices,   1296 members,   34 layers (conjectured bound   33)  ok
+cone over K4                       s=7:    41 vertices,   2058 members,   40 layers (conjectured bound   38)  ok
+double cone over K4                s=1:    12 vertices,      6 members,    4 layers (conjectured bound    8)  ok
+double cone over K4                s=2:    18 vertices,     96 members,   11 layers (conjectured bound   14)  ok
+double cone over K4                s=3:    24 vertices,    486 members,   18 layers (conjectured bound   20)  ok
+double cone over K4                s=4:    30 vertices,   1536 members,   25 layers (conjectured bound   26)  ok
+double cone over K4                s=6:    42 vertices,   7776 members,   39 layers (conjectured bound   38)  ok
+double cone over K4                s=7:    48 vertices,  14406 members,   46 layers (conjectured bound   44)  ok
+graph_family(B=2, T=5)             s=1:    18 vertices,     11 members,    5 layers (conjectured bound   16)  ok
+graph_family(B=2, T=5)             s=2:    25 vertices,     44 members,   11 layers (conjectured bound   23)  ok
+graph_family(B=2, T=5)             s=3:    32 vertices,     99 members,   17 layers (conjectured bound   30)  ok
+graph_family(B=2, T=5)             s=4:    39 vertices,    176 members,   23 layers (conjectured bound   37)  ok
+graph_family(B=2, T=5)             s=6:    53 vertices,    396 members,   35 layers (conjectured bound   51)  ok
+graph_family(B=2, T=5)             s=7:    60 vertices,    539 members,   41 layers (conjectured bound   58)  ok
+graph_family(B=2, T=12)            s=1:    39 vertices,     27 members,   12 layers (conjectured bound   37)  ok
+graph_family(B=2, T=12)            s=2:    51 vertices,    108 members,   25 layers (conjectured bound   49)  ok
+graph_family(B=2, T=12)            s=3:    63 vertices,    243 members,   38 layers (conjectured bound   61)  ok
+graph_family(B=2, T=12)            s=4:    75 vertices,    432 members,   51 layers (conjectured bound   73)  ok
+graph_family(B=2, T=12)            s=6:    99 vertices,    972 members,   77 layers (conjectured bound   97)  ok
+graph_family(B=2, T=12)            s=7:   111 vertices,   1323 members,   90 layers (conjectured bound  109)  ok
+graph_family(B=3, T=9)             s=1:    41 vertices,     30 members,    9 layers (conjectured bound   39)  ok
+graph_family(B=3, T=9)             s=2:    52 vertices,    120 members,   19 layers (conjectured bound   50)  ok
+graph_family(B=3, T=9)             s=3:    63 vertices,    270 members,   29 layers (conjectured bound   61)  ok
+graph_family(B=3, T=9)             s=4:    74 vertices,    480 members,   39 layers (conjectured bound   72)  ok
+graph_family(B=3, T=9)             s=6:    96 vertices,   1080 members,   59 layers (conjectured bound   94)  ok
+graph_family(B=3, T=9)             s=7:   107 vertices,   1470 members,   69 layers (conjectured bound  105)  ok
+graph_family(B=3, T=20)            s=1:    86 vertices,     67 members,   20 layers (conjectured bound   84)  ok
+graph_family(B=3, T=20)            s=2:   105 vertices,    268 members,   41 layers (conjectured bound  103)  ok
+graph_family(B=3, T=20)            s=3:   124 vertices,    603 members,   62 layers (conjectured bound  122)  ok
+graph_family(B=3, T=20)            s=4:   143 vertices,   1072 members,   83 layers (conjectured bound  141)  ok
+graph_family(B=3, T=20)            s=6:   181 vertices,   2412 members,  125 layers (conjectured bound  179)  ok
+graph_family(B=3, T=20)            s=7:   200 vertices,   3283 members,  146 layers (conjectured bound  198)  ok
+graph_family(B=4, T=13)            s=1:    72 vertices,     57 members,   13 layers (conjectured bound   70)  ok
+graph_family(B=4, T=13)            s=2:    87 vertices,    228 members,   27 layers (conjectured bound   85)  ok
+graph_family(B=4, T=13)            s=3:   102 vertices,    513 members,   41 layers (conjectured bound  100)  ok
+graph_family(B=4, T=13)            s=4:   117 vertices,    912 members,   55 layers (conjectured bound  115)  ok
+graph_family(B=4, T=13)            s=6:   147 vertices,   2052 members,   83 layers (conjectured bound  145)  ok
+graph_family(B=4, T=13)            s=7:   162 vertices,   2793 members,   97 layers (conjectured bound  160)  ok
+random 1-layered bases tested: 60 (each with s = 2, 3)
+controls (must not be ok): 'member [0, 1] is in a clique with [2, 3]' | "not an interval for [('c', 2, 2)]: [0, 6, 7, 8, 9, 10, 11, 12, 13]"
+ALL OK
