@@ -1,0 +1,3 @@
+n=2 pairs=4 orderings=1 (u,v,a) triples=10 mismatches=0 a_dependent=0 ordering_dependent=0 rule(3) disagreements between different i=0
+n=3 pairs=36 orderings=2 (u,v,a) triples=303 mismatches=0 a_dependent=0 ordering_dependent=0 rule(3) disagreements between different i=0
+n=4 pairs=576 orderings=16 (u,v,a) triples=19800 mismatches=0 a_dependent=0 ordering_dependent=0 rule(3) disagreements between different i=0

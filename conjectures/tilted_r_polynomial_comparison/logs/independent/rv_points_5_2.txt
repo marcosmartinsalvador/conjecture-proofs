@@ -1,0 +1,1 @@
+n=5 q=2: flags=9765; nonempty (a,u,v)=4934025; with u not <=_a v: 0; point count != path formula: 0; point count != recurrences: 0; triples (u,v,a) required: 28495, of which empty although the formula is nonzero: 0

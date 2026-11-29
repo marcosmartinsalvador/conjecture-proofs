@@ -4,6 +4,13 @@ A result is listed in this repository only when three things hold: the checker p
 `ACCEPTED` for it, a review has compared its Lean statement with the source, and a
 search for earlier solutions has been made and recorded. This page is about the first.
 
+**One kind of result is listed without the first:** a result proved on paper only. The
+checker never sees it, and nothing on this page applies to it. Its `result.json` says
+`"machine_checked": false`, the front page lists it in a table of its own, and its
+page says what stands in for the machine check (a line-by-line review and programs
+that test small cases) and that this is weaker. See
+[adding-a-result.md](adding-a-result.md).
+
 ## What is pinned
 
 | What | Version | Where it is pinned |

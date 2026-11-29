@@ -1,0 +1,1 @@
+n=6 pairs=4000 orderings=6 (u,v,a) triples=18434 mismatches=0 a_dependent=0 ordering_dependent=0 rule(3) disagreements between different i=0

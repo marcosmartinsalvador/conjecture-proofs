@@ -1,0 +1,37 @@
+n=5: sequences a: 81; orderings with alpha_k last: {1: 2, 2: 2, 3: 2, 4: 2}; instances: {'D': 270894, 'A1': 92054, 'A2': 178840}
+       0 failures in    541788 checks  (1) P_{u,v} = F_{u,v}[d] + z F_{u,vs}[d - omega(vs)]
+       0 failures in    541788 checks  (2) s d = d - omega(vs) + b(u) alpha^vee
+       0 failures in    270894 checks  (3) s d = d - omega(vs) + omega(us)
+       0 failures in    270894 checks  (4) wt(us,v) = omega(us) + d, and u in [us,v]
+       0 failures in    270894 checks  (5) F_{us,v}[d + omega(us)] = F_{u,vs}[d - omega(vs)]
+       0 failures in    270894 checks  (6) s d = d - omega(vs) - omega(u)
+       0 failures in    270894 checks  (7) P_{u,vs} = F_{u,vs}[d - omega(vs)]
+       0 failures in    270894 checks  (7) P_{u,v} = F_{u,v}[d] + z P_{u,vs}
+       0 failures in    270894 checks  A   F_{u,v}[d - alpha^vee] = 0 (first vanishing claim)
+       0 failures in    270894 checks  A   u <~_a vs and us <~_a v (lifting)
+       0 failures in    270894 checks  A   wt(u,vs) = d - omega(vs), l(u,vs) = l(u,v) - 1
+       0 failures in     92054 checks  A1  F'_{u,vs}[s d - omega(us)] = 0 (second vanishing claim)
+       0 failures in     92054 checks  A1  P_{u,v} = P_{us,vs} + z P_{u,vs}
+       0 failures in     92054 checks  A1  P_{us,vs} = F_{u,v}[d]
+       0 failures in     92054 checks  A1  wt(us,vs) = s d and l(us,vs) = l(u,v) - 2
+       0 failures in    178840 checks  A2  F_{u,v}[d] = 0 (third vanishing claim)
+       0 failures in    178840 checks  A2  P_{u,v} = z P_{u,vs}
+       0 failures in    270894 checks  D   P_{u,v} = P_{us,vs}
+       0 failures in    270894 checks  D   P_{us,vs} = F_{u,v}[d] + z F_{us,v}[d + omega(us)]
+       0 failures in    270894 checks  D   l(us,vs) = l(u,v)
+       0 failures in      1200 checks  L1  weight of every TBG edge w -> w t_ij is wt(w, w t_ij)
+       0 failures in     57600 checks  L2a every TBG path from u to v has weight >= wt(u,v)
+       0 failures in      6000 checks  L2b minimal weight iff consecutive vertices increase in [u,v]
+       0 failures in      2127 checks  L2c in a minimal path u_i <= u_j for all i < j
+       0 failures in    541788 checks  L3' P^< = P^<' for (u,v)
+       0 failures in         8 checks  L4  (alpha, s beta_1, ..., s beta_{N-1}) is a reflection ordering
+       0 failures in    586205 checks  L5a Gamma[lam] = F_{x,y}[lam] + z F_{x,ys}[lam - omega(ys)]
+       0 failures in    588235 checks  L5b Gamma'[lam] = F'_{x,y}[lam] + z F'_{xs,y}[lam - omega(x)]
+       0 failures in       960 checks  L5c F'_{xs,ys}[s lam] = F_{x,y}[lam]
+       0 failures in    541788 checks  L6i <alpha, d> = b(v) - b(u)
+       0 failures in    270894 checks  L6ii wt(us,vs) = s d
+       0 failures in    270894 checks  L6iii (ascent) b(u) alpha^vee = -omega(u)
+       0 failures in    270894 checks  L6iii (descent) b(u) alpha^vee = alpha^vee - omega(u)
+       0 failures in    541788 checks  L7i vs <~_a v, wt(vs,v) = omega(vs), l_a(vs) = l_a(v) - 1
+       0 failures in    270894 checks  L7ii us <~_a vs
+TOTAL FAILURES 0

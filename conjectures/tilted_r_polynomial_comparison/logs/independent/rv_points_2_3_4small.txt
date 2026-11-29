@@ -1,0 +1,7 @@
+n=2 q=2: flags=3; nonempty (a,u,v)=12; with u not <=_a v: 0; point count != path formula: 0; point count != recurrences: 0; triples (u,v,a) required: 12, of which empty although the formula is nonzero: 0
+n=2 q=3: flags=4; nonempty (a,u,v)=12; with u not <=_a v: 0; point count != path formula: 0; point count != recurrences: 0; triples (u,v,a) required: 12, of which empty although the formula is nonzero: 0
+n=3 q=2: flags=21; nonempty (a,u,v)=441; with u not <=_a v: 0; point count != path formula: 0; point count != recurrences: 0; triples (u,v,a) required: 441, of which empty although the formula is nonzero: 0
+n=3 q=3: flags=52; nonempty (a,u,v)=441; with u not <=_a v: 0; point count != path formula: 0; point count != recurrences: 0; triples (u,v,a) required: 441, of which empty although the formula is nonzero: 0
+n=3 q=5: flags=186; nonempty (a,u,v)=441; with u not <=_a v: 0; point count != path formula: 0; point count != recurrences: 0; triples (u,v,a) required: 441, of which empty although the formula is nonzero: 0
+n=3 q=7: flags=456; nonempty (a,u,v)=441; with u not <=_a v: 0; point count != path formula: 0; point count != recurrences: 0; triples (u,v,a) required: 441, of which empty although the formula is nonzero: 0
+n=4 q=2: flags=315; nonempty (a,u,v)=34816; with u not <=_a v: 0; point count != path formula: 0; point count != recurrences: 0; triples (u,v,a) required: 34816, of which empty although the formula is nonzero: 0

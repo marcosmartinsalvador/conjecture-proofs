@@ -5,6 +5,23 @@ file.
 
 ## 2026-11-29
 
+- **Tilted R-polynomials in type A** (Conjecture 6.23 of Gao, Gao and Gao, and
+  Conjecture 4.15 of He and Yu): proved on paper, reviewed twice by separate sessions,
+  and listed as a full resolution of both conjectures.
+  - **This is the first result here without a Lean proof.** No machine has checked it.
+    It has a table of its own on the front page and is not counted among the results
+    checked in Lean. The front page, the guides in `docs/` and the index script were
+    changed to allow this one kind of exception and to keep it marked.
+  - It rests on theorems of the two source preprints, which are not refereed. They
+    were tested by computer on small cases. The first review did not read their
+    proofs. The second review read the proofs behind the statements taken from Gao,
+    Gao and Gao and raised no objection; it did not check the classical facts those
+    proofs start from.
+  - Correction during the second review: two numbers under which the proof cited the
+    paper of Gao, Gao and Gao were wrong (Definition 2.20 for 2.16, Lemma 2.16 for
+    2.12), and the first review had passed them. They were corrected before the page
+    was published. No statement and no step of the proof changed.
+  - Searched for earlier solutions five times on the day it was added; nothing found.
 - **Flag layered families of triples**: accepted by the checker and reviewed. Listed as
   a partial result, and it is a follow-up to someone else's disproof. The conjecture of
   Benedetti and Menara (arXiv:2611.08071, Conjecture 7.1) was disproved earlier the same

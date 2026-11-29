@@ -1,0 +1,12 @@
+$ python3 rv2_affine.py example
+sign -1: affine R-polynomial (1, -6, 17, -30, 36, -30, 17, -6, 1)
+sign +1: affine R-polynomial ()
+path sum (lexicographic ordering)  (1, -6, 17, -30, 36, -30, 17, -6, 1)
+He-Yu Example 4.16                 (1, -6, 17, -30, 36, -30, 17, -6, 1)
+l(u,v) = 8  wt(u,v) = (1, 1, 0, 0, 0)
+$ python3 rv2_affine.py 3
+n=3 pairs=36 mismatches between He-Yu affine R-polynomial and the path sum: 0
+$ python3 rv2_affine.py 4
+n=4 pairs=576 mismatches between He-Yu affine R-polynomial and the path sum: 0
+$ python3 rv2_affine.py 5 400
+n=5 pairs=400 mismatches between He-Yu affine R-polynomial and the path sum: 0
