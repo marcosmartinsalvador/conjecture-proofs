@@ -1,14 +1,14 @@
 # Stable consecutive patterns need not be monotone
 
-**Disproved.** A full resolution of the conjecture as stated in the source.
+**Disproved here, but someone else published it first.** This is a known result, not a new one: Alex Chengyu Li disproved the conjecture on 7 September 2026, with a stronger theorem. The proof here was found independently and is, as far as we know, the first one checked in Lean.
 
 | | |
 |---|---|
-| Kind | Full resolution |
+| Kind | Known result |
 | Outcome | Disproved |
 | Source | [S. Chen, H. Fang, S. Kitaev, "Stable patterns on permutations of multisets", arXiv:2602.13566v2 (v1 February 2026, v2 1 September 2026), Conjecture 6.1](https://arxiv.org/abs/2602.13566) |
 | Machine check | Lean 4.36.0 with Mathlib v4.36.0; accepted on 2026-11-26 |
-| New? | Less sure. See [is it new?](#is-it-new) |
+| New? | No. See [who had it first](#who-had-it-first). |
 
 ## In plain words
 
@@ -98,11 +98,13 @@ ACCEPTED  slug=stable_consecutive_pattern_nonmonotone  result : Claim  (Claim as
 
 This says that Lean's kernel accepts `result : Claim`, that the proof rests on no axioms beyond the three standard ones, and which versions were used. It does not say that `Claim` is a faithful reading of the source; that was compared by hand in a separate review, and the reading choices are listed above. See [how results are checked](../../docs/verification.md).
 
-## Is it new?
+## Who had it first
 
-**Less sure.** Nothing public was found saying the conjecture is false. Two reasons for doubt remain. First, the search log of another public project, dated 26 November 2026 at 20:20 UTC (about forty minutes after this proof was accepted), looks for this paper together with "12435", so that project may hold the same counterexample independently. Second, the property of 12435 that the proof rests on is in a 2012 paper (Elizalde and Noy, on "chain patterns"), so a specialist could call this a short step.
+Alex Chengyu Li, "Stable Consecutive Patterns and Chain Clusters", Zenodo, 7 September 2026, [DOI 10.5281/zenodo.22568329](https://doi.org/10.5281/zenodo.22568329). It proves that a consecutive pattern is stable exactly when it is a chain pattern, lists the stable patterns of length 5 (among them 12435), says in so many words that 12435 is stable, and concludes that Conjecture 6.1 is false. Its proofs are written, not machine-checked.
 
-What was searched, and what could not be, is in [the prior-art note](../../docs/prior-art.md). No search can show that nobody did this before; if you know of earlier work, please [open an issue](../../README.md#corrections).
+The proof here was found independently on 26 November 2026, without knowing of that work, and was graded "less sure" to be new at the time (an unexplained search log elsewhere, and the 2012 paper of Elizalde and Noy on chain patterns). The search of 2 December 2026, which for the first time covered Zenodo records through a citation index, found Li's preprint. The result is his; the Lean proof here is, as far as we know, the first machine check of the counterexample.
+
+This result is kept here because the proof was found and checked independently. It is not claimed as new.
 
 ## Files
 

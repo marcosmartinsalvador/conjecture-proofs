@@ -1,14 +1,14 @@
 # Restricting a positively expansive map keeps it positively expansive
 
-**Proved, under one reading of the wording.** A full resolution of the conjecture as stated in the source.
+**Proved here, under one reading of the wording, but the content was published first.** This is a known result, not a new one: by a duality theorem in the source paper itself, the statement is the same as a lemma M. Wibmer published in 2020.
 
 | | |
 |---|---|
-| Kind | Full resolution |
+| Kind | Known result |
 | Outcome | Proved, under one reading of the wording |
 | Source | [M. Achigar, "Algebraic expansivity on abelian groups", arXiv:2604.24556v1 (27 April 2026), the conjecture closing the paper](https://arxiv.org/abs/2604.24556) |
 | Machine check | Lean 4.36.0 with Mathlib v4.36.0; accepted on 2026-11-26 |
-| New? | Fairly sure; the proof is short. See [is it new?](#is-it-new) |
+| New? | No. See [who had it first](#who-had-it-first). |
 
 ## In plain words
 
@@ -77,11 +77,16 @@ ACCEPTED  slug=expansive_restriction_torsion  result : Claim  (Claim as defined 
 
 This says that Lean's kernel accepts `result : Claim`, that the proof rests on no axioms beyond the three standard ones, and which versions were used. It does not say that `Claim` is a faithful reading of the source; that was compared by hand in a separate review, and the reading choices are listed above. See [how results are checked](../../docs/verification.md).
 
-## Is it new?
+## Who had it first
 
-**Fairly sure; the proof is short.** Nothing was found showing that anybody wrote this down for this conjecture.
+The statement follows in a few lines from two published results.
 
-What was searched, and what could not be, is in [the prior-art note](../../docs/prior-art.md). No search can show that nobody did this before; if you know of earlier work, please [open an issue](../../README.md#corrections).
+1. The source paper's own Theorem 5.1: for a torsion abelian group G, an endomorphism φ is positively expansive (in the paper's algebraic sense) exactly when the dual map on the Pontryagin dual of G, a profinite group, is positively expansive in the topological sense.
+2. M. Wibmer, "Expansive dynamics on profinite groups", [arXiv:2008.00755](https://arxiv.org/abs/2008.00755) (2020), published in Fund. Math. 256 (2022), Lemma 3.5(ii): if a profinite group has an expansive endomorphism σ (some open subgroup U with the intersection of all σ⁻ⁿ(U) trivial) and N is a closed normal subgroup with σ(N) ⊆ N, then σ induces an expansive endomorphism of the quotient by N.
+
+If φ(H) ⊆ H, the annihilator of H in the dual group is closed and mapped into itself by the dual map, and the dual of H is the quotient by that annihilator. So (2) applied to the dual of G, and (1) applied to G and to H, give the conjecture. Nobody was found to have written these lines down for this conjecture, and the source paper does not cite Wibmer; but the content was published first, so the result is not counted as new. Found in the search of 2 December 2026.
+
+The proof here does not use duality: it is the algebraic argument above (Hilbert's basis theorem), which the paper asks for, and it is checked in Lean. It is kept here for that reason. It is not claimed as new.
 
 ## Files
 

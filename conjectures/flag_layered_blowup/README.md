@@ -7,10 +7,10 @@
 | Kind | Partial result |
 | Outcome | Lower bound proved: more than (2 − 1/k)·m layers, for every k. The disproof of the conjecture and the upper bound are other people's |
 | Source | [B. Benedetti, G. Menara, "Diameter bounds for complexes that are close to flag or close to normal", arXiv:2611.08071v1 (5 November 2026), Conjecture 7.1](https://arxiv.org/abs/2611.08071) |
-| The disproof (not from here) | GitHub user `rterzini`, [pull request 112799](https://github.com/lefttosolve2/open-math-agents/pull/112799) of `lefttosolve2/open-math-agents` (Left to Solve), 29 November 2026, 19:08 UTC: one family of triples with 29 layers on 30 points |
+| The disproof (not from here) | First in a note by IRSI (Institute for Recursive Self Improvement), ["A finite counterexample for flag layered families"](https://irsi.ai/notes/flag-layered-family/), dated 8 November 2026: one family of triples with 29 layers on 30 points, proof written, not machine-checked. Then with a Lean proof by GitHub user `rterzini`, [pull request 112799](https://github.com/lefttosolve2/open-math-agents/pull/112799) of `lefttosolve2/open-math-agents` (Left to Solve), 29 November 2026, 19:08 UTC: a family of the same size |
 | The upper bound (not from here) | Salem Levinstein, [`s66lem/conjectures`](https://github.com/s66lem/conjectures/tree/HEAD/results/benedetti-menara-flag-layered), 25 November 2026, [Zenodo record 24536099](https://doi.org/10.5281/zenodo.24536099): at most 2m − 5 layers for triples |
 | Machine check | Lean 4.36.0 with Mathlib v4.36.0; accepted on 2026-11-29. It covers the statement for triples below. The more general statements are proved on paper only ([`PROOF.md`](PROOF.md)) |
-| New? | The lower bounds: fairly sure; the question was a few hours old. See [is it new?](#is-it-new) |
+| New? | The lower bounds: fairly sure. The disproof and the upper bound are other people's. See [is it new?](#is-it-new) |
 
 ## In plain words
 
@@ -18,7 +18,7 @@ A layered family is a collection of r-element sets, sorted into layers numbered 
 
 **What other people had already shown.**
 
-- The conjecture is false. `rterzini` published one flag family of triples with 29 layers on 30 points, where the conjecture allows 28.
+- The conjecture is false. A note by IRSI, dated 8 November 2026, gave one flag family of triples with 29 layers on 30 points, where the conjecture allows 28. `rterzini` published a Lean proof of a counterexample of that size on 29 November.
 - There is an upper bound of about 2m for triples: at most 2m − 5 layers (Levinstein).
 
 **What is proved here, and checked in Lean.** For triples the truth is at the upper end. For every k there is a flag layered family of triples on m points with more than (2 − 1/k)·m layers. So the conjectured bound m − 2 fails by a factor that comes as close to 2 as one likes, and by the upper bound the factor 2 cannot be improved.
@@ -102,16 +102,19 @@ This says that Lean's kernel accepts `result : Claim`, that the proof rests on n
 |---|---|---|
 | The case r = 2 of the conjecture is true (the paper calls it open) | Hudák, Kardoš, Madaras, Vrbjarová, "On improper interval edge colourings", Czechoslovak Math. J. 66 (2016), 1119–1128, Theorem 2.5, for connected graphs. Proved again, with a Lean file, by Levinstein | 2016; 25 November 2026 |
 | Upper bound for every r: at most 2^{r−2}(m − r) + 1 layers, so 2m − 5 for triples | Levinstein, `s66lem/conjectures`, `results/benedetti-menara-flag-layered/PROOF.md`, Section 4; Zenodo record 24536099 | 25 November 2026 |
-| The conjecture is false: one family with r = 3, m = 30 and 29 layers, with a Lean proof | `rterzini`, pull request 112799 of `lefttosolve2/open-math-agents` | 29 November 2026, 19:08 UTC |
+| The conjecture is false: one family with r = 3, m = 30 and 29 layers, proof written | IRSI, note "A finite counterexample for flag layered families", irsi.ai | dated 8 November 2026 |
+| The same, with a Lean proof | `rterzini`, pull request 112799 of `lefttosolve2/open-math-agents` | 29 November 2026, 19:08 UTC |
 | Lower bounds: more than (2 − 1/k)·m layers for triples (Lean); 2m − O(m^{3/4}) for every m, every r ≥ 3, and no linear bound uniform in r (paper) | here | 29 November 2026 |
 
-The work here began by reading the published counterexample, and the construction is a generalisation of it. The Lean files of the other two sources were read, not run.
+The work here began by reading the counterexample of `rterzini`, and the construction is a generalisation of it. The earlier IRSI note was not known here until the search of 2 December 2026, which found it; the credit for the disproof was corrected then. The Lean files of the other two sources were read, not run.
 
 Levinstein's bound is stated there for the stronger wording of "flag". His argument also covers the paper's wording; `PROOF.md` writes it out for triples from the paper's definition, with the slightly weaker constant 2m − 4, as a check.
 
 **What was searched.** On 29 November 2026, between 20:00 and 20:22 UTC and again between 20:48 and 20:53 UTC: arXiv (the paper is still version 1, and no paper found follows up on the conjecture); all public GitHub issues, pull requests, code and commits, by arXiv number, by the authors' names and by the terms of the statement; the Left to Solve repository, where pull request 112799 was unchanged and no later pull request on this problem was found; Levinstein's repository and all his Zenodo records; the other public projects that hold work on this paper (`andyst-dev/conjecture-hunting`: a computer search that found no counterexample for m ≤ 8; `the-omega-institute/trureturing` and `rainwangphy/aftd-platform`: other parts of the paper); Zenodo, MathOverflow and Mathematics Stack Exchange, `isitsolved.com`, the Palomar registry, `aixiv.online`, `hexagonmath.org`, `research.luminaryoddities.org`; and a general web search. Nobody was found with more than the single 30-point example: no other size, no general r, and nothing about 2m.
 
-**Reasons for doubt.** The conjecture was three weeks old and its disproof a few hours old when this was done, so others may have the same extension unpublished; the construction is short. The first write-up here also claimed the upper bound as new; the review found Levinstein's earlier note and the claim was removed.
+**Searched again on 2 December 2026**, with the sources added that day (a citation index, Zenodo, the aiXiv corpus, the IRSI notes, and every pull request on this paper at Left to Solve): nobody was found with a family of more than about m layers, or anything about 2m. The other Left to Solve pull requests on this paper hold a Lean statement of the conjecture (28 November) and a Lean proof of the 30-point counterexample (2 December), nothing more.
+
+**Reasons for doubt.** The conjecture was three weeks old when this was done, so others may have the same extension unpublished; the construction is short. The first write-up here also claimed the upper bound as new; the review found Levinstein's earlier note and the claim was removed.
 
 **Not searched:** MathSciNet, zbMATH and citation indexes; the 2010 paper of Eisenbrand, Hähnle, Razborov and Rothvoß itself; the Left to Solve website (its GitHub repository was read instead).
 

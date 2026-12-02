@@ -3,6 +3,46 @@
 What was added, corrected or reclassified, newest first. Nothing is removed from this
 file.
 
+## 2026-12-02
+
+- **Every result searched again for earlier work**, with sources that were not open
+  before: a citation index (OpenAlex, which also covers Zenodo), Crossref, zbMATH, the
+  full aiXiv corpus, Zenodo by title and subject, and more public collections of
+  machine-found proofs. Details in [docs/prior-art.md](docs/prior-art.md). Changes:
+  - **Stable consecutive patterns** moved from new to known. Alex Chengyu Li disproved
+    the conjecture on Zenodo on 7 September 2026 (DOI 10.5281/zenodo.22568329), with a
+    full description of the stable patterns. The proof here was found independently and
+    is, as far as we know, the first one checked in Lean; the result is his.
+  - **Restricting a positively expansive map** moved from new to known. Through a
+    duality theorem in the source paper itself, the statement is the same as Lemma
+    3.5(ii) of M. Wibmer, "Expansive dynamics on profinite groups" (arXiv:2008.00755,
+    2020). Nobody was found to have written the step down, but the content was
+    published first.
+  - **Kourovka problem 20.52, the odd half** is now graded "partly anticipated". Alper
+    Ferudun's note of 27 October 2026 (Zenodo, DOI 10.5281/zenodo.23685551) already
+    covers every m in which 2 occurs to an odd power, up to 2¹¹⁹, case by case. The
+    family that covers all of them is new here; the repository `TRBF/kogaion` noted the
+    same family independently on the same day. The Kourovka Notebook (arXiv:1401.0300v51,
+    30 November 2026) now cites this result.
+  - **Flag layered families**: the credit for the disproof was corrected. It was first
+    given in a note by IRSI dated 8 November 2026, before the Lean proof of `rterzini`
+    (29 November). The lower bounds proved here are unchanged and still found nowhere
+    else.
+  - **Dimitrov's Conjecture 2** went from "less sure" to "fairly sure": the group whose
+    unfinished work was the reason for doubt finished its proof on 30 November, after
+    this repository was public.
+  - **The two ultra-Euclidean results**: the gap in the search (older literature) is
+    mostly closed; three older papers that could not be read in full are named on their
+    pages.
+  - Others published the same answers after this repository was public, which does not
+    change their grades: Dimitrov's Conjectures 9 and 2 (29 and 30 November), the
+    ultra-Euclidean refinement conjecture (2 December), Ku's Conjecture 5.4
+    (30 November).
+- **The front page no longer has a "New?" column.** One line above the tables says what
+  was searched and when. A result with a stated reason for doubt about being first has
+  a short note under it, marked ⚠. The grades are still on each result's own page.
+  Known results now number thirteen, and the order of the tables changed accordingly.
+
 ## 2026-11-29
 
 - **Tilted R-polynomials in type A** (Conjecture 6.23 of Gao, Gao and Gao, and

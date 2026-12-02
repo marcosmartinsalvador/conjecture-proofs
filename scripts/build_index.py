@@ -10,6 +10,12 @@ Each result folder must hold README.md, result.json, Statement.lean and Proof.le
 The one exception is a result proved on paper only. Its result.json says
 "machine_checked": false, its folder must hold README.md, result.json and PROOF.md,
 and it is listed in a table of its own, never among the results checked in Lean.
+
+The front page has no column saying whether a result is new. One line above the tables
+says what was searched for earlier work, and when (LAST_SEARCH). A result with a stated
+reason for doubt about being first has an optional "doubt" in result.json: one short
+sentence, shown under the result with a mark. The grade itself stays in "new" and on
+the result's own page.
 """
 import json
 import os
@@ -22,6 +28,9 @@ REQUIRED = ('README.md', 'result.json', 'Statement.lean', 'Proof.lean')
 REQUIRED_ON_PAPER = ('README.md', 'result.json', 'PROOF.md')
 KINDS = ('full', 'partial', 'known')
 FIELDS = ('slug', 'title', 'kind', 'outcome', 'summary', 'source', 'url', 'label', 'checked', 'rank', 'new')
+# the last time every result on the front page was searched again for earlier work
+LAST_SEARCH = '2 December 2026'
+DOUBT_MARK = '⚠'
 
 
 def load():
@@ -57,6 +66,11 @@ def load():
             problems.append(f'{slug}: kind must be one of {KINDS}')
         if r.get('kind') == 'known' and not r.get('first_by'):
             problems.append(f'{slug}: a known result needs "first_by"')
+        if 'doubt' in r:
+            if not isinstance(r['doubt'], str) or not r['doubt'].strip():
+                problems.append(f'{slug}: "doubt" must be a non-empty sentence')
+            elif r.get('kind') == 'known':
+                problems.append(f'{slug}: a known result has "first_by", not "doubt"')
         results.append(r)
     results.sort(key=lambda r: (r.get('rank', 10**6), r.get('slug', '')))
     return results, problems
@@ -71,12 +85,13 @@ def cell(text):
     return str(text).replace('|', '\\|').replace('\n', ' ')
 
 
-def cap(text):
-    return text[:1].upper() + text[1:]
-
-
 def link(r):
     return f"[{cell(r['title'])}](conjectures/{r['slug']}/)"
+
+
+def doubt(r):
+    """The note shown under a result with a stated reason for doubt about being first."""
+    return f"<br>{DOUBT_MARK} {cell(r['doubt'])}" if r.get('doubt') else ''
 
 
 def source_link(r):
@@ -108,15 +123,22 @@ def tables(results):
         out.append(counts +
                    'All are checked in Lean. They are listed in rough order of significance.')
     out.append('')
+    out.append('**Is each one a first?** Every result here was searched for earlier work '
+               f'before it was released, and all of them again on {LAST_SEARCH} '
+               '([what was searched](docs/prior-art.md)). For the full resolutions and '
+               'partial results, nothing earlier was found, except where a row carries '
+               f'a {DOUBT_MARK} note. Results that someone else had first are in the last '
+               'table, with credit.')
+    out.append('')
     out.append('### Full resolutions')
     out.append('')
     out.append('Each of these settles a conjecture as its source states it.')
     out.append('')
-    out.append('| # | Result | Outcome | Source | Checked | New? |')
-    out.append('|---|---|---|---|---|---|')
+    out.append('| # | Result | Outcome | Source | Checked |')
+    out.append('|---|---|---|---|---|')
     for i, r in enumerate(full, 1):
-        out.append(f"| {i} | {link(r)}<br>{cell(r['summary'])} | {cell(r['outcome'])} | "
-                   f"{source_link(r)} | {r['checked']} | {cell(cap(r['new']))} |")
+        out.append(f"| {i} | {link(r)}<br>{cell(r['summary'])}{doubt(r)} | "
+                   f"{cell(r['outcome'])} | {source_link(r)} | {r['checked']} |")
     if paper:
         out.append('')
         out.append('### Proved on paper, not machine-checked')
@@ -127,24 +149,24 @@ def tables(results):
                    'than a machine check: a written proof can read well and still have '
                    'a hole in it.')
         out.append('')
-        out.append('| Result | Kind and outcome | Source | Reviewed | New? |')
-        out.append('|---|---|---|---|---|')
+        out.append('| Result | Kind and outcome | Source | Reviewed |')
+        out.append('|---|---|---|---|')
         kinds = {'full': 'Full resolution', 'partial': 'Partial result', 'known': 'Known result'}
         for r in paper:
-            out.append(f"| {link(r)}<br>{cell(r['summary'])} | "
+            out.append(f"| {link(r)}<br>{cell(r['summary'])}{doubt(r)} | "
                        f"{kinds[r['kind']]}. {cell(r['outcome'])} | "
-                       f"{source_link(r)} | {r['checked']} | {cell(cap(r['new']))} |")
+                       f"{source_link(r)} | {r['checked']} |")
     out.append('')
     out.append('### Partial results')
     out.append('')
     out.append('Each of these settles part of a question. The question itself is still open.')
     out.append('')
     if part:
-        out.append('| Result | What is proved | Source | Checked | New? |')
-        out.append('|---|---|---|---|---|')
+        out.append('| Result | What is proved | Source | Checked |')
+        out.append('|---|---|---|---|')
         for r in part:
-            out.append(f"| {link(r)} | {cell(r['summary'])} | {source_link(r)} | "
-                       f"{r['checked']} | {cell(cap(r['new']))} |")
+            out.append(f"| {link(r)} | {cell(r['summary'])}{doubt(r)} | {source_link(r)} | "
+                       f"{r['checked']} |")
     else:
         out.append('None yet.')
     out.append('')

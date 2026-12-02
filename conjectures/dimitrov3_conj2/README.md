@@ -8,7 +8,7 @@
 | Outcome | Proved |
 | Source | [S. I. Dimitrov, "Lower bounds on expressions depending on the functions φ(n), ψ(n) and σ(n), III", arXiv:2606.12484v1 (June 2026), Conjecture 2](https://arxiv.org/abs/2606.12484) |
 | Machine check | Lean 4.36.0 with Mathlib v4.36.0; accepted on 2026-11-26 |
-| New? | Less sure. See [is it new?](#is-it-new) |
+| New? | Fairly sure. See [is it new?](#is-it-new) |
 
 ## In plain words
 
@@ -78,7 +78,7 @@ This says that Lean's kernel accepts `result : Claim`, that the proof rests on n
 
 ## Is it new?
 
-**Less sure.** No proof of it was found anywhere. The reason for doubt: `the-omega-institute/trureturing` tried this conjecture on 14 November 2026 and recorded it as unresolved, and on 19 November that group published the same key step this proof uses, (n+1)φ(n) + σ(n) ≤ nψ(n), naming this conjecture as its use. A finished proof on their side that is not public yet would not be surprising.
+**Fairly sure.** No earlier proof was found. Until 2 December 2026 the grade was "less sure", for this reason: `the-omega-institute/trureturing` tried this conjecture on 14 November 2026 and recorded it as unresolved, and on 19 November that group published the same key step this proof uses, (n+1)φ(n) + σ(n) ≤ nψ(n), naming this conjecture as its use. That group did finish a proof, but later: its pull request 36205, with a Lean proof of this conjecture, was merged on 30 November 2026, three days after this repository was public (27 November). The search of 2 December 2026 found nothing earlier.
 
 What was searched, and what could not be, is in [the prior-art note](../../docs/prior-art.md). No search can show that nobody did this before; if you know of earlier work, please [open an issue](../../README.md#corrections).
 

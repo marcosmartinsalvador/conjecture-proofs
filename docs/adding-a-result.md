@@ -32,7 +32,8 @@ start with a letter and contain only letters, digits and underscores.
   "label": "lean",
   "checked": "YYYY-MM-DD",
   "rank": 12,
-  "new": "fairly sure | less sure | no",
+  "new": "fairly sure | less sure | partly anticipated | no",
+  "doubt": "only if there is a stated reason for doubt about being first: one short sentence",
   "first_by": "only for kind \"known\": who had it first, and when"
 }
 ```
@@ -41,6 +42,10 @@ start with a letter and contain only letters, digits and underscores.
   of a question that stays open. `known` means someone else had it first.
 - `rank` orders the front page, most significant first. Renumber when a new result
   belongs above existing ones.
+- `new` is the grade shown on the result's own page ([prior-art.md](prior-art.md)). The
+  front page does not show it. It shows `doubt`, when there is one, under the result,
+  marked ⚠. Leave `doubt` out when the searches found nothing and there is no stated
+  reason for doubt; a known result has `first_by` instead.
 
 ## A result proved on paper only
 
