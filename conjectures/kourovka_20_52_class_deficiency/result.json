@@ -9,5 +9,6 @@
   "label": "lean",
   "checked": "2026-11-27",
   "rank": 10,
-  "new": "fairly sure; the proof is short"
+  "new": "partly anticipated",
+  "doubt": "Partly anticipated: Alper Ferudun's preprint of 27 October 2026 already covers every m in which 2 occurs to an odd power up to 2¹¹⁹. What is new here is the whole infinite family. The Kourovka Notebook (30 November 2026) cites this result."
 }

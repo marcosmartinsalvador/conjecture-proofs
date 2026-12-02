@@ -8,7 +8,7 @@
 | Outcome | Disproved |
 | Source | [S. Sekhon, "A Necessary and Sufficient Condition for Uniqueness of Euclidean Division", arXiv:2604.24399v2 (April 2026), section "Further investigation"](https://arxiv.org/abs/2604.24399) |
 | Machine check | Lean 4.36.0 with Mathlib v4.36.0; accepted on 2026-11-26 |
-| New? | Fairly sure, with one gap. See [is it new?](#is-it-new) |
+| New? | Fairly sure, with one small gap. See [is it new?](#is-it-new) |
 
 ## In plain words
 
@@ -91,7 +91,7 @@ This says that Lean's kernel accepts `result : Claim`, that the proof rests on n
 
 ## Is it new?
 
-**Fairly sure, with one gap.** Nothing was found anywhere. The gap is the same as for the companion result: the older papers on unique Euclidean division (from the 1960s on) could not be searched.
+**Fairly sure, with one small gap.** Nothing earlier was found. The gap was the older literature on unique Euclidean division, from the 1960s on, which could not be searched before release. On 2 December 2026 it was searched through a citation index: every work that cites the two classic papers on uniqueness of division (M. Jodeit, 1967, and T. S. Rhai, 1962) was listed and checked by title, and by abstract where one exists, and none treats this question. Three older papers on Euclidean rings could not be read in full (W. Więsław, 1978; A. Brudnyi, 1993; and a 1981 paper by Zheng in a Wuhan university journal), so a similar example could still sit there. On 2 December 2026, after this repository was public, another group (`the-omega-institute/trureturing`, pull request 38488) published a counterexample to the companion refinement conjecture; nothing was found on this statement.
 
 What was searched, and what could not be, is in [the prior-art note](../../docs/prior-art.md). No search can show that nobody did this before; if you know of earlier work, please [open an issue](../../README.md#corrections).
 
