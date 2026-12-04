@@ -1,20 +1,20 @@
 # The Tree Product Conjecture fails for linear growth (the case d = 1)
 
-**Disproved, on paper.** A full resolution (a disproof) of Conjecture 14 of Campbell,
-Distel, Gollin, Harvey, Hendrey, Hickingbotham, Mohar and Wood. **The disproof as a
-whole is not machine-checked.** It is a written proof, read line by line by two
-separate sessions that did not write it (3 and 4 December 2026); neither found a hole.
-The Lean checker accepts only one part: the one-dimensional core of Lemma L, the
-multi-scale step. The author of the proof and both reviewers are the same AI model,
-which is weaker than three independent readers.
+**Disproved, checked in Lean.** A full resolution (a disproof) of Conjecture 14 of
+Campbell, Distel, Gollin, Harvey, Hendrey, Hickingbotham, Mohar and Wood. Since
+4 December 2026 the whole disproof is machine-checked: Lean accepts a theorem whose
+statement is the negation of the conjecture. Until then it was a written proof with
+only one part in Lean; the written proof is kept here as the argument a person can
+read. That the Lean statement says what the paper's conjecture says was checked by an
+AI review: that is the one thing the checker cannot confirm.
 
 | | |
 |---|---|
 | Kind | Full resolution (a disproof) |
-| Outcome | Disproved: for every g and h there is a finite graph of growth at most 45r that is not a subgraph of T ⊠ K_g for any tree T of growth at most h·r |
+| Outcome | Disproved: for every g and h there is a finite connected graph of growth at most 45r that is not a subgraph of T ⊠ K_g for any tree T of growth at most h·r |
 | Source | [R. Campbell, M. Distel, J. P. Gollin, D. J. Harvey, K. Hendrey, R. Hickingbotham, B. Mohar, D. R. Wood, "Graphs of linear growth have bounded treewidth", arXiv:2210.13720v1 (25 October 2022), Electron. J. Combin. 2023, Conjecture 14](https://arxiv.org/abs/2210.13720) |
-| Machine check | **Part only.** Lean 4.36.0 with Mathlib v4.36.0 accepts the one-dimensional core of Lemma L ([`Statement.lean`](Statement.lean)). The graphs, the growth bound, the passage from a tree-partition to that core, and the final counting are a written proof only. See [how it was checked](#how-it-was-checked) |
-| Review | Read line by line on 2026-12-03 and on 2026-12-04 by two sessions that did not write the proof; the second wrote its reading of the proof before it opened the first's report. Neither found a hole. Same AI model as the author |
+| Machine check | **The whole disproof.** Lean 4.36.0 with Mathlib v4.36.0 accepts `result : Claim`, where `Claim` ([`Statement.lean`](Statement.lean)) contains "Conjecture 14 is false"; about 2,900 lines of Lean in 14 files. See [machine check](#machine-check) |
+| Review | The written proof was read line by line on 2026-12-03 and on 2026-12-04 by two sessions that did not write it; neither found a hole. The Lean statement was compared with the paper's TeX on 2026-12-04 by a third session that wrote none of the Lean files |
 | New? | Fairly sure. See [is it new?](#is-it-new) |
 
 ## Overview
@@ -67,36 +67,51 @@ clique of g vertices and every edge of T by all edges between the two cliques.
 
 ## What is proved
 
-**Theorem** ([`PROOF.md`](PROOF.md), section 0). For every integer g ≥ 1 and real
-h ≥ 1 there is a finite graph G (planar, of treewidth 2, maximum degree 3) with
-$f_G(r)\le45r$ for all r ≥ 1 that has no tree-partition of width at most g on a tree T
-with $f_T(r)\le hr$ for all r ≥ 1.
+**In Lean** ([`Statement.lean`](Statement.lean), 70 lines, importing only Mathlib).
+`Claim` has two parts:
 
-**Corollary.** Conjecture 14 is false: if the functions g and h existed, the Theorem
-with g(45) and max(1, h(45)) would contradict them.
+1. for every natural number g and real number h there is a finite connected graph G
+   with $f_G(r)\le45r$ for every integer r ≥ 1 that is not isomorphic to a subgraph of
+   T ⊠ K_g for any tree T with $f_T(r)\le hr$ for every integer r ≥ 1;
+2. `¬ Conjecture14`, where `Conjecture14` is the conjecture as printed, for finite
+   graphs: there are functions $g\colon\mathbb R\to\mathbb N$ and
+   $h\colon\mathbb R\to\mathbb R$ such that for every real c ≥ 1 every finite graph
+   with $f_G(r)\le cr$ is isomorphic to a subgraph of $T\boxtimes K_{g(c)}$ for some
+   tree T with $f_T(r)\le h(c)r$.
 
-Reading choices, all examined in both reviews:
+The file defines, in its own words: the ball of radius r (vertices joined to v by a
+walk of length at most r); "growth at most c·r" (every ball of radius r ≥ 1 is finite
+and has at most c·r vertices); the strong product (distinct pairs, each coordinate equal
+or adjacent); "isomorphic to a subgraph" (an injective map of the vertices that sends
+edges to edges); and "a subgraph of T ⊠ K_g for a tree T of growth at most h·r", with
+K_g the complete graph on g vertices and T a tree in Mathlib's sense (connected and
+acyclic) on any vertex type.
 
-- **Subgraph of T ⊠ K_g, as a tree-partition.** G is isomorphic to a subgraph of
-  T ⊠ K_g exactly when there is a map from the vertices of G to the nodes of T that
-  sends adjacent vertices to equal or adjacent nodes and sends at most g vertices to
-  each node. This is the definition of the strong product written out. Nodes of T that
-  receive no vertex still count in the growth of T.
+**On paper** ([`PROOF.md`](PROOF.md), section 0), the same statement with more about
+the graphs: they are planar, have treewidth 2 and maximum degree 3. **Those three
+properties are in the written proof only; the Lean statement does not mention them.**
+
+Reading choices, examined in the reviews:
+
+- **Finite graphs.** The paper assumes from its Section 2 on that every graph is finite
+  ("For the remainder of the paper, we assume that every graph is finite"), and
+  Conjecture 14 comes after that sentence, so the finite statement is the paper's own.
+  Later papers (arXiv:2607.03041, Conjecture 1; arXiv:2608.04659, Conjecture 1.1 with
+  d = 1) also state it for finite graphs. Nothing is claimed here for infinite graphs.
+- **Growth through balls.** The paper defines $f_G(r)$ as the largest number of
+  vertices of a subgraph of radius at most r. Such a subgraph lies in a ball of radius
+  r, and a ball induces such a subgraph, so the two give the same number; the review
+  proved this in Lean as a sanity check.
 - **The range of r.** For r = 1, 2, 3, ..., by the paper's own definition of
-  $\mathbb N$. This is not a choice.
-- **Finite graphs.** The counterexamples are finite and connected, so they refute the
-  conjecture whether "graph" is read as finite or as possibly infinite. Later papers
-  (arXiv:2607.03041, Conjecture 1; arXiv:2608.04659, Conjecture 1.1 with d = 1) state
-  the conjecture for finite graphs, with h taking integer values; that changes nothing
-  here. Read with disconnected infinite graphs, the 2023 wording also fails for a
-  trivial reason (countably many disjoint rays; `PROOF.md`, section 7); nobody treats
-  that as the conjecture, and the result here does not rely on it.
-- **One constant.** The Theorem uses c = 45 only, and works for every pair (g, h),
-  which is what the negation of the conjecture needs. No hypothesis is added or
-  dropped.
-
-The Lean files state something much smaller than the Theorem: see
-[how it was checked](#how-it-was-checked).
+  $\mathbb N$ as the positive integers. This is not a choice.
+- **Subgraph of T ⊠ K_g.** As in the paper: a subgraph, not an induced subgraph. Nodes
+  of T that receive no vertex still count in the growth of T. Lean allows the tree to
+  live on any type, finite or infinite; that only makes `Conjecture14` easier to
+  satisfy, so its negation says more.
+- **Natural numbers.** Lean's ℕ contains 0 and the paper's does not; again this only
+  gives `Conjecture14` more room.
+- **One constant.** Part 1 uses c = 45 for every pair (g, h), which is more than the
+  negation of the conjecture needs.
 
 ## Idea of the proof
 
@@ -128,7 +143,8 @@ says that the base path cannot stay close to π for long; so each cluster of sub
 hangs off π in a few long excursions that swallow its smaller clusters, gaps included,
 and only a fraction of about k/M of the gap length (k is about $\log_2 K$) can advance
 along π. Hence the atom itself makes little progress along π. **This step, in the form
-of a statement about two integer sequences, is the part checked in Lean.**
+of a statement about two integer sequences, was the first part checked in Lean**
+(3 December 2026; now `Core.lean`).
 
 **Induction over generations** (section 5). Applying Lemma L generation by generation:
 an atom whose image path $P_A$ is long needs sub-atoms whose paths run along it, and
@@ -149,91 +165,73 @@ argument would say nothing; that is why the gaps are short. With one generation 
 path; in general folding gives width n + 2 on a path, so the number of generations has
 to grow with g (the Theorem takes n = g + 1).
 
-## How it was checked
+## Machine check
 
-**There is no machine check of the disproof as a whole.** Mathlib has no
-tree-partitions, no strong products with a complete graph and no growth of graphs, and
-the argument is a multi-scale counting argument on an explicit family of graphs with
-five nested parameters. Formalising all of it would be a large project. One part, which
-is pure arithmetic on two integer sequences, is in Lean.
-
-**What the Lean check covers.** `Statement.lean` does **not** state the disproof. Its
-`Claim` is the one-dimensional core of Lemma L: natural numbers M, e, K, k, P with
-e ≥ 1, K ≥ 1, $528K\le2^k$, $32k\le M$, $24kK\le M$, $32KP\le Me$; lengths
-$c_0=Me$, $c_{j+1}=2c_j+2^je$, $L=c_M$; sequences $p:\mathbb N\to\mathbb Z$ and
-$d:\mathbb N\to\mathbb N$ that change by at most 1 per step, with p changing only
-where d = 0 at both ends of the step; the counting hypothesis of Step 1 on every
-interval; and progress at most P on every atom of the dyadic layout. Then
-$|p(L)-p(0)|\le2^MP+3k2^{M-1}e$. `PROOF.md`, section 8, gives the dictionary between
-this statement and Lemma L, which covers Steps 2 to 4 and the string part of Step 5 of
-the proof of Lemma L. The dictionary uses an integer K = gh; replacing h by its ceiling
-loses nothing. The Lean proof takes a shorter route than the text (no tiles, an
-induction in steps of k levels) and proves the bound with 2k in place of 3k. Both
-reviews checked that `Claim` says what Lemma L needs, that its hypotheses can hold
-together, and that without the counting hypothesis the conclusion is false (so that
-hypothesis carries the weight, as in the written proof).
-
-The checker in [`tools/check_lean.sh`](../../tools/check_lean.sh), run in this
-repository on 2026-12-04, printed:
+**The whole disproof is checked in Lean.** The checker in
+[`tools/check_lean.sh`](../../tools/check_lean.sh), run in this repository on
+4 December 2026 (`tools/check_lean.sh tree_product_linear_growth --trusted-ref main`), printed:
 
 ```
 ACCEPTED  slug=tree_product_linear_growth  result : Claim  (Claim as defined in conjectures/tree_product_linear_growth/Statement.lean)
           axioms: Classical.choice Quot.sound propext   kernel replay: slug files   sandbox: on
-          statement sha256: efdb6e2a8b51917b   proof sha256: 731131f58b6bd861   files:Statement Proof
-          lean: v4.36.0 (611c117bfaf7)   mathlib: fc4f59e577fe   checker: b28f6f42387a1525
+          statement sha256: 64859305c8c0be2c   proof sha256: a1c77ede79bb8766   files:Statement Core Family FamilySum FamilyEnds Ladder TreeMetric LadderBall LadderGrowth Partition PartitionCount PartitionChain Induction Proof
+          lean: v4.36.0 (611c117bfaf7)   mathlib: fc4f59e577fe   checker: b28f6f42387a1525 (same as main)
           not checked here: that Claim says what the paper says. That is REVIEW.md.
 ```
 
 The same fingerprints were obtained in the repository where the work was done, by the
-author and in both reviews. This output says that Lean's kernel accepts
-`result : Claim` with the three standard axioms only. It says nothing about the rest of
-the proof. See [how results are checked](../../docs/verification.md).
+author and by the session that reviewed the statement. This output says that Lean's
+kernel accepts `result : Claim` with the three standard axioms only. Whether `Claim`
+says what the paper says is a judgement made by reading [`Statement.lean`](Statement.lean)
+against the paper; see [what is proved](#what-is-proved) and the reviews below.
 
-**What is written proof only:** the graphs and Lemma 1 (the growth bound); the basic
-facts (T1) to (T4) on tree-partitions; (P0) to (P3) and Step 1, that is, the passage
-from a tree-partition to the two sequences; the paddings in Step 5; Lemmas 2 and 3
-(the induction over generations); section 6; the reduction to an integer h; and the
-dictionary between `Claim` and Lemma L.
+**How the Lean proof is organised.** It follows `PROOF.md`:
 
-**Two reviews.** Two sessions that wrote none of the proof read it line by line, each
-trying to break it:
+| File | What it proves | `PROOF.md` |
+|---|---|---|
+| [`Ladder.lean`](Ladder.lean) | the graph built from a finite family of intervals (a base path with a parallel path over each interval); it is connected | section 1 |
+| [`Family.lean`](Family.lean) | the nested family of atoms, as intervals | section 1 |
+| [`FamilySum.lean`](FamilySum.lean), [`FamilyEnds.lean`](FamilyEnds.lean) | the two counting facts about the family behind the growth bound | section 2 |
+| [`LadderBall.lean`](LadderBall.lean), [`LadderGrowth.lean`](LadderGrowth.lean) | every ball of radius r has at most 45r vertices (Lemma 1) | section 2 |
+| [`TreeMetric.lean`](TreeMetric.lean) | paths in a tree, handled through distances | sections 3 and 4 |
+| [`Partition.lean`](Partition.lean), [`PartitionCount.lean`](PartitionCount.lean), [`PartitionChain.lean`](PartitionChain.lean) | what a tree-partition of bounded width on a tree of bounded growth gives along the base path | section 3; Step 1 of Lemma L |
+| [`Core.lean`](Core.lean) | the one-dimensional core of Lemma L (the part checked first, on 3 December 2026, unchanged except that its statement is now called `CoreClaim` and its proof `core`) | section 4, Steps 2 to 5 |
+| [`Induction.lean`](Induction.lean) | Lemma L for an atom, the induction over generations (Lemmas 2 and 3) and the final count | sections 4 to 6 |
+| [`Proof.lean`](Proof.lean) | the assembly: `theorem result : Claim` | section 6 |
 
-1. *First review, 3 December 2026.* Compared the statement with the TeX of the source,
-   read the proof three times, redid every inequality and tried to defeat the Theorem
-   with explicit constructions. No hole found and no correction to the proof. One
-   correction to the description of the tests and ten small clarifying edits, all made.
-   It then reviewed section 8 and the two Lean files, ran the checker and set the label
-   to "a written proof with one part in Lean".
-2. *Second review, 4 December 2026.* Wrote its reading of the statement, the proof and
-   the Lean statement before opening the first review's report (it knew only that the
-   first review had passed). Also compared the statement with the journal version.
-   Followed the Lean route by hand as a second proof of the core inequality. No hole
-   found and no correction to the proof; one more correction to the description of the
-   tests (Step 1 had been tested on clusters, not on every interval), made.
+The Lean proof differs from the text in presentation only: a path in the tree is never
+an object (positions along it and distances to it are computed from distances between
+nodes), and Lemmas 2 and 3 become one induction over chains of nested atoms. No gap
+was found in the written proof while formalising it.
 
-**The limit of the reviews.** The author and both reviewers are the same AI model.
-Three readings by one model are less than three readings by three people: a blind spot
-shared by all three is possible. No mathematician outside this project has read the
-proof. The Lean check is the one part that does not share that weakness.
+**Reviews.** Three sessions that did not write what they read:
 
-**Tests by computer** ([`scripts/`](scripts/), with what each program tests in
-[`scripts/README.md`](scripts/README.md)). Three sets of programs, written separately:
-one with the proof, one during each review from the definitions alone. They test the
-graphs, their growth (largest ratio seen 5.5469 exactly and 5.6019 in a sample, against
-the bound 45), and the elementary facts on explicit tree-partitions of small graphs
-(1,582 in the first set, about 850 of them distinct, and 331 more in the second
-review), with no violation. Their limits:
+1. *First review of the written proof, 3 December 2026.* Compared the statement with
+   the TeX of the source, read the proof three times, redid every inequality and tried
+   to defeat the Theorem with explicit constructions. No hole found and no correction
+   to the proof. One correction to the description of the tests and ten small
+   clarifying edits, all made. It then reviewed section 8 of `PROOF.md` and the first
+   Lean files (now `Core.lean`) and ran the checker.
+2. *Second review of the written proof, 4 December 2026.* Wrote its reading of the
+   statement and the proof before opening the first review's report. Also compared the
+   statement with the journal version and followed the Lean route of the core by hand.
+   No hole found and no correction to the proof; one more correction to the
+   description of the tests, made.
+3. *Review of the Lean statement, 4 December 2026.* Compared the 70 lines of
+   `Statement.lean` with the paper's TeX, fetched again, definition by definition (the
+   choices are listed under [what is proved](#what-is-proved)); checked that `Claim` is
+   not true for a silly reason (for example that "is a subgraph of T ⊠ K_g for a tree
+   of linear growth" can hold at all); proved eight small sanity lemmas about the
+   definitions in Lean; and ran the checker again. It did not read the Lean proofs:
+   the kernel checked them.
 
-- They reach the elementary layer only. The Claim of Step 3, Step 4, the conclusion of
-  Lemma L, Lemmas 2 and 3 and the Theorem need $M\ge24kK$ and are not tested at all.
-- Some facts are tested only in a weaker form: Step 5 only as a telescoping identity,
-  the inequalities of section 6 only with the actual values of each partition, and
-  (T3) by a test that never comes close to tight.
-- The graphs are small (at most about 6.3 million vertices), and 13 of the 22
-  instances of the first set of tree-partition tests are scaled variants of the graphs,
-  not the graphs themselves.
-
-Computations are evidence, not proof.
+**Tests by computer**, made before the full Lean proof existed ([`scripts/`](scripts/),
+with what each program tests in [`scripts/README.md`](scripts/README.md)). Three sets of
+programs, written separately: one with the proof, one during each review of the written
+proof. They test the graphs, their growth (largest ratio seen 5.5469 exactly and 5.6019
+in a sample, against the bound 45), and the elementary facts on explicit tree-partitions
+of small graphs, with no violation. They reach only the elementary steps; the whole
+argument is covered by the Lean proof.
 
 ## Is it new?
 
@@ -241,7 +239,9 @@ Computations are evidence, not proof.
 contains this family of graphs.
 
 **What was searched.** On 3 December 2026, during the first review, and again on
-4 December 2026 from 06:44 to 07:11 UTC, during the second review, from scratch:
+4 December 2026 from 06:44 to 07:11 UTC, during the second review, from scratch (a
+short repeat at 19:27 UTC and a fuller one from 20:01 to 20:20 UTC the same day, before
+this page was updated to the full Lean proof, found nothing new):
 
 - arXiv: phrase and author queries (19 on 3 December, 36 on 4 December), the listings of
   math.CO and cs.DM from July to December 2026, and of math.MG and math.GR for the last
@@ -294,16 +294,20 @@ since code search sees default branches only. More on what "new" means here is i
 
 ## Files
 
-- [`PROOF.md`](PROOF.md): the proof, the list of what it takes from the literature,
-  the tests (section 7) and the dictionary with the Lean statement (section 8). Written
-  proof; only the part described in section 8 is machine-checked.
-- [`Statement.lean`](Statement.lean): `Claim`, the one-dimensional core of Lemma L. It
-  is **not** the disproof.
-- [`Proof.lean`](Proof.lean): `theorem result : Claim`.
-- [`scripts/`](scripts/): the three sets of programs and their outputs;
-  [`scripts/README.md`](scripts/README.md) says what each tests and how to run it.
+- [`Statement.lean`](Statement.lean): the definitions, `Conjecture14` and `Claim`.
+- [`Proof.lean`](Proof.lean): `theorem result : Claim`, assembled from the twelve
+  helper files listed under [machine check](#machine-check) (`Core.lean`, `Family.lean`,
+  `FamilySum.lean`, `FamilyEnds.lean`, `Ladder.lean`, `LadderBall.lean`,
+  `LadderGrowth.lean`, `TreeMetric.lean`, `Partition.lean`, `PartitionCount.lean`,
+  `PartitionChain.lean`, `Induction.lean`).
+- [`PROOF.md`](PROOF.md): the written proof the Lean proof follows, the list of what it
+  takes from the literature, the tests (section 7) and the dictionary between the
+  first Lean check and Lemma L (section 8).
+- [`scripts/`](scripts/): three sets of programs and their outputs, made before the
+  full Lean proof; [`scripts/README.md`](scripts/README.md) says what each tests and
+  how to run it.
 - [`result.json`](result.json): the data behind this result's row on the front page.
 
 The Lean files are byte for byte the files that were checked. Their comments refer to
-`PROOF.md` and, in `Proof.lean`, to working notes (`NOTES.md`) that are not in this
-repository; the comments are not part of what Lean checks.
+`PROOF.md` and sometimes to working notes that are not in this repository; the comments
+are not part of what Lean checks.
