@@ -1,0 +1,91 @@
+<scratch>/parts/p_2_2_0000.txt: kind= fold/rungs=stay nodes=129 width g=4 h=3/1 diam=128
+<scratch>/parts/p_2_2_0001.txt: kind= fold-lazy/rungs=wander nodes=79 width g=16 h=3/1 diam=78
+<scratch>/parts/p_2_2_0002.txt: kind= pinch/rungs=mixed nodes=86 width g=129 h=35/4 diam=32
+<scratch>/parts/p_2_2_0003.txt: kind= mixed/rungs=pendant nodes=145 width g=5 h=84/12 diam=74
+<scratch>/parts/p_2_2_0004.txt: kind= mixed/rungs=stay nodes=109 width g=12 h=6/1 diam=97
+<scratch>/parts/p_2_2_0005.txt: kind= mixed/rungs=mixed nodes=126 width g=10 h=8/1 diam=66
+<scratch>/parts/p_2_2_0006.txt: kind= bfs-layering nodes=129 width g=5 h=3/1 diam=128
+<scratch>/parts/p_2_2_0007.txt: kind= random-clusters k=6 nodes=1 width g=332 h=1/1 diam=0
+<scratch>/parts/p_2_2_0008.txt: kind= derived-from[random-clusters k=6] ops=pendant+merge+split nodes=2 width g=265 h=2/1 diam=1
+<scratch>/parts/p_2_2_0009.txt: kind= derived-from[derived-from[random-clusters k=6] ops=pendant+merge+split] ops=split+split+split nodes=5 width g=106 h=3/1 diam=4
+<scratch>/parts/p_2_2_0011.txt: kind= fold-lazy/rungs=pendant nodes=116 width g=8 h=4/1 diam=96
+<scratch>/parts/p_2_2_0012.txt: kind= pinch/rungs=pendant nodes=177 width g=4 h=41/4 diam=96
+<scratch>/parts/p_2_2_0013.txt: kind= mixed/rungs=stay nodes=79 width g=12 h=5/1 diam=65
+<scratch>/parts/p_2_2_0014.txt: kind= mixed/rungs=pendant nodes=145 width g=8 h=7/1 diam=78
+<scratch>/parts/p_2_2_0015.txt: kind= mixed/rungs=pendant nodes=141 width g=6 h=13/2 diam=92
+<scratch>/parts/p_2_2_0016.txt: kind= bfs-layering nodes=131 width g=6 h=4/1 diam=128
+<scratch>/parts/p_2_2_0017.txt: kind= random-clusters k=31 nodes=3 width g=330 h=3/1 diam=2
+<scratch>/parts/p_2_2_0019.txt: kind= derived-from[bfs-layering] ops=merge+merge+merge+merge nodes=125 width g=8 h=3/1 diam=124
+<scratch>/parts/p_2_2_0021.txt: kind= fold-lazy/rungs=pendant nodes=124 width g=8 h=5/1 diam=70
+<scratch>/parts/p_2_2_0022.txt: kind= pinch/rungs=wander nodes=65 width g=45 h=25/4 diam=32
+<scratch>/parts/p_2_2_0023.txt: kind= mixed/rungs=stay nodes=81 width g=26 h=6/1 diam=58
+<scratch>/parts/p_2_2_0024.txt: kind= mixed/rungs=wander nodes=108 width g=16 h=6/1 diam=96
+<scratch>/parts/p_2_2_0025.txt: kind= mixed/rungs=stay nodes=73 width g=25 h=6/1 diam=47
+<scratch>/parts/p_2_2_0026.txt: kind= bfs-layering nodes=129 width g=4 h=3/1 diam=128
+<scratch>/parts/p_2_2_0028.txt: kind= derived-from[derived-from[bfs-layering] ops=merge+merge+merge+merge] ops=pendant+pendant nodes=129 width g=8 h=4/1 diam=124
+<scratch>/parts/p_2_2_0031.txt: kind= fold-lazy/rungs=stay nodes=84 width g=8 h=3/1 diam=83
+<scratch>/parts/p_2_2_0032.txt: kind= pinch/rungs=stay nodes=65 width g=129 h=25/4 diam=32
+<scratch>/parts/p_2_2_0033.txt: kind= mixed/rungs=wander nodes=74 width g=30 h=5/1 diam=64
+<scratch>/parts/p_2_2_0034.txt: kind= mixed/rungs=pendant nodes=158 width g=6 h=7/1 diam=98
+<scratch>/parts/p_2_2_0035.txt: kind= mixed/rungs=stay nodes=64 width g=58 h=6/1 diam=41
+<scratch>/parts/p_2_2_0036.txt: kind= bfs-layering nodes=136 width g=6 h=4/1 diam=128
+<scratch>/parts/p_2_2_0038.txt: kind= derived-from[bfs-layering] ops=merge+merge+merge nodes=126 width g=7 h=3/1 diam=125
+<scratch>/parts/p_2_2_0041.txt: kind= fold-lazy/rungs=wander nodes=85 width g=11 h=3/1 diam=84
+<scratch>/parts/p_2_2_0042.txt: kind= pinch/rungs=wander nodes=65 width g=34 h=25/4 diam=32
+<scratch>/parts/p_2_2_0043.txt: kind= mixed/rungs=mixed nodes=107 width g=14 h=6/1 diam=86
+<scratch>/parts/p_2_2_0044.txt: kind= mixed/rungs=pendant nodes=134 width g=11 h=8/1 diam=82
+<scratch>/parts/p_2_2_0045.txt: kind= mixed/rungs=stay nodes=70 width g=24 h=45/7 diam=34
+<scratch>/parts/p_2_2_0046.txt: kind= bfs-layering nodes=136 width g=5 h=4/1 diam=128
+<scratch>/parts/p_2_2_0047.txt: kind= random-clusters k=31 nodes=2 width g=331 h=2/1 diam=1
+<scratch>/parts/p_2_2_0048.txt: kind= derived-from[bfs-layering] ops=merge nodes=135 width g=6 h=4/1 diam=128
+<scratch>/parts/p_2_2_0049.txt: kind= derived-from[derived-from[bfs-layering] ops=merge+merge+merge] ops=pendant+merge nodes=126 width g=7 h=4/1 diam=124
+<scratch>/parts/p_2_2_0051.txt: kind= fold-lazy/rungs=mixed nodes=88 width g=15 h=4/1 diam=83
+<scratch>/parts/p_2_2_0052.txt: kind= pinch/rungs=mixed nodes=90 width g=24 h=38/4 diam=32
+<scratch>/parts/p_2_2_0053.txt: kind= mixed/rungs=pendant nodes=133 width g=7 h=16/3 diam=81
+<scratch>/parts/p_2_2_0054.txt: kind= mixed/rungs=stay nodes=59 width g=61 h=24/5 diam=37
+<scratch>/parts/p_2_2_0055.txt: kind= mixed/rungs=pendant nodes=147 width g=6 h=13/2 diam=93
+<scratch>/parts/p_2_2_0056.txt: kind= bfs-layering nodes=129 width g=6 h=3/1 diam=128
+<scratch>/parts/p_2_2_0058.txt: kind= derived-from[mixed/rungs=mixed] ops=pendant+pendant+merge nodes=132 width g=10 h=17/2 diam=65
+<scratch>/parts/p_2_2_0059.txt: kind= derived-from[pinch/rungs=wander] ops=pendant+pendant nodes=70 width g=34 h=25/4 diam=32
+<scratch>/parts/p_2_2_0061.txt: kind= fold-lazy/rungs=wander nodes=74 width g=18 h=3/1 diam=73
+<scratch>/parts/p_2_2_0062.txt: kind= pinch/rungs=mixed nodes=142 width g=19 h=30/4 diam=96
+<scratch>/parts/p_2_2_0063.txt: kind= mixed/rungs=mixed nodes=83 width g=20 h=7/1 diam=42
+<scratch>/parts/p_2_2_0064.txt: kind= mixed/rungs=stay nodes=81 width g=16 h=6/1 diam=58
+<scratch>/parts/p_2_2_0065.txt: kind= mixed/rungs=mixed nodes=83 width g=15 h=5/1 diam=62
+<scratch>/parts/p_2_2_0066.txt: kind= bfs-layering nodes=131 width g=4 h=4/1 diam=128
+<scratch>/parts/p_2_2_0067.txt: kind= random-clusters k=25 nodes=2 width g=331 h=2/1 diam=1
+<scratch>/parts/p_2_2_0068.txt: kind= derived-from[bfs-layering] ops=merge+pendant nodes=136 width g=5 h=4/1 diam=127
+<scratch>/parts/p_2_2_0071.txt: kind= fold-lazy/rungs=wander nodes=83 width g=13 h=3/1 diam=82
+<scratch>/parts/p_2_2_0073.txt: kind= mixed/rungs=mixed nodes=134 width g=8 h=28/4 diam=101
+<scratch>/parts/p_2_2_0074.txt: kind= mixed/rungs=wander nodes=67 width g=40 h=6/1 diam=28
+<scratch>/parts/p_2_2_0075.txt: kind= mixed/rungs=mixed nodes=144 width g=18 h=6/1 diam=92
+<scratch>/parts/p_2_2_0076.txt: kind= bfs-layering nodes=129 width g=6 h=3/1 diam=128
+<scratch>/parts/p_2_2_0078.txt: kind= derived-from[fold-lazy/rungs=wander] ops=pendant+merge nodes=86 width g=11 h=4/1 diam=83
+<scratch>/parts/p_2_2_0081.txt: kind= fold-lazy/rungs=pendant nodes=117 width g=10 h=5/1 diam=90
+<scratch>/parts/p_2_2_0082.txt: kind= pinch/rungs=mixed nodes=159 width g=19 h=34/4 diam=96
+<scratch>/parts/p_2_2_0083.txt: kind= mixed/rungs=stay nodes=90 width g=9 h=4/1 diam=86
+<scratch>/parts/p_2_2_0084.txt: kind= mixed/rungs=stay nodes=106 width g=9 h=4/1 diam=101
+<scratch>/parts/p_2_2_0085.txt: kind= mixed/rungs=pendant nodes=154 width g=5 h=8/1 diam=66
+<scratch>/parts/p_2_2_0086.txt: kind= bfs-layering nodes=133 width g=5 h=4/1 diam=128
+<scratch>/parts/p_2_2_0089.txt: kind= derived-from[derived-from[random-clusters k=6] ops=pendant+merge+split] ops=pendant nodes=4 width g=265 h=3/1 diam=3
+
+=== SUMMARY: instances 1, partitions 70, atoms(gen>=1, counted per partition) 350, of which with |P_A|=0 (no pi) 84, paths pi 1474, intervals 2876226, (interval,lambda) pairs 131788506, clusters 10318
+P0 p(a)=0, p(b)=|pi|                                                   tested     1474  violations 0
+P1                                                                     tested     1474  violations 0
+P2                                                                     tested     1474  violations 0
+P3                                                                     tested     1474  violations 0
+Step1 (K(R+2lam), K=g*max f_T(r)/r)                                    tested     1474  violations 0
+Step1 (g f_T(2lam) ceil((R+1)/(2lam+1)))                               tested     1474  violations 0
+Step2 R(I)<=W(I)+eta s 2^j+2s (every cluster, eta=true max)            tested     1474  violations 0
+Step2 finer: R(I)<=W(I)+sum_i|p(b_i)-p(a_i)|+2s                        tested     1474  violations 0
+Step5 identity |pi|<=2s+W+sum progress                                 tested     1474  violations 0
+T1 (all pairs)                                                         tested       70  violations 0
+T2                                                                     tested       70  violations 0
+T3 (node on P_A for <= g atoms)                                        tested       70  violations 0
+T4 proj = unique nearest node, d = dist to pi                          tested     1446  violations 0
+T4 proj defined                                                        tested     1474  violations 0
+T4(i)                                                                  tested     1474  violations 0
+T4(ii) (300 random node pairs)                                         tested     1474  violations 0
+validity (tree, edges respected)                                       tested       70  violations 0
+tightest Step1 (first form) slack bound/count = 3.3333 at <scratch>/parts/p_2_2_0026.txt atom#0 [0,128] gen 2 pi=P_A[0..118] I=[116,128] lam=1 count=6 bound=20
+tightest Step1 (K form) slack = 6.0000 at <scratch>/parts/p_2_2_0026.txt atom#0 [0,128] gen 2 pi=P_A[0..118] I=[118,128] lam=1 count=4 K=4*3/1 R=0

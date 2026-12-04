@@ -1,0 +1,82 @@
+g=1 h=1 K=1 k=10 M=640 t1=6 u=3: (f) all j, s in {M, 7M}: ok
+g=1 h=3/2 K=3/2 k=10 M=1280 t1=7 u=4: (f) all j, s in {M, 7M}: ok
+g=1 h=2 K=2 k=11 M=1408 t1=7 u=4: (f) all j, s in {M, 7M}: ok
+g=1 h=3 K=3 k=11 M=2112 t1=8 u=5: (f) all j, s in {M, 7M}: ok
+g=1 h=5 K=5 k=12 M=3840 t1=9 u=6: (f) all j, s in {M, 7M}: ok
+g=1 h=10 K=10 k=13 M=8320 t1=10 u=7: (f) all j, s in {M, 7M}: ok
+g=1 h=373/10 K=373/10 k=15 M=36480 t1=12 u=9: (f) 3289 j's (k..k+3000, 300 random, M-3..M), s in {M, 7M}: ok
+g=1 h=100 K=100 k=16 M=102400 t1=13 u=10: (f) 3293 j's (k..k+3000, 300 random, M-3..M), s in {M, 7M}: ok
+g=1 h=1000 K=1000 k=20 M=1280000 t1=16 u=13: (f) 3030 j's (k..k+3000, 25 random, M-3..M), s in {M, 7M}: ok
+g=2 h=1 K=2 k=11 M=2816 t1=7 u=4: (f) all j, s in {M, 7M}: ok
+g=2 h=3/2 K=3 k=11 M=4224 t1=8 u=5: (f) all j, s in {M, 7M}: ok
+g=2 h=2 K=4 k=12 M=6144 t1=8 u=5: (f) all j, s in {M, 7M}: ok
+g=2 h=3 K=6 k=12 M=9216 t1=9 u=6: (f) all j, s in {M, 7M}: ok
+g=2 h=5 K=10 k=13 M=16640 t1=10 u=7: (f) all j, s in {M, 7M}: ok
+g=2 h=10 K=20 k=14 M=35840 t1=11 u=8: (f) 3284 j's (k..k+3000, 300 random, M-3..M), s in {M, 7M}: ok
+g=2 h=373/10 K=373/5 k=16 M=153600 t1=13 u=10: (f) 3297 j's (k..k+3000, 300 random, M-3..M), s in {M, 7M}: ok
+g=2 h=100 K=200 k=17 M=435200 t1=14 u=11: (f) 3302 j's (k..k+3000, 300 random, M-3..M), s in {M, 7M}: ok
+g=2 h=1000 K=2000 k=21 M=5376000 t1=17 u=14: (f) 3030 j's (k..k+3000, 25 random, M-3..M), s in {M, 7M}: ok
+g=3 h=1 K=3 k=11 M=6336 t1=8 u=5: (f) all j, s in {M, 7M}: ok
+g=3 h=3/2 K=9/2 k=12 M=11520 t1=9 u=6: (f) all j, s in {M, 7M}: ok
+g=3 h=2 K=6 k=12 M=13824 t1=9 u=6: (f) all j, s in {M, 7M}: ok
+g=3 h=3 K=9 k=13 M=22464 t1=10 u=7: (f) 3270 j's (k..k+3000, 300 random, M-3..M), s in {M, 7M}: ok
+g=3 h=5 K=15 k=13 M=37440 t1=10 u=7: (f) 3287 j's (k..k+3000, 300 random, M-3..M), s in {M, 7M}: ok
+g=3 h=10 K=30 k=14 M=80640 t1=11 u=8: (f) 3293 j's (k..k+3000, 300 random, M-3..M), s in {M, 7M}: ok
+g=3 h=373/10 K=1119/10 k=16 M=344064 t1=13 u=10: (f) 3304 j's (k..k+3000, 300 random, M-3..M), s in {M, 7M}: ok
+g=3 h=100 K=300 k=18 M=1036800 t1=15 u=12: (f) 3030 j's (k..k+3000, 25 random, M-3..M), s in {M, 7M}: ok
+g=3 h=1000 K=3000 k=21 M=12096000 t1=18 u=15: (f) 3030 j's (k..k+3000, 25 random, M-3..M), s in {M, 7M}: ok
+g=4 h=1 K=4 k=12 M=12288 t1=8 u=5: (f) all j, s in {M, 7M}: ok
+g=4 h=3/2 K=6 k=12 M=18432 t1=9 u=6: (f) all j, s in {M, 7M}: ok
+g=4 h=2 K=8 k=13 M=26624 t1=9 u=6: (f) 3270 j's (k..k+3000, 300 random, M-3..M), s in {M, 7M}: ok
+g=4 h=3 K=12 k=13 M=39936 t1=10 u=7: (f) 3285 j's (k..k+3000, 300 random, M-3..M), s in {M, 7M}: ok
+g=4 h=5 K=20 k=14 M=71680 t1=11 u=8: (f) 3291 j's (k..k+3000, 300 random, M-3..M), s in {M, 7M}: ok
+g=4 h=10 K=40 k=15 M=153600 t1=12 u=9: (f) 3301 j's (k..k+3000, 300 random, M-3..M), s in {M, 7M}: ok
+g=4 h=373/10 K=746/5 k=17 M=652800 t1=14 u=11: (f) 3302 j's (k..k+3000, 300 random, M-3..M), s in {M, 7M}: ok
+g=4 h=100 K=400 k=18 M=1843200 t1=15 u=12: (f) 3030 j's (k..k+3000, 25 random, M-3..M), s in {M, 7M}: ok
+g=4 h=1000 K=4000 k=22 M=22528000 t1=18 u=15: (f) 3030 j's (k..k+3000, 25 random, M-3..M), s in {M, 7M}: ok
+g=5 h=1 K=5 k=12 M=19200 t1=9 u=6: (f) all j, s in {M, 7M}: ok
+g=5 h=3/2 K=15/2 k=12 M=30720 t1=9 u=6: (f) 3272 j's (k..k+3000, 300 random, M-3..M), s in {M, 7M}: ok
+g=5 h=2 K=10 k=13 M=41600 t1=10 u=7: (f) 3282 j's (k..k+3000, 300 random, M-3..M), s in {M, 7M}: ok
+g=5 h=3 K=15 k=13 M=62400 t1=10 u=7: (f) 3290 j's (k..k+3000, 300 random, M-3..M), s in {M, 7M}: ok
+g=5 h=5 K=25 k=14 M=112000 t1=11 u=8: (f) 3298 j's (k..k+3000, 300 random, M-3..M), s in {M, 7M}: ok
+g=5 h=10 K=50 k=15 M=240000 t1=12 u=9: (f) 3302 j's (k..k+3000, 300 random, M-3..M), s in {M, 7M}: ok
+g=5 h=373/10 K=373/2 k=17 M=1017280 t1=14 u=11: (f) 3030 j's (k..k+3000, 25 random, M-3..M), s in {M, 7M}: ok
+g=5 h=100 K=500 k=19 M=3040000 t1=15 u=12: (f) 3030 j's (k..k+3000, 25 random, M-3..M), s in {M, 7M}: ok
+g=5 h=1000 K=5000 k=22 M=35200000 t1=19 u=16: (f) 3030 j's (k..k+3000, 25 random, M-3..M), s in {M, 7M}: ok
+g=6 h=1 K=6 k=12 M=27648 t1=9 u=6: (f) 3271 j's (k..k+3000, 300 random, M-3..M), s in {M, 7M}: ok
+g=6 h=3/2 K=9 k=13 M=44928 t1=10 u=7: (f) 3281 j's (k..k+3000, 300 random, M-3..M), s in {M, 7M}: ok
+g=6 h=2 K=12 k=13 M=59904 t1=10 u=7: (f) 3293 j's (k..k+3000, 300 random, M-3..M), s in {M, 7M}: ok
+g=6 h=3 K=18 k=14 M=96768 t1=11 u=8: (f) 3298 j's (k..k+3000, 300 random, M-3..M), s in {M, 7M}: ok
+g=6 h=5 K=30 k=14 M=161280 t1=11 u=8: (f) 3301 j's (k..k+3000, 300 random, M-3..M), s in {M, 7M}: ok
+g=6 h=10 K=60 k=15 M=345600 t1=12 u=9: (f) 3301 j's (k..k+3000, 300 random, M-3..M), s in {M, 7M}: ok
+g=6 h=373/10 K=1119/5 k=17 M=1462272 t1=14 u=11: (f) 3030 j's (k..k+3000, 25 random, M-3..M), s in {M, 7M}: ok
+g=6 h=100 K=600 k=19 M=4377600 t1=16 u=13: (f) 3030 j's (k..k+3000, 25 random, M-3..M), s in {M, 7M}: ok
+g=6 h=1000 K=6000 k=22 M=50688000 t1=19 u=16: (f) 3030 j's (k..k+3000, 25 random, M-3..M), s in {M, 7M}: ok
+g=7 h=1 K=7 k=12 M=37632 t1=9 u=6: (f) 3274 j's (k..k+3000, 300 random, M-3..M), s in {M, 7M}: ok
+g=7 h=3/2 K=21/2 k=13 M=64064 t1=10 u=7: (f) 3292 j's (k..k+3000, 300 random, M-3..M), s in {M, 7M}: ok
+g=7 h=2 K=14 k=13 M=81536 t1=10 u=7: (f) 3296 j's (k..k+3000, 300 random, M-3..M), s in {M, 7M}: ok
+g=7 h=3 K=21 k=14 M=131712 t1=11 u=8: (f) 3294 j's (k..k+3000, 300 random, M-3..M), s in {M, 7M}: ok
+g=7 h=5 K=35 k=15 M=235200 t1=12 u=9: (f) 3302 j's (k..k+3000, 300 random, M-3..M), s in {M, 7M}: ok
+g=7 h=10 K=70 k=16 M=501760 t1=13 u=10: (f) 3302 j's (k..k+3000, 300 random, M-3..M), s in {M, 7M}: ok
+g=7 h=373/10 K=2611/10 k=18 M=2112768 t1=15 u=12: (f) 3030 j's (k..k+3000, 25 random, M-3..M), s in {M, 7M}: ok
+g=7 h=100 K=700 k=19 M=5958400 t1=16 u=13: (f) 3030 j's (k..k+3000, 25 random, M-3..M), s in {M, 7M}: ok
+g=7 h=1000 K=7000 k=22 M=68992000 t1=19 u=16: (f) 3030 j's (k..k+3000, 25 random, M-3..M), s in {M, 7M}: ok
+g=8 h=1 K=8 k=13 M=53248 t1=9 u=6: (f) 3287 j's (k..k+3000, 300 random, M-3..M), s in {M, 7M}: ok
+g=8 h=3/2 K=12 k=13 M=79872 t1=10 u=7: (f) 3297 j's (k..k+3000, 300 random, M-3..M), s in {M, 7M}: ok
+g=8 h=2 K=16 k=14 M=114688 t1=10 u=7: (f) 3294 j's (k..k+3000, 300 random, M-3..M), s in {M, 7M}: ok
+g=8 h=3 K=24 k=14 M=172032 t1=11 u=8: (f) 3300 j's (k..k+3000, 300 random, M-3..M), s in {M, 7M}: ok
+g=8 h=5 K=40 k=15 M=307200 t1=12 u=9: (f) 3302 j's (k..k+3000, 300 random, M-3..M), s in {M, 7M}: ok
+g=8 h=10 K=80 k=16 M=655360 t1=13 u=10: (f) 3305 j's (k..k+3000, 300 random, M-3..M), s in {M, 7M}: ok
+g=8 h=373/10 K=1492/5 k=18 M=2755584 t1=15 u=12: (f) 3030 j's (k..k+3000, 25 random, M-3..M), s in {M, 7M}: ok
+g=8 h=100 K=800 k=19 M=7782400 t1=16 u=13: (f) 3030 j's (k..k+3000, 25 random, M-3..M), s in {M, 7M}: ok
+g=8 h=1000 K=8000 k=23 M=94208000 t1=19 u=16: (f) 3030 j's (k..k+3000, 25 random, M-3..M), s in {M, 7M}: ok
+(f) s=M*rho, g=1,h=1, M=640, j=10: ok
+(f) s=M*rho, g=1,h=1, M=640, j=11: ok
+(f) s=M*rho, g=1,h=1, M=640, j=12: ok
+(f) s=M*rho, g=1,h=1, M=640, j=20: ok
+(f) s=M*rho, g=1,h=1, M=640, j=320: ok
+(f) s=M*rho, g=1,h=1, M=640, j=640: ok
+(g) True True
+(h) grid R=0..3000, lambda=1..400: violations 0 []
+TOTAL FAILS: 0
+

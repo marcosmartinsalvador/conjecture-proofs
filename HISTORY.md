@@ -3,6 +3,34 @@
 What was added, corrected or reclassified, newest first. Nothing is removed from this
 file.
 
+## 2026-12-04
+
+- **The Tree Product Conjecture for linear growth** (Conjecture 14 of Campbell,
+  Distel, Gollin, Harvey, Hendrey, Hickingbotham, Mohar and Wood, arXiv:2210.13720, the
+  case d = 1): disproved, and listed as a full resolution, first in the order. The
+  cases d ≥ 2 had been disproved earlier by others (arXiv:2607.03041,
+  arXiv:2608.04659); two partial positive results for d = 1 by others are credited on
+  its page.
+  - **It is a written proof. The disproof as a whole is not machine-checked.** It was
+    read line by line by two separate sessions that did not write it, on 3 and
+    4 December 2026; neither found a hole. The Lean checker accepts only one part: the
+    one-dimensional core of Lemma L, the multi-scale step. The author of the proof and
+    both reviewers are the same AI model, which is weaker than three independent
+    readers.
+  - It is listed in the table of results proved on paper, not among the results
+    checked in Lean. The index script and the guide for adding a result now allow a
+    result proved on paper to carry `"lean_part"`, one sentence saying which part of
+    its proof is checked in Lean; such a result has the label `lean-partial` and holds
+    `Statement.lean` and `Proof.lean` for that part. The sentences on the front page
+    and in `docs/verification.md` that said only one result had no machine check were
+    changed to stay true.
+  - Searched for earlier solutions on 3 December and again on 4 December 2026; nothing
+    found. Google Scholar and the keyword search of Semantic Scholar could not be
+    reached.
+  - The order of the front page changed: this result is first, and the results ranked
+    1 to 6 before moved down one place each. (The order had no seventh place; that gap
+    is closed.)
+
 ## 2026-12-02
 
 - **Every result searched again for earlier work**, with sources that were not open

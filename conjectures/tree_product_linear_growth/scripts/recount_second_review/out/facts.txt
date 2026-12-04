@@ -1,0 +1,319 @@
+instance n=1 M=2 N=4 rho=8 S=s_n=16 V=36 E=40 atoms=5
+[1] s-recursion ok? counts per gen: 4 1; V=36 E=40 maxdeg=3
+[2] ends: 10 ends, duplicates 0
+[3] clusters checked: 7 (every level j=0..M of every atom of gen>=1)
+[5] G2 exact over all 5 x 5 atom-end intervals: max ratio 24/16 = 1.500000 at [0,16]; violations 0
+[5b] G2 all 136 intervals literally: max ratio 1.500000, violations 0
+[6] G3 at the critical radii r=s_0..s_n (exact for all r): max count 3 at r=2 window starting 0
+[6b] G3 brute force all r=1..S+1: max count 3 at r=2 x=0
+[8] series-parallel reduction: 2 vertices, 2 edge-ends left -> REDUCES TO K2 (treewidth<=2)
+RESULT n=1 M=2 failures=0
+  time 0s
+instance n=2 M=2 N=4 rho=8 S=s_n=128 V=332 E=352 atoms=21
+[1] s-recursion ok? counts per gen: 16 4 1; V=332 E=352 maxdeg=3
+[2] ends: 42 ends, duplicates 0
+[3] clusters checked: 35 (every level j=0..M of every atom of gen>=1)
+[5] G2 exact over all 21 x 21 atom-end intervals: max ratio 224/128 = 1.750000 at [0,128]; violations 0
+[5b] G2 all 8256 intervals literally: max ratio 1.750000, violations 0
+[6] G3 at the critical radii r=s_0..s_n (exact for all r): max count 3 at r=2 window starting 16
+[6b] G3 brute force all r=1..S+1: max count 3 at r=2 x=16
+[8] series-parallel reduction: 2 vertices, 2 edge-ends left -> REDUCES TO K2 (treewidth<=2)
+RESULT n=2 M=2 failures=0
+  time 0s
+instance n=3 M=2 N=4 rho=8 S=s_n=1024 V=2860 E=2944 atoms=85
+[1] s-recursion ok? counts per gen: 64 16 4 1; V=2860 E=2944 maxdeg=3
+[2] ends: 170 ends, duplicates 0
+[3] clusters checked: 147 (every level j=0..M of every atom of gen>=1)
+[5] G2 exact over all 85 x 85 atom-end intervals: max ratio 1920/1024 = 1.875000 at [0,1024]; violations 0
+[5b] G2 all 524800 intervals literally: max ratio 1.875000, violations 0
+[6] G3 at the critical radii r=s_0..s_n (exact for all r): max count 3 at r=2 window starting 144
+[6b] G3 brute force all r=1..S+1: max count 3 at r=2 x=144
+[8] series-parallel reduction: 2 vertices, 2 edge-ends left -> REDUCES TO K2 (treewidth<=2)
+RESULT n=3 M=2 failures=0
+  time 0s
+instance n=4 M=2 N=4 rho=8 S=s_n=8192 V=23724 E=24064 atoms=341
+[1] s-recursion ok? counts per gen: 256 64 16 4 1; V=23724 E=24064 maxdeg=3
+[2] ends: 682 ends, duplicates 0
+[3] clusters checked: 595 (every level j=0..M of every atom of gen>=1)
+[5] G2 exact over all 341 x 341 atom-end intervals: max ratio 15872/8192 = 1.937500 at [0,8192]; violations 0
+[5b] G2 all 33558528 intervals literally: max ratio 1.937500, violations 0
+[6] G3 at the critical radii r=s_0..s_n (exact for all r): max count 3 at r=2 window starting 1168
+[6b] G3 brute force all r=1..S+1: max count 3 at r=2 x=1168
+[8] series-parallel reduction: 2 vertices, 2 edge-ends left -> REDUCES TO K2 (treewidth<=2)
+RESULT n=4 M=2 failures=0
+  time 0s
+instance n=5 M=2 N=4 rho=8 S=s_n=65536 V=193196 E=194560 atoms=1365
+[1] s-recursion ok? counts per gen: 1024 256 64 16 4 1; V=193196 E=194560 maxdeg=3
+[2] ends: 2730 ends, duplicates 0
+[3] clusters checked: 2387 (every level j=0..M of every atom of gen>=1)
+[5] G2 exact over all 1365 x 1365 atom-end intervals: max ratio 129024/65536 = 1.968750 at [0,65536]; violations 0
+[5b] G2 all intervals literally: not run (S too large)
+[6] G3 at the critical radii r=s_0..s_n (exact for all r): max count 3 at r=2 window starting 9360
+[6b] G3 brute force all r=1..S+1: max count 3 at r=2 x=9360
+[8] series-parallel reduction: not run (V too large)
+RESULT n=5 M=2 failures=0
+  time 0s
+instance n=6 M=2 N=4 rho=8 S=s_n=524288 V=1559212 E=1564672 atoms=5461
+[1] s-recursion ok? counts per gen: 4096 1024 256 64 16 4 1; V=1559212 E=1564672 maxdeg=3
+[2] ends: 10922 ends, duplicates 0
+[3] clusters checked: 9555 (every level j=0..M of every atom of gen>=1)
+[5] G2 exact over all 5461 x 5461 atom-end intervals: max ratio 1040384/524288 = 1.984375 at [0,524288]; violations 0
+[5b] G2 all intervals literally: not run (S too large)
+[6] G3 at the critical radii r=s_0..s_n (exact for all r): max count 3 at r=2 window starting 74896
+[6b] G3 brute force over all r: not run
+[8] series-parallel reduction: not run (V too large)
+RESULT n=6 M=2 failures=0
+  time 1s
+instance n=1 M=3 N=8 rho=14 S=s_n=42 V=100 E=108 atoms=9
+[1] s-recursion ok? counts per gen: 8 1; V=100 E=108 maxdeg=3
+[2] ends: 18 ends, duplicates 0
+[3] clusters checked: 15 (every level j=0..M of every atom of gen>=1)
+[5] G2 exact over all 9 x 9 atom-end intervals: max ratio 66/42 = 1.571429 at [0,42]; violations 0
+[5b] G2 all 903 intervals literally: max ratio 1.571429, violations 0
+[6] G3 at the critical radii r=s_0..s_n (exact for all r): max count 4 at r=3 window starting 6
+[6b] G3 brute force all r=1..S+1: max count 4 at r=3 x=6
+[8] series-parallel reduction: 2 vertices, 2 edge-ends left -> REDUCES TO K2 (treewidth<=2)
+RESULT n=1 M=3 failures=0
+  time 0s
+instance n=2 M=3 N=8 rho=14 S=s_n=588 V=1632 E=1704 atoms=73
+[1] s-recursion ok? counts per gen: 64 8 1; V=1632 E=1704 maxdeg=3
+[2] ends: 146 ends, duplicates 0
+[3] clusters checked: 135 (every level j=0..M of every atom of gen>=1)
+[5] G2 exact over all 73 x 73 atom-end intervals: max ratio 1116/588 = 1.897959 at [0,588]; violations 0
+[5b] G2 all 173166 intervals literally: max ratio 1.897959, violations 0
+[6] G3 at the critical radii r=s_0..s_n (exact for all r): max count 4 at r=3 window starting 48
+[6b] G3 brute force all r=1..S+1: max count 4 at r=3 x=48
+[8] series-parallel reduction: 2 vertices, 2 edge-ends left -> REDUCES TO K2 (treewidth<=2)
+RESULT n=2 M=3 failures=0
+  time 0s
+instance n=3 M=3 N=8 rho=14 S=s_n=8232 V=24808 E=25392 atoms=585
+[1] s-recursion ok? counts per gen: 512 64 8 1; V=24808 E=25392 maxdeg=3
+[2] ends: 1170 ends, duplicates 0
+[3] clusters checked: 1095 (every level j=0..M of every atom of gen>=1)
+[5] G2 exact over all 585 x 585 atom-end intervals: max ratio 17160/8232 = 2.084548 at [0,8232]; violations 0
+[5b] G2 all 33887028 intervals literally: max ratio 2.084548, violations 0
+[6] G3 at the critical radii r=s_0..s_n (exact for all r): max count 4 at r=3 window starting 636
+[6b] G3 brute force all r=1..S+1: max count 4 at r=3 x=636
+[8] series-parallel reduction: 2 vertices, 2 edge-ends left -> REDUCES TO K2 (treewidth<=2)
+RESULT n=3 M=3 failures=0
+  time 0s
+instance n=4 M=3 N=8 rho=14 S=s_n=115248 V=363096 E=367776 atoms=4681
+[1] s-recursion ok? counts per gen: 4096 512 64 8 1; V=363096 E=367776 maxdeg=3
+[2] ends: 9362 ends, duplicates 0
+[3] clusters checked: 8775 (every level j=0..M of every atom of gen>=1)
+[5] G2 exact over all 4681 x 4681 atom-end intervals: max ratio 252528/115248 = 2.191170 at [0,115248]; violations 0
+[5b] G2 all intervals literally: not run (S too large)
+[6] G3 at the critical radii r=s_0..s_n (exact for all r): max count 4 at r=3 window starting 8868
+[6b] G3 brute force all r=1..S+1: max count 4 at r=3 x=8868
+[8] series-parallel reduction: not run (V too large)
+RESULT n=4 M=3 failures=0
+  time 0s
+instance n=1 M=4 N=16 rho=26 S=s_n=104 V=256 E=272 atoms=17
+[1] s-recursion ok? counts per gen: 16 1; V=256 E=272 maxdeg=3
+[2] ends: 34 ends, duplicates 0
+[3] clusters checked: 31 (every level j=0..M of every atom of gen>=1)
+[5] G2 exact over all 17 x 17 atom-end intervals: max ratio 168/104 = 1.615385 at [0,104]; violations 0
+[5b] G2 all 5460 intervals literally: max ratio 1.615385, violations 0
+[6] G3 at the critical radii r=s_0..s_n (exact for all r): max count 4 at r=4 window starting 8
+[6b] G3 brute force all r=1..S+1: max count 4 at r=4 x=8
+[8] series-parallel reduction: 2 vertices, 2 edge-ends left -> REDUCES TO K2 (treewidth<=2)
+RESULT n=1 M=4 failures=0
+  time 0s
+instance n=2 M=4 N=16 rho=26 S=s_n=2704 V=7824 E=8096 atoms=273
+[1] s-recursion ok? counts per gen: 256 16 1; V=7824 E=8096 maxdeg=3
+[2] ends: 546 ends, duplicates 0
+[3] clusters checked: 527 (every level j=0..M of every atom of gen>=1)
+[5] G2 exact over all 273 x 273 atom-end intervals: max ratio 5392/2704 = 1.994083 at [0,2704]; violations 0
+[5b] G2 all 3657160 intervals literally: max ratio 1.994083, violations 0
+[6] G3 at the critical radii r=s_0..s_n (exact for all r): max count 4 at r=4 window starting 112
+[6b] G3 brute force all r=1..S+1: max count 4 at r=4 x=112
+[8] series-parallel reduction: 2 vertices, 2 edge-ends left -> REDUCES TO K2 (treewidth<=2)
+RESULT n=2 M=4 failures=0
+  time 0s
+instance n=3 M=4 N=16 rho=26 S=s_n=70304 V=222512 E=226880 atoms=4369
+[1] s-recursion ok? counts per gen: 4096 256 16 1; V=222512 E=226880 maxdeg=3
+[2] ends: 8738 ends, duplicates 0
+[3] clusters checked: 8463 (every level j=0..M of every atom of gen>=1)
+[5] G2 exact over all 4369 x 4369 atom-end intervals: max ratio 156576/70304 = 2.227128 at [0,70304]; violations 0
+[5b] G2 all intervals literally: not run (S too large)
+[6] G3 at the critical radii r=s_0..s_n (exact for all r): max count 4 at r=4 window starting 2816
+[6b] G3 brute force all r=1..S+1: max count 4 at r=4 x=2816
+[8] series-parallel reduction: not run (V too large)
+RESULT n=3 M=4 failures=0
+  time 1s
+instance n=1 M=5 N=32 rho=50 S=s_n=250 V=628 E=660 atoms=33
+[1] s-recursion ok? counts per gen: 32 1; V=628 E=660 maxdeg=3
+[2] ends: 66 ends, duplicates 0
+[3] clusters checked: 63 (every level j=0..M of every atom of gen>=1)
+[5] G2 exact over all 33 x 33 atom-end intervals: max ratio 410/250 = 1.640000 at [0,250]; violations 0
+[5b] G2 all 31375 intervals literally: max ratio 1.640000, violations 0
+[6] G3 at the critical radii r=s_0..s_n (exact for all r): max count 4 at r=5 window starting 10
+[6b] G3 brute force all r=1..S+1: max count 4 at r=4 x=10
+[8] series-parallel reduction: 2 vertices, 2 edge-ends left -> REDUCES TO K2 (treewidth<=2)
+RESULT n=1 M=5 failures=0
+  time 0s
+instance n=2 M=5 N=32 rho=50 S=s_n=12500 V=37064 E=38120 atoms=1057
+[1] s-recursion ok? counts per gen: 1024 32 1; V=37064 E=38120 maxdeg=3
+[2] ends: 2114 ends, duplicates 0
+[3] clusters checked: 2079 (every level j=0..M of every atom of gen>=1)
+[5] G2 exact over all 1057 x 1057 atom-end intervals: max ratio 25620/12500 = 2.049600 at [0,12500]; violations 0
+[5b] G2 all 78131250 intervals literally: max ratio 2.049600, violations 0
+[6] G3 at the critical radii r=s_0..s_n (exact for all r): max count 4 at r=5 window starting 260
+[6b] G3 brute force all r=1..S+1: max count 4 at r=4 x=260
+[8] series-parallel reduction: 2 vertices, 2 edge-ends left -> REDUCES TO K2 (treewidth<=2)
+RESULT n=2 M=5 failures=0
+  time 0s
+instance n=3 M=5 N=32 rho=50 S=s_n=625000 V=2036016 E=2069840 atoms=33825
+[1] s-recursion ok? counts per gen: 32768 1024 32 1; V=2036016 E=2069840 maxdeg=3
+[2] ends: 67650 ends, duplicates 0
+[3] clusters checked: 66591 (every level j=0..M of every atom of gen>=1)
+[5] G2 exact over all 33825 x 33825 atom-end intervals: max ratio 1444840/625000 = 2.311744 at [0,625000]; violations 0
+[5b] G2 all intervals literally: not run (S too large)
+[6] G3 at the critical radii r=s_0..s_n (exact for all r): max count 4 at r=5 window starting 12760
+[6b] G3 brute force over all r: not run
+[8] series-parallel reduction: not run (V too large)
+RESULT n=3 M=5 failures=0
+  time 2s
+instance n=1 M=6 N=64 rho=98 S=s_n=588 V=1496 E=1560 atoms=65
+[1] s-recursion ok? counts per gen: 64 1; V=1496 E=1560 maxdeg=3
+[2] ends: 130 ends, duplicates 0
+[3] clusters checked: 127 (every level j=0..M of every atom of gen>=1)
+[5] G2 exact over all 65 x 65 atom-end intervals: max ratio 972/588 = 1.653061 at [0,588]; violations 0
+[5b] G2 all 173166 intervals literally: max ratio 1.653061, violations 0
+[6] G3 at the critical radii r=s_0..s_n (exact for all r): max count 4 at r=6 window starting 12
+[6b] G3 brute force all r=1..S+1: max count 4 at r=5 x=12
+[8] series-parallel reduction: 2 vertices, 2 edge-ends left -> REDUCES TO K2 (treewidth<=2)
+RESULT n=1 M=6 failures=0
+  time 0s
+instance n=2 M=6 N=64 rho=98 S=s_n=57624 V=173296 E=177456 atoms=4161
+[1] s-recursion ok? counts per gen: 4096 64 1; V=173296 E=177456 maxdeg=3
+[2] ends: 8322 ends, duplicates 0
+[3] clusters checked: 8255 (every level j=0..M of every atom of gen>=1)
+[5] G2 exact over all 4161 x 4161 atom-end intervals: max ratio 119832/57624 = 2.079550 at [0,57624]; violations 0
+[5b] G2 all intervals literally: not run (S too large)
+[6] G3 at the critical radii r=s_0..s_n (exact for all r): max count 4 at r=6 window starting 600
+[6b] G3 brute force all r=1..S+1: max count 4 at r=5 x=600
+[8] series-parallel reduction: not run (V too large)
+RESULT n=2 M=6 failures=0
+  time 1s
+instance n=1 M=7 N=128 rho=194 S=s_n=1358 V=3484 E=3612 atoms=129
+[1] s-recursion ok? counts per gen: 128 1; V=3484 E=3612 maxdeg=3
+[2] ends: 258 ends, duplicates 0
+[3] clusters checked: 255 (every level j=0..M of every atom of gen>=1)
+[5] G2 exact over all 129 x 129 atom-end intervals: max ratio 2254/1358 = 1.659794 at [0,1358]; violations 0
+[5b] G2 all 922761 intervals literally: max ratio 1.659794, violations 0
+[6] G3 at the critical radii r=s_0..s_n (exact for all r): max count 4 at r=7 window starting 14
+[6b] G3 brute force all r=1..S+1: max count 4 at r=5 x=14
+[8] series-parallel reduction: 2 vertices, 2 edge-ends left -> REDUCES TO K2 (treewidth<=2)
+RESULT n=1 M=7 failures=0
+  time 0s
+instance n=2 M=7 N=128 rho=194 S=s_n=263452 V=798904 E=815416 atoms=16513
+[1] s-recursion ok? counts per gen: 16384 128 1; V=798904 E=815416 maxdeg=3
+[2] ends: 33026 ends, duplicates 0
+[3] clusters checked: 32895 (every level j=0..M of every atom of gen>=1)
+[5] G2 exact over all 16513 x 16513 atom-end intervals: max ratio 551964/263452 = 2.095122 at [0,263452]; violations 0
+[5b] G2 all intervals literally: not run (S too large)
+[6] G3 at the critical radii r=s_0..s_n (exact for all r): max count 4 at r=7 window starting 1372
+[6b] G3 brute force over all r: not run
+[8] series-parallel reduction: not run (V too large)
+RESULT n=2 M=7 failures=0
+  time 0s
+instance n=1 M=8 N=256 rho=386 S=s_n=3088 V=7968 E=8224 atoms=257
+[1] s-recursion ok? counts per gen: 256 1; V=7968 E=8224 maxdeg=3
+[2] ends: 514 ends, duplicates 0
+[3] clusters checked: 511 (every level j=0..M of every atom of gen>=1)
+[5] G2 exact over all 257 x 257 atom-end intervals: max ratio 5136/3088 = 1.663212 at [0,3088]; violations 0
+[5b] G2 all 4769416 intervals literally: max ratio 1.663212, violations 0
+[6] G3 at the critical radii r=s_0..s_n (exact for all r): max count 4 at r=8 window starting 16
+[6b] G3 brute force all r=1..S+1: max count 4 at r=6 x=16
+[8] series-parallel reduction: 2 vertices, 2 edge-ends left -> REDUCES TO K2 (treewidth<=2)
+RESULT n=1 M=8 failures=0
+  time 0s
+instance n=2 M=8 N=256 rho=386 S=s_n=1191968 V=3632960 E=3698752 atoms=65793
+[1] s-recursion ok? counts per gen: 65536 256 1; V=3632960 E=3698752 maxdeg=3
+[2] ends: 131586 ends, duplicates 0
+[3] clusters checked: 131327 (every level j=0..M of every atom of gen>=1)
+[5] G2 exact over all 65793 x 65793 atom-end intervals: max ratio 2506784/1191968 = 2.103063 at [0,1191968]; violations 0
+[5b] G2 all intervals literally: not run (S too large)
+[6] G3 at the critical radii r=s_0..s_n (exact for all r): max count 4 at r=8 window starting 3104
+[6b] G3 brute force over all r: not run
+[8] series-parallel reduction: not run (V too large)
+RESULT n=2 M=8 failures=0
+  time 9s
+instance n=1 M=9 N=512 rho=770 S=s_n=6930 V=17956 E=18468 atoms=513
+[1] s-recursion ok? counts per gen: 512 1; V=17956 E=18468 maxdeg=3
+[2] ends: 1026 ends, duplicates 0
+[3] clusters checked: 1023 (every level j=0..M of every atom of gen>=1)
+[5] G2 exact over all 513 x 513 atom-end intervals: max ratio 11538/6930 = 1.664935 at [0,6930]; violations 0
+[5b] G2 all 24015915 intervals literally: max ratio 1.664935, violations 0
+[6] G3 at the critical radii r=s_0..s_n (exact for all r): max count 4 at r=9 window starting 18
+[6b] G3 brute force all r=1..S+1: max count 4 at r=6 x=18
+[8] series-parallel reduction: 2 vertices, 2 edge-ends left -> REDUCES TO K2 (treewidth<=2)
+RESULT n=1 M=9 failures=0
+  time 0s
+instance n=1 M=10 N=1024 rho=1538 S=s_n=15380 V=39976 E=41000 atoms=1025
+[1] s-recursion ok? counts per gen: 1024 1; V=39976 E=41000 maxdeg=3
+[2] ends: 2050 ends, duplicates 0
+[3] clusters checked: 2047 (every level j=0..M of every atom of gen>=1)
+[5] G2 exact over all 1025 x 1025 atom-end intervals: max ratio 25620/15380 = 1.665800 at [0,15380]; violations 0
+[5b] G2 all 118279890 intervals literally: max ratio 1.665800, violations 0
+[6] G3 at the critical radii r=s_0..s_n (exact for all r): max count 4 at r=10 window starting 20
+[6b] G3 brute force all r=1..S+1: max count 4 at r=7 x=20
+[8] series-parallel reduction: 2 vertices, 2 edge-ends left -> REDUCES TO K2 (treewidth<=2)
+RESULT n=1 M=10 failures=0
+  time 1s
+instance n=1 M=11 N=2048 rho=3074 S=s_n=33814 V=88108 E=90156 atoms=2049
+[1] s-recursion ok? counts per gen: 2048 1; V=88108 E=90156 maxdeg=3
+[2] ends: 4098 ends, duplicates 0
+[3] clusters checked: 4095 (every level j=0..M of every atom of gen>=1)
+[5] G2 exact over all 2049 x 2049 atom-end intervals: max ratio 56342/33814 = 1.666233 at [0,33814]; violations 0
+[5b] G2 all 571710205 intervals literally: max ratio 1.666233, violations 0
+[6] G3 at the critical radii r=s_0..s_n (exact for all r): max count 4 at r=11 window starting 22
+[6b] G3 brute force all r=1..S+1: max count 4 at r=7 x=22
+[8] series-parallel reduction: not run (V too large)
+RESULT n=1 M=11 failures=0
+  time 1s
+instance n=1 M=12 N=4096 rho=6146 S=s_n=73752 V=192560 E=196656 atoms=4097
+[1] s-recursion ok? counts per gen: 4096 1; V=192560 E=196656 maxdeg=3
+[2] ends: 8194 ends, duplicates 0
+[3] clusters checked: 8191 (every level j=0..M of every atom of gen>=1)
+[5] G2 exact over all 4097 x 4097 atom-end intervals: max ratio 122904/73752 = 1.666450 at [0,73752]; violations 0
+[5b] G2 all intervals literally: not run (S too large)
+[6] G3 at the critical radii r=s_0..s_n (exact for all r): max count 4 at r=12 window starting 24
+[6b] G3 brute force all r=1..S+1: max count 4 at r=8 x=24
+[8] series-parallel reduction: not run (V too large)
+RESULT n=1 M=12 failures=0
+  time 0s
+instance n=1 M=13 N=8192 rho=12290 S=s_n=159770 V=417844 E=426036 atoms=8193
+[1] s-recursion ok? counts per gen: 8192 1; V=417844 E=426036 maxdeg=3
+[2] ends: 16386 ends, duplicates 0
+[3] clusters checked: 16383 (every level j=0..M of every atom of gen>=1)
+[5] G2 exact over all 8193 x 8193 atom-end intervals: max ratio 266266/159770 = 1.666558 at [0,159770]; violations 0
+[5b] G2 all intervals literally: not run (S too large)
+[6] G3 at the critical radii r=s_0..s_n (exact for all r): max count 4 at r=13 window starting 26
+[6b] G3 brute force all r=1..S+1: max count 4 at r=8 x=26
+[8] series-parallel reduction: not run (V too large)
+RESULT n=1 M=13 failures=0
+  time 2s
+instance n=1 M=14 N=16384 rho=24578 S=s_n=344092 V=901176 E=917560 atoms=16385
+[1] s-recursion ok? counts per gen: 16384 1; V=901176 E=917560 maxdeg=3
+[2] ends: 32770 ends, duplicates 0
+[3] clusters checked: 32767 (every level j=0..M of every atom of gen>=1)
+[5] G2 exact over all 16385 x 16385 atom-end intervals: max ratio 573468/344092 = 1.666612 at [0,344092]; violations 0
+[5b] G2 all intervals literally: not run (S too large)
+[6] G3 at the critical radii r=s_0..s_n (exact for all r): max count 4 at r=14 window starting 28
+[6b] G3 brute force over all r: not run
+[8] series-parallel reduction: not run (V too large)
+RESULT n=1 M=14 failures=0
+  time 1s
+instance n=1 M=15 N=32768 rho=49154 S=s_n=737310 V=1933372 E=1966140 atoms=32769
+[1] s-recursion ok? counts per gen: 32768 1; V=1933372 E=1966140 maxdeg=3
+[2] ends: 65538 ends, duplicates 0
+[3] clusters checked: 65535 (every level j=0..M of every atom of gen>=1)
+[5] G2 exact over all 32769 x 32769 atom-end intervals: max ratio 1228830/737310 = 1.666640 at [0,737310]; violations 0
+[5b] G2 all intervals literally: not run (S too large)
+[6] G3 at the critical radii r=s_0..s_n (exact for all r): max count 4 at r=15 window starting 30
+[6b] G3 brute force over all r: not run
+[8] series-parallel reduction: not run (V too large)
+RESULT n=1 M=15 failures=0
+  time 2s

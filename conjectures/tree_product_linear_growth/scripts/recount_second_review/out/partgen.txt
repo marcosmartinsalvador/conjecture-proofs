@@ -1,0 +1,6 @@
+n=1 M=2: wrote 47 valid, pairwise distinct partitions: {'fold': 1, 'fold-lazy': 6, 'pinch': 6, 'mixed': 17, 'bfs': 4, 'clusters': 2, 'derived': 11}; 13 duplicates dropped
+n=1 M=3: wrote 67 valid, pairwise distinct partitions: {'fold': 1, 'fold-lazy': 8, 'pinch': 4, 'mixed': 24, 'bfs': 8, 'clusters': 7, 'derived': 15}; 13 duplicates dropped
+n=2 M=2: wrote 70 valid, pairwise distinct partitions: {'fold': 1, 'fold-lazy': 9, 'pinch': 8, 'mixed': 27, 'bfs': 9, 'clusters': 4, 'derived': 12}; 20 duplicates dropped
+n=2 M=3: wrote 70 valid, pairwise distinct partitions: {'fold': 1, 'fold-lazy': 9, 'pinch': 6, 'mixed': 27, 'bfs': 9, 'clusters': 5, 'derived': 13}; 20 duplicates dropped
+n=3 M=2: wrote 77 valid, pairwise distinct partitions: {'fold': 1, 'fold-lazy': 9, 'pinch': 7, 'mixed': 27, 'bfs': 9, 'clusters': 8, 'derived': 16}; 13 duplicates dropped
+DONE

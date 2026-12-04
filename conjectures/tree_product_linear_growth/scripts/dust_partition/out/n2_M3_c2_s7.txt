@@ -1,0 +1,59 @@
+instance n=2 M=3 c=2: S=1176 |V|=3336 atoms=73 s=[6, 84, 1176]
+G1 tested=3926472 viol=0
+G2 tested=10585 viol=0 worst sum/|W|=1.8980
+G3 tested=4464 viol=0 max=4 at (r,lo,hi)=(6, 96, 108)
+Lemma1 max |B(v,r)|/r = (4.582417582417582, 182, 91)
+TP fold                               nodes=  1177 g=   4 h=  3.000 K=    12.00
+TP bfs(0)                             nodes=  1177 g=   4 h=  3.000 K=    12.00
+TP bfs(0)c                            nodes=  1177 g=   4 h=  3.000 K=    12.00
+TP bfs(588)                           nodes=  1177 g=   6 h=  3.000 K=    18.00
+TP bfs(588)c                          nodes=  1177 g=   6 h=  3.000 K=    18.00
+TP bfs(1176)                          nodes=  1177 g=   4 h=  3.000 K=    12.00
+TP bfs(1176)c                         nodes=  1177 g=   4 h=  3.000 K=    12.00
+TP bfs(2503)                          nodes=  1207 g=   6 h=  4.000 K=    24.00
+TP bfs(2503)c                         nodes=  1207 g=   6 h=  4.000 K=    24.00
+TP bfs(1794)                          nodes=  1177 g=   6 h=  3.000 K=    18.00
+TP bfs(1794)c                         nodes=  1177 g=   6 h=  3.000 K=    18.00
+TP layers(0)                          nodes=  1177 g=   4 h=  3.000 K=    12.00
+TP layers(392)                        nodes=  1177 g=   6 h=  3.000 K=    18.00
+TP multiroot0                         nodes=  1177 g=   4 h=  4.000 K=    16.00
+TP multiroot1                         nodes=  1204 g=   8 h=  5.558 K=    44.47
+TP multiroot2                         nodes=  1220 g=   9 h=  4.833 K=    43.50
+TP dist[ends0]                        nodes=  1663 g= 128 h=186.000 K= 23808.00
+TP negdist[ends0]                     nodes=  1177 g=  11 h= 11.250 K=   123.75
+TP dist[ends1]                        nodes=  1513 g=  16 h= 25.000 K=   400.00
+TP negdist[ends1]                     nodes=  1177 g=  10 h= 11.018 K=   110.18
+TP dist[topgaps]                      nodes=  1261 g= 513 h= 18.000 K=  9234.00
+TP negdist[topgaps]                   nodes=   925 g= 113 h= 11.000 K=  1243.00
+TP pinch[gen0]bfs(0)                  nodes=  1561 g=   4 h=  5.571 K=    22.29
+TP pinch[gen0]bfs(588)                nodes=  1561 g=   6 h=  9.000 K=    54.00
+TP pinch[gen1]bfs(0)                  nodes=  1513 g=   4 h=  5.439 K=    21.76
+TP pinch[gen1]bfs(588)                nodes=  1513 g=   4 h=  8.867 K=    35.47
+TP pinch[half]bfs(0)                  nodes=  1477 g=   4 h=  7.000 K=    28.00
+TP pinch[half]bfs(588)                nodes=  1477 g=   6 h=  7.364 K=    44.18
+TP pinch[all-but-top]bfs(0)           nodes=  1705 g=   4 h=  9.000 K=    36.00
+TP pinch[all-but-top]bfs(588)         nodes=  1705 g=   4 h= 12.613 K=    50.45
+TP bfs(0)+coarse0                     nodes=   589 g=   8 h=  3.000 K=    24.00
+TP bfs(0)+coarse1                     nodes=   589 g=   8 h=  3.000 K=    24.00
+TP bfs(588)+coarse0                   nodes=   589 g=  12 h=  3.000 K=    36.00
+TP bfs(588)+coarse1                   nodes=   589 g=  12 h=  3.000 K=    36.00
+TP pinch[all-but-top]bfs(588)+coarse0 nodes=   789 g=  14 h= 10.694 K=   149.72
+TP pinch[all-but-top]bfs(588)+coarse1 nodes=   917 g=   6 h= 14.562 K=    87.38
+TP fold+moves                         nodes=  1180 g=   4 h=  5.000 K=    20.00
+TP bfs(0)+moves                       nodes=  1180 g=   4 h=  5.000 K=    20.00
+TP pinch[all-but-top]bfs(0)+moves     nodes=  1928 g=  14 h= 15.000 K=   210.00
+TP layers(392)+moves                  nodes=  1183 g=   8 h=  5.000 K=    40.00
+CHECK T3       tested=    48723 violations=0
+CHECK P0       tested=     1008 violations=0
+CHECK P1       tested=   198240 violations=0
+CHECK P2       tested=     8064 violations=0
+CHECK P3       tested=     2103 violations=0
+CHECK S1       tested=   581520 violations=0
+CHECK S2       tested=    15120 violations=0
+CHECK S5       tested=     1008 violations=0
+CHECK cj       tested=    15120 violations=0
+CHECK S3good   tested=      129 violations=0
+CHECK i        tested=   385889 violations=0
+CHECK ii       tested=    48371 violations=0
+CHECK S6chain  tested=     3780 violations=0
+CHECK S6ball   tested=     3780 violations=0

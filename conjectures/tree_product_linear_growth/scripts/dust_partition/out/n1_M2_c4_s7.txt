@@ -1,0 +1,57 @@
+instance n=1 M=2 c=4: S=64 |V|=156 atoms=5 s=[8, 64]
+G1 tested=10140 viol=0
+G2 tested=45 viol=0 worst sum/|W|=1.5000
+G3 tested=192 viol=0 max=3 at (r,lo,hi)=(6, 8, 20)
+Lemma1 max |B(v,r)|/r = (4.0, 8, 1)
+TP fold                               nodes=    65 g=   3 h=  3.000 K=     9.00
+TP bfs(0)                             nodes=    65 g=   3 h=  3.000 K=     9.00
+TP bfs(0)c                            nodes=    65 g=   3 h=  3.000 K=     9.00
+TP bfs(32)                            nodes=    65 g=   4 h=  3.000 K=    12.00
+TP bfs(32)c                           nodes=    65 g=   4 h=  3.000 K=    12.00
+TP bfs(64)                            nodes=    65 g=   3 h=  3.000 K=     9.00
+TP bfs(64)c                           nodes=    65 g=   3 h=  3.000 K=     9.00
+TP bfs(106)                           nodes=    67 g=   3 h=  4.000 K=    12.00
+TP bfs(106)c                          nodes=    67 g=   3 h=  4.000 K=    12.00
+TP bfs(84)                            nodes=    65 g=   4 h=  3.000 K=    12.00
+TP bfs(84)c                           nodes=    65 g=   4 h=  3.000 K=    12.00
+TP layers(0)                          nodes=    65 g=   3 h=  3.000 K=     9.00
+TP layers(21)                         nodes=    65 g=   4 h=  3.000 K=    12.00
+TP multiroot0                         nodes=    68 g=   4 h=  5.000 K=    20.00
+TP multiroot1                         nodes=    65 g=   5 h=  4.500 K=    22.50
+TP multiroot2                         nodes=    64 g=   5 h=  4.333 K=    21.67
+TP dist[ends0]                        nodes=    81 g=   8 h= 13.000 K=   104.00
+TP negdist[ends0]                     nodes=    65 g=  11 h=  8.250 K=    90.75
+TP dist[topgaps]                      nodes=    65 g=  37 h= 10.000 K=   370.00
+TP negdist[topgaps]                   nodes=    49 g=  10 h=  7.000 K=    70.00
+TP pinch[gen0]bfs(0)                  nodes=    81 g=   3 h=  5.000 K=    15.00
+TP pinch[gen0]bfs(32)                 nodes=    81 g=   4 h=  7.500 K=    30.00
+TP pinch[gen0]bfs(0)                  nodes=    81 g=   3 h=  5.000 K=    15.00
+TP pinch[gen0]bfs(32)                 nodes=    81 g=   4 h=  7.500 K=    30.00
+TP pinch[half]bfs(0)                  nodes=    77 g=   3 h=  5.000 K=    15.00
+TP pinch[half]bfs(32)                 nodes=    77 g=   4 h=  5.000 K=    20.00
+TP pinch[all-but-top]bfs(0)           nodes=    81 g=   3 h=  5.000 K=    15.00
+TP pinch[all-but-top]bfs(32)          nodes=    81 g=   4 h=  7.500 K=    30.00
+TP bfs(0)+coarse0                     nodes=    33 g=   6 h=  3.000 K=    18.00
+TP bfs(0)+coarse1                     nodes=    33 g=   6 h=  3.000 K=    18.00
+TP bfs(32)+coarse0                    nodes=    33 g=   8 h=  3.000 K=    24.00
+TP bfs(32)+coarse1                    nodes=    33 g=   8 h=  3.000 K=    24.00
+TP pinch[all-but-top]bfs(32)+coarse0  nodes=    41 g=  14 h=  7.667 K=   107.33
+TP pinch[all-but-top]bfs(32)+coarse1  nodes=    41 g=   6 h=  7.667 K=    46.00
+TP fold+moves                         nodes=    68 g=   3 h=  5.000 K=    15.00
+TP bfs(0)+moves                       nodes=    69 g=   3 h=  6.000 K=    18.00
+TP pinch[all-but-top]bfs(0)+moves     nodes=   100 g=   5 h=  7.000 K=    35.00
+TP layers(21)+moves                   nodes=    71 g=   4 h=  6.000 K=    24.00
+CHECK T3       tested=     2468 violations=0
+CHECK P0       tested=      104 violations=0
+CHECK P1       tested=     6656 violations=0
+CHECK P2       tested=      416 violations=0
+CHECK P3       tested=      216 violations=0
+CHECK S1       tested=    13208 violations=0
+CHECK S2       tested=      728 violations=0
+CHECK S5       tested=      104 violations=0
+CHECK cj       tested=      728 violations=0
+CHECK S3good   tested=        0 violations=0
+CHECK i        tested=     9311 violations=0
+CHECK ii       tested=     1115 violations=0
+CHECK S6chain  tested=      182 violations=0
+CHECK S6ball   tested=      182 violations=0

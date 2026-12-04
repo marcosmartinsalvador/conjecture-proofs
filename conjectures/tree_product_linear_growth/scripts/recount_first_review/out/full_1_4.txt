@@ -1,0 +1,16 @@
+instance n=1 M=4 N=16 rho=26 s_n=104 atoms=17
+C1 PASS: V=256 E=272 maxdeg=3, all atom lengths = s_gamma, ends distinct
+C7 PASS: 31 clusters checked; max sub-atom coverage fraction 0.615385 (<2/3)
+C4 PASS (exhaustive all intervals, 5565 intervals): max sum|A|/l = 1.615385 at W=[0,104]
+C5 PASS (all r=1..s_n): max #(A,e) pairs = 4 at r=4, window starting 8
+C2 full mode, 256 centres (of V=256). violations of 45r: 0; base-centre violations of 21r: 0
+  C2 base centre r=1: max |B|/r = 4.0000 (|B|=4, r=1) at base 4 (left end of gen-0 atom [4,8])
+  C2 base centre r=2: max |B|/r = 4.0000 (|B|=8, r=2) at base 8 (right end of gen-0 atom [4,8])
+  C2 base centre r=3: max |B|/r = 4.0000 (|B|=12, r=3) at base 8 (right end of gen-0 atom [4,8])
+  C2 base centre r>=4: max |B|/r = 3.7500 (|B|=15, r=4) at base 8 (right end of gen-0 atom [4,8])
+  C2 rung centre r=1: max |B|/r = 3.0000 (|B|=3, r=1) at rung of gen-0 atom [4,8], position 1/4
+  C2 rung centre r=2: max |B|/r = 3.0000 (|B|=6, r=2) at rung of gen-0 atom [4,8], position 1/4
+  C2 rung centre r=3: max |B|/r = 3.3333 (|B|=10, r=3) at rung of gen-0 atom [4,8], position 3/4
+  C2 rung centre r>=4: max |B|/r = 3.5000 (|B|=14, r=4) at rung of gen-0 atom [4,8], position 3/4
+C3 PASS: 26880 (base-centre, vertex) distance pairs checked, 0 mismatches
+C2 PASS

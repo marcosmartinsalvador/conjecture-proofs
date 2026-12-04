@@ -1,0 +1,36 @@
+=== 4 2 32 32 sample 20000 1
+n=4 M=2 N=4 D=32 s0=32  s=32 196 1200 7351 45025 
+|V|=159050 predicted=159050 OK  atoms=341  maxdeg=3
+sources: 23730 (special 3730, random 20000)
+RESULT c=7.1599 r=6067 f=43439 v=[base pos 14815, 113 from right end of gen-3 atom]
+RESULT c'=7.1597 r=6067 f=43439 v=[base pos 14815, 113 from right end of gen-3 atom]
+=== 3 3 48 48 sample 20000 1
+n=3 M=3 N=8 D=48 s0=48  s=48 492 5043 51690 
+|V|=199204 predicted=199204 OK  atoms=585  maxdeg=3
+sources: 26137 (special 6137, random 20000)
+RESULT c=7.0015 r=4553 f=31878 v=[base pos 31152, 51 from left end of gen-2 atom]
+RESULT c'=7.0013 r=4553 f=31878 v=[base pos 31152, 51 from left end of gen-2 atom]
+=== 5 2 16 16 sample 20000 1
+n=5 M=2 N=4 D=16 s0=16  s=16 100 625 3906 24412 152576 
+|V|=545916 predicted=545916 OK  atoms=1365  maxdeg=3
+sources: 34989 (special 14989, random 20000)
+RESULT c=7.3321 r=20641 f=151341 v=[base pos 102987, 761 from right end of gen-4 atom]
+RESULT c'=7.3320 r=20641 f=151341 v=[base pos 102987, 761 from right end of gen-4 atom]
+=== 5 2 32 32 sample 20000 1
+n=5 M=2 N=4 D=32 s0=32  s=32 196 1200 7351 45025 275778 
+|V|=1007652 predicted=1007652 OK  atoms=1365  maxdeg=3
+sources: 34945 (special 14945, random 20000)
+RESULT c=7.6096 r=37173 f=282872 v=[base pos 185028, 700 from left end of gen-4 atom]
+RESULT c'=7.6096 r=37173 f=282872 v=[base pos 185028, 700 from left end of gen-4 atom]
+=== 6 2 8 8 sample 20000 1
+n=6 M=2 N=4 D=8 s0=8  s=8 52 339 2203 14319 93074 604981 
+|V|=2119694 predicted=2119694 OK  atoms=5461  maxdeg=3
+sources: 80062 (special 60062, random 20000)
+RESULT c=7.0675 r=82346 f=581977 v=[base pos 412994, 5795 from right end of gen-5 atom]
+RESULT c'=7.0674 r=82346 f=581977 v=[base pos 412994, 5795 from right end of gen-5 atom]
+=== 6 2 32 32 sample 20000 1
+n=6 M=2 N=4 D=32 s0=32  s=32 196 1200 7351 45025 275778 1689140 
+|V|=6305772 predicted=6305772 OK  atoms=5461  maxdeg=3
+sources: 79805 (special 59805, random 20000)
+RESULT c=7.9035 r=227706 f=1799681 v=[base pos 555861, 4305 from right end of gen-5 atom]
+RESULT c'=7.9035 r=227706 f=1799681 v=[base pos 555861, 4305 from right end of gen-5 atom]

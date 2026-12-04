@@ -1,0 +1,175 @@
+GROWTH n=1 M=2 V=36 mode=all sources=36 threads=4
+  max |B(v,r)|/r = 4.0000 at base x=2, r=1
+  base vertices: max 4.0000 (bound 21) at base x=2 r=1
+  rung vertices: max 3.0000 (bound 45) at rung of atom gen 1 [0,16] at i=1 r=1
+  G1 distance checks: 935 pairs, 0 failures
+  time 0s
+GROWTH n=2 M=2 V=332 mode=all sources=332 threads=4
+  max |B(v,r)|/r = 4.0588 at base x=36, r=17
+  base vertices: max 4.0588 (bound 21) at base x=36 r=17
+  rung vertices: max 3.8125 (bound 45) at rung of atom gen 1 [40,56] at i=1 r=16
+  G1 distance checks: 69015 pairs, 0 failures
+  time 0s
+GROWTH n=3 M=2 V=2860 mode=all sources=2860 threads=4
+  max |B(v,r)|/r = 4.6224 at base x=288, r=143
+  base vertices: max 4.6224 (bound 21) at base x=288 r=143
+  rung vertices: max 4.4083 (bound 45) at rung of atom gen 2 [768,896] at i=1 r=120
+  G1 distance checks: 4812375 pairs, 0 failures
+  time 0s
+GROWTH n=4 M=2 V=23724 mode=all sources=23724 threads=4
+  max |B(v,r)|/r = 4.9670 at base x=5888, r=1151
+  base vertices: max 4.9670 (bound 21) at base x=5888 r=1151
+  rung vertices: max 4.7344 (bound 45) at rung of atom gen 3 [4608,5632] at i=1023 r=960
+  G1 distance checks: 321616215 pairs, 0 failures
+  time 1s
+GROWTH n=5 M=2 V=193196 mode=all sources=193196 threads=4
+  max |B(v,r)|/r = 5.1487 at base x=47104, r=9215
+  base vertices: max 5.1487 (bound 21) at base x=47104 r=9215
+  rung vertices: max 4.9001 (bound 45) at rung of atom gen 4 [36864,45056] at i=8191 r=7680
+  G1 distance checks: 21027874135 pairs, 0 failures
+  time 65s
+GROWTH n=6 M=2 V=1559212 mode=sample sources=2145 threads=4
+  max |B(v,r)|/r = 5.2408 at base x=376837, r=73722
+  base vertices: max 5.2408 (bound 21) at base x=376837 r=73722
+  rung vertices: max 4.9833 (bound 45) at rung of atom gen 5 [163840,229376] at i=1 r=61440
+  G1 distance checks: 2201954748 pairs, 0 failures
+  time 7s
+GROWTH n=1 M=3 V=100 mode=all sources=100 threads=4
+  max |B(v,r)|/r = 4.0000 at base x=3, r=1
+  base vertices: max 4.0000 (bound 21) at base x=3 r=1
+  rung vertices: max 3.4000 (bound 45) at rung of atom gen 0 [32,35] at i=1 r=5
+  G1 distance checks: 6751 pairs, 0 failures
+  time 0s
+GROWTH n=2 M=3 V=1632 mode=all sources=1632 threads=4
+  max |B(v,r)|/r = 4.4222 at base x=497, r=45
+  base vertices: max 4.4222 (bound 21) at base x=497 r=45
+  rung vertices: max 4.2750 (bound 45) at rung of atom gen 1 [98,140] at i=1 r=40
+  G1 distance checks: 1575575 pairs, 0 failures
+  time 0s
+GROWTH n=3 M=3 V=24808 mode=all sources=24808 threads=4
+  max |B(v,r)|/r = 5.1151 at base x=6958, r=643
+  base vertices: max 5.1151 (bound 21) at base x=6958 r=643
+  rung vertices: max 4.9714 (bound 45) at rung of atom gen 2 [588,1176] at i=587 r=560
+  G1 distance checks: 340706239 pairs, 0 failures
+  time 1s
+GROWTH n=4 M=3 V=363096 mode=all sources=363096 threads=4
+  max |B(v,r)|/r = 5.5469 at base x=97412, r=9015
+  base vertices: max 5.5469 (bound 21) at base x=97412 r=9015
+  rung vertices: max 5.3814 (bound 45) at rung of atom gen 3 [32928,41160] at i=8231 r=7798
+  G1 distance checks: 70410569807 pairs, 0 failures
+  time 299s
+GROWTH n=1 M=4 V=256 mode=all sources=256 threads=4
+  max |B(v,r)|/r = 4.0000 at base x=32, r=1
+  base vertices: max 4.0000 (bound 21) at base x=32 r=1
+  rung vertices: max 3.5000 (bound 45) at rung of atom gen 0 [4,8] at i=3 r=4
+  G1 distance checks: 42735 pairs, 0 failures
+  time 0s
+GROWTH n=2 M=4 V=7824 mode=all sources=7824 threads=4
+  max |B(v,r)|/r = 4.6339 at base x=221, r=112
+  base vertices: max 4.6339 (bound 21) at base x=221 r=112
+  rung vertices: max 4.5588 (bound 45) at rung of atom gen 1 [104,208] at i=103 r=102
+  G1 distance checks: 35010815 pairs, 0 failures
+  time 1s
+GROWTH n=3 M=4 V=222512 mode=all sources=222512 threads=4
+  max |B(v,r)|/r = 5.4154 at base x=5746, r=2937
+  base vertices: max 5.4154 (bound 21) at base x=5746 r=2937
+  rung vertices: max 5.3395 (bound 45) at rung of atom gen 2 [41236,43940] at i=1 r=2648
+  G1 distance checks: 26344619295 pairs, 0 failures
+  time 136s
+GROWTH n=1 M=5 V=628 mode=all sources=628 threads=4
+  max |B(v,r)|/r = 4.0000 at base x=5, r=1
+  base vertices: max 4.0000 (bound 21) at base x=5 r=1
+  rung vertices: max 3.6250 (bound 45) at rung of atom gen 0 [11,16] at i=3 r=8
+  G1 distance checks: 252255 pairs, 0 failures
+  time 0s
+GROWTH n=2 M=5 V=37064 mode=all sources=37064 threads=4
+  max |B(v,r)|/r = 4.7695 at base x=1175, r=269
+  base vertices: max 4.7695 (bound 21) at base x=1175 r=269
+  rung vertices: max 4.7137 (bound 45) at rung of atom gen 1 [1950,2200] at i=1 r=248
+  G1 distance checks: 770399127 pairs, 0 failures
+  time 6s
+GROWTH n=3 M=5 V=2036016 mode=sample sources=9388 threads=4
+  max |B(v,r)|/r = 5.6019 at base x=26255, r=13499
+  base vertices: max 5.6019 (bound 21) at base x=26255 r=13499
+  rung vertices: max 5.5318 (bound 45) at rung of atom gen 2 [12500,25000] at i=12499 r=12267
+  G1 distance checks: 10255766038 pairs, 0 failures
+  time 91s
+GROWTH n=1 M=6 V=1496 mode=all sources=1496 threads=4
+  max |B(v,r)|/r = 4.0000 at base x=19, r=1
+  base vertices: max 4.0000 (bound 21) at base x=19 r=1
+  rung vertices: max 3.6667 (bound 45) at rung of atom gen 0 [6,12] at i=5 r=6
+  G1 distance checks: 1415367 pairs, 0 failures
+  time 0s
+GROWTH n=2 M=6 V=173296 mode=all sources=173296 threads=4
+  max |B(v,r)|/r = 4.8619 at base x=7889, r=630
+  base vertices: max 4.8619 (bound 21) at base x=7889 r=630
+  rung vertices: max 4.8265 (bound 45) at rung of atom gen 1 [1274,1862] at i=1 r=582
+  G1 distance checks: 16651723375 pairs, 0 failures
+  time 108s
+GROWTH n=1 M=7 V=3484 mode=all sources=3484 threads=4
+  max |B(v,r)|/r = 4.0000 at base x=7, r=1
+  base vertices: max 4.0000 (bound 21) at base x=7 r=1
+  rung vertices: max 3.7273 (bound 45) at rung of atom gen 0 [91,98] at i=4 r=11
+  G1 distance checks: 7622631 pairs, 0 failures
+  time 0s
+GROWTH n=2 M=7 V=798904 mode=sample sources=5717 threads=4
+  max |B(v,r)|/r = 4.9275 at base x=195456, r=1448
+  base vertices: max 4.9275 (bound 21) at base x=195456 r=1448
+  rung vertices: max 4.9038 (bound 45) at rung of atom gen 1 [2910,4268] at i=1 r=1351
+  G1 distance checks: 2681475746 pairs, 0 failures
+  time 16s
+GROWTH n=1 M=8 V=7968 mode=all sources=7968 threads=4
+  max |B(v,r)|/r = 4.0000 at base x=8, r=1
+  base vertices: max 4.0000 (bound 21) at base x=8 r=1
+  rung vertices: max 3.7500 (bound 45) at rung of atom gen 0 [27,35] at i=3 r=12
+  G1 distance checks: 39684383 pairs, 0 failures
+  time 0s
+GROWTH n=2 M=8 V=3632960 mode=sample sources=5857 threads=4
+  max |B(v,r)|/r = 4.9768 at base x=21812, r=3275
+  base vertices: max 4.9768 (bound 21) at base x=21812 r=3275
+  rung vertices: max 4.9607 (bound 45) at rung of atom gen 1 [3088,6176] at i=3087 r=3080
+  G1 distance checks: 12351542633 pairs, 0 failures
+  time 80s
+GROWTH n=1 M=9 V=17956 mode=all sources=17956 threads=4
+  max |B(v,r)|/r = 4.0000 at base x=101, r=1
+  base vertices: max 4.0000 (bound 21) at base x=101 r=1
+  rung vertices: max 3.7857 (bound 45) at rung of atom gen 0 [63,72] at i=5 r=14
+  G1 distance checks: 200867311 pairs, 0 failures
+  time 0s
+GROWTH n=1 M=10 V=39976 mode=all sources=39976 threads=4
+  max |B(v,r)|/r = 4.0000 at base x=20, r=1
+  base vertices: max 4.0000 (bound 21) at base x=20 r=1
+  rung vertices: max 3.8000 (bound 45) at rung of atom gen 0 [10,20] at i=9 r=10
+  G1 distance checks: 993166551 pairs, 0 failures
+  time 4s
+GROWTH n=1 M=11 V=88108 mode=all sources=88108 threads=4
+  max |B(v,r)|/r = 4.0000 at base x=34, r=1
+  base vertices: max 4.0000 (bound 21) at base x=34 r=1
+  rung vertices: max 3.8235 (bound 45) at rung of atom gen 0 [23,34] at i=6 r=17
+  G1 distance checks: 4815289815 pairs, 0 failures
+  time 18s
+GROWTH n=1 M=12 V=192560 mode=all sources=192560 threads=4
+  max |B(v,r)|/r = 4.0000 at base x=37, r=1
+  base vertices: max 4.0000 (bound 21) at base x=37 r=1
+  rung vertices: max 3.8333 (bound 45) at rung of atom gen 0 [265,277] at i=6 r=18
+  G1 distance checks: 22964250351 pairs, 0 failures
+  time 88s
+GROWTH n=1 M=13 V=417844 mode=all sources=417844 threads=4
+  max |B(v,r)|/r = 4.0000 at base x=55, r=1
+  base vertices: max 4.0000 (bound 21) at base x=55 r=1
+  rung vertices: max 3.8500 (bound 45) at rung of atom gen 0 [42,55] at i=6 r=20
+  G1 distance checks: 107991935007 pairs, 0 failures
+  time 402s
+GROWTH n=1 M=14 V=901176 mode=sample sources=6191 threads=4
+  max |B(v,r)|/r = 4.0000 at base x=3134, r=1
+  base vertices: max 4.0000 (bound 21) at base x=3134 r=1
+  rung vertices: max 3.8571 (bound 45) at rung of atom gen 0 [1858,1872] at i=13 r=14
+  G1 distance checks: 3354748197 pairs, 0 failures
+  time 12s
+GROWTH n=1 M=15 V=1933372 mode=sample sources=6202 threads=4
+  max |B(v,r)|/r = 4.0000 at base x=6992, r=1
+  base vertices: max 4.0000 (bound 21) at base x=6992 r=1
+  rung vertices: max 3.8696 (bound 45) at rung of atom gen 0 [19444,19459] at i=7 r=23
+  G1 distance checks: 7201744900 pairs, 0 failures
+  time 29s
+DONE
