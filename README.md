@@ -90,11 +90,10 @@ These were proved and machine-checked here, but someone else had them first. The
   28 November 2026 answers the rest of that problem),
   and the disproof of a conjecture from a paper of 2022 (the case d = 1 of the Tree
   Product Conjecture), which two papers of 2026 restated as open.
-- **Two results have no machine check of the whole proof.** They are proved on paper,
-  were each read line by line by two separate sessions, and are tested by programs on
-  small cases. One of them also rests on theorems of two preprints that are not
-  refereed; the other has one part of its proof checked in Lean, and the rest is not.
-  They are kept apart from the results checked in Lean.
+- **One result has no machine check.** It is proved on paper, was read line by line by
+  two separate sessions, and is tested by programs on small cases. It also rests on
+  theorems of two preprints that are not refereed. It is kept apart from the results
+  checked in Lean.
 - **"Full resolution" means the statement as printed.** Where a result depends on how a
   sentence of the source is read, its page says which reading was taken.
 - **"New" means that no earlier solution was found**, after the searches described in
@@ -114,10 +113,11 @@ source and searches for any previous solution. A fixed checker script, which the
 cannot change, decides whether a proof is accepted. The checker, the rules and the pages
 in this repository, the harness as a whole, were closely directed by me and written by
 Claude. I set up the project and the harness, decided what counts as a result, read the
-results, and decided what to publish. So far I have studied three of these proofs closely
+results, and decided what to publish. So far I have studied four of these proofs closely
 enough to explain them myself ([Ku's Conjecture 5.4](conjectures/ku_kinarow_conj54/), the
-[cycle formula](conjectures/cycle_consistency_probability/) and the
-[partial result on Kourovka problem 20.52](conjectures/kourovka_20_52_class_deficiency/));
+[cycle formula](conjectures/cycle_consistency_probability/), the
+[partial result on Kourovka problem 20.52](conjectures/kourovka_20_52_class_deficiency/) and the
+[disproof of the Tree Product Conjecture for linear growth](conjectures/tree_product_linear_growth/));
 more will follow.
 
 Marcos Martín Salvador

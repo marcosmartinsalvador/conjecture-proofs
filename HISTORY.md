@@ -5,6 +5,11 @@ file.
 
 ## 2026-12-04
 
+- **Front page corrected.** One sentence still said that two results had no machine
+  check of the whole proof; since the Tree Product disproof is checked in Lean as a
+  whole, only one does (the tilted R-polynomials). The note on which proofs I have
+  studied now names four, and the summary in `CITATION.cff` mentions the result proved
+  on paper.
 - **Ku's Conjecture 5.4 moved to the known results.** The disproof listed here since
   27 November was published first by someone else: the GitHub repository
   `vixhal-baraiya/k-in-a-row-conjectures`, created on 25 November 2026 at 20:39 UTC,
