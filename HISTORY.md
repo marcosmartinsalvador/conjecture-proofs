@@ -5,6 +5,9 @@ file.
 
 ## 2026-12-04
 
+- **Wording.** The status note on the front page and the opening of the Tree Product
+  page were rewritten to state plainly what the Lean check establishes. No claim was
+  added or removed.
 - **Front page corrected.** One sentence still said that two results had no machine
   check of the whole proof; since the Tree Product disproof is checked in Lean as a
   whole, only one does (the tilted R-polynomials). The note on which proofs I have
