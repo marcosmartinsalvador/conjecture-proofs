@@ -1,0 +1,10 @@
+(1, 1) ring instances 12 with exactly 2 folds 12
+(0, 2) ring instances 24 with exactly 2 folds 24
+(1, 2) ring instances 192 with exactly 2 folds 96
+(0, 3) ring instances 576 with exactly 2 folds 336
+(2, 2) ring instances 1920 with exactly 2 folds 1056
+(1, 3) ring instances 4320 with exactly 2 folds 1488
+
+real	0m47.617s
+user	0m47.260s
+sys	0m0.008s

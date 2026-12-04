@@ -5,6 +5,19 @@ file.
 
 ## 2026-12-04
 
+- **Schwartz's good colourings of the spheres 𝒯(β)** (R. E. Schwartz, arXiv:2208.05254,
+  the setting of his Conjectures 1.3 and 1.4): added as a partial result, tenth in the
+  order. Every good colouring of every 𝒯(β) has at least 3h(β) folds, so η ≥ 9/2,
+  attained on every 𝒯(n); on 𝒯(1 + nα) at least (9n + 3)/2 folds. Everything the written
+  proof establishes about good colourings is checked in Lean as one `Claim` in six parts;
+  not in Lean are Schwartz's unproved remark that the spheres of his Theorem 1.2 are
+  exactly the 𝒯(β), on which "9/2 is the best constant" rests, and two real-number
+  restatements. **Both conjectures stay open.** The case β = n of the first bound is
+  Theorem 1.1 of Fernando, Dhananjaya, Ranasinghe and Priyadarshani (arXiv:2611.12065),
+  credited on its page. Searched for earlier work on 3 December and again on 4 December
+  2026 (22:48 to 23:03 UTC): nothing else found. To keep the order without a gap,
+  Dimitrov's Conjectures 2 and 9 and Kourovka problem 20.52 moved up one place, to
+  seventh, eighth and ninth; seventh place was free.
 - **Wording.** The section "What these results are" on the front page was rewritten
   to say what the results are before what they are not. No claim was added; the
   remarks that most results are small and are not famous problems were removed.
