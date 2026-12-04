@@ -1,6 +1,6 @@
 # Ku's Conjecture 5.4 on the torus board is false
 
-**Disproved.** A full resolution of the conjecture as stated in the source.
+**Disproved. A known result:** someone else published the same disproof first, about fifteen hours before the proof here. See [is it new?](#is-it-new)
 
 | | |
 |---|---|
@@ -8,7 +8,7 @@
 | Outcome | Disproved |
 | Source | [K.-H. Ku, "Monochromatic k in a row", arXiv:2606.12880v1 (June 2026), Conjecture 5.4](https://arxiv.org/abs/2606.12880) |
 | Machine check | Lean 4.36.0 with Mathlib v4.36.0; accepted on 2026-11-26 |
-| New? | Fairly sure. See [is it new?](#is-it-new) |
+| New? | No: published first by someone else. See [is it new?](#is-it-new) |
 
 ## Overview
 
@@ -97,7 +97,9 @@ This says that Lean's kernel accepts `result : Claim`, that the proof rests on n
 
 ## Is it new?
 
-**Fairly sure.** Nothing was found anywhere. The one other public project known to have worked on this paper wrote that it had not taken this conjecture up.
+**No.** The GitHub repository `vixhal-baraiya/k-in-a-row-conjectures` was created on 25 November 2026 at 20:39 UTC, in a single commit. It gives sets of 2k+2 points meeting every line at least twice for k = 6, 9, ..., 33 and 39, so Conjecture 5.4 is false, and it also proves Conjectures 5.1 and 5.3 with a short argument (no Lean). That was about fifteen hours before the proof here (26 November 2026, 11:46 UTC). It was found on 4 December 2026, by a search that cloned and read 126 public collections of machine-found results; its k = 6 set was checked here. Until then this page said "fairly sure": the searches before release had not found it.
+
+Later and independent: Mariscal Fernández (Zenodo DOI 10.5281/zenodo.24672602, 30 November 2026, Proposition 11, checked in Python), `blackdromeai-labs/formal-counterexamples` (Lean, 2 December 2026) and `Javiops/open-lemma` pull request 4 (Lean, 3 December 2026), all with k = 6. The Lean proof here stays as a machine-checked version.
 
 What was searched, and what could not be, is in [the prior-art note](../../docs/prior-art.md). No search can show that nobody did this before; if you know of earlier work, please [open an issue](../../README.md#corrections).
 

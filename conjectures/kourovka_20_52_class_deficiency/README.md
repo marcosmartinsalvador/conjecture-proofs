@@ -1,11 +1,11 @@
 # Kourovka problem 20.52: the odd half
 
-**Partial result. The problem is still open.**
+**Partial result.** The rest of the problem is claimed answered elsewhere, in an unrefereed public note of 28 November 2026; see [what is not proved](#what-is-not-proved).
 
 | | |
 |---|---|
 | Kind | Partial result |
-| Outcome | Odd half proved; the problem is still open |
+| Outcome | Odd half proved; the rest is claimed elsewhere (unrefereed) |
 | Source | [*Unsolved Problems in Group Theory. The Kourovka Notebook*, No. 21, edited by E. I. Khukhro and V. D. Mazurov, arXiv:1401.0300v50 (November 2026), problem 20.52, posed by D. MacHale](https://arxiv.org/abs/1401.0300) |
 | Machine check | Lean 4.36.0 with Mathlib v4.36.0; accepted on 2026-11-27 |
 | New? | Partly anticipated: most cases up to 2¹¹⁹ were published first; the infinite family is new. See [is it new?](#is-it-new) |
@@ -17,7 +17,7 @@ For a group G of odd order, the number of elements minus the number of conjugacy
 
 **What is proved.** Yes for every odd m, and for every m in which 2 occurs to an odd power (m = 2, 6, 8, 10, 14, 18, 22, 24, …). That is five sixths of all m. One family of groups does it.
 
-**What is not proved.** Anything for m = 4, 12, 16, 20, 28, … (2 to an even power, at least 2), beyond what was already known. **The problem is not solved.** Computer searches found no group for the first open case, m = 2¹⁴ = 16384, so this half is not a formality and could even be false.
+**What is not proved.** Anything for m = 4, 12, 16, 20, 28, … (2 to an even power, at least 2), beyond what was already known. **The problem is not solved.** Computer searches found no group for the first open case, m = 2¹⁴ = 16384, so this half is not a formality and could even be false. A public, unrefereed claim of 28 November 2026, in the GitHub repository `MortisQAQ/kourovka-20-52`, says that no group of odd order has deficiency 262,144 = 16 · 2¹⁴ and that every smaller positive multiple of 16 occurs, which would answer the problem in the negative. It is consistent with the result here (2¹⁴ is 2 to an even power). It was found on 4 December 2026 and has not been checked here.
 
 ## The statement as printed
 

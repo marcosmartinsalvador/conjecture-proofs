@@ -5,6 +5,17 @@ file.
 
 ## 2026-12-04
 
+- **Ku's Conjecture 5.4 moved to the known results.** The disproof listed here since
+  27 November was published first by someone else: the GitHub repository
+  `vixhal-baraiya/k-in-a-row-conjectures`, created on 25 November 2026 at 20:39 UTC,
+  gives sets of 2k+2 points for k = 6, 9, ..., 33 and 39, about fifteen hours before
+  the proof here. Found on 4 December 2026 by a wider search of public collections;
+  its page now credits it. The Lean proof stays.
+- **Kourovka problem 20.52: a public claim on the rest of the problem.** An
+  unrefereed note of 28 November 2026 (`MortisQAQ/kourovka-20-52`) says that no group
+  of odd order has deficiency 262,144 = 16 · 2¹⁴, which would answer the problem in the
+  negative. It is consistent with the partial result here and has not been checked
+  here. Its row and page now say so.
 - **The Tree Product Conjecture for linear growth is now checked in Lean as a whole.**
   The page of the morning (below) listed it as a written proof with one part in Lean.
   The whole disproof is now proved in Lean: `Statement.lean` states Conjecture 14 for

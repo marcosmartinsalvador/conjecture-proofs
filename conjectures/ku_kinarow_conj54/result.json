@@ -1,13 +1,14 @@
 {
   "slug": "ku_kinarow_conj54",
   "title": "Ku's Conjecture 5.4 on the torus board is false",
-  "kind": "full",
+  "kind": "known",
   "outcome": "Disproved",
   "summary": "Sets of 2k+2 points meeting every line of the k × k torus at least twice exist for k = 6 and 9.",
   "source": "K.-H. Ku, \"Monochromatic k in a row\", arXiv:2606.12880v1 (June 2026), Conjecture 5.4.",
   "url": "https://arxiv.org/abs/2606.12880",
   "label": "lean",
   "checked": "2026-11-26",
-  "rank": 7,
-  "new": "fairly sure"
+  "rank": 25,
+  "new": "no",
+  "first_by": "`vixhal-baraiya/k-in-a-row-conjectures` (GitHub; repository created 25 November 2026, 20:39 UTC, in one commit): sets of 2k+2 points for k = 6, 9, ..., 33 and 39, so Conjecture 5.4 is false. That was about fifteen hours before the proof here (26 November, 11:46 UTC). Found on 4 December 2026; its k = 6 set was checked here. Later, independent disproofs: Mariscal Fernández (Zenodo DOI 10.5281/zenodo.24672602, 30 November) and two Lean ones (2 and 3 December)."
 }
