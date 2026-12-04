@@ -10,7 +10,7 @@
 | Machine check | Lean 4.36.0 with Mathlib v4.36.0; accepted on 2026-11-25 |
 | New? | No. See [who had it first](#who-had-it-first). |
 
-## In plain words
+## Overview
 
 Conjecture 1 of the paper: a lower bound, for every n ≥ 2 and every power k ≥ 1, on an expression built from Euler's φ, Dedekind's ψ and the sum of divisors σ. It is proved here.
 
@@ -24,7 +24,7 @@ S. I. Dimitrov, "Lower bounds on expressions depending on the functions φ(n), �
 > **Remark.** Following the method used in the proof of Theorem 1, it is not
 > difficult to see that Conjecture 1 holds for $k=2$ and $k=3$.
 
-## What is proved here
+## What is proved
 
 `Claim` is the displayed inequality for all integers k ≥ 1 and n ≥ 2, with φᵏ(n) read as the k-th power of φ(n).
 

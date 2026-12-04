@@ -10,7 +10,7 @@
 | Machine check | Lean 4.36.0 with Mathlib v4.36.0; accepted on 2026-11-26 |
 | New? | No. See [who had it first](#who-had-it-first). |
 
-## In plain words
+## Overview
 
 If an endomorphism of a torsion abelian group is positively expansive, then so is its restriction to any subgroup it maps into itself.
 
@@ -24,7 +24,7 @@ M. Achigar, "Algebraic expansivity on abelian groups", arXiv:2604.24556v1 (27 Ap
 > group $G$. If $H \leq G$ is a subgroup such that $\varphi H\subseteq H$, then the
 > restriction $\varphi|_H \colon H \to H$ is also positively expansive.
 
-## What is proved here
+## What is proved
 
 `Claim`: for a torsion abelian group G and an endomorphism φ of G that is positively expansive, the restriction of φ to any subgroup H with φ(H) ⊆ H is positively expansive.
 

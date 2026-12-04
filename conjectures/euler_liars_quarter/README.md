@@ -10,7 +10,7 @@
 | Machine check | Lean 4.36.0 with Mathlib v4.36.0; accepted on 2026-11-26 |
 | New? | No. See [who had it first](#who-had-it-first). |
 
-## In plain words
+## Overview
 
 For an odd squarefree composite number n: if exactly half of the numbers coprime to n are "Euler liars", then n is a Carmichael number; if exactly a quarter are, then n is a Carmichael number or of the form p(2p − 1). Proved.
 
@@ -23,7 +23,7 @@ A. Alcantarilla Sánchez, J. Cottaar, T. Lange, B. de Weger, "Ours go to 211: Eu
 > Euler liars in $\mathbb{Z}_n^*$ then it is either a Carmichael number or a Sophie
 > Germinus pseudoprime.
 
-## What is proved here
+## What is proved
 
 `Claim`: for every odd squarefree composite n, if 2·(number of Euler liars) = φ(n) then n is a Carmichael number, and if 4·(number of Euler liars) = φ(n) then n is a Carmichael number or a product p(2p − 1) of two primes.
 

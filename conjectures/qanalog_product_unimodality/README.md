@@ -10,7 +10,7 @@
 | Machine check | Lean 4.36.0 with Mathlib v4.36.0; accepted on 2026-11-26 |
 | New? | No. See [who had it first](#who-had-it-first). |
 
-## In plain words
+## Overview
 
 A conjecture on when a product of q-analogs is unimodal. One clause of its second sentence ("necessary when p ≤ 3") is false, so the conjecture is disproved as printed. Its main sentence is still open.
 
@@ -29,7 +29,7 @@ B. B. Connelly, E. Ito, T. C. Martinez, O. Shevchenko, K. Yang, "Unimodality of 
 > $([3]_q)^4 [2]_{q^4}$ is unimodal despite violating the inequality
 > $b \leq 1 + \sum_{i=1}^{k}\lfloor \frac{a_i}{p} \rfloor$.
 
-## What is proved here
+## What is proved
 
 The conjecture has two sentences.
 

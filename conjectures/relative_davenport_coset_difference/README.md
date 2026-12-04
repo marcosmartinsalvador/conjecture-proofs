@@ -10,7 +10,7 @@
 | Machine check | Lean 4.36.0 with Mathlib v4.36.0; accepted on 2026-11-26 |
 | New? | No. See [who had it first](#who-had-it-first). |
 
-## In plain words
+## Overview
 
 A conjecture on Davenport constants of cosets. It is disproved as stated, reading the paper's "for some g" as "for every g". The case the paper uses later (g inside the subgroup) is not refuted.
 
@@ -22,7 +22,7 @@ J. Kettinger, G. Moles, "Elasticity of Orders from the S-relative Davenport Cons
 > $\alpha=g+H_1$ and $\beta=g+H_2$; in particular, note that $\alpha\subsetneq \beta$.
 > Then $d_\beta(G)=d_{\beta\backslash\alpha}(G)$.
 
-## What is proved here
+## What is proved
 
 **How the Lean statement reads the source.**
 

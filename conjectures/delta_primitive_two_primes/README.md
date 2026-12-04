@@ -11,7 +11,7 @@
 | New? | Fairly sure. See [is it new?](#is-it-new) |
 | Registry | [PALOMAR-2026-11-28-000096](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000096&version=1) on the Palomar registry, registered on 2026-11-28. Palomar checked the proof again itself; its review is automated, not a mathematician's. The registered files are in [conjecture-proofs-palomar](https://github.com/marcosmartinsalvador/conjecture-proofs-palomar/tree/0790af31e119212df2f03ecaf0a7127960bdece7/delta_primitive_two_primes) |
 
-## In plain words
+## Overview
 
 A number n has the "Δ property" when one difference of two divisors that multiply to n is the sum of two such differences (for 24: 12 − 2 = 10 = 5 + 5, where 5 = 8 − 3). It is "Δ-primitive" when it is not a square times a smaller number with the property. The conjecture says that among the numbers pˣqʸ built from two different primes, only 24 and 40 are Δ-primitive. The paper itself proves only the case y = 1.
 
@@ -25,7 +25,7 @@ V. N. Schvöllner, "The Δ property: a bridge between split graphs and Number Th
 > Let $n$ be a natural number of the form $p^x q^y$, where $p$ and $q$ are distinct
 > primes and $x, y\in\mathbb{N}$. If $n$ is $\Delta$-primitive, then $n \in \{24, 40\}$.
 
-## What is proved here
+## What is proved
 
 `Claim`: if n = pˣqʸ with p ≠ q primes and x, y ≥ 1 is Δ-primitive, then n is 24 or 40. `Statement.lean` follows the paper's definitions word for word. The exponents are at least 1 because the paper's ℕ starts at 1; allowing 0 would not change the truth of the statement, since a prime power never has the Δ property.
 

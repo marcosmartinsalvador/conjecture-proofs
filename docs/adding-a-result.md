@@ -95,11 +95,11 @@ above all apply, with these differences:
 Use the same sections as the existing pages, in the same order:
 
 1. Title, a one-line status, and the summary table.
-2. **In plain words**: what the question is and what was established, for a reader who
+2. **Overview**: what the question is and what was established, for a reader who
    is not a specialist. For a partial result, say plainly what is not proved.
 3. **The statement as printed**: the reference, and the conjecture quoted exactly.
    Quote the statement only; describe the definitions in your own words.
-4. **What is proved here**: what `Claim` says, and every choice made in reading the
+4. **What is proved**: what `Claim` says, and every choice made in reading the
    source.
 5. **Idea of the proof**: enough for a mathematician to see why it is true.
 6. **Machine check**: the checker's output, pasted unchanged.

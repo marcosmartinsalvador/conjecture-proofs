@@ -10,7 +10,7 @@
 | Machine check | Lean 4.36.0 with Mathlib v4.36.0; accepted on 2026-11-26 |
 | New? | Fairly sure. See [is it new?](#is-it-new) |
 
-## In plain words
+## Overview
 
 The conjecture says: when k is a multiple of 3, no set of at most 2k+2 points on the k × k torus board meets every row, column and diagonal at least twice. Such sets with exactly 2k+2 points exist for k = 6 (14 points) and k = 9 (20 points).
 
@@ -22,7 +22,7 @@ K.-H. Ku, "Monochromatic k in a row", arXiv:2606.12880v1 (June 2026), Conjecture
 
 > **Conjecture 5.4.** For every $k\in 3\mathbb{N}$, there is no subset $A\subseteq (\mathbb{Z}/k\mathbb{Z})^2$ with $|A|\leq 2k+2$ satisfying $|L\cap A|\geq 2$ for every axis-parallel or diagonal line $L$.
 
-## What is proved here
+## What is proved
 
 `Claim` = (a set with at most 2k+2 points meeting every line at least twice exists for
 k = 6) and (the same for k = 9) and (the conjecture, quantified over all positive

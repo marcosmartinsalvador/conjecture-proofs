@@ -11,7 +11,7 @@
 | New? | Partly anticipated: most cases up to 2¹¹⁹ were published first; the infinite family is new. See [is it new?](#is-it-new) |
 | Registry | [PALOMAR-2026-11-27-000085](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000085&version=1) on the Palomar registry, registered on 2026-11-27. Palomar checked the proof again itself; its review is automated, not a mathematician's. The registered files are in [conjecture-proofs-palomar](https://github.com/marcosmartinsalvador/conjecture-proofs-palomar/tree/cc2c9abe671ff1219cd8d573aeac3436ff1dd176/kourovka_20_52_class_deficiency) |
 
-## In plain words
+## Overview
 
 For a group G of odd order, the number of elements minus the number of conjugacy classes is always a multiple of 16 (Burnside). The problem asks whether every multiple 16m is reached by some non-abelian group of odd order.
 
@@ -29,7 +29,7 @@ For a group G of odd order, the number of elements minus the number of conjugacy
 > finite non-abelian group $G(m)$ of odd order such that
 > $|G(m)| - k(G(m)) = 16m$? *D. MacHale*
 
-## What is proved here
+## What is proved
 
 `Statement.lean` defines `Attained m`: there is a type `G` with a group
 structure, finite, with `Nat.card G` odd, with two elements that do not

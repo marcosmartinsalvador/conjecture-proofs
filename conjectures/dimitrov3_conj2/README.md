@@ -10,7 +10,7 @@
 | Machine check | Lean 4.36.0 with Mathlib v4.36.0; accepted on 2026-11-26 |
 | New? | Fairly sure. See [is it new?](#is-it-new) |
 
-## In plain words
+## Overview
 
 A lower bound, for every n ≥ 2 and every power k ≥ 1, on an expression built from Euler's φ, Dedekind's ψ and the sum of divisors σ, with equality when n is prime.
 
@@ -29,7 +29,7 @@ For every integers $k\geq1$ and $n\geq2$, we have
 \end{conjecture}
 ```
 
-## What is proved here
+## What is proved
 
 `Claim` is the displayed inequality for all integers k ≥ 1 and n ≥ 2.
 

@@ -17,7 +17,7 @@ which is weaker than three independent readers.
 | Review | Read line by line on 2026-12-03 and on 2026-12-04 by two sessions that did not write the proof; the second wrote its reading of the proof before it opened the first's report. Neither found a hole. Same AI model as the author |
 | New? | Fairly sure. See [is it new?](#is-it-new) |
 
-## In plain words
+## Overview
 
 The *growth* of a graph measures how many vertices fit within distance r of a vertex.
 A graph has linear growth if every ball of radius r has at most c·r vertices. Paths and
@@ -65,7 +65,7 @@ integers and the growth on $\mathbb N$, so the bounds on growth are statements f
 r = 1, 2, 3, .... The strong product $T\boxtimes K_g$ replaces every node of T by a
 clique of g vertices and every edge of T by all edges between the two cliques.
 
-## What is proved here
+## What is proved
 
 **Theorem** ([`PROOF.md`](PROOF.md), section 0). For every integer g ≥ 1 and real
 h ≥ 1 there is a finite graph G (planar, of treewidth 2, maximum degree 3) with

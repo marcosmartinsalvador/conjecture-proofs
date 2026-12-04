@@ -10,7 +10,7 @@
 | Machine check | Lean 4.36.0 with Mathlib v4.36.0; accepted on 2026-11-26 |
 | New? | No. See [who had it first](#who-had-it-first). |
 
-## In plain words
+## Overview
 
 For N = 16n + 6, add up the number of divisors of N − k² over all k with 1 ≤ k < √N. The conjecture says the total is always divisible by 4. It is proved here, as a special case of a more general statement.
 
@@ -23,7 +23,7 @@ S. Jirattikansakul, T. Kittipassorn, K. Kongsiri, N. Moonwichit, K. Sriamorn, "C
 
 Here $\sigma_0(m)$ is the number of positive divisors of $m$.
 
-## What is proved here
+## What is proved
 
 `Claim`: for every natural number n, with N = 16n + 6, the sum of σ₀(N − k²) over the integers k with k ≥ 1 and k² < N is congruent to 0 modulo 4.
 

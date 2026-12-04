@@ -10,7 +10,7 @@
 | Machine check | Lean 4.36.0 with Mathlib v4.36.0; accepted on 2026-11-26 |
 | New? | Fairly sure, with one small gap. See [is it new?](#is-it-new) |
 
-## In plain words
+## Overview
 
 The paper hoped that a ring with an ultra-Euclidean function must be a field or a polynomial ring K[x] over a field, and prints this as a corollary that would follow from its conjecture. The same example that disproves the conjecture disproves this too: the Laurent polynomial ring ℚ[T, T⁻¹] has such a function and is neither a field nor a polynomial ring.
 
@@ -25,7 +25,7 @@ S. Sekhon, "A Necessary and Sufficient Condition for Uniqueness of Euclidean Div
 
 The paper prints this as a corollary that would follow from its conjecture (see [the companion result](../ultra_euclidean_refinement_false/)), so it was open as well. It is not a separately named conjecture.
 
-## What is proved here
+## What is proved
 
 **Both statements are false.** `Statement.lean` here states the negation of the "Corollary", and
 `Proof.lean` proves it.

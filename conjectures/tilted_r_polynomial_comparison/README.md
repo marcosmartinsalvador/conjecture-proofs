@@ -14,7 +14,7 @@ of the two source preprints, which are not refereed.
 | Review | Read line by line on 2026-11-29 by two sessions that did not write the proof, working separately; neither found a hole |
 | New? | Fairly sure. See [is it new?](#is-it-new) |
 
-## In plain words
+## Overview
 
 For two permutations u ≤ v, the classical Kazhdan–Lusztig R-polynomial counts the points
 of an open Richardson variety over a finite field. Dyer showed that it can also be computed
@@ -62,7 +62,7 @@ The "[...]" stands for one sentence that recalls an earlier corollary of the pap
 The numbers 6.23 and 4.15 were counted from the TeX sources of these versions. Both
 papers were still at these versions on 2026-11-29.
 
-## What is proved here
+## What is proved
 
 The full proof is in [PROOF.md](PROOF.md). It proves two theorems.
 

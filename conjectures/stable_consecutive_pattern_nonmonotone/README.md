@@ -10,7 +10,7 @@
 | Machine check | Lean 4.36.0 with Mathlib v4.36.0; accepted on 2026-11-26 |
 | New? | No. See [who had it first](#who-had-it-first). |
 
-## In plain words
+## Overview
 
 Take all words with a given number of 1s, 2s, 3s and so on, and count how often a short pattern of ups and downs appears in consecutive letters. The pattern is "stable" if these counts do not change when the numbers of copies are handed to the letters in another order. The paper conjectures that only the steadily rising and steadily falling patterns are stable. That is false: the pattern 12435 is stable too, on every multiset.
 
@@ -22,7 +22,7 @@ S. Chen, H. Fang, S. Kitaev, "Stable patterns on permutations of multisets", arX
 
 > **Conjecture.** A consecutive pattern is stable if and only if it is monotone.
 
-## What is proved here
+## What is proved
 
 `Statement.lean` states the counterexample itself: `Claim` says that the
 pattern 12435 (`p12435`, the permutation of `Fin 5` that exchanges 2 and 3,

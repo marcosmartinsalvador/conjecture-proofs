@@ -12,7 +12,7 @@
 | Machine check | Lean 4.36.0 with Mathlib v4.36.0; accepted on 2026-11-29. It covers the statement for triples below. The more general statements are proved on paper only ([`PROOF.md`](PROOF.md)) |
 | New? | The lower bounds: fairly sure. The disproof and the upper bound are other people's. See [is it new?](#is-it-new) |
 
-## In plain words
+## Overview
 
 A layered family is a collection of r-element sets, sorted into layers numbered 0, 1, 2, …, in such a way that the layers in which any given group of points occurs together are consecutive. Families like this are a standard tool for bounding the diameter of simplicial complexes (the Hirsch problem), and the quantity that matters is how many layers a family on m points can have. "Flag" is an extra condition, satisfied by the facets of flag complexes. Benedetti and Menara conjectured that a flag layered family of r-sets on m points has at most m − r + 1 layers.
 
@@ -21,9 +21,9 @@ A layered family is a collection of r-element sets, sorted into layers numbered 
 - The conjecture is false. A note by IRSI, dated 8 November 2026, gave one flag family of triples with 29 layers on 30 points, where the conjecture allows 28. `rterzini` published a Lean proof of a counterexample of that size on 29 November.
 - There is an upper bound of about 2m for triples: at most 2m − 5 layers (Levinstein).
 
-**What is proved here, and checked in Lean.** For triples the truth is at the upper end. For every k there is a flag layered family of triples on m points with more than (2 − 1/k)·m layers. So the conjectured bound m − 2 fails by a factor that comes as close to 2 as one likes, and by the upper bound the factor 2 cannot be improved.
+**What is proved and checked in Lean.** For triples the truth is at the upper end. For every k there is a flag layered family of triples on m points with more than (2 − 1/k)·m layers. So the conjectured bound m − 2 fails by a factor that comes as close to 2 as one likes, and by the upper bound the factor 2 cannot be improved.
 
-**What is proved here on paper only.** These statements are in [`PROOF.md`](PROOF.md). They were read line by line by a second AI session that did not write them, and tested by programs on many cases. No proof assistant and no mathematician has checked them.
+**What is proved on paper only.** These statements are in [`PROOF.md`](PROOF.md). They were read line by line by a second AI session that did not write them, and tested by programs on many cases. No proof assistant and no mathematician has checked them.
 
 1. A general construction: any layered family of q-sets, flag or not, turns into flag families of (q+1)-sets with about as many layers per point.
 2. For triples, at least 2m − O(m^{3/4}) layers for every m. With the upper bound, the largest possible number of layers for triples is 2m up to lower-order terms.
@@ -41,7 +41,7 @@ B. Benedetti and G. Menara, "Diameter bounds for complexes that are close to fla
 
 The definitions, in other words than the paper's. A 1-layered family of r-sets is a set of r-element subsets of a finite set (its members), split into nonempty layers numbered consecutively, such that for every nonempty set S the layers that have a member containing S are consecutive. Two points are adjacent if some member contains both. The family is flag if no member can be enlarged by one point to a set of pairwise adjacent points.
 
-## What is proved here
+## What is proved
 
 `Statement.lean` defines, for a family given as `L : Fin N → Set (Finset V)` (`L t` is the set of members of layer `t`):
 

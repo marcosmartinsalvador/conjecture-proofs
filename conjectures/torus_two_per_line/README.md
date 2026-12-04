@@ -10,7 +10,7 @@
 | Machine check | Lean 4.36.0 with Mathlib v4.36.0; accepted on 2026-11-26 |
 | New? | No. See [who had it first](#who-had-it-first). |
 
-## In plain words
+## Overview
 
 When k is a multiple of 3, no set of points on the k × k torus board meets every row, column and diagonal exactly twice. Proved.
 
@@ -22,7 +22,7 @@ K.-H. Ku, "Monochromatic k in a row", arXiv:2606.12880v1 (June 2026), the restat
 > there is no subset $A\subseteq (\Z/k\Z)^2$ satisfying $|L\cap A|=2$ for every
 > axis-parallel or diagonal line $L$.
 
-## What is proved here
+## What is proved
 
 Conjecture 5.1 is "For every $k\in 3\mathbb{N}$, $D(k,\mathbb{Z}^2)<1-\frac{2}{k}$" ($D$ = the largest
 density of a set of the grid with no $k-1$ points on a $k$-line). Just before the

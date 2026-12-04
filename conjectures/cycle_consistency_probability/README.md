@@ -11,7 +11,7 @@
 | New? | Fairly sure. See [is it new?](#is-it-new) |
 | Registry | [PALOMAR-2026-11-28-000107](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000107&version=1) on the Palomar registry, registered on 2026-11-28. Palomar checked the proof again itself; its review is automated, not a mathematician's. The registered files are in [conjecture-proofs-palomar](https://github.com/marcosmartinsalvador/conjecture-proofs-palomar/tree/0790af31e119212df2f03ecaf0a7127960bdece7/cycle_consistency_probability) |
 
-## In plain words
+## Overview
 
 Put one random equation in two variables on each edge of a cycle with n edges. The paper conjectures an exact formula for the chance that the system has a solution. The formula as printed is false for every n ≥ 3, and the correct formula is proved here: the last term must be 1/(2·8ⁿ), not 1/8ⁿ⁻¹.
 
@@ -25,7 +25,7 @@ P. Horak, I. Semaev, "Inconsistency Probability of Sparse Equations over F2", ar
 > $$q(C_{n})=s^{n}+t^{n}-\frac{1}{4^{n}}-\frac{1}{8^{n-1}},$$
 > where $s=\frac{17+\sqrt{97}}{32},t=\frac{17-\sqrt{97}}{32}.$
 
-## What is proved here
+## What is proved
 
 The formula as printed is **false**, and the true value is
 

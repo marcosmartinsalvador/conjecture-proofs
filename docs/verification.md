@@ -85,7 +85,7 @@ ACCEPTED  slug=<folder>  result : Claim  (Claim as defined in conjectures/<folde
   elsewhere the line says `sandbox: off`, and the result is the same.
 - **`REVIEW.md`**: the working name of the review record. This repository does not
   carry those records in full; what each review concluded, and the reading choices it
-  examined, are on the result's page under "What is proved here" and "Is it new?".
+  examined, are on the result's page under "What is proved" and "Is it new?".
 
 The blocks quoted on the result pages were produced in the private repository this work
 was done in, before the files were copied here unchanged. Running the checker here

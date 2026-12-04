@@ -10,7 +10,7 @@
 | Machine check | Lean 4.36.0 with Mathlib v4.36.0; accepted on 2026-11-26 |
 | New? | Fairly sure, with one small gap. See [is it new?](#is-it-new) |
 
-## In plain words
+## Overview
 
 The paper calls a Euclidean function f "ultra-Euclidean" when f(a+b) ≤ max(f(a), f(b)), and conjectures that the "refinement" of such an f (the smallest value f takes on the multiples of a) is ultra-Euclidean too. It is not: an explicit function on the Laurent polynomials ℚ[T, T⁻¹] is a counterexample. The author writes that he could not prove or disprove the conjecture.
 
@@ -20,7 +20,7 @@ S. Sekhon, "A Necessary and Sufficient Condition for Uniqueness of Euclidean Div
 
 > **Conjecture.** If $f$ is ultra-Euclidean on $R$, so is $\tilde f$.
 
-## What is proved here
+## What is proved
 
 **Both statements are false.** `Statement.lean` here states the negation of the "Conjecture", and
 `Proof.lean` proves it.
