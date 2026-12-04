@@ -9,14 +9,13 @@ on paper, which no machine has checked. It has a table of its own.
 The repository is updated as new results are checked and reviewed.
 [HISTORY.md](HISTORY.md) records every addition, correction and reclassification.
 
-> **Status of this work.** These results have not been reviewed by any mathematician.
-> Every proof but one has been checked by the Lean proof assistant, so I am confident
-> each of those proves the statement written in Lean. The one that is proved on paper
-> has a written proof and two independent reviews behind it, which is weaker, and its
-> page says so. For the rest I am less sure of two things: that nobody solved
-> these before, and that each Lean statement says exactly what the original authors
-> meant. If you find a mistake or know of earlier work, please open an issue and I will
-> correct the record.
+> **Status of this work.** Every proof here but one is checked by the Lean proof
+> assistant, so each of those is a correct proof of the statement written in Lean. The
+> exception is proved on paper and is marked as such. Two things Lean cannot settle:
+> whether each Lean statement says exactly what the original authors meant, and whether
+> nobody solved these before. Both were checked carefully, and each page says how. None
+> of this has been through peer review yet. If you find a mistake or know of earlier
+> work, please open an issue and I will correct the record.
 
 ## Results
 

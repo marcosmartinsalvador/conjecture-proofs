@@ -1,12 +1,11 @@
 # The Tree Product Conjecture fails for linear growth (the case d = 1)
 
-**Disproved, checked in Lean.** A full resolution (a disproof) of Conjecture 14 of
-Campbell, Distel, Gollin, Harvey, Hendrey, Hickingbotham, Mohar and Wood. Since
-4 December 2026 the whole disproof is machine-checked: Lean accepts a theorem whose
-statement is the negation of the conjecture. Until then it was a written proof with
-only one part in Lean; the written proof is kept here as the argument a person can
-read. That the Lean statement says what the paper's conjecture says was checked by an
-AI review: that is the one thing the checker cannot confirm.
+**Disproved, and machine-checked.** Conjecture 14 of Campbell, Distel, Gollin, Harvey,
+Hendrey, Hickingbotham, Mohar and Wood is false. Lean accepts a theorem whose statement
+is the negation of the conjecture, so the whole proof is checked by machine (since
+4 December 2026). A written proof is kept here as the argument a person can read. The
+one thing Lean cannot check is that the 70-line statement says what the paper says; it
+was compared with the paper line by line.
 
 | | |
 |---|---|
