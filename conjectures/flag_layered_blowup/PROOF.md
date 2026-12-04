@@ -1,20 +1,25 @@
 # Flag layered families: the proof on paper
 
 **What this file is.** A proof on paper of the general statements behind this result.
-Only one statement in it is machine-checked: the lower bound for triples, in the form of
-`Claim` in [`Statement.lean`](Statement.lean) (see the last section). The rest was
-written by one AI session and read line by line by a second session that did not write
-it. No mathematician has refereed it.
+It was written by one AI session and read line by line by a second session that did not
+write it. No mathematician has refereed it. Since 4 December 2026 its statements are
+also machine-checked, all in this folder under one `Claim` (see the last section). Not
+machine-checked: the theorem of 2010 cited in Corollary 6, on which one consequence (no
+linear bound uniform in r) rests; and two explicit counts that are steps of this proof
+(Proposition 2 and the first sentence of Theorem 3), which the Lean proofs replace by
+constructions of their own.
 
 **Whose results these are.** The conjecture of Benedetti and Menara (arXiv:2611.08071,
-Conjecture 7.1) was disproved by someone else: the first counterexample (r = 3, m = 30,
-29 layers) is pull request 112799 of `lefttosolve2/open-math-agents` (Left to Solve), by
-the GitHub user `rterzini`, 29 November 2026, 19:08 UTC. Everything here starts from
-reading that example. The upper bound in Theorem 4 is not from here either: it is Salem
-Levinstein's (`s66lem/conjectures`, folder `results/benedetti-menara-flag-layered/`,
-25 November 2026, Zenodo record 24536099). What is claimed here is the **lower bound**:
-Theorem 1, Theorem 3 and Corollaries 5 and 6. Proposition 2 gives a construction for a
-bound of a known kind and is not claimed as new.
+Conjecture 7.1) is false, and the disproof is not from here: first a note by IRSI
+(irsi.ai, dated 8 November 2026, one family of triples with 29 layers on 30 points,
+written proof), then a Lean proof of a counterexample of that size by the GitHub user
+`rterzini` (pull request 112799 of `lefttosolve2/open-math-agents`, Left to Solve,
+29 November 2026, 19:08 UTC). The work here started from reading the latter. The upper
+bound in Theorem 4 is not from here either: it is Salem Levinstein's (`s66lem/conjectures`,
+folder `results/benedetti-menara-flag-layered/`, 25 November 2026, Zenodo record
+24536099). What is claimed here is the **lower bound**: Theorem 1, Theorem 3 and
+Corollaries 5 and 6. Proposition 2 gives a construction for a bound of a known kind and is
+not claimed as new.
 
 ## Definitions
 
@@ -265,19 +270,29 @@ Corollary 6.
 
 ## What is in Lean and what is not
 
-`Statement.lean` and `Proof.lean` (no other files). `Claim`: for every k ≥ 1 there are
-m, N and a flag 1-layered family of 3-subsets of `Fin m` with N layers and
-2·k·m < k·N + m, that is, N > (2 − 1/k)·m. The checker's output is on
-[this result's page](README.md#machine-check).
+Everything below is in this folder; the checker's output is on
+[this result's page](README.md#machine-check). `Statement.lean` defines one `Claim`, the
+conjunction of six statements:
 
-The Lean proof follows this file: `blow_good` is Theorem 1 for q = 2 (for a graph whose
-layers are indexed by all integers), `graph` is the graph of Proposition 2, `pullback`
-cuts out the layers 0, …, N − 1 and moves them to `Fin m`, and `family` gives, for
-B ≥ 2 and s ≥ 1, a family with s·2BK layers on (BK + 2B + K)(s + 2B − 1) vertices;
-`result` takes B = K = 10k and s = 100k². (The window is cut in the blow-up, not in
-the graph, so the counts differ slightly from Theorem 3.)
+- `TripleClaim`: for every k ≥ 1 there are m, N and a flag 1-layered family of 3-subsets
+  of `Fin m` with N layers and 2·k·m < k·N + m, that is, N > (2 − 1/k)·m. Proof:
+  `Triple.lean`. It follows this file: `blow_good` is Theorem 1 for q = 2 (for a graph
+  whose layers are indexed by all integers), `graph` is the graph of Proposition 2,
+  `pullback` cuts out the layers 0, …, N − 1 and moves them to `Fin m`, and `family`
+  gives, for B ≥ 2 and s ≥ 1, a family with s·2BK layers on (BK + 2B + K)(s + 2B − 1)
+  vertices; `triple_result` takes B = K = 10k and s = 100k². (The window is cut in the
+  blow-up, not in the graph, so the counts differ slightly from Theorem 3.)
+- `BlowupClaim`: Theorem 1 for every q ≥ 1 (on a set of ns + f points, so at most that
+  many vertices; the corollaries need no more). Files `BlowDefs.lean` to `BlowupFin.lean`.
+- `TransferClaim`: the inequality of Corollary 6. File `Transfer.lean`.
+- `UnboundedRatio ↔ NoUniformLinearBound`: "no linear bound uniform in r" holds if and only
+  if 1-layered families have unboundedly many layers per vertex. File `Transfer.lean`.
+- `RateClaim` and `FailsEveryR`: the rate 2m − O(m^{3/4}) for every m and every r ≥ 3, and
+  more than (2 − 1/k)·m layers for every r ≥ 3 and k ≥ 1 (Theorem 3 and Corollary 5).
+  Files `Cone.lean`, `RateThree.lean`, `RateAll.lean`.
 
-**Not in Lean, on paper only:** Theorem 1 for q ≠ 2; the rate 2m − O(m^{3/4}) for every
-m in Theorem 3 (Lean has: for every k, some m with more than (2 − 1/k)·m layers);
-Corollaries 5 and 6. They are short, and they were not formalised. Theorem 4 is someone
-else's result; only the check with the constant 2m − 4 is written out here.
+**Not in Lean:** the theorem of Eisenbrand, Hähnle, Razborov and Rothvoß cited in
+Corollary 6 (so "no linear bound uniform in r" rests on that citation); the explicit
+counts of Proposition 2 and of the first sentence of Theorem 3 (the Lean proofs use their
+own constructions; the rates are checked). Theorem 4 is someone else's result; only the
+check with the constant 2m − 4 is written out here.
