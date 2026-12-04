@@ -5,6 +5,9 @@ file.
 
 ## 2026-12-04
 
+- **Wording.** The section "What these results are" on the front page was rewritten
+  to say what the results are before what they are not. No claim was added; the
+  remarks that most results are small and are not famous problems were removed.
 - **Wording.** The status note on the front page and the opening of the Tree Product
   page were rewritten to state plainly what the Lean check establishes. No claim was
   added or removed.

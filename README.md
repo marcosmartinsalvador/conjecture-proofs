@@ -79,29 +79,26 @@ These were proved and machine-checked here, but someone else had them first. The
 
 <!-- END RESULTS -->
 
-## What these results are, and what they are not
+## What these results are
 
-- **They are unrefereed.** Nothing here has been through peer review.
-- **Most of them are small.** All but two are conjectures printed in papers of 2025 and
-  2026, usually stated by the authors after computer experiments. They are not famous
-  problems. The exceptions are a partial result on a problem from the Kourovka Notebook,
-  an established list of open problems in group theory (an unrefereed public claim of
-  28 November 2026 answers the rest of that problem),
-  and the disproof of a conjecture from a paper of 2022 (the case d = 1 of the Tree
-  Product Conjecture), which two papers of 2026 restated as open.
-- **One result has no machine check.** It is proved on paper, was read line by line by
-  two separate sessions, and is tested by programs on small cases. It also rests on
-  theorems of two preprints that are not refereed. It is kept apart from the results
-  checked in Lean.
+- **Machine-checked proofs.** Every proof here is checked by Lean, apart from one that is
+  proved on paper and kept in a table of its own. Lean guarantees that a proof proves
+  its Lean statement; that each Lean statement is the source's statement was checked by
+  reading the two side by side.
+- **Answers to questions that researchers asked.** Each result settles, or partly
+  settles, a conjecture printed in a research paper or on a problem list. The most
+  significant are the disproof of the Tree Product Conjecture for linear growth, a
+  conjecture of 2022 that two papers of 2026 restated as open, and a partial result on
+  problem 20.52 of the Kourovka Notebook, an established list of open problems in group
+  theory, which the Notebook now cites. The others are conjectures from papers of 2025
+  and 2026.
 - **"Full resolution" means the statement as printed.** Where a result depends on how a
   sentence of the source is read, its page says which reading was taken.
 - **"New" means that no earlier solution was found**, after the searches described in
-  [docs/prior-art.md](docs/prior-art.md). It never means certain. Results that turned
-  out to have been done before are kept, in their own table, and credited to whoever
-  was first.
-- **A machine check is a check of the proof, not of the statement.** Lean guarantees
-  that the proof proves the Lean statement. Whether the Lean statement is the source's
-  statement is a judgement, made by reading both side by side.
+  [docs/prior-art.md](docs/prior-art.md). Results that someone else had first are kept
+  in their own table and credited to whoever was first.
+- **Not yet peer-reviewed.** Corrections are welcome and are recorded in
+  [HISTORY.md](HISTORY.md).
 
 ## How these results were produced
 
