@@ -1,16 +1,20 @@
 # Tree Product Conjecture, linear-growth case: a disproof
 
-**This is a written proof. The disproof as a whole is not machine-checked.** It was
-read line by line by two separate sessions that did not write it, on 3 and
-4 December 2026, each trying to break it; neither found a hole, and neither asked for
-a change to any step of the argument. The Lean checker accepts one part only: the
-one-dimensional core of Lemma L, the multi-scale step (Steps 2 to 4 and the string
-part of Step 5; section 8). Everything else (the graphs, Lemma 1, the passage from a
-tree-partition to the two sequences, Lemmas 2 and 3, section 6) is a written proof and
-nothing more. **The author of the proof and both reviewers are the same AI model**,
-which is weaker than three independent readers: a blind spot shared by all three is
-possible. No mathematician outside this project has read the proof. Computer tests
-cover the elementary steps only (section 7).
+**Since 4 December 2026 the whole disproof is machine-checked in Lean**
+(`Statement.lean`, `Proof.lean` and twelve helper files; the page of this result quotes
+the checker's output). This file is the written proof the Lean proof was built from, kept
+as the argument a person can read. It was read line by line by two separate sessions
+that did not write it, on 3 and 4 December 2026, each trying to break it; neither found a
+hole, and neither asked for a change to any step of the argument. Formalising it found
+no gap either; the Lean proof follows the same plan, with the differences in
+presentation listed on the page. Computer tests cover the elementary steps only
+(section 7).
+
+**Until 4 December** the disproof as a whole was not machine-checked: the Lean checker
+accepted one part only, the one-dimensional core of Lemma L, the multi-scale step
+(Steps 2 to 4 and the string part of Step 5; section 8), and everything else was a
+written proof. Sections 7 and 8 below describe that state; the Lean files of that check
+are kept in `Core.lean`, with two names changed.
 
 **Changes after the first version**, none of which changes a step of the argument: the
 word "outerplanar" was removed where it was false (section 1 now says that the graphs
@@ -37,11 +41,12 @@ That a graph is a subgraph of $T\boxtimes K_g$ exactly when it has a tree-partit
 width at most $g$ on $T$ (section 0) is a standard reformulation, and its two-line
 proof is the definition of the strong product.
 
-**Why not all of it in Lean.** Mathlib has no tree-partitions, strong products with a
-complete graph, or growth of graphs, and the argument is a multi-scale counting
-argument on an explicit family of graphs with five nested parameters. Formalising all
-of it would cost far more than the review of the written proof; the part that is pure
-arithmetic on two integer sequences is in Lean (section 8). The growth bound of the
+**Why not all of it in Lean, at first.** Mathlib has no tree-partitions, strong
+products with a complete graph, or growth of graphs, and the argument is a multi-scale
+counting argument on an explicit family of graphs with five nested parameters. At first
+only the part that is pure arithmetic on two integer sequences was put in Lean
+(section 8); the rest was formalised on 4 December 2026 (about 2,900 lines of Lean in
+all). The growth bound of the
 graphs (Lemma 1) is tested by computer (`scripts/dust/` and the two recounts in
 `scripts/`; section 7).
 
@@ -450,6 +455,12 @@ because $2^u\ge8K$. This is false. So no such $\varphi$ exists. ∎
   works; anything only in an unmerged branch on GitHub.
 
 ## 8. Machine-checked part: the core of Lemma L (added 2026-12-03, after the first review had passed sections 0 to 7; reviewed by it the same evening)
+
+*This section describes the Lean check of 3 December, which covered the core of Lemma L
+only. Its two files are now `Core.lean`, where `Claim` is called `CoreClaim` and
+`result` is called `core`; the fingerprints below are those of the two files as they
+were then. Since 4 December the whole disproof is checked; see the page of this
+result.*
 
 **What Lean checks.** `Statement.lean` defines `Claim` and `Proof.lean` proves
 `theorem result : Claim`; `tools/check_lean.sh tree_product_linear_growth`, run in

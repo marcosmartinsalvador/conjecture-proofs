@@ -5,6 +5,18 @@ file.
 
 ## 2026-12-04
 
+- **The Tree Product Conjecture for linear growth is now checked in Lean as a whole.**
+  The page of the morning (below) listed it as a written proof with one part in Lean.
+  The whole disproof is now proved in Lean: `Statement.lean` states Conjecture 14 for
+  finite graphs, as the paper does, and `Claim` contains its negation;
+  `Proof.lean` and twelve helper files (about 2,900 lines) prove `result : Claim`, and
+  the checker accepts it with the three standard axioms. The Lean statement was
+  compared with the paper's TeX by a review that wrote none of the Lean files. The
+  result moved from the table of results proved on paper to the full resolutions,
+  still first. The written proof stays as the readable argument, with its status
+  paragraphs updated; the Lean files of the first check are kept as `Core.lean`.
+  Searched again for earlier work on 4 December 2026 (20:01 to 20:20 UTC): nothing new
+  on the case d = 1.
 - **The Tree Product Conjecture for linear growth** (Conjecture 14 of Campbell,
   Distel, Gollin, Harvey, Hendrey, Hickingbotham, Mohar and Wood, arXiv:2210.13720, the
   case d = 1): disproved, and listed as a full resolution, first in the order. The

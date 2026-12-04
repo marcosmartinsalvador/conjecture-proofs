@@ -1,56 +1,70 @@
 import Mathlib
 
 /-!
-This file does NOT state the disproof of the Tree Product Conjecture. It states the
-one-dimensional core of Lemma L of `PROOF.md` (Steps 2 to 5 of its proof): a statement
-about two integer sequences on an interval with a dyadic pattern of sub-intervals. No
-graph and no tree appears. The rest of `PROOF.md` is a written proof.
+# The Tree Product Conjecture for linear growth is false
 
-Dictionary with `PROOF.md`, section 4. The string of an atom `A` has `N = 2^M`
-sub-atoms of length `s = M * e` (so `e = s / M` is the length of a gap of level 0).
-Positions `0, 1, ..., clusterLen M e M` are the base vertices of the string, from the
-left end of the first sub-atom to the right end of the last one. `p x` is the number of
-the projection of the image of `x` on the tree path, `d x` its distance from that
-path. `K = g * h` is taken to be an integer (replace `h` by its ceiling). `P` bounds
-the progress of every sub-atom (`P = η s` rounded down, and `η ≤ 1/(32 K)`).
+Source: R. Campbell, M. Distel, J. P. Gollin, D. J. Harvey, K. Hendrey, R. Hickingbotham,
+B. Mohar, D. R. Wood, "Graphs of linear growth have bounded treewidth", arXiv:2210.13720v1,
+Conjecture 14:
+
+> There exist functions `g : ℝ → ℕ` and `h : ℝ → ℝ` such that for any `c ≥ 1`, every graph `G`
+> with growth `f_G(r) ≤ c r` is isomorphic to a subgraph of `T ⊠ K_{g(c)}` for some tree `T`
+> with growth `f_T(r) ≤ h(c) r`.
+
+The growth `f_G(r)` is the supremum of `|V(H)|` over the subgraphs `H` of `G` of radius at
+most `r`, for integers `r ≥ 1` (the source takes the positive integers for its set of natural
+numbers). A subgraph of radius at most `r` lies in a ball of radius `r`, and a ball is such a
+subgraph, so `f_G(r)` is the largest number of vertices of a ball of radius `r`. That is the
+form used here.
+
+This file states the conjecture for finite graphs (`Conjecture14`) and the result (`Claim`):
+for every `g` and `h` there is a finite connected graph with `f_G(r) ≤ 45 r` that is not
+isomorphic to a subgraph of `T ⊠ K_g` for any tree `T` with `f_T(r) ≤ h r`; hence the
+conjecture is false.
 -/
 
-/-- Length (number of edges) of a cluster of level `j`: `2^j` atoms of length `M * e`
-in a row, two neighbouring clusters of level `i` being joined by a gap of `2^i * e`
-edges. In closed form `clusterLen M e j = 2^j * (M * e) + j * 2^(j-1) * e`. -/
-def clusterLen (M e : ℕ) : ℕ → ℕ
-  | 0 => M * e
-  | j + 1 => 2 * clusterLen M e j + 2 ^ j * e
+/-- The ball of radius `r` around `v`: the vertices joined to `v` by a walk of length at most
+`r`. -/
+def closedBall {V : Type} (G : SimpleGraph V) (v : V) (r : ℕ) : Set V :=
+  {u | ∃ p : G.Walk v u, p.length ≤ r}
 
-/-- Every atom of the cluster of level `j` that starts at position `o` makes progress
-at most `P` along the path: an atom occupies `[a, a + M * e]` and
-`|p (a + M * e) - p a| ≤ P`. -/
-def AtomProgress (M e P : ℕ) (p : ℕ → ℤ) : ℕ → ℕ → Prop
-  | 0, o => |p (o + M * e) - p o| ≤ (P : ℤ)
-  | j + 1, o => AtomProgress M e P p j o ∧
-      AtomProgress M e P p j (o + clusterLen M e j + 2 ^ j * e)
+/-- `f_G(r) ≤ c * r` for every integer `r ≥ 1`: every ball of radius `r ≥ 1` is finite and has
+at most `c * r` vertices. -/
+def GrowthAtMost {V : Type} (G : SimpleGraph V) (c : ℝ) : Prop :=
+  ∀ (v : V) (r : ℕ), 1 ≤ r →
+    (closedBall G v r).Finite ∧ ((closedBall G v r).ncard : ℝ) ≤ c * r
 
-/-- The one-dimensional core of Lemma L (`PROOF.md`, section 4, Step 5 for the string).
+/-- The strong product `G ⊠ H`: distinct pairs are adjacent when each coordinate is equal or
+adjacent. -/
+def strongProduct {α β : Type} (G : SimpleGraph α) (H : SimpleGraph β) :
+    SimpleGraph (α × β) where
+  Adj x y := x ≠ y ∧ (x.1 = y.1 ∨ G.Adj x.1 y.1) ∧ (x.2 = y.2 ∨ H.Adj x.2 y.2)
+  symm := ⟨fun _ _ h => ⟨h.1.symm, h.2.1.imp Eq.symm (fun a => a.symm),
+    h.2.2.imp Eq.symm (fun a => a.symm)⟩⟩
+  loopless := ⟨fun _ h => h.1 rfl⟩
 
-Hypotheses, on the positions `0..clusterLen M e M`:
-* `p` changes by at most 1 per step, and only at steps both of whose ends have `d = 0`
-  (property (P1));
-* `d` changes by at most 1 per step;
-* the count of Step 1: on every interval `[u, v]` on which `p` has range at most `R`,
-  at most `K * (R + 2 * lam)` positions have `d ≤ lam`, for every `lam ≥ 1`;
-* every atom makes progress at most `P`, where `32 * K * P ≤ M * e`.
+/-- `G` is isomorphic to a subgraph of `H`: there is an injective map of the vertices that
+sends edges to edges. -/
+def IsoToSubgraph {V W : Type} (G : SimpleGraph V) (H : SimpleGraph W) : Prop :=
+  ∃ f : V → W, Function.Injective f ∧ ∀ u v, G.Adj u v → H.Adj (f u) (f v)
 
-Conclusion: the progress of `p` over the whole string is at most
-`2^M * P + 3 * k * 2^(M-1) * e`, that is `η N s + 3 k N s / (2 M)`. -/
+/-- `G` is isomorphic to a subgraph of `T ⊠ K_g` for some tree `T` with growth
+`f_T(r) ≤ h * r`. Here `K_g` is the complete graph on `Fin g`. -/
+def HasTreeProduct {V : Type} (G : SimpleGraph V) (g : ℕ) (h : ℝ) : Prop :=
+  ∃ (W : Type) (T : SimpleGraph W), T.IsTree ∧ GrowthAtMost T h ∧
+    IsoToSubgraph G (strongProduct T (⊤ : SimpleGraph (Fin g)))
+
+/-- Conjecture 14 of arXiv:2210.13720, for finite graphs. -/
+def Conjecture14 : Prop :=
+  ∃ (g : ℝ → ℕ) (h : ℝ → ℝ), ∀ c : ℝ, 1 ≤ c →
+    ∀ (V : Type) [Finite V] (G : SimpleGraph V),
+      GrowthAtMost G c → HasTreeProduct G (g c) (h c)
+
+/-- The result. First part: for every natural number `g` and real number `h` there is a
+finite connected graph `G` with `f_G(r) ≤ 45 r` for all `r ≥ 1` that is not isomorphic to a
+subgraph of `T ⊠ K_g` for any tree `T` with `f_T(r) ≤ h r`. Second part: Conjecture 14 is
+false (it follows from the first part with `c = 45`). -/
 def Claim : Prop :=
-  ∀ (M e K k P : ℕ) (p : ℕ → ℤ) (d : ℕ → ℕ),
-    1 ≤ e → 1 ≤ K → 528 * K ≤ 2 ^ k → 32 * k ≤ M → 24 * k * K ≤ M →
-    32 * K * P ≤ M * e →
-    (∀ x, x < clusterLen M e M → |p (x + 1) - p x| ≤ 1) →
-    (∀ x, x < clusterLen M e M → p (x + 1) ≠ p x → d x = 0 ∧ d (x + 1) = 0) →
-    (∀ x, x < clusterLen M e M → d (x + 1) ≤ d x + 1 ∧ d x ≤ d (x + 1) + 1) →
-    (∀ u v lam R : ℕ, u ≤ v → v ≤ clusterLen M e M → 1 ≤ lam →
-      (∀ x y, u ≤ x → x ≤ v → u ≤ y → y ≤ v → p y - p x ≤ (R : ℤ)) →
-      ((Finset.Icc u v).filter (fun x => d x ≤ lam)).card ≤ K * (R + 2 * lam)) →
-    AtomProgress M e P p M 0 →
-    |p (clusterLen M e M) - p 0| ≤ ((2 ^ M * P + 3 * k * 2 ^ (M - 1) * e : ℕ) : ℤ)
+  (∀ (g : ℕ) (h : ℝ), ∃ (V : Type) (_ : Finite V) (G : SimpleGraph V),
+      G.Connected ∧ GrowthAtMost G 45 ∧ ¬ HasTreeProduct G g h) ∧
+    ¬ Conjecture14
