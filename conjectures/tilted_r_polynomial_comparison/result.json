@@ -3,7 +3,7 @@
   "title": "Tilted R-polynomials in type A: the two definitions agree, and the path formula holds",
   "kind": "full",
   "outcome": "Proved (two conjectures), given theorems that the two source preprints state with proofs",
-  "summary": "The tilted R-polynomial of Gao, Gao and Gao is given by their conjectured sum over increasing paths, and it equals the tilted R-polynomial of He and Yu. Proved on paper and reviewed twice; no machine has checked the proof, and it rests on theorems of two preprints that are not refereed.",
+  "summary": "The tilted R-polynomial of Gao, Gao and Gao is given by their conjectured sum over increasing paths, and it equals the tilted R-polynomial of He and Yu. Proved on paper and reviewed twice; the proof as a whole is not machine-checked, and it rests on theorems of two preprints that are not refereed.",
   "source": "J. Gao, S. Gao, Y. Gao, \"Tilted Richardson Varieties\", arXiv:2602.05326v2 (February 2026), Conjecture 6.23.",
   "url": "https://arxiv.org/abs/2602.05326",
   "more_sources": [
@@ -12,9 +12,10 @@
       "url": "https://arxiv.org/abs/2610.14991"
     }
   ],
-  "label": "written",
+  "label": "lean-partial",
   "machine_checked": false,
-  "checked": "2026-11-29",
+  "lean_part": "the combinatorial core of the first conjecture (since 4 December 2026, with no hypothesis): for every reflection ordering the path formula satisfies the four rules of Gao, Gao and Gao's Proposition 6.19 and is the only family that does, and the path counts do not depend on the reflection ordering. Not in Lean: that the point counts of the varieties satisfy those rules (a cited proposition of their preprint), and all of the comparison with He and Yu.",
+  "checked": "2026-12-04",
   "rank": 2,
   "new": "fairly sure"
 }

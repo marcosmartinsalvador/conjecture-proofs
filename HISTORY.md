@@ -5,6 +5,20 @@ file.
 
 ## 2026-12-04
 
+- **Tilted R-polynomials: the combinatorial core is now checked in Lean.** The result
+  stays a proof on paper (label `written` → `lean-partial`, still in the table of
+  results proved on paper), but 26 Lean files now prove, with no hypothesis, that for
+  every reflection ordering the path formula of Gao, Gao and Gao's Conjecture 6.23
+  satisfies the four rules of their Proposition 6.19 and is the only family that does,
+  that the numbers of increasing marked paths do not depend on the reflection ordering
+  (the type A case of a 1999 theorem of Brenti, Fomin and Postnikov, proved directly),
+  and Lemma 3 of the written proof. The checker accepts them with the three standard
+  axioms. Not in Lean: that proposition itself (the point counts of the varieties obey
+  the rules; cited from their preprint) and all of the comparison with He and Yu. The
+  Lean statement was compared with the papers by an AI session that wrote none of the
+  Lean. Searched again for earlier work on 4 December 2026 (22:54 to 23:04 UTC): nothing
+  new. Kind, outcome and grade unchanged; the front page and `CITATION.cff` now say that
+  one part of this result is checked in Lean.
 - **Wording.** The section "What these results are" on the front page was rewritten
   to say what the results are before what they are not. No claim was added; the
   remarks that most results are small and are not famous problems were removed.
