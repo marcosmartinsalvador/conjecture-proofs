@@ -2,7 +2,7 @@
   "slug": "kourovka_20_52_class_deficiency",
   "title": "Kourovka problem 20.52: the odd half",
   "kind": "partial",
-  "outcome": "Odd half proved; the problem is still open",
+  "outcome": "Odd half proved; the rest is claimed elsewhere (unrefereed)",
   "summary": "|G| − k(G) = 16m is attained by an odd-order group for every m in which 2 occurs to an odd power, and for every odd m.",
   "source": "*Unsolved Problems in Group Theory. The Kourovka Notebook*, No. 21, edited by E. I. Khukhro and V. D. Mazurov, arXiv:1401.0300v50 (November 2026), problem 20.52, posed by D. MacHale.",
   "url": "https://arxiv.org/abs/1401.0300",
@@ -10,5 +10,5 @@
   "checked": "2026-11-27",
   "rank": 10,
   "new": "partly anticipated",
-  "doubt": "Partly anticipated: Alper Ferudun's preprint of 27 October 2026 already covers every m in which 2 occurs to an odd power up to 2¹¹⁹. What is new here is the whole infinite family. The Kourovka Notebook (30 November 2026) cites this result."
+  "doubt": "Partly anticipated: Alper Ferudun's preprint of 27 October 2026 already covers every m in which 2 occurs to an odd power up to 2¹¹⁹. What is new here is the whole infinite family. The Kourovka Notebook (30 November 2026) cites this result. A public, unrefereed claim of 28 November 2026 (GitHub `MortisQAQ/kourovka-20-52`) answers the rest of the problem in the negative: no odd-order group has deficiency 262,144 = 16 · 2¹⁴. It is consistent with the result here and has not been checked here."
 }
