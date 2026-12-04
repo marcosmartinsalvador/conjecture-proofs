@@ -1,0 +1,18 @@
+### MUT=g
+### MUT=step1
+### MUT=rev
+P0 p(a)=0, p(b)=|pi|                                                   tested      506  violations 506 FIRST: <scratch>/...
+### MUT=phi
+INVALID <scratch>/parts/p_2_2_0000.txt
+INVALID <scratch>/parts/p_2_2_0001.txt
+INVALID <scratch>/parts/p_2_2_0002.txt
+INVALID <scratch>/parts/p_2_2_0003.txt
+INVALID <scratch>/parts/p_2_2_0004.txt
+INVALID <scratch>/parts/p_2_2_0005.txt
+INVALID <scratch>/parts/p_2_2_0006.txt
+INVALID <scratch>/parts/p_2_2_0009.txt
+### MUT=eta
+Step2 R(I)<=W(I)+eta s 2^j+2s (every cluster, eta=true max)            tested      506  violations 346 FIRST: <scratch>/...
+### MUT=step1 (bounds /10)
+Step1 (K(R+2lam), K=g*max f_T(r)/r)                                    tested      506  violations 43 FIRST: <scratch>/...
+Step1 (g f_T(2lam) ceil((R+1)/(2lam+1)))                               tested      506  violations 257 FIRST: <scratch>/...

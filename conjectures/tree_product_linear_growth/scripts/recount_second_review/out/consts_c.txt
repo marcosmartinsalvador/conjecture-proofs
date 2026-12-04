@@ -1,0 +1,78 @@
+done g=50 h=1 M=2400000 s=M levels=sampled (10.5s)
+done g=50 h=1 M=2400000 s=Mrho levels=sampled (6.3s)
+done g=50 h=3/2 M=3840000 s=M levels=sampled (9.5s)
+done g=50 h=3/2 M=3840000 s=Mrho levels=sampled (6.3s)
+done g=50 h=2 M=5120000 s=M levels=sampled (9.0s)
+done g=50 h=2 M=5120000 s=Mrho levels=sampled (6.6s)
+done g=50 h=3 M=8160000 s=M levels=sampled (8.8s)
+done g=50 h=3 M=8160000 s=Mrho levels=sampled (7.3s)
+done g=50 h=29/4 M=20908800 s=M levels=sampled (8.9s)
+done g=50 h=29/4 M=20908800 s=Mrho levels=sampled (7.9s)
+done g=50 h=10 M=30400000 s=M levels=sampled (8.1s)
+done g=50 h=10 M=30400000 s=Mrho levels=sampled (7.5s)
+done g=50 h=100 M=352000000 s=M levels=sampled (7.7s)
+done g=50 h=100 M=352000000 s=Mrho levels=sampled (29.3s)
+
+==== SUMMARY (name: count, fails, equalities, tightest relative margin, where) ====
+sec4: 2^k >= 528K: n=14 fail=0 eq=0 min_margin=0.194336 at [g=50 h=1 K=50 k=15 M=2400000 s=M]
+sec4: k minimal (2^(k-1) < 528K): n=14 fail=0 eq=0 min_margin=0.0070303 at [g=50 h=10 K=500 k=19 M=30400000 s=M]
+sec4: M >= 32k: n=14 fail=0 eq=0 min_margin=0.9998 at [g=50 h=1 K=50 k=15 M=2400000 s=M]
+sec4: M >= 24kK: n=14 fail=0 eq=0 min_margin=0.9925 at [g=50 h=1 K=50 k=15 M=2400000 s=M]
+sec4: M >= 16K (lambda_j>=1 justification): n=14 fail=0 eq=0 min_margin=0.999667 at [g=50 h=1 K=50 k=15 M=2400000 s=M]
+sec4: s >= M: n=14 fail=0 eq=7 min_margin=0 at [g=50 h=1 K=50 k=15 M=2400000 s=M]
+sec4: t1 < k: n=14 fail=0 eq=0 min_margin=0.136364 at [g=50 h=100 K=5000 k=22 M=352000000 s=M]
+sec4: k <= M: n=14 fail=0 eq=0 min_margin=0.999994 at [g=50 h=1 K=50 k=15 M=2400000 s=M]
+sec4: t1 <= M (Step 5 uses the claim at level M): n=14 fail=0 eq=0 min_margin=0.999995 at [g=50 h=1 K=50 k=15 M=2400000 s=M]
+sec4: 2^t1 >= 64K: n=14 fail=0 eq=0 min_margin=0.0234375 at [g=50 h=10 K=500 k=19 M=30400000 s=M]
+Step3: lambda_j >= 1: n=126713 fail=0 eq=0 min_margin=0.999667 at [g=50 h=1 K=50 k=15 M=2400000 s=M j=0]
+Step3: 2K*lambda_j <= c_j/8: n=126713 fail=0 eq=2126 min_margin=0 at [g=50 h=1 K=50 k=15 M=2400000 s=M j=0]
+sec1: c_j <= (3/2) 2^j s: n=126713 fail=0 eq=14 min_margin=9.4697e-10 at [g=50 h=100 K=5000 k=22 M=352000000 s=M j=351999999]
+Step3: c_j >= 2^k c_{j-k}: n=126470 fail=0 eq=0 min_margin=2.08333e-08 at [g=50 h=100 K=5000 k=22 M=352000000 s=M j=352000000]
+Step3: lambda_j >= 33 c_{j-k} - 1: n=126470 fail=0 eq=0 min_margin=0.194337 at [g=50 h=2 K=100 k=16 M=5120000 s=M j=5120000]
+Step3: 33 c_{j-k} - 1 >= 16u: n=126470 fail=0 eq=0 min_margin=0.515151 at [g=50 h=1 K=50 k=15 M=2400000 s=M j=15]
+Step3: gap edges between sub-clusters == k 2^(j-1) s/M: n=126470 fail=0 eq=126470 min_margin=- at [None]
+Step3: c_j - 2^k c_{j-k} == gap edges: n=126470 fail=0 eq=126470 min_margin=- at [None]
+Step3: gaps <= k|I|/(2M): n=126470 fail=0 eq=0 min_margin=3.125e-08 at [g=50 h=100 K=5000 k=22 M=352000000 s=Mrho j=22]
+Step3: k|I|/(2M) <= |I|/64: n=126470 fail=0 eq=0 min_margin=0.9998 at [g=50 h=1 K=50 k=15 M=2400000 s=M j=15]
+Step3: 4u <= 8 c_{j-k}: n=126470 fail=0 eq=0 min_margin=0.5 at [g=50 h=1 K=50 k=15 M=2400000 s=M j=15]
+Step3: 8 c_{j-k} <= 8 c_j / 2^k: n=126470 fail=0 eq=0 min_margin=2.08333e-08 at [g=50 h=100 K=5000 k=22 M=352000000 s=M j=352000000]
+Step3: 8 c_j/2^k <= |I|/64: n=126470 fail=0 eq=0 min_margin=0.984375 at [g=50 h=1 K=50 k=15 M=2400000 s=M j=27]
+Step3: 4u <= |I|/64: n=126470 fail=0 eq=0 min_margin=0.992188 at [g=50 h=1 K=50 k=15 M=2400000 s=M j=2400000]
+Step3: 2u(|I|/lambda_j + 2) <= |I|(1/8+1/64): n=126470 fail=0 eq=0 min_margin=0.65191 at [g=50 h=1 K=50 k=15 M=2400000 s=M j=2400000]
+Step3: |I| >= 2^k u: n=126470 fail=0 eq=0 min_margin=2.08333e-08 at [g=50 h=100 K=5000 k=22 M=352000000 s=M j=352000000]
+Step3: 2u|I|/lambda_j <= |I|/8 (i.e. lambda_j >= 16u): n=126470 fail=0 eq=0 min_margin=0.609375 at [g=50 h=2 K=100 k=16 M=5120000 s=M j=5120000]
+Step3: 3/4-1/8-1/64-1/64 > 1/2: n=14 fail=0 eq=0 min_margin=0.157895 at [g=50 h=1 K=50 k=15 M=2400000 s=M]
+Step4 (*): W(I) <= 3k 2^(t-1) s/M (recomputed, literal): n=4256 fail=0 eq=0 min_margin=1.32758e-60 at [g=50 h=1 K=50 k=15 M=2400000 s=M t=2991]
+Step4: 3k2^(t-1)s/M + eta 2^t s + 2s <= |I|/(8K): n=126499 fail=0 eq=0 min_margin=0.502109 at [g=50 h=10 K=500 k=19 M=30400000 s=Mrho t=15]
+Step4: Wrecomputed + eta 2^t s + 2s <= |I|/(8K): n=5012 fail=0 eq=0 min_margin=0.504873 at [g=50 h=10 K=500 k=19 M=30400000 s=Mrho t=15]
+Step4: 3k2^(t-1)s/M <= (3k/2M)|I|: n=126499 fail=0 eq=0 min_margin=2.69886e-08 at [g=50 h=100 K=5000 k=22 M=352000000 s=Mrho t=19]
+Step4: 2s <= (2/2^t)|I|  (|I| > 2^t s): n=126499 fail=0 eq=0 min_margin=2.69886e-08 at [g=50 h=100 K=5000 k=22 M=352000000 s=Mrho t=19]
+Step4: 2/2^t <= 1/(32K): n=126499 fail=0 eq=0 min_margin=0.0234375 at [g=50 h=10 K=500 k=19 M=30400000 s=M t=15]
+Step4 (*): W(I) <= 3k 2^(t-1) s/M (recomputed, grouped): n=756 fail=756 eq=0 min_margin=-2.58173e-121 at [g=50 h=1 K=50 k=15 M=2400000 s=M t=2397785] FIRST FAIL [g=50 h=1 K=50 k=15 M=2400000 s=M t=2397785]
+Step4: 3k/(2M) <= 1/(16K): n=14 fail=0 eq=0 min_margin=0.9925 at [g=50 h=1 K=50 k=15 M=2400000 s=M]
+Step4: 1/16+1/32+1/32 == 1/8: n=14 fail=0 eq=14 min_margin=0 at [g=50 h=1 K=50 k=15 M=2400000 s=M]
+LemmaL: (eta N + 3kN/(2M) + 2)s <= (eta + k/M + 2/N)|A|: n=42 fail=0 eq=0 min_margin=0.326797 at [g=50 h=1 K=50 k=15 M=2400000 s=M eta=1/3200]
+LemmaL: |A| = (3N/2+2)s >= (3/2)Ns: n=42 fail=0 eq=0 min_margin=1 at [g=50 h=1 K=50 k=15 M=2400000 s=M eta=0]
+sec6: k/M == 1/(64 g ceil K): n=14 fail=0 eq=14 min_margin=0 at [g=50 h=1 K=50 k=15 M=2400000 s=M]
+sec6: k/M == 1/(64 g ceil K) [equality expected]: n=14 fail=0 eq=14 min_margin=- at [None]
+sec6: 2/N <= 1/(64 g ceil K): n=14 fail=0 eq=0 min_margin=1 at [g=50 h=1 K=50 k=15 M=2400000 s=M]
+sec6: eps_j <= (j+1)/(32 g ceilK): n=700 fail=0 eq=0 min_margin=0.5 at [g=50 h=1 K=50 k=15 M=2400000 s=M j=0]
+sec6: eps_j <= 1/(32K) for j<=g-1: n=700 fail=0 eq=0 min_margin=0.5 at [g=50 h=1 K=50 k=15 M=2400000 s=M j=49]
+sec6: 2^u >= 8K: n=14 fail=0 eq=0 min_margin=0.0234375 at [g=50 h=10 K=500 k=19 M=30400000 s=M]
+sec6: u <= k: n=14 fail=0 eq=0 min_margin=0.272727 at [g=50 h=100 K=5000 k=22 M=352000000 s=M]
+sec6: u <= M: n=14 fail=0 eq=0 min_margin=0.999996 at [g=50 h=1 K=50 k=15 M=2400000 s=M]
+sec6: |X| > 2^u s: n=14 fail=0 eq=0 min_margin=2.27273e-08 at [g=50 h=100 K=5000 k=22 M=352000000 s=Mrho]
+sec6: gaps of X literal == u 2^(u-1) s/M: n=14 fail=0 eq=14 min_margin=- at [None]
+sec6: c_u == 2^u s + gaps of X: n=14 fail=0 eq=14 min_margin=- at [None]
+sec6: gaps of X <= 2^u s/(128K): n=14 fail=0 eq=0 min_margin=0.985455 at [g=50 h=100 K=5000 k=22 M=352000000 s=M]
+sec6: D(a1,x) <= 2^u s/(32K) + gaps + s <= D_X: n=14 fail=0 eq=0 min_margin=0.05338 at [g=50 h=10 K=500 k=19 M=30400000 s=M]
+sec6: 2^u/(32K) + 2^u/(128K) <= 2^u/(25K): n=14 fail=0 eq=0 min_margin=0.0234375 at [g=50 h=1 K=50 k=15 M=2400000 s=M]
+sec6: ceil(D_X) <= D_X + 1: n=14 fail=0 eq=0 min_margin=0 at [g=50 h=1 K=50 k=15 M=2400000 s=Mrho]
+sec6: K(D_X+1) <= 2^u s/25 + 2Ks: n=14 fail=0 eq=0 min_margin=0.392752 at [g=50 h=3/2 K=75 k=16 M=3840000 s=M]
+sec6: 2^u s/25 + 2Ks <= 2^u s/25 + 2^u s/4: n=14 fail=0 eq=0 min_margin=0.0202047 at [g=50 h=10 K=500 k=19 M=30400000 s=M]
+sec6: 2^u s/25 + 2^u s/4 < 2^u s: n=14 fail=0 eq=0 min_margin=0.71 at [g=50 h=1 K=50 k=15 M=2400000 s=M]
+sec6: K(D_X+1) < 2^u s  (the contradiction): n=14 fail=0 eq=0 min_margin=0.83793 at [g=50 h=10 K=500 k=19 M=30400000 s=M]
+sec6: K*ceil(D_X) < |X|  (T2 at integer radius ceil D_X): n=14 fail=0 eq=0 min_margin=0.83793 at [g=50 h=10 K=500 k=19 M=30400000 s=Mrho]
+sec6: ceil(D_X) >= 1 (T2 needs m>=1): n=14 fail=0 eq=0 min_margin=1 at [g=50 h=1 K=50 k=15 M=2400000 s=M]
+sec6: n=g+1 >= 2 (top atom has generation >= 1 sub-atoms of gen g): n=14 fail=0 eq=0 min_margin=0.960784 at [g=50 h=1 K=50 k=15 M=2400000 s=M]
+total time 134s

@@ -71,6 +71,25 @@ Before it is merged, step 1 below is replaced by this: a session that did not wr
 the proof has read it line by line trying to break it, has compared each theorem with
 its source, hypotheses and all, and has rerun the programs or written its own.
 
+### A proof on paper with one part checked in Lean
+
+Sometimes one part of a written proof can be stated and proved in Lean on its own,
+while the rest cannot. The result is still a result proved on paper, and the rules
+above all apply, with these differences:
+
+- `result.json` has `"machine_checked": false`, `"label": "lean-partial"` and
+  `"lean_part"`: one sentence saying which part of the proof the checker accepts.
+- The folder holds `Statement.lean` and `Proof.lean` for that part, besides
+  `PROOF.md`. `Claim` states the part, not the result, and `Statement.lean` says so.
+- The index script lists the result in the table "Proved on paper, not
+  machine-checked", never among the results checked in Lean, and ends the text of its
+  row with "Checked in Lean: only" followed by `lean_part`.
+- On the page, "How it was checked" starts by saying that the proof as a whole is not
+  machine-checked, and why; then it says what the Lean part covers and what it does not,
+  and quotes the checker's output unchanged. `PROOF.md` says the same in its header.
+- Before it is merged, step 1 below applies to the Lean part as well, and the review
+  has checked that `Claim` says what the written proof needs from it.
+
 ## The page (`README.md`)
 
 Use the same sections as the existing pages, in the same order:

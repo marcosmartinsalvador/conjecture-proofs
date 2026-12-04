@@ -1,0 +1,19 @@
+TOTALS: instances 5, partitions 331, (partition,atom of gen>=1) 2711, of which |P_A|=0 732, (atom,pi) pairs 11025, intervals 247427682, (interval,lambda) 72240695564, clusters 102759
+P0 p(a)=0, p(b)=|pi|: tested 11025 violations 0
+P1: tested 11025 violations 0
+P2: tested 11025 violations 0
+P3: tested 11025 violations 0
+Step1 (K(R+2lam), K=g*max f_T(r)/r): tested 11025 violations 0
+Step1 (g f_T(2lam) ceil((R+1)/(2lam+1))): tested 11025 violations 0
+Step2 R(I)<=W(I)+eta s 2^j+2s (every cluster, eta=true max): tested 11025 violations 0
+Step2 finer: R(I)<=W(I)+sum_i|p(b_i)-p(a_i)|+2s: tested 11025 violations 0
+Step5 identity |pi|<=2s+W+sum progress: tested 11025 violations 0
+T1 (all pairs): tested 331 violations 0
+T2: tested 331 violations 0
+T3 (node on P_A for <= g atoms): tested 331 violations 0
+T4 proj = unique nearest node, d = dist to pi: tested 10444 violations 0
+T4 proj defined: tested 11025 violations 0
+T4(i): tested 11025 violations 0
+T4(ii) (300 random node pairs): tested 11025 violations 0
+validity (tree, edges respected): tested 331 violations 0
+K range 9.0 .. 17130.0; T3 ratio (max nodes-on-paths / g) max 0.857, partitions with ratio 1: 0

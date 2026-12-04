@@ -9,7 +9,10 @@ checker never sees it, and nothing on this page applies to it. Its `result.json`
 `"machine_checked": false`, the front page lists it in a table of its own, and its
 page says what stands in for the machine check (a line-by-line review and programs
 that test small cases) and that this is weaker. See
-[adding-a-result.md](adding-a-result.md).
+[adding-a-result.md](adding-a-result.md). A result proved on paper may have one part
+of its proof stated and proved in Lean (its `result.json` then has `"lean_part"`); the
+checker sees that part only, this page applies to that part only, and the rest of the
+proof is not machine-checked.
 
 ## What is pinned
 

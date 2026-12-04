@@ -1,0 +1,96 @@
+=== 2 2 128 128 exact
+n=2 M=2 N=4 D=128 s0=128  s=128 772 4656 
+|V|=14428 predicted=14428 OK  atoms=21  maxdeg=3
+sources: all 14428
+RESULT c=5.5650 r=646 f=3595 v=[base pos 3109, 3 from right end of gen-1 atom]
+RESULT c'=5.5635 r=646 f=3595 v=[base pos 3109, 3 from right end of gen-1 atom]
+=== 2 2 512 512 exact
+n=2 M=2 N=4 D=512 s0=512  s=512 3076 18480 
+|V|=57436 predicted=57436 OK  atoms=21  maxdeg=3
+sources: all 57436
+RESULT c=5.5912 r=2566 f=14347 v=[base pos 6155, 3 from right end of gen-1 atom]
+RESULT c'=5.5908 r=2566 f=14347 v=[base pos 6155, 3 from right end of gen-1 atom]
+=== 2 3 192 192 exact
+n=2 M=3 N=8 D=192 s0=192  s=192 1932 19440 
+|V|=66552 predicted=66552 OK  atoms=73  maxdeg=3
+sources: all 66552
+RESULT c=5.7471 r=1744 f=10023 v=[base pos 3869, 5 from right end of gen-1 atom]
+RESULT c'=5.7466 r=1744 f=10023 v=[base pos 3869, 5 from right end of gen-1 atom]
+=== 3 2 128 128 exact
+n=3 M=2 N=4 D=128 s0=128  s=128 772 4656 28081 
+|V|=95246 predicted=95246 OK  atoms=85  maxdeg=3
+sources: all 95246
+RESULT c=6.6348 r=3773 f=25033 v=[base pos 18751, 18 from right end of gen-2 atom]
+RESULT c'=6.6345 r=3773 f=25033 v=[base pos 18751, 18 from right end of gen-2 atom]
+=== 5 2 2 2 exact
+n=5 M=2 N=4 D=2 s0=2  s=2 16 128 1024 8192 65536 
+|V|=193196 predicted=193196 OK  atoms=1365  maxdeg=3
+sources: all 193196
+RESULT c=5.1487 r=9215 f=47445 v=[base pos 18432, 2048 from right end of gen-4 atom]
+RESULT c'=5.1486 r=9215 f=47445 v=[base pos 18432, 2048 from right end of gen-4 atom]
+=== 4 2 32 32 exact
+n=4 M=2 N=4 D=32 s0=32  s=32 196 1200 7351 45025 
+|V|=159050 predicted=159050 OK  atoms=341  maxdeg=3
+sources: all 159050
+RESULT c=7.1602 r=6069 f=43455 v=[base pos 14817, 115 from right end of gen-3 atom]
+RESULT c'=7.1600 r=6069 f=43455 v=[base pos 14817, 115 from right end of gen-3 atom]
+=== 3 3 48 48 exact
+n=3 M=3 N=8 D=48 s0=48  s=48 492 5043 51690 
+|V|=199204 predicted=199204 OK  atoms=585  maxdeg=3
+sources: all 199204
+RESULT c=7.0018 r=4554 f=31886 v=[base pos 10138, 52 from right end of gen-2 atom]
+RESULT c'=7.0015 r=4554 f=31886 v=[base pos 10138, 52 from right end of gen-2 atom]
+=== 5 2 8 8 exact
+n=5 M=2 N=4 D=8 s0=8  s=8 52 339 2203 14319 93074 
+|V|=320508 predicted=320508 OK  atoms=1365  maxdeg=3
+sources: all 320508
+RESULT c=6.8472 r=12671 f=86761 v=[base pos 29533, 895 from right end of gen-4 atom]
+RESULT c'=6.8471 r=12671 f=86761 v=[base pos 29533, 895 from right end of gen-4 atom]
+=== 2 4 256 256 exact
+n=2 M=4 N=16 D=256 s0=256  s=256 4640 84099 
+|V|=307702 predicted=307702 OK  atoms=273  maxdeg=3
+sources: all 307702
+RESULT c=5.8541 r=4392 f=25711 v=[base pos 37328, 9 from right end of gen-1 atom]
+RESULT c'=5.8538 r=4392 f=25711 v=[base pos 37328, 9 from right end of gen-1 atom]
+=== 3 2 512 512 exact
+n=3 M=2 N=4 D=512 s0=512  s=512 3076 18480 111024 
+|V|=377868 predicted=377868 OK  atoms=85  maxdeg=3
+sources: all 377868
+RESULT c=6.6758 r=14909 f=99529 v=[base pos 74046, 18 from right end of gen-2 atom]
+RESULT c'=6.6757 r=14909 f=99529 v=[base pos 74046, 18 from right end of gen-2 atom]
+=== 3 3 192 192 sample 20000 1
+n=3 M=3 N=8 D=192 s0=192  s=192 1932 19440 195615 
+|V|=768118 predicted=768118 OK  atoms=585  maxdeg=3
+sources: 26130 (special 6130, random 20000)
+RESULT c=7.1589 r=17361 f=124286 v=[base pos 117505, 46 from left end of gen-2 atom]
+RESULT c'=7.1589 r=17361 f=124286 v=[base pos 117505, 46 from left end of gen-2 atom]
+=== 4 2 128 128 sample 20000 1
+n=4 M=2 N=4 D=128 s0=128  s=128 772 4656 28081 169363 
+|V|=607382 predicted=607382 OK  atoms=341  maxdeg=3
+sources: 23730 (special 3730, random 20000)
+RESULT c=7.3567 r=22757 f=167416 v=[base pos 56267, 105 from right end of gen-3 atom]
+RESULT c'=7.3566 r=22757 f=167416 v=[base pos 56267, 105 from right end of gen-3 atom]
+=== 3 4 16 16 sample 20000 1
+n=3 M=4 N=16 D=16 s0=16  s=16 320 6400 128000 
+|V|=501488 predicted=501488 OK  atoms=4369  maxdeg=3
+sources: 65017 (special 45017, random 20000)
+RESULT c=6.7868 r=6267 f=42533 v=[base pos 101004, 196 from left end of gen-2 atom]
+RESULT c'=6.7867 r=6267 f=42533 v=[base pos 101004, 196 from left end of gen-2 atom]
+=== 4 3 12 12 sample 20000 1
+n=4 M=3 N=8 D=12 s0=12  s=12 132 1452 15972 175692 
+|V|=684144 predicted=684144 OK  atoms=4681  maxdeg=3
+sources: 69073 (special 49073, random 20000)
+RESULT c=7.2985 r=15048 f=109828 v=[base pos 68551, 661 from left end of gen-3 atom]
+RESULT c'=7.2984 r=15048 f=109828 v=[base pos 68551, 661 from left end of gen-3 atom]
+=== 2 6 96 96 sample 20000 1
+n=2 M=6 N=64 D=96 s0=96  s=96 6528 443904 
+|V|=1694656 predicted=1694656 OK  atoms=4161  maxdeg=3
+sources: 62313 (special 42313, random 20000)
+RESULT c=5.8704 r=6459 f=37917 v=[base pos 229608, 28 from left end of gen-1 atom]
+RESULT c'=5.8703 r=6459 f=37917 v=[base pos 229608, 28 from left end of gen-1 atom]
+=== 3 4 64 64 sample 20000 1
+n=3 M=4 N=16 D=64 s0=64  s=64 1184 21908 405297 
+|V|=1722002 predicted=1722002 OK  atoms=4369  maxdeg=3
+sources: 65018 (special 45018, random 20000)
+RESULT c=7.3433 r=20828 f=152947 v=[base pos 226099, 169 from left end of gen-2 atom]
+RESULT c'=7.3433 r=20828 f=152947 v=[base pos 226099, 169 from left end of gen-2 atom]

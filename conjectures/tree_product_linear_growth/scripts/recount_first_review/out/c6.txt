@@ -1,0 +1,12 @@
+PASS (n,M)=(1,2) V=36 E=40 planar=True SP-reducible(tw<=2)=True has_cycle(tw>=2)=True min_degree_heuristic_tw=2 outerplanar=False | nx max|B|/r=4.0000 at (2, 1, 4)
+PASS (n,M)=(1,3) V=100 E=108 planar=True SP-reducible(tw<=2)=True has_cycle(tw>=2)=True min_degree_heuristic_tw=2 outerplanar=False | nx max|B|/r=4.0000 at (3, 1, 4)
+PASS (n,M)=(1,4) V=256 E=272 planar=True SP-reducible(tw<=2)=True has_cycle(tw>=2)=True min_degree_heuristic_tw=2 outerplanar=False | nx max|B|/r=4.0000 at (4, 1, 4)
+PASS (n,M)=(1,5) V=628 E=660 planar=True SP-reducible(tw<=2)=True has_cycle(tw>=2)=True min_degree_heuristic_tw=2 outerplanar=False | nx max|B|/r=4.0000 at (5, 1, 4)
+PASS (n,M)=(2,2) V=332 E=352 planar=True SP-reducible(tw<=2)=True has_cycle(tw>=2)=True min_degree_heuristic_tw=2 outerplanar=False | nx max|B|/r=4.0588 at (36, 17, 69)
+PASS (n,M)=(2,3) V=1632 E=1704 planar=True SP-reducible(tw<=2)=True has_cycle(tw>=2)=True min_degree_heuristic_tw=2 outerplanar=False | nx max|B|/r=4.4222 at (91, 45, 199)
+PASS (n,M)=(2,4) V=7824 E=8096 planar=True SP-reducible(tw<=2)=True has_cycle(tw>=2)=True min_degree_heuristic_tw=2 outerplanar=False
+PASS (n,M)=(3,2) V=2860 E=2944 planar=True SP-reducible(tw<=2)=True has_cycle(tw>=2)=True min_degree_heuristic_tw=2 outerplanar=False | nx max|B|/r=4.6224 at (288, 143, 661)
+PASS (n,M)=(3,3) V=24808 E=25392 planar=True SP-reducible(tw<=2)=True has_cycle(tw>=2)=True min_degree_heuristic_tw=2 outerplanar=False
+PASS (n,M)=(4,2) V=23724 E=24064 planar=True SP-reducible(tw<=2)=True has_cycle(tw>=2)=True min_degree_heuristic_tw=2 outerplanar=False
+PASS (n,M)=(1,6) V=1496 E=1560 planar=True SP-reducible(tw<=2)=True has_cycle(tw>=2)=True min_degree_heuristic_tw=2 outerplanar=False | nx max|B|/r=4.0000 at (6, 1, 4)
+PASS (n,M)=(2,5) V=37064 E=38120 planar=True SP-reducible(tw<=2)=True has_cycle(tw>=2)=True min_degree_heuristic_tw=2 outerplanar=False
