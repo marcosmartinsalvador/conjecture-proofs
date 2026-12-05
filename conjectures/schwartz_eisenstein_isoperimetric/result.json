@@ -1,0 +1,14 @@
+{
+  "slug": "schwartz_eisenstein_isoperimetric",
+  "title": "Good colourings of Schwartz's triangulated spheres: the sharp lower bound on the number of folds",
+  "kind": "partial",
+  "outcome": "Two lower bounds proved; both conjectures stay open",
+  "summary": "Every good colouring of every triangulated sphere 𝒯(β) has at least 3h(β) folds, so η ≥ 9/2, which is attained on every 𝒯(n) (Schwartz's Theorem 1.2 has η ≥ 3); on 𝒯(1 + nα) it has at least (9n + 3)/2 folds. Neither Conjecture 1.3 nor Conjecture 1.4 is settled.",
+  "source": "R. E. Schwartz, \"Continued Fractions and the 4-Color Theorem\", arXiv:2208.05254v7 (9 January 2026), J. Exp. Math. 1 (2025), Conjectures 1.3 and 1.4 and Theorem 1.2.",
+  "url": "https://arxiv.org/abs/2208.05254",
+  "label": "lean",
+  "checked": "2026-12-04",
+  "rank": 10,
+  "new": "partly anticipated",
+  "doubt": "Partly anticipated: the case β = n of the first bound (at least 3n folds on 𝒯(n), attained) is Theorem 1.1 of Fernando, Dhananjaya, Ranasinghe and Priyadarshani (arXiv:2611.12065, November 2026). New here: the bound for every β, the equality case, and the bound on 𝒯(1 + nα)."
+}

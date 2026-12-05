@@ -1,0 +1,7 @@
+part 1: 137 values of beta (0<=a<=b, N<=400), cone distances all equal a+b
+part 2: 0 stored colourings: all good, K even, connected, through the cone points, local patterns allowed, folds >= 3h
+  cases with folds == 3h: []
+
+real	0m6.969s
+user	0m6.762s
+sys	0m0.004s
