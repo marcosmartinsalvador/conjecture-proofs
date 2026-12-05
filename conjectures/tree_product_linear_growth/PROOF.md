@@ -1,12 +1,10 @@
 # Tree Product Conjecture, linear-growth case: a disproof
 
-This file is the written proof: the argument a person can read. The whole disproof is
-machine-checked in Lean (`Statement.lean`, `Proof.lean` and twelve helper files; the page
-of this result quotes the checker's output), and the Lean proof follows the plan of this
-file. The statement is in section 0 and the proof in sections 1 to 6. A short account of
-the idea is on the page of this result ("Idea of the proof") and in section 7
-("Meaning"). How this file was reviewed, what changed between its versions, and the
-state before the full Lean check are in section 9.
+This is the written proof. It has also been checked in full in Lean; the
+[result page](README.md) has the Lean files and a short sketch of the idea.
+
+The statement is in section 0 and the proof is in sections 1 to 6. Sections 7 to 9 hold
+remarks, the earlier partial Lean check, and the history of this file.
 
 **What it takes from the literature.** The proof uses no theorem from the literature.
 It takes from it only the following.
