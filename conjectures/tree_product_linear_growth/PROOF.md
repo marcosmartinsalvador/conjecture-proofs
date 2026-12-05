@@ -55,8 +55,8 @@ section 7); the result here is about the finite statement.
 Parameters: integers $`n\ge1`$, $`M\ge2`$. Put $`N=2^M`$, $`\rho=\tfrac32N+2`$,
 $`s_\gamma=M\rho^\gamma`$ for $`\gamma\ge0`$. Write $`v(i)`$ for the 2-adic valuation.
 
-An *atom of generation 0* is a path with $`s_0`$ edges. An *atom of generation
-$`\gamma+1`$* is the path obtained by concatenating, from left to right: a path with
+An *atom of generation 0* is a path with $`s_0`$ edges. An *atom of generation*
+$`\gamma+1`$ is the path obtained by concatenating, from left to right: a path with
 $`s_\gamma`$ edges (*padding*); atoms $`B_1,\dots,B_N`$ of generation $`\gamma`$, where
 $`B_i`$ and $`B_{i+1}`$ are joined by a path with $`2^{v(i)}s_\gamma/M`$ edges (the *gap* at
 *boundary* $`i`$, of *level* $`v(i)`$); and a path with $`s_\gamma`$ edges (padding). The
@@ -286,7 +286,7 @@ paddings have $`s`$ steps each. With (P0): $`|\pi|=p(b)-p(a)\le2s+3kNs/(2M)+\eta
 
 Let $`\varepsilon_j=(j+1)(k/M+2/N)`$.
 
-**Statement $`S_j`$** ($`j\ge0`$). Let $`A`$ be an atom of generation at least $`j+1`$ and
+**Statement** $`S_j`$ ($`j\ge0`$). Let $`A`$ be an atom of generation at least $`j+1`$ and
 $`\pi`$ a sub-path of $`P_A`$ such that there are no proper sub-atoms
 $`A\supsetneq B_1\supsetneq\dots\supsetneq B_{j+1}`$ (of any generations) and edge of
 $`\pi`$ lying on all of $`P_{B_1},\dots,P_{B_{j+1}}`$. Then $`|\pi|\le\varepsilon_j|A|`$.
