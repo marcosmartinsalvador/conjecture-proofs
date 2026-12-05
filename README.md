@@ -3,9 +3,9 @@
 Proofs and disproofs of conjectures taken from recent mathematics papers and from
 problem lists. Every result here was found with AI agents, checked by the Lean 4 proof
 assistant against Mathlib, and then reviewed for whether the Lean statement says what
-the source says. There is one exception, marked wherever it appears: a result proved
-on paper, which no machine has checked as a whole (one part of it is checked in Lean).
-It has a table of its own.
+the source says. One result is only partly machine-checked: its core is checked in
+Lean and the rest is proved on paper. It is marked wherever it appears and has a table
+of its own.
 
 The repository is updated as new results are checked and reviewed.
 [HISTORY.md](HISTORY.md) records every addition, correction and reclassification.
