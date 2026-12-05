@@ -20,7 +20,8 @@ are in the table of known results, with credit. Each result's own page gives a g
 Every result was searched before it was released: those released on 27 November 2026
 on 26 or 27 November and again in a final check that evening; later ones on the day
 they were added, as their pages say. **All of them were searched again on
-2 December 2026.** Together, these searches covered:
+2 December 2026**, and the public collections of machine-found proofs again, more
+widely, on 4 December 2026. Together, these searches covered:
 
 - **arXiv**: later versions of the source paper, its journal reference if any, and
   searches by the mathematical objects involved and by the authors.
@@ -65,11 +66,12 @@ described on their page.
 
 ## What the searches changed
 
-Thirteen of the twenty-three results here turned out to have been done before, or were
+Fourteen of the twenty-five results here turned out to have been done before, or were
 published by someone else before this repository was public, mostly in public
 collections of machine-found proofs and in preprints on Zenodo rather than in papers.
 Two of those were found only in the search of 2 December 2026, which was the first to
-use a citation index. Those are the "known results" on the front page. See
+use a citation index, and one more in the wider search of 4 December 2026. Those are
+the "known results" on the front page. See
 [HISTORY.md](../HISTORY.md) for the record.
 
 If you know of earlier work on anything listed as new, please

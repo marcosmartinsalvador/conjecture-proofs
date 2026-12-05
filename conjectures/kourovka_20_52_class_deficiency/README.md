@@ -1,6 +1,6 @@
 # Kourovka problem 20.52: the odd half
 
-**Partial result.** The rest of the problem is claimed answered elsewhere, in an unrefereed public note of 28 November 2026; see [what is not proved](#what-is-not-proved).
+**Partial result, checked in Lean, and cited in the Kourovka Notebook.** For every odd m, and every m in which 2 occurs to an odd power, there is a non-abelian group G of odd order with |G| − k(G) = 16m. The case where 2 occurs to an even power is not proved here; an unrefereed public note of 28 November 2026 claims to answer it. What is not proved is set out in the [overview](#overview).
 
 | | |
 |---|---|

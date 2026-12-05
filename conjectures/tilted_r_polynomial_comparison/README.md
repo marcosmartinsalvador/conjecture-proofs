@@ -1,13 +1,14 @@
 # Tilted R-polynomials in type A: the two definitions agree, and the path formula holds
 
-**Proved, on paper; the combinatorial core is checked in Lean.** A full resolution of
-two conjectures as stated in their sources. **The proof as a whole is not
-machine-checked.** It is a written proof that was reviewed twice, independently, and
-tested by computer on small cases, and it rests on theorems of the two source preprints,
-which are not refereed. Since 4 December 2026 its combinatorial core is proved in Lean,
-with no hypothesis. Not in Lean: one cited proposition of Gao, Gao and Gao (that the
-point counts of the varieties obey four rules), and all of the second theorem. See
-[how it was checked](#how-it-was-checked).
+**Proved; the combinatorial core is checked in Lean.** A full resolution of two
+conjectures as stated in their sources: the tilted R-polynomial of Gao, Gao and Gao is
+given by their conjectured sum over increasing paths, and it equals the tilted
+R-polynomial of He and Yu. Since 4 December 2026 the combinatorial core is proved in
+Lean, with no hypothesis. The rest is a written proof, reviewed twice, independently,
+and tested by computer on small cases; it is not machine-checked. Not in Lean: one cited
+proposition of Gao, Gao and Gao (that the point counts of the varieties obey four
+rules), and all of the second theorem. The proof rests on theorems of the two source
+preprints, which are not refereed. See [how it was checked](#how-it-was-checked).
 
 | | |
 |---|---|
@@ -37,8 +38,8 @@ Both conjectures are proved here. The proof is short once the theorems of the tw
 papers are granted: it shows that the path sum obeys the same four rules that pin
 down the polynomial of Gao, Gao and Gao.
 
-This is not a deep result. Both papers had done the heavy part, and the proof joins
-them by adapting Dyer's classical argument.
+The two papers did the heavy part; the proof joins them by adapting Dyer's classical
+argument.
 
 ## The statements as printed
 
@@ -303,8 +304,8 @@ What stands in for a machine check for the rest of the proof is weaker, and is t
    every weight, inverse permutations on one side, two cases of a rule exchanged) are
    all caught.
 
-Computations are evidence, not proof. A written proof can read well and still have a
-hole in it, and nobody outside this project has read this one.
+Computations are evidence, not proof, and nobody outside this project has read the
+written part yet.
 
 ## Is it new?
 
