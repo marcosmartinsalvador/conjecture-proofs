@@ -5,6 +5,14 @@ file.
 
 ## 2026-12-05
 
+- **Ultra-Euclidean rings: the result also answers an earlier open problem.** The
+  question settled by [Ultra-Euclidean functions: such rings need not be fields or
+  polynomial rings](conjectures/ultra_euclidean_ring_not_poly/) had been asked before its
+  source paper: by J. Elliott on MathOverflow (question 485986, January 2025), then as
+  Problem 8.6 of J. Elliott and N. Epstein (arXiv:2501.11575). Found in the zbMATH search of
+  5 December 2026; no earlier answer was found. The page now quotes both and says how the
+  definitions match. The note on the older literature on both ultra-Euclidean pages now
+  reflects that search. The proofs and the Lean files are unchanged.
 - **zbMATH Open checked.** Every result listed as new was searched again in zbMATH Open
   and OpenAlex on 5 December 2026. Nothing earlier was found.
   [docs/prior-art.md](docs/prior-art.md) now lists this search.
