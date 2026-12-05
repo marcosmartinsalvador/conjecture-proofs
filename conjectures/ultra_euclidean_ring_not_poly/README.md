@@ -7,6 +7,7 @@
 | Kind | Full resolution |
 | Outcome | Disproved |
 | Source | [S. Sekhon, "A Necessary and Sufficient Condition for Uniqueness of Euclidean Division", arXiv:2604.24399v2 (April 2026), section "Further investigation"](https://arxiv.org/abs/2604.24399) |
+| Also answers | [J. Elliott, N. Epstein, "Additive subgroups of a module that are saturated with respect to a subset of the ring", arXiv:2501.11575v4 (August 2025), Problem 8.6](https://arxiv.org/abs/2501.11575), first asked as Question 1 of [MathOverflow 485986](https://mathoverflow.net/questions/485986) (January 2025) |
 | Machine check | Lean 4.36.0 with Mathlib v4.36.0; accepted on 2026-11-26 |
 | New? | Fairly sure, with one small gap. See [is it new?](#is-it-new) |
 
@@ -14,7 +15,7 @@
 
 The paper hoped that a ring with an ultra-Euclidean function must be a field or a polynomial ring K[x] over a field, and prints this as a corollary that would follow from its conjecture. The same example that disproves the conjecture disproves this too: the Laurent polynomial ring ℚ[T, T⁻¹] has such a function and is neither a field nor a polynomial ring.
 
-This is a companion of the refinement result, not a separate conjecture.
+In Sekhon's paper this is a companion of the refinement result, not a separate conjecture. But the same question had been asked earlier as an open problem: by J. Elliott on MathOverflow in January 2025, and then by Elliott and N. Epstein as Problem 8.6 of their paper (arXiv:2501.11575, published in Contemporary Mathematics in 2026). The Laurent example answers it: such a ring exists. This connection was noticed on 5 December 2026, after the result was first published here.
 
 ## The statement as printed
 
@@ -24,6 +25,21 @@ S. Sekhon, "A Necessary and Sufficient Condition for Uniqueness of Euclidean Div
 > $R\cong\mathbb K[x]$ for some field $\mathbb K$.
 
 The paper prints this as a corollary that would follow from its conjecture (see [the companion result](../ultra_euclidean_refinement_false/)), so it was open as well. It is not a separately named conjecture.
+
+### The same question, asked earlier
+
+J. Elliott, "Nonarchimedean" Euclidean domains, [MathOverflow question 485986](https://mathoverflow.net/questions/485986) (15 January 2025):
+
+> **Question 1:** If $A$ is a Euclidean domain that admits a nonarchimedean Euclidean
+> function, then must $A$ be either a field or isomorphic $k[x]$ for some field $k$?
+
+J. Elliott and N. Epstein, "Additive subgroups of a module that are saturated with respect to a subset of the ring", [arXiv:2501.11575](https://arxiv.org/abs/2501.11575) (Problem 7.6 in v1 of 20 January 2025, Problem 8.6 in v4 of 1 August 2025; published in Contemporary Mathematics 836 (2026), whose text was not read here):
+
+> **Problem 8.6.** Does there exist a Euclidean domain that admits a nonarchimedean
+> generalized Euclidean function and yet is neither a field nor isomorphic to $k[x]$ for
+> some field $k$?
+
+In both, a Euclidean function takes values in the nonnegative integers on nonzero elements and the value $-\infty$ at $0$, and gives remainders of smaller value; it is not required to satisfy $f(a) \le f(ab)$ (Elliott and Epstein call such a function "generalized", and the MathOverflow question says so explicitly). "Nonarchimedean" means $f(a+b) \le \max(f(a), f(b))$ for all $a, b$. With $f(0) = -\infty$ these are exactly Sekhon's Euclidean and ultra-Euclidean functions, so both ask whether Sekhon's "Corollary" can fail. With the extra condition $f(a) \le f(ab)$ it cannot: such a ring is a field or $k[x]$ (G. Picavet, 1972, and independently Zheng, 1981, as a zbMATH review reports; again in the one answer to the MathOverflow question, and Proposition 8.5 of Elliott and Epstein). Sekhon's paper cites neither the question nor the problem.
 
 ## What is proved
 
@@ -46,6 +62,11 @@ The paper prints this as a corollary that would follow from its conjecture (see 
   isomorphic to the subring of constants inside `R`, which lives in `Type`.
 - The counterexample is a specific ring in `Type`, so restricting `R` to `Type` (rather
   than any universe) loses nothing for a disproof.
+- `Claim` says that some integral domain has an ultra-Euclidean function and is neither a
+  field nor isomorphic to `K[x]` for a field `K`. Extending `f` by `f(0) = -∞` turns it into
+  a nonarchimedean (generalized) Euclidean function in Elliott and Epstein's sense, and such
+  a domain is Euclidean. So `Claim` is a "yes" to their Problem 8.6 and a "no" to Question 1
+  of the MathOverflow question. This matching of definitions was done by hand, not in Lean.
 
 ## Idea of the proof
 
@@ -91,7 +112,9 @@ This says that Lean's kernel accepts `result : Claim`, that the proof rests on n
 
 ## Is it new?
 
-**Fairly sure, with one small gap.** Nothing earlier was found. The gap was the older literature on unique Euclidean division, from the 1960s on, which could not be searched before release. On 2 December 2026 it was searched through a citation index: every work that cites the two classic papers on uniqueness of division (M. Jodeit, 1967, and T. S. Rhai, 1962) was listed and checked by title, and by abstract where one exists, and none treats this question. Three older papers on Euclidean rings could not be read in full (W. Więsław, 1978; A. Brudnyi, 1993; and a 1981 paper by Zheng in a Wuhan university journal), so a similar example could still sit there. On 2 December 2026, after this repository was public, another group (`the-omega-institute/trureturing`, pull request 38488) published a counterexample to the companion refinement conjecture; nothing was found on this statement.
+**Fairly sure, with one small gap.** Nothing earlier was found. The gap was the older literature on unique Euclidean division, from the 1960s on, which could not be searched before release. On 2 December 2026 it was searched through a citation index: every work that cites the two classic papers on uniqueness of division (M. Jodeit, 1967, and T. S. Rhai, 1962) was listed and checked by title, and by abstract where one exists, and none treats this question. On 5 December 2026 the older literature was searched again in zbMATH Open, by subject class and through the works citing the classic papers: the papers found there on Euclidean functions with the inequality $f(a+b) \le \max(f(a), f(b))$ (G. Picavet, 1972, read in full; Zheng, 1981, as described in a review; Kalajdžić, 1995; Ostmann, 1950) all assume $f(a) \le f(ab)$, which the functions here do not satisfy, and A. Brudnyi's 1993 paper is on another question. Four older papers could still not be read in full (Rhai, 1962; Jodeit, 1967; W. Więsław, 1978; and Zheng's 1981 paper in a Wuhan university journal), so a similar example could still sit there. On 2 December 2026, after this repository was public, another group (`the-omega-institute/trureturing`, pull request 38488) published a counterexample to the companion refinement conjecture; nothing was found on this statement.
+
+**The earlier open problem.** As said above, Elliott (MathOverflow, January 2025) and Elliott and Epstein (Problem 8.6) had asked this same question before Sekhon's paper. On 5 December 2026 no answer to it was found: the MathOverflow question has had no activity since its one answer of 16 January 2025, which treats only the case with $f(a) \le f(ab)$, and its last edit still asks for an answer to Question 1; zbMATH Open lists no work citing the paper, OpenAlex lists one, which does not mention the problem, and searches of arXiv and of GitHub found nothing. So the answer given here appears to be the first, though it was found from Sekhon's paper, not from theirs.
 
 What was searched, and what could not be, is in [the prior-art note](../../docs/prior-art.md). No search can show that nobody did this before; if you know of earlier work, please [open an issue](../../README.md#corrections).
 
