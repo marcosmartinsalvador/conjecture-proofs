@@ -28,7 +28,8 @@ widely, on 4 December 2026. Together, these searches covered:
 - **Citation indexes** (from 2 December 2026): every work that cites the source paper,
   through OpenAlex, which also indexes Zenodo records; and, for questions with older
   literature, every work that cites the classic papers on the subject. Also Crossref and
-  zbMATH, though zbMATH shows only part of its records from here.
+  zbMATH Open. On 5 December 2026 every result listed as new was searched again in
+  zbMATH Open and OpenAlex, and nothing earlier was found.
 - **Preprints outside arXiv**: Zenodo (by title, subject and arXiv number), the full
   aiXiv corpus, `hexagonmath.org`, and notes of research groups that publish
   machine-found results on their own sites (for example IRSI).
@@ -56,8 +57,9 @@ described on their page.
 
 ## What could not be searched
 
-- MathSciNet does not open from the machines used here, and zbMATH only in part. A
-  paper that no open index lists can be missed.
+- MathSciNet does not open from the machines used here. zbMATH is searched through its
+  open interface, where the text of some reviews is hidden by licence. A paper that no
+  open index lists can be missed.
 - Older printed literature was searched through the works that cite it, not read in
   full. Where a paper that might matter could not be read, the result's page names it.
 - A search finds only what is public and indexed, up to the moment it was run.
