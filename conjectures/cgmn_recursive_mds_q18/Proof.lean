@@ -10,7 +10,7 @@ full 2-recursive code of length 4 agree in at most one coordinate, so they are a
 at least 3. Part 2 checks, by kernel `decide` on the explicit table, that the table below and
 its recursive derivative are Latin.
 
-The table was found by an Opus 5.5 scout of this project (4 Dec 2026) with a SAT solver, in
+The table was found with a SAT solver (4 Dec 2026), in
 the family of quasigroups on Z₁₇ ∪ {∞} with the automorphism x ↦ x + 1 (∞ = 17 fixed):
 for a, b ∈ Z₁₇, `a ∗ b = F((b − a) mod 17) + a` with
 F = [0, 2, 15, 7, 16, 14, 9, 12, 1, 3, 8, 13, ∞, 10, 5, 4, 6] (and ∞ + a = ∞),

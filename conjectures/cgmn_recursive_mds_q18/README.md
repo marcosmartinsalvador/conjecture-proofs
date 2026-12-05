@@ -83,7 +83,7 @@ The checker in [`tools/check_lean.sh`](../../tools/check_lean.sh) printed:
 ```
 ACCEPTED  slug=cgmn_recursive_mds_q18  result : Claim  (Claim as defined in conjectures/cgmn_recursive_mds_q18/Statement.lean)
           axioms: Classical.choice Quot.sound propext   kernel replay: slug files   sandbox: on
-          statement sha256: fd1f89ea22245ff7   proof sha256: d041d527c2ca603c   files:Statement Proof
+          statement sha256: fd1f89ea22245ff7   proof sha256: fa0cf8ebe7a3ff32   files:Statement Proof
           lean: v4.36.0 (611c117bfaf7)   mathlib: fc4f59e577fe   checker: b28f6f42387a1525 (same as main)
           not checked here: that Claim says what the paper says. That is REVIEW.md.
 ```
