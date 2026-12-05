@@ -154,12 +154,21 @@ def tables(results):
         # with a "lean_part" result in the table, "no machine has checked" holds only
         # for the proof as a whole
         whole = ' as a whole' if any(lean_part(r) for r in paper) else ''
-        out.append(counts + 'All of these are checked in Lean. '
-                   f'**{len(paper)} more result{" is" if len(paper) == 1 else "s are"} '
-                   f'proved on paper{"" if whole else " only"}**, in a table of '
-                   f'{"its" if len(paper) == 1 else "their"} own: no machine has checked '
-                   f'{"it" if len(paper) == 1 else "them"}{whole}. '
-                   'Each table is in rough order of significance.')
+        one = len(paper) == 1
+        if whole:
+            out.append(counts + 'All of these are checked in Lean. '
+                       f'**{len(paper)} more result{" is" if one else "s are"} partly '
+                       f'machine-checked**, in a table of {"its" if one else "their"} own: '
+                       f'{"its core is" if one else "their cores are"} checked in Lean and '
+                       'the rest is proved on paper. '
+                       'Each table is in rough order of significance.')
+        else:
+            out.append(counts + 'All of these are checked in Lean. '
+                       f'**{len(paper)} more result{" is" if one else "s are"} '
+                       f'proved on paper only**, in a table of '
+                       f'{"its" if one else "their"} own: no machine has checked '
+                       f'{"it" if one else "them"}. '
+                       'Each table is in rough order of significance.')
     else:
         out.append(counts +
                    'All are checked in Lean. They are listed in rough order of significance.')
@@ -182,16 +191,22 @@ def tables(results):
                    f"{cell(r['outcome'])} | {source_link(r)} | {r['checked']} |")
     if paper:
         out.append('')
-        out.append('### Proved on paper, not machine-checked')
-        out.append('')
-        out.append(f'No proof assistant has checked these proofs{whole}. Each one is a written '
-                   'proof that a separate session read line by line, with programs that '
-                   'test the statement and the steps of the proof on small cases, where '
-                   'that is possible. That is weaker '
-                   'than a machine check: a written proof can read well and still have '
-                   'a hole in it.' +
-                   (' Where a row says so, one part of the proof is checked in Lean; '
-                    'the rest is not.' if whole else ''))
+        if whole:
+            out.append('### Partly machine-checked')
+            out.append('')
+            out.append('The core of each of these proofs is checked in Lean; the row says '
+                       'which part. The rest is a written proof that a separate session '
+                       'read line by line, with programs that test the statement and the '
+                       'steps of the proof on small cases, where that is possible.')
+        else:
+            out.append('### Proved on paper, not machine-checked')
+            out.append('')
+            out.append('No proof assistant has checked these proofs. Each one is a written '
+                       'proof that a separate session read line by line, with programs that '
+                       'test the statement and the steps of the proof on small cases, where '
+                       'that is possible. That is weaker '
+                       'than a machine check: a written proof can read well and still have '
+                       'a hole in it.')
         out.append('')
         out.append('| Result | Kind and outcome | Source | Reviewed |')
         out.append('|---|---|---|---|')

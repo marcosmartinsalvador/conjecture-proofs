@@ -3,6 +3,13 @@
 What was added, corrected or reclassified, newest first. Nothing is removed from this
 file.
 
+## 2026-12-05
+
+- **Wording.** The front page now calls the tilted R-polynomial result "partly
+  machine-checked" (its core is checked in Lean, the rest is proved on paper), in
+  the opening paragraph, the line of counts and the heading of its table. Nothing
+  about the result changed.
+
 ## 2026-12-04
 
 - **Schwartz's good colourings of the spheres 𝒯(β)** (R. E. Schwartz, arXiv:2208.05254,

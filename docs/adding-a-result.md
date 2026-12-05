@@ -81,8 +81,9 @@ above all apply, with these differences:
   `"lean_part"`: one sentence saying which part of the proof the checker accepts.
 - The folder holds `Statement.lean` and `Proof.lean` for that part, besides
   `PROOF.md`. `Claim` states the part, not the result, and `Statement.lean` says so.
-- The index script lists the result in the table "Proved on paper, not
-  machine-checked", never among the results checked in Lean, and ends the text of its
+- The index script lists the result in the table "Partly machine-checked" (the
+  heading that table takes when a result in it has a part in Lean), never among the
+  results checked in Lean, and ends the text of its
   row with "Checked in Lean: only" followed by `lean_part`.
 - On the page, "How it was checked" starts by saying that the proof as a whole is not
   machine-checked, and why; then it says what the Lean part covers and what it does not,
