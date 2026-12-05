@@ -3,11 +3,11 @@
   "title": "Flag layered families of triples can have almost 2m layers (a follow-up to someone else's disproof)",
   "kind": "partial",
   "outcome": "Lower bound proved; the disproof of the conjecture and the upper bound are other people's",
-  "summary": "The conjecture (at most m − r + 1 layers) was disproved by others, with one family of triples: first in a note by IRSI dated 8 November 2026, then with a Lean proof by `rterzini` on 29 November 2026; that is not from here. Proved here, and checked in Lean: for every k there is a flag layered family of triples on m points with more than (2 − 1/k)·m layers. By S. Levinstein's upper bound 2m − 5 (25 November 2026) the factor 2 cannot be improved. More general statements are proved on paper only; the exact maximum is not known.",
+  "summary": "The conjecture (at most m − r + 1 layers) was disproved by others, with one family of triples: first in a note by IRSI dated 8 November 2026, then with a Lean proof by `rterzini` on 29 November 2026; that is not from here. Proved here, and checked in Lean: for every k there is a flag layered family of triples on m points with more than (2 − 1/k)·m layers; more generally at least 2m − O(m^{3/4}) layers for every m and every r ≥ 3. By S. Levinstein's upper bound 2m − 5 (25 November 2026) the factor 2 cannot be improved for triples. The exact maximum is not known.",
   "source": "B. Benedetti, G. Menara, \"Diameter bounds for complexes that are close to flag or close to normal\", arXiv:2611.08071v1 (5 November 2026), Conjecture 7.1.",
   "url": "https://arxiv.org/abs/2611.08071",
-  "label": "lean for the statement on triples; the general statements are proved on paper and reviewed, not machine-checked",
-  "checked": "2026-11-29",
+  "label": "lean; one consequence (no linear bound uniform in r) rests on a cited theorem of 2010, not machine-checked",
+  "checked": "2026-12-04",
   "rank": 11,
   "new": "the lower bounds: fairly sure; the disproof and the upper bound are other people's"
 }

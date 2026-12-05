@@ -19,6 +19,15 @@ file.
   Lean. Searched again for earlier work on 4 December 2026 (22:54 to 23:04 UTC): nothing
   new. Kind, outcome and grade unchanged; the front page and `CITATION.cff` now say that
   one part of this result is checked in Lean.
+- **Flag layered families: the general statements are now checked in Lean.** The
+  general construction (every rank q ≥ 1), its transfer corollary, the rate
+  2m − O(m^{3/4}) for every r ≥ 3, failure of the conjecture for every r ≥ 3, and the step
+  from "layered families have unboundedly many layers per point" to "no linear bound
+  uniform in r" were proved on paper only; they are now accepted by the checker together
+  with the statement for triples, in the result's own folder under one `Claim`. Still not
+  machine-checked: one consequence rests on the cited theorem of 2010 (Eisenbrand, Hähnle,
+  Razborov, Rothvoß). The kind (partial) and the grade are unchanged; earlier work was
+  searched for again on 4 December 2026 and none was found.
 - **Wording.** The section "What these results are" on the front page was rewritten
   to say what the results are before what they are not. No claim was added; the
   remarks that most results are small and are not famous problems were removed.
