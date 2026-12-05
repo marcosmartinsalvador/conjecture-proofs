@@ -218,7 +218,7 @@ def tables(results):
     out.append('')
     out.append('### Partial results')
     out.append('')
-    out.append('Each of these settles part of a question. The question itself is still open.')
+    out.append('Each of these settles part of a question. The question itself is still open, unless the row says otherwise.')
     out.append('')
     if part:
         out.append('| Result | What is proved | Source | Checked |')

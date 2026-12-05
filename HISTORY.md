@@ -5,6 +5,14 @@ file.
 
 ## 2026-12-05
 
+- **Added: [a recursively differentiable quasigroup of order 18](conjectures/cgmn_recursive_mds_q18/)**,
+  a partial result checked in Lean: the case q = 18, the last open case of the
+  Couselo–González–Markov–Nechaev conjecture of 1998 on full recursive [4, 2, 3]_q codes.
+  The other cases are earlier results of other people (q = 14 in a Zenodo note that is not
+  refereed), so with them the conjecture holds for every q ∉ {2, 6}. The 1998 paper and the
+  q = 42 paper could not be opened. The table was found by a computer search. Searched for
+  earlier work on 5 December 2026: nothing on order 18. The known results each moved one
+  place down in the order.
 - **Ultra-Euclidean rings: the result also answers an earlier open problem.** The
   question settled by [Ultra-Euclidean functions: such rings need not be fields or
   polynomial rings](conjectures/ultra_euclidean_ring_not_poly/) had been asked before its
