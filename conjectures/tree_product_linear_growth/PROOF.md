@@ -35,7 +35,7 @@ convention, not a reading.
 
 $`G`$ is isomorphic to a subgraph of $`T\boxtimes K_g`$ if and only if there is a map
 $`\varphi:V(G)\to V(T)`$ such that adjacent vertices go to equal or adjacent nodes and
-$`|\varphi^{-1}(t)|\le g`$ for every node $`t`$ (a *tree-partition of width at most $`g`$*;
+$`|\varphi^{-1}(t)|\le g`$ for every node $`t`$ (a *tree-partition of width at most* $`g`$;
 the sets $`\varphi^{-1}(t)`$ are the *bags*).
 
 **Theorem.** For every integer $`g\ge1`$ and real $`h\ge1`$ there is a finite graph $`G`$
@@ -89,7 +89,7 @@ Facts used below.
 - (coverage) The sub-atoms of an atom $`A`$ of generation $`\ge1`$ have total length
   $`Ns_\gamma=|A|\,N/(\tfrac32N+2)<\tfrac23|A|`$.
 - (clusters) In the string of an atom with sub-atoms of length $`s`$, a *cluster of
-  level $`j`$* ($`0\le j\le M`$) is the base interval from the left end of
+  level* $`j`$ ($`0\le j\le M`$) is the base interval from the left end of
   $`B_{(m-1)2^j+1}`$ to the right end of $`B_{m2^j}`$. It consists of two clusters of
   level $`j-1`$ and the gap of level $`j-1`$ between them, so its length is
   $`c_j=2^js(1+\tfrac j{2M})\in[2^js,\tfrac32 2^js]`$; it has $`2^{j-L-1}`$ gaps of level
