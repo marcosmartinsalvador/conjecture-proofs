@@ -5,6 +5,9 @@ file.
 
 ## 2026-12-05
 
+- **zbMATH Open checked.** Every result listed as new was searched again in zbMATH Open
+  and OpenAlex on 5 December 2026. Nothing earlier was found.
+  [docs/prior-art.md](docs/prior-art.md) now lists this search.
 - **Five results archived on Zenodo**, each as its own record with a DOI: the Tree
   Product disproof ([10.5281/zenodo.24858301](https://doi.org/10.5281/zenodo.24858301)),
   Kourovka problem 20.52, the odd half
