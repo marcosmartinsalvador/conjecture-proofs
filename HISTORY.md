@@ -5,6 +5,10 @@ file.
 
 ## 2026-12-05
 
+- **Google Scholar checked.** For every result listed as new, the works that Google
+  Scholar lists as citing the source paper were read on 5 December 2026. Nothing was
+  found beyond what the pages already credit. [docs/prior-art.md](docs/prior-art.md)
+  now lists this search.
 - **Wording.** The front page now calls the tilted R-polynomial result "partly
   machine-checked" (its core is checked in Lean, the rest is proved on paper), in
   the opening paragraph, the line of counts and the heading of its table. Nothing
