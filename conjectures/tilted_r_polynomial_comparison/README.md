@@ -38,8 +38,8 @@ Both conjectures are proved here. The proof is short once the theorems of the tw
 papers are granted: it shows that the path sum obeys the same four rules that pin
 down the polynomial of Gao, Gao and Gao.
 
-This is not a deep result. Both papers had done the heavy part, and the proof joins
-them by adapting Dyer's classical argument.
+The two papers did the heavy part; the proof joins them by adapting Dyer's classical
+argument.
 
 ## The statements as printed
 
@@ -304,8 +304,8 @@ What stands in for a machine check for the rest of the proof is weaker, and is t
    every weight, inverse permutations on one side, two cases of a rule exchanged) are
    all caught.
 
-Computations are evidence, not proof. A written proof can read well and still have a
-hole in it, and nobody outside this project has read this one.
+Computations are evidence, not proof, and nobody outside this project has read the
+written part yet.
 
 ## Is it new?
 
