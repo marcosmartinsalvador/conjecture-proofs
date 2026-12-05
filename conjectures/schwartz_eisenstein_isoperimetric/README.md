@@ -1,9 +1,10 @@
 # Good colourings of Schwartz's triangulated spheres: at least 3h(β) folds
 
-**Partial result.** Schwartz's Conjectures 1.3 and 1.4 stay open; nothing here settles
-either of them. What is proved, and checked in Lean, is the best possible general lower
-bound on the number of folds, which sharpens the constant 3 of Schwartz's Theorem 1.2 to
-9/2, and a stronger bound on one family of spheres.
+**Partial result, checked in Lean.** Every good colouring of every triangulated sphere
+𝒯(β) has at least 3h(β) folds. This is the best possible general lower bound: it sharpens
+the constant 3 of Schwartz's Theorem 1.2 to 9/2, which is attained. A stronger bound is
+proved on one family of spheres. Schwartz's Conjectures 1.3 and 1.4 themselves stay
+open; nothing here settles either of them.
 
 | | |
 |---|---|

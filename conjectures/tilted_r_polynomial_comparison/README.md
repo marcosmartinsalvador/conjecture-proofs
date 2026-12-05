@@ -1,13 +1,14 @@
 # Tilted R-polynomials in type A: the two definitions agree, and the path formula holds
 
-**Proved, on paper; the combinatorial core is checked in Lean.** A full resolution of
-two conjectures as stated in their sources. **The proof as a whole is not
-machine-checked.** It is a written proof that was reviewed twice, independently, and
-tested by computer on small cases, and it rests on theorems of the two source preprints,
-which are not refereed. Since 4 December 2026 its combinatorial core is proved in Lean,
-with no hypothesis. Not in Lean: one cited proposition of Gao, Gao and Gao (that the
-point counts of the varieties obey four rules), and all of the second theorem. See
-[how it was checked](#how-it-was-checked).
+**Proved; the combinatorial core is checked in Lean.** A full resolution of two
+conjectures as stated in their sources: the tilted R-polynomial of Gao, Gao and Gao is
+given by their conjectured sum over increasing paths, and it equals the tilted
+R-polynomial of He and Yu. Since 4 December 2026 the combinatorial core is proved in
+Lean, with no hypothesis. The rest is a written proof, reviewed twice, independently,
+and tested by computer on small cases; it is not machine-checked. Not in Lean: one cited
+proposition of Gao, Gao and Gao (that the point counts of the varieties obey four
+rules), and all of the second theorem. The proof rests on theorems of the two source
+preprints, which are not refereed. See [how it was checked](#how-it-was-checked).
 
 | | |
 |---|---|
