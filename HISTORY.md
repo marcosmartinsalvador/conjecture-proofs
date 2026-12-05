@@ -10,7 +10,9 @@ file.
   formulas did not display on GitHub; all formulas now use GitHub's other delimiters. The
   paragraphs on how the file was reviewed and what changed between its versions moved from
   the top to a new section 9, and the items (P0) to (P3) are separate paragraphs. No word
-  and no formula of sections 0 to 8 changed. The Lean files are unchanged.
+  and no formula of sections 0 to 8 changed. One formula on the
+  [cycle formula page](conjectures/cycle_consistency_probability/) had the same fault and
+  is fixed the same way. The Lean files are unchanged.
 - **Added: [a recursively differentiable quasigroup of order 18](conjectures/cgmn_recursive_mds_q18/)**,
   a partial result checked in Lean: the case q = 18, the last open case of the
   Couselo–González–Markov–Nechaev conjecture of 1998 on full recursive [4, 2, 3]_q codes.

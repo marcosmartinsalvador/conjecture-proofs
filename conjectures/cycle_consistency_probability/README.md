@@ -60,7 +60,7 @@ a nonzero diagonal entry. The number of sequences of $n\ge1$ Boolean matrices wi
 product has a closed form in terms of $16^n, 4^n, 2^n$ and the sequence
 $u_0=0,u_1=1,u_{n+2}=17u_{n+1}-48u_n$ (table `G` in `Proof.lean`); it is proved by induction,
 the step being one finite identity. Adding up gives
-$\#\{\text{consistent}\} = 2u_{n+1}-17u_n-4^n-2^{n-1}$, and
+$`\#\{\text{consistent}\} = 2u_{n+1}-17u_n-4^n-2^{n-1}`$, and
 $2u_{n+1}-17u_n=\big(\tfrac{17+\sqrt{97}}2\big)^n+\big(\tfrac{17-\sqrt{97}}2\big)^n$.
 
 **Independent numerical check.**
