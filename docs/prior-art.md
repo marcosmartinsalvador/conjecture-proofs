@@ -47,9 +47,8 @@ they were added, as their pages say. **All of them were searched again on
 - **MathOverflow and Mathematics Stack Exchange**, **Mathlib**, and a general web
   search.
 - **Google Scholar** (on 5 December 2026): for each result listed as new, every work
-  that Scholar lists as citing the source paper, and for the Tree Product Conjecture
-  and Kourovka problem 20.52 also papers that name the problem. Nothing was found that
-  the pages did not already credit.
+  that Scholar lists as citing the source paper. Nothing was found that the pages did
+  not already credit.
 
 Results on problems from an established list had a further search of their own,
 described on their page.
