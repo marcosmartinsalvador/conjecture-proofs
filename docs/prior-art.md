@@ -46,20 +46,18 @@ they were added, as their pages say. **All of them were searched again on
   source paper).
 - **MathOverflow and Mathematics Stack Exchange**, **Mathlib**, and a general web
   search.
-- **Google Scholar** (on 5 December 2026, through the owner's own browser, since it
-  does not open from the machines used for the other searches): for each result listed
-  as new, every work that Scholar lists as citing the source paper, and for the Tree
-  Product Conjecture and Kourovka problem 20.52 also papers that name the problem.
-  Nothing was found that the pages did not already credit.
+- **Google Scholar** (on 5 December 2026): for each result listed as new, every work
+  that Scholar lists as citing the source paper, and for the Tree Product Conjecture
+  and Kourovka problem 20.52 also papers that name the problem. Nothing was found that
+  the pages did not already credit.
 
 Results on problems from an established list had a further search of their own,
 described on their page.
 
 ## What could not be searched
 
-- MathSciNet does not open from the machines used here, and zbMATH only in part.
-  Google Scholar opens only from a personal browser, so it is checked for the results
-  listed as new, not in every search. A paper that no open index lists can be missed.
+- MathSciNet does not open from the machines used here, and zbMATH only in part. A
+  paper that no open index lists can be missed.
 - Older printed literature was searched through the works that cite it, not read in
   full. Where a paper that might matter could not be read, the result's page names it.
 - A search finds only what is public and indexed, up to the moment it was run.
