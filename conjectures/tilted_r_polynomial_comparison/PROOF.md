@@ -1,10 +1,27 @@
 # Tilted R-polynomials in type A: the proof
 
-**This is a written proof. No proof assistant has checked it.** It was read line by
-line twice, by two sessions that did not write it, worked separately and tried to
-break it; neither found a hole. Three sets of programs, written separately, test the
-two theorems and the steps of the argument on small cases (section 6). That is weaker
-than a machine check, and this page does not claim more.
+**This is a written proof. As a whole it is not machine-checked; one part of it is
+(see below).** It was read line by line twice, by two sessions that did not write it,
+worked separately and tried to break it; neither found a hole. Three sets of programs,
+written separately, test the two theorems and the steps of the argument on small cases
+(section 6). For the parts outside the Lean check that is weaker than a machine check,
+and this page does not claim more.
+
+**What is checked in Lean (since 4 December 2026).** The combinatorial core of
+Theorem A is proved in Lean, with no hypothesis ([`Statement.lean`](Statement.lean),
+[`Proof.lean`](Proof.lean) and 24 helper files; the checker's output is on the
+[result's page](README.md#how-it-was-checked)): for every n, every pair u, v has some
+**a** with u ≲_**a** v; for every commutative ring, unit t and reflection ordering, the
+path formula of Conjecture 6.23 satisfies the four rules (1) to (4) of GGG Proposition
+6.19 (C7 below) and is the only family that does; the numbers of increasing marked paths
+do not depend on the reflection ordering (Claim 1 in the proof of Lemma 3); and Lemma 3.
+The Lean files prove what they need of C1 to C6 and of sections 2 to 4 themselves, and
+prove Claim 1 of Lemma 3 directly for the symmetric group, so the checked claim uses none
+of C1 to C6, C8 and C9. **Not checked in Lean:** C7 itself (that the point counts of the
+varieties satisfy the four rules: GGG Propositions 6.18 and 6.19, a theorem of their
+preprint, cited), and all of Theorem B (C10 and the affine R-polynomial). So Theorem A
+follows from the Lean claim together with the one cited proposition C7; Theorem B stays a
+proof on paper. The text below is unchanged; it is the argument the Lean proof follows.
 
 **What it rests on.** The proof uses theorems that the two source papers state with
 proofs (C2 to C7 and C10 in section 1). Both papers are preprints and are not
@@ -14,11 +31,14 @@ in outline) and the steps of the proof of C10; it did not go below them, to the
 earlier facts those proofs start from. A mistake in one of them would be a mistake
 here.
 
-**Why this is not in Lean.** Mathlib has no quantum Bruhat graph, no reflection orders
-and no Kazhdan-Lusztig R-polynomials, and both theorems below are statements about
-objects defined in two 2026 preprints (a point count of a variety, an affine
-R-polynomial), reached through theorems of those preprints. A Lean statement would
-first need all of that formalised.
+**Why the rest is not in Lean.** Mathlib has no flag varieties over finite fields, no
+affine Weyl groups and no affine R-polynomials, and both theorems below are statements
+about objects defined in two 2026 preprints (a point count of a variety, an affine
+R-polynomial), reached through theorems of those preprints. A Lean statement of either
+theorem as a whole would first need all of that formalised. (Until 4 December 2026 this
+paragraph said that no part was in Lean: Mathlib also has no quantum Bruhat graph, no
+reflection orders and no Kazhdan-Lusztig R-polynomials, and the Lean files define the
+combinatorial ones they need themselves.)
 
 ## Claims
 
@@ -256,6 +276,15 @@ $\gamma$, and every reflection ordering is a $\gamma^{\mathrm{rev}}$. (This is
 Schremmer's invariance for the double Bruhat graph, arXiv:2306.05933v2, label
 `cor:reflectionOrderInvariance`, which HY cite as [Sch25a, Corollary 4.9]; he derives
 it from C9 in the same way.)
+
+*Note of 4 December 2026.* Claim 1, the type A case of the theorem of Brenti, Fomin and
+Postnikov (C9) that it uses, read coefficient by coefficient, is now machine-checked
+(`MarkedInv` in [`Statement.lean`](Statement.lean), proved in `MarkedInvProof.lean`). The
+Lean proof does not go through C9 or C8: it shows directly that any two reflection
+orderings of $S_n$ are joined by two kinds of moves, the exchange of two adjacent roots
+with four different indices and the reversal of an adjacent triple $ij, ik, jk$, and that
+each move keeps the counts, by an explicit matching of marked paths. Claim 2 and Lemma 3
+itself are machine-checked as well (`Marked.lean`).
 
 *Claim 2: $D^{\lhd}_{x,y}[\mathrm{wt}(x,y)] = \Gamma^{\lhd}_{x,y}[\mathrm{wt}(x,y)]$.*
 Let a marked path of weight $\mathrm{wt}(x,y)$ have underlying TBG path $p$ and let
@@ -555,6 +584,10 @@ definitions in the two papers, sharing nothing with the first two sets. Outputs 
   4.6 and Theorem 4.7), and HY Proposition 2.2 and Dyer's formula, on which the proof
   of C10 rests. The independence of the reflection ordering, which HY
   quote with "cf.", is proved here as Lemma 3 from the published Yang-Baxter theorem.
+  (Since 4 December 2026 the Lean check removes C1 to C6, C8 and C9 from this list for
+  the combinatorial core of Theorem A; what remains to be trusted for Theorem A is C7
+  and that [`Statement.lean`](Statement.lean) says what GGG say, and for Theorem B also
+  C10 and the rest of section 5. See the top of this file.)
 - **Not proved here:** the combinatorial invariance conjecture for tilted intervals
   (GGG Conjecture 6.22), HY's geometric comparison conjecture, the other conjectures
   of GGG, and anything outside type A.
