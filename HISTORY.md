@@ -5,6 +5,16 @@ file.
 
 ## 2026-12-05
 
+- **Five results archived on Zenodo**, each as its own record with a DOI: the Tree
+  Product disproof ([10.5281/zenodo.24858301](https://doi.org/10.5281/zenodo.24858301)),
+  Kourovka problem 20.52, the odd half
+  ([10.5281/zenodo.24858377](https://doi.org/10.5281/zenodo.24858377)), the Schwartz
+  fold bound ([10.5281/zenodo.24858417](https://doi.org/10.5281/zenodo.24858417)), the
+  cycle formula ([10.5281/zenodo.24858441](https://doi.org/10.5281/zenodo.24858441)) and
+  the tilted R-polynomials
+  ([10.5281/zenodo.24858461](https://doi.org/10.5281/zenodo.24858461)). Each record holds
+  that result's folder as it stood at commit `ec9bc2d`, with what is needed to re-run the
+  checker. The five pages now link to their records. Nothing about the results changed.
 - **Google Scholar checked.** For every result listed as new, the works that Google
   Scholar lists as citing the source paper were read on 5 December 2026. Nothing was
   found beyond what the pages already credit. [docs/prior-art.md](docs/prior-art.md)

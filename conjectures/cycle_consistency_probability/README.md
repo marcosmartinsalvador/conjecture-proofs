@@ -2,6 +2,8 @@
 
 **Disproved as printed; corrected formula proved.** A full resolution of the conjecture as stated in the source.
 
+**Archived copy.** Zenodo, version 1 of 5 December 2026: [doi:10.5281/zenodo.24858441](https://doi.org/10.5281/zenodo.24858441). This page is the current version.
+
 | | |
 |---|---|
 | Kind | Full resolution |
