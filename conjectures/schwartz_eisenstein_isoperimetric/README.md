@@ -6,6 +6,8 @@ the constant 3 of Schwartz's Theorem 1.2 to 9/2, which is attained. A stronger b
 proved on one family of spheres. Schwartz's Conjectures 1.3 and 1.4 themselves stay
 open; nothing here settles either of them.
 
+**Archived copy.** Zenodo, version 1 of 5 December 2026: [doi:10.5281/zenodo.24858417](https://doi.org/10.5281/zenodo.24858417). This page is the current version.
+
 | | |
 |---|---|
 | Kind | Partial result |

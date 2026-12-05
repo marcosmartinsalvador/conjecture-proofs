@@ -2,6 +2,8 @@
 
 **Partial result, checked in Lean, and cited in the Kourovka Notebook.** For every odd m, and every m in which 2 occurs to an odd power, there is a non-abelian group G of odd order with |G| − k(G) = 16m. The case where 2 occurs to an even power is not proved here; an unrefereed public note of 28 November 2026 claims to answer it. What is not proved is set out in the [overview](#overview).
 
+**Archived copy.** Zenodo, version 1 of 5 December 2026: [doi:10.5281/zenodo.24858377](https://doi.org/10.5281/zenodo.24858377). This page is the current version.
+
 | | |
 |---|---|
 | Kind | Partial result |
