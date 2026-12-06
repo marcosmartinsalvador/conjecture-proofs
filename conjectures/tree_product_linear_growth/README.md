@@ -7,6 +7,8 @@ is the negation of the conjecture, so the whole proof is checked by machine (sin
 one thing Lean cannot check is that the 70-line statement says what the paper says; it
 was compared with the paper line by line.
 
+**Read:** [written proof](PROOF.md) · [idea of the proof](#idea-of-the-proof) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean)
+
 **Archived copy.** Zenodo, version 1 of 5 December 2026: [doi:10.5281/zenodo.24858301](https://doi.org/10.5281/zenodo.24858301). This page is the current version.
 
 | | |

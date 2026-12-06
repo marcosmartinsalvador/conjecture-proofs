@@ -2,6 +2,8 @@
 
 **Partial result, and a follow-up to someone else's disproof.** The conjecture below is false. That was shown by another group, not here. This page proves how far it fails.
 
+**Read:** [written proof](PROOF.md) · [idea of the proof](#idea-of-the-proof) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean)
+
 | | |
 |---|---|
 | Kind | Partial result |

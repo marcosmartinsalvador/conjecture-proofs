@@ -11,6 +11,8 @@ that this case was open rests on a 2026 paper and on a problem posed in 2002; th
 papers that first treated it could not be read in full, and if they contain a correct
 proof of this case, the result is known. See [is it new?](#is-it-new)
 
+**Read:** [written proof](PROOF.md) · [idea of the proof](#idea-of-the-proof) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean)
+
 | | |
 |---|---|
 | Kind | Partial result: the question is settled for every t ≥ 3 except t with t − 1 a prime ≥ 23, twice a prime p with p ≥ 11, or a power of 2 ≥ 32 |

@@ -40,6 +40,8 @@ KINDS = ('full', 'partial', 'known')
 FIELDS = ('slug', 'title', 'kind', 'outcome', 'summary', 'source', 'url', 'label', 'checked', 'rank', 'new')
 # the last time every result on the front page was searched again for earlier work
 LAST_SEARCH = '2 December 2026'
+# the last time the results listed as new were searched once more (zbMATH Open, OpenAlex)
+LAST_NEW_SEARCH = '5 December 2026'
 DOUBT_MARK = '⚠'
 
 
@@ -174,7 +176,8 @@ def tables(results):
                    'All are checked in Lean. They are listed in rough order of significance.')
     out.append('')
     out.append('**Is each one a first?** Every result here was searched for earlier work '
-               f'before it was released, and all of them again on {LAST_SEARCH} '
+               f'before it was released, all of them again on {LAST_SEARCH}, and the '
+               f'ones listed as new once more on {LAST_NEW_SEARCH} '
                '([what was searched](docs/prior-art.md)). For the full resolutions and '
                'partial results, nothing earlier was found, except where a row carries '
                f'a {DOUBT_MARK} note. Results that someone else had first are in the last '
@@ -235,11 +238,28 @@ def tables(results):
                'They are not claimed as new.')
     out.append('')
     if known:
+        # consecutive results with the same summary, outcome, source and first solver
+        # share one row
+        groups = []
+        for r in known:
+            key = (r['summary'], r['outcome'], r['url'], r['first_by'])
+            if groups and groups[-1][0] == key:
+                groups[-1][1].append(r)
+            else:
+                groups.append((key, [r]))
+        out.append('<details>')
+        out.append(f'<summary>Show the {len(known)} known results, each with who had it '
+                   'first</summary>')
+        out.append('')
         out.append('| Result | Outcome | Source | Who had it first |')
         out.append('|---|---|---|---|')
-        for r in known:
-            out.append(f"| {link(r)}<br>{cell(r['summary'])} | {cell(r['outcome'])} | "
+        for _, rs in groups:
+            r = rs[0]
+            links = '<br>'.join(link(x) for x in rs)
+            out.append(f"| {links}<br>{cell(r['summary'])} | {cell(r['outcome'])} | "
                        f"{source_link(r)} | {cell(r['first_by'])} |")
+        out.append('')
+        out.append('</details>')
     else:
         out.append('None.')
     out.append('')

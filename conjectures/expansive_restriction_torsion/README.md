@@ -2,6 +2,8 @@
 
 **Proved here, under one reading of the wording, but the content was published first.** This is a known result, not a new one: by a duality theorem in the source paper itself, the statement is the same as a lemma M. Wibmer published in 2020.
 
+**Read:** [idea of the proof](#idea-of-the-proof) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean)
+
 | | |
 |---|---|
 | Kind | Known result |
