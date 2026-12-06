@@ -85,14 +85,21 @@ and cover all of ℤ. Put `f(a) = ` the least `n` with `a ∈ B_n`.
   1. *Strip the power of `T`.* Write `b = T^k · Q`, where `Q` is an ordinary polynomial
      with nonzero constant term, of degree `d`. The exponents of `b` run from `k` to
      `k + d` and lie in the window of `B_n`, which has `n + 1` integers, so `d ≤ n`. Since
-     `T^k` is a unit, dividing by `b` is the same as dividing by `Q`. If `d = 0` then `b`
-     is a unit and the remainder is `0`; so let `d ≥ 1`.
-  2. *Remove the negative powers.* Because `Q` has nonzero constant term, `T` is
-     invertible modulo `Q`. So every Laurent polynomial is congruent modulo `Q` to an
-     ordinary polynomial and then, by the usual division of polynomials, to one of degree
-     less than `d`.
+     `T^k` is a unit, `b` and `Q` divide the same elements: if `a = q·Q + r` then
+     `a = (q·T^{-k})·b + r`, with the same remainder `r`. Only the quotient changes, and
+     `f` is never applied to the quotient or to `Q`. If `d = 0` then `b` is a unit and
+     the remainder is `0`; so let `d ≥ 1`.
+  2. *Remove the negative powers.* This is where the nonzero constant term is used. Write
+     `Q = c + T·h`, with `c ≠ 0` a constant and `h` an ordinary polynomial, and put
+     `u = -h/c`. Then `T·u = 1 - Q/c`, so `T⁻¹ - u = T⁻¹·(1 - T·u) = (T⁻¹/c)·Q` is a
+     multiple of `Q`. So modulo `Q`, `T⁻¹` is congruent to the ordinary polynomial `u`,
+     and `T^{-j}` to `u^j`. Every Laurent polynomial is `T^{-N}·A` with `A` ordinary, so
+     it is congruent modulo `Q` to the ordinary polynomial `u^N·A` and then, by the usual
+     division of polynomials, to one of degree less than `d`. (In `Proof.lean` this is
+     the lemma `exists_rem`.)
   3. *Slide the remainder into the smaller window.* Let `-m` be the smallest exponent in
-     the window of `B_{n-1}`. Apply step 2 to `T^m · a`: `T^m · a = q·Q + r₀`, with `r₀`
+     the window of `B_{n-1}`. Apply step 2 to the Laurent polynomial `T^m · a` (it need
+     not be ordinary): `T^m · a = q·Q + r₀`, with `r₀`
      an ordinary polynomial of degree less than `d`. Multiplying by `T^{-m}` gives
      `a = (q·T^{-m-k})·b + T^{-m}·r₀`. The remainder `r = T^{-m}·r₀` has its exponents in
      `{-m, …, -m + d - 1}`: these are `d ≤ n` consecutive integers starting at the left
