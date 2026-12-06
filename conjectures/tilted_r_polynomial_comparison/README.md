@@ -10,7 +10,7 @@ its rank conditions, is the path formula (Theorem A); and He and Yu's polynomial
 through R-polynomials of the affine symmetric group, is the same path formula and the
 same number of points (Theorem B). See [machine check](#machine-check).
 
-**Read:** [idea of the proof](#idea-of-the-proof) · [written proof](PROOF.md) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean)
+**Read:** [written proof](PROOF.md) · [idea of the proof](#idea-of-the-proof) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean)
 
 **Archived copy.** Zenodo, version 1 of 5 December 2026: [doi:10.5281/zenodo.24858461](https://doi.org/10.5281/zenodo.24858461). It predates the point count in Lean (6 December 2026). This page is the current version.
 

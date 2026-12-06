@@ -78,12 +78,17 @@ window `[-⌊n/2⌋, ⌈n/2⌉]`, a run of `n + 1` consecutive integers:
 `{0}`, `{0,1}`, `{-1,0,1}`, `{-1,0,1,2}`, ... The windows grow by one exponent at a time
 and cover all of ℤ. Put `f(a) = ` the least `n` with `a ∈ B_n`.
 
+In standard terms: the *support* of a Laurent polynomial `a` is the set of exponents whose
+coefficient in `a` is nonzero, and its *order* is the least element of its support. So the
+`n`-th window is the set of integers from `-⌊n/2⌋` to `⌈n/2⌉`, and `f(a)` is the least `n`
+whose window contains the support of `a`.
+
 - **Ultra inequality.** Each `B_n` is closed under addition and the `B_n` increase, so
   `f(a+b) ≤ max(f(a), f(b))`.
 - **Euclidean.** Take `a` and `b ≠ 0`, with `f(b) = n`. Division with a smaller remainder
   works in three steps.
-  1. *Strip the power of `T`.* Write `b = T^k · Q`, where `Q` is an ordinary polynomial
-     with nonzero constant term, of degree `d`. The exponents of `b` run from `k` to
+  1. *Strip the power of `T`.* Write `b = T^k · Q`, where `k` is the order of `b` and `Q`
+     is an ordinary polynomial with nonzero constant term, of degree `d`. The exponents of `b` run from `k` to
      `k + d` and lie in the window of `B_n`, which has `n + 1` integers, so `d ≤ n`. Since
      `T^k` is a unit, `b` and `Q` divide the same elements: if `a = q·Q + r` then
      `a = (q·T^{-k})·b + r`, with the same remainder `r`. Only the quotient changes, and
@@ -137,6 +142,11 @@ This says that Lean's kernel accepts `result : Claim`, that the proof rests on n
 **The earlier open problem.** As said above, Elliott (MathOverflow, January 2025) and Elliott and Epstein (Problem 8.6) had asked this same question before Sekhon's paper. On 5 December 2026 no answer to it was found: the MathOverflow question has had no activity since its one answer of 16 January 2025, which treats only the case with $f(a) \le f(ab)$, and its last edit still asks for an answer to Question 1; zbMATH Open lists no work citing the paper, OpenAlex lists one, which does not mention the problem, and searches of arXiv and of GitHub found nothing. So the answer given here appears to be the first, though it was found from Sekhon's paper, not from theirs.
 
 What was searched, and what could not be, is in [the prior-art note](../../docs/prior-art.md). No search can show that nobody did this before; if you know of earlier work, please [open an issue](../../README.md#corrections).
+
+## Acknowledgement
+
+Thanks to Neil Epstein for a useful conversation about this proof and for suggesting
+clearer terminology.
 
 ## Files
 

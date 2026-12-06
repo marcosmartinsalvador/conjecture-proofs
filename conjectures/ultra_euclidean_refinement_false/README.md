@@ -51,12 +51,17 @@ window `[-⌊n/2⌋, ⌈n/2⌉]`, a run of `n + 1` consecutive integers:
 `{0}`, `{0,1}`, `{-1,0,1}`, `{-1,0,1,2}`, ... The windows grow by one exponent at a time
 and cover all of ℤ. Put `f(a) = ` the least `n` with `a ∈ B_n`.
 
+In standard terms: the *support* of a Laurent polynomial `a` is the set of exponents whose
+coefficient in `a` is nonzero, and its *order* is the least element of its support. So the
+`n`-th window is the set of integers from `-⌊n/2⌋` to `⌈n/2⌉`, and `f(a)` is the least `n`
+whose window contains the support of `a`.
+
 - **Ultra inequality.** Each `B_n` is closed under addition and the `B_n` increase, so
   `f(a+b) ≤ max(f(a), f(b))`.
 - **Euclidean.** Take `a` and `b ≠ 0`, with `f(b) = n`. Division with a smaller remainder
   works in three steps.
-  1. *Strip the power of `T`.* Write `b = T^k · Q`, where `Q` is an ordinary polynomial
-     with nonzero constant term, of degree `d`. The exponents of `b` run from `k` to
+  1. *Strip the power of `T`.* Write `b = T^k · Q`, where `k` is the order of `b` and `Q`
+     is an ordinary polynomial with nonzero constant term, of degree `d`. The exponents of `b` run from `k` to
      `k + d` and lie in the window of `B_n`, which has `n + 1` integers, so `d ≤ n`. Since
      `T^k` is a unit, `b` and `Q` divide the same elements: if `a = q·Q + r` then
      `a = (q·T^{-k})·b + r`, with the same remainder `r`. Only the quotient changes, and
