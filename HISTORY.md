@@ -3,6 +3,19 @@
 What was added, corrected or reclassified, newest first. Nothing is removed from this
 file.
 
+## 2026-12-06
+
+- **Formulas display on every page.** A scan of all pages found eleven more files in
+  which GitHub did not display some formulas (set braces dropped, or the formula shown as
+  raw text): the pages of delta_primitive_two_primes, euler_liars_quarter,
+  ku_kinarow_conj54, phi_psi_sigma_power_bound, qanalog_product_unimodality,
+  relative_davenport_coset_difference, sigma0_shifted_squares_mod4, and the page and
+  written proof of schwartz_eisenstein_isoperimetric and of
+  tilted_r_polynomial_comparison. All formulas in those files now use GitHub's other
+  delimiters. No word and no formula changed; a script compared them before and after.
+  Every link between pages was checked as well, and none is broken. The Lean files are
+  unchanged.
+
 ## 2026-12-05
 
 - **Tree Product disproof: the written proof displays correctly and opens with the
