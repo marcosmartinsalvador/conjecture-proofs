@@ -2,6 +2,8 @@
 
 **Disproved here, but someone else published it first.** This is a known result, not a new one: Alex Chengyu Li disproved the conjecture on 7 September 2026, with a stronger theorem. The proof here was found independently and is, as far as we know, the first one checked in Lean.
 
+**Read:** [idea of the proof](#idea-of-the-proof) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean)
+
 | | |
 |---|---|
 | Kind | Known result |

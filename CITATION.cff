@@ -7,7 +7,24 @@ title: "Conjecture proofs: machine-checked proofs and disproofs of conjectures f
 authors:
   - family-names: "Martín Salvador"
     given-names: "Marcos"
+    orcid: "https://orcid.org/0009-0004-0341-8151"
 repository-code: "https://github.com/marcosmartinsalvador/conjecture-proofs"
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24858301
+    description: "Archived copy of the Tree Product result (linear growth)"
+  - type: doi
+    value: 10.5281/zenodo.24858377
+    description: "Archived copy of the Kourovka 20.52 result (odd half)"
+  - type: doi
+    value: 10.5281/zenodo.24858417
+    description: "Archived copy of the result on Schwartz's triangulated spheres"
+  - type: doi
+    value: 10.5281/zenodo.24858441
+    description: "Archived copy of the cycle formula result"
+  - type: doi
+    value: 10.5281/zenodo.24858461
+    description: "Archived copy of the tilted R-polynomials result"
 license: Apache-2.0
 keywords:
   - mathematical conjectures

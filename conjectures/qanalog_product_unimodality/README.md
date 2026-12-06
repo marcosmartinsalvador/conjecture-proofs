@@ -2,6 +2,8 @@
 
 **Disproved as printed here, but someone else published it first.** This is a known result, not a new one.
 
+**Read:** [idea of the proof](#idea-of-the-proof) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean)
+
 | | |
 |---|---|
 | Kind | Known result |

@@ -2,6 +2,8 @@
 
 **Proved.** A full resolution of the conjecture as stated in the source.
 
+**Read:** [idea of the proof](#idea-of-the-proof) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean)
+
 | | |
 |---|---|
 | Kind | Full resolution |
