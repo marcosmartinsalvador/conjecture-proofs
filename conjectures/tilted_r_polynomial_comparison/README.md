@@ -10,7 +10,7 @@ proposition of Gao, Gao and Gao (that the point counts of the varieties obey fou
 rules), and all of the second theorem. The proof rests on theorems of the two source
 preprints, which are not refereed. See [how it was checked](#how-it-was-checked).
 
-**Read:** [idea of the proof](#idea-of-the-proof) · [written proof](PROOF.md) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean)
+**Read:** [written proof](PROOF.md) · [idea of the proof](#idea-of-the-proof) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean)
 
 **Archived copy.** Zenodo, version 1 of 5 December 2026: [doi:10.5281/zenodo.24858461](https://doi.org/10.5281/zenodo.24858461). This page is the current version.
 
