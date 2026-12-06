@@ -3,16 +3,18 @@ import Mathlib
 /-!
 # Tilted R-polynomials: the path formula of GGG Conjecture 6.23
 
-This file is the statement of the Lean check of Theorem A of
-`conjectures/tilted_r_polynomial_comparison/PROOF.md` (GGG Conj. 6.23): its combinatorial
-core (GGG's recurrences determine the path formula) and, since 2026-12-06, the point count.
+This file is the statement of the Lean check of Theorems A and B of
+`conjectures/tilted_r_polynomial_comparison/PROOF.md`: Theorem A (GGG Conj. 6.23), its
+combinatorial core (GGG's recurrences determine the path formula) and, since 2026-12-06, the
+point count; and, since 2026-12-06, Theorem B (He-Yu Conj. 4.15).
 
 Sources. GGG = J. Gao, S. Gao, Y. Gao, *Tilted Richardson varieties*, arXiv:2602.05326v2.
 Definitions and results are cited by their TeX labels (and by the numbers PROOF.md uses):
 `def:tilted-bruhat-interval` (Def. 2.16 in PROOF.md), `def:shifted-gale-order` (3.7),
 `def:tilted-bruhat-order` (3.8), `def:ascdes`, `def:flatten` (3.27), `prop:r-poly-2`
-(Prop. 6.19), the conjecture after `conj:tiltedKLconj` (Conj. 6.23). HY = He and Yu, arXiv:2610.14991v1 (Def. 4.4, the
-tilted Bruhat graph).
+(Prop. 6.19), the conjecture after `conj:tiltedKLconj` (Conj. 6.23). HY = He and Yu, *Affine
+realization of tilted Richardson varieties*, arXiv:2610.14991v1 (Def. 4.4, the tilted Bruhat
+graph; for Theorem B see below), cited by TeX label and by line of its source `main10.tex`.
 
 `Claim` has no hypothesis. It says that for every `n`:
 * every pair `u, v` has some `a` with `u ≲_a v` (GGG `thm:lesssim-exist`);
@@ -36,7 +38,23 @@ tilted Bruhat graph).
   Theorem A of PROOF.md. The proof shows that the point counts satisfy the four rules
   (GGG Prop. 6.19), by linear algebra over `K`, and then uses the second item.
 
-What stays on paper: Theorem B of PROOF.md.
+* `TheoremBClaim`, `TheoremBExists`, `TheoremBPoints` (added 2026-12-06; Theorem B of PROOF.md,
+  HY Conjecture 4.15 `conj:R-polynomial-comparison`). For every `n`, every sufficiently
+  dominant regular `μ` (HY §3.2, l. 970: `⟨μ, α⟩ ≥ 3 ℓ(w_0) + 3` for every positive root),
+  all `x, u, v` with `u ≤_x v` (HY `def:tilted-Bruhat-order` (1), l. 895-900, with `wt(x, z)`
+  the weight of a shortest path of the quantum Bruhat graph, `lem:QBG` (1), l. 855-860), and
+  every family `R` satisfying HY's three rules for the `R`-polynomials of `W_aff`
+  (l. 1485-1500): HY's tilted `R`-polynomial `R̃_{w_{μ,x}(u), w_{μ,x}(v)}`
+  (`def:tilted-R-poly`, l. 1507-1513, with `w_{μ,x}(z) = z t^{-(μ + wt(x,z))} x^{-1}`,
+  `eq:psi`, l. 978-985) at `q = t^2` is the right side of GGG Conj. 6.23 (`TheoremBClaim`);
+  at `q = #K` it is the number of `K`-points of GGG's open tilted Richardson variety
+  (`TheoremBPoints`); and such families exist for every `n` (`TheoremBExists`, so the claim
+  is not vacuous). The model of HY's affine Weyl group is described in the section
+  "Theorem B: He-Yu's affine realization" below.
+
+Nothing of Theorems A and B of PROOF.md stays on paper. That the model below matches HY's
+conventions (the sign of `t^λ`, the indexing of the simple reflections, the length function)
+is a reading of HY, explained in that section; Lean does not check it.
 
 Conventions: everything is 0-indexed. Positions and values of a permutation are `Fin n`;
 GGG's `w_i` (`i ∈ [n]`) is `w (i-1) + 1` here, GGG's `a_k ∈ [n]` is `a (k-1) + 1`, and the
@@ -328,6 +346,155 @@ def openTilted (K : Type) [Field K] (u v : Perm n) (a : Fin n → Fin n) : Set (
 def leA (a : Fin n → Fin n) (u v : Perm n) : Prop :=
   ∀ k : Fin n, galeLe (a k) (pre u (k.val + 1)) (pre v (k.val + 1))
 
+
+/-! ## Theorem B: the affine symmetric group (He-Yu's side)
+
+Affine permutations of period `n` are bijections `f : ℤ → ℤ` with `f (i + n) = f i + n` and
+`∑_{i=0}^{n-1} (f i - i) = 0` (Björner-Brenti, *Combinatorics of Coxeter Groups*, §8.3, with
+the window shifted to `0, …, n-1`). Multiplication in `Equiv.Perm ℤ` is composition:
+`(f * g) p = f (g p)`. -/
+
+/-- affine permutation of period n: f (i + n) = f i + n, and one period sums like the identity -/
+def IsAff (n : ℕ) (f : Equiv.Perm ℤ) : Prop :=
+  (∀ i : ℤ, f (i + n) = f i + n) ∧ ∑ i ∈ Finset.range n, (f (i : ℤ) - (i : ℤ)) = 0
+
+/-- length = number of inversions (Shi; Björner-Brenti Prop. 8.3.1): Σ_{0≤i<j<n} |⌊(f j − f i)/n⌋| -/
+def affLen (n : ℕ) (f : Equiv.Perm ℤ) : ℕ :=
+  ∑ i ∈ Finset.range n, ∑ j ∈ Finset.range n,
+    if i < j then ((f (j : ℤ) - f (i : ℤ)) / (n : ℤ)).natAbs else 0
+
+/-- the function underlying `affSimple n i` for `2 ≤ n`: `p ↦ p + 1` if `p ≡ i`, `p ↦ p - 1` if
+`p ≡ i + 1 (mod n)`, and `p` is fixed otherwise -/
+def affSimpleFun (n : ℕ) (i p : ℤ) : ℤ :=
+  if p % (n : ℤ) = i % (n : ℤ) then p + 1
+  else if p % (n : ℤ) = (i + 1) % (n : ℤ) then p - 1 else p
+
+theorem affSimpleFun_invol (n : ℕ) (hn : 2 ≤ n) (i p : ℤ) :
+    affSimpleFun n i (affSimpleFun n i p) = p := by
+  have hne : ∀ a : ℤ, ¬ (a + 1) % (n : ℤ) = a % (n : ℤ) := by
+    intro a h
+    have h1 : (n : ℤ) ∣ a - (a + 1) := Int.ModEq.dvd h
+    have h2 : (n : ℤ) ∣ 1 := by
+      have : a - (a + 1) = -1 := by ring
+      rw [this] at h1; exact (Int.dvd_neg).1 h1
+    have h3 := Int.le_of_dvd one_pos h2
+    omega
+  unfold affSimpleFun
+  by_cases h1 : p % (n : ℤ) = i % (n : ℤ)
+  · have h2 : (p + 1) % (n : ℤ) = (i + 1) % (n : ℤ) := Int.ModEq.add_right 1 h1
+    have h3 : ¬ (p + 1) % (n : ℤ) = i % (n : ℤ) := by rw [h2]; exact hne i
+    rw [ite_eq_left h1, ite_eq_right h3, ite_eq_left h2]
+    ring
+  · by_cases h2 : p % (n : ℤ) = (i + 1) % (n : ℤ)
+    · have h3 : (p - 1) % (n : ℤ) = i % (n : ℤ) := by
+        have := Int.ModEq.sub_right 1 h2
+        rw [add_sub_cancel_right] at this
+        exact this
+      rw [ite_eq_right h1, ite_eq_left h2, ite_eq_left h3]
+      ring
+    · rw [ite_eq_right h1, ite_eq_right h2, ite_eq_right h1, ite_eq_right h2]
+
+/-- simple reflection s_i (i taken mod n): swaps i + kn and i + 1 + kn for every k; 1 if n < 2 -/
+def affSimple (n : ℕ) (i : ℤ) : Equiv.Perm ℤ :=
+  if hn : 2 ≤ n then
+    { toFun := affSimpleFun n i
+      invFun := affSimpleFun n i
+      left_inv := fun p => affSimpleFun_invol n hn i p
+      right_inv := fun p => affSimpleFun_invol n hn i p }
+  else 1
+
+/-- reflections = conjugates of simple reflections -/
+def IsAffRefl (n : ℕ) (t : Equiv.Perm ℤ) : Prop :=
+  ∃ g, IsAff n g ∧ ∃ i : ℤ, t = g * affSimple n i * g⁻¹
+
+/-- one step of the Bruhat order: right multiplication by a reflection that raises the length -/
+def affBruhatStep (n : ℕ) (u v : Equiv.Perm ℤ) : Prop :=
+  ∃ t, IsAffRefl n t ∧ v = u * t ∧ affLen n u < affLen n v
+
+/-- Bruhat order -/
+def affBruhat (n : ℕ) : Equiv.Perm ℤ → Equiv.Perm ℤ → Prop :=
+  Relation.ReflTransGen (affBruhatStep n)
+
+/-- He-Yu's three rules for R-polynomials (their section 4.1), for the affine group -/
+def HYRules (n : ℕ) (R : Equiv.Perm ℤ → Equiv.Perm ℤ → Polynomial ℤ) : Prop :=
+  (∀ u v, IsAff n u → IsAff n v → ¬ affBruhat n u v → R u v = 0) ∧
+  (∀ u, IsAff n u → R u u = 1) ∧
+  (∀ u v (i : ℤ), IsAff n u → IsAff n v → affLen n (v * affSimple n i) < affLen n v →
+    R u v = if affLen n (u * affSimple n i) < affLen n u
+      then R (u * affSimple n i) (v * affSimple n i)
+      else Polynomial.X * R (u * affSimple n i) (v * affSimple n i)
+           + (Polynomial.X - 1) * R u (v * affSimple n i))
+
+/-! ## Theorem B: He-Yu's affine realization
+
+HY = He and Yu, *Affine realization of tilted Richardson varieties*, arXiv:2610.14991v1, cited by
+TeX label and by line of `main10.tex` (the v1 source). Model: `G = SL_n`, `W_0 = S_n` (`Perm n`,
+acting on positions `0, …, n-1`), `Q^∨ = {λ ∈ ℤ^n | Σ λ_i = 0}` in `e`-coordinates
+`λ : Fin n → ℤ` (`⟨λ, e_i - e_j⟩ = λ_i - λ_j`). HY's `W_aff = Q^∨ ⋊ W_0` is the group of affine
+permutations (`IsAff`), with `z ∈ W_0` the periodic lift `liftPerm n z` and HY's `t^λ` the map
+`p ↦ p - n·λ_{p mod n}` (`hyT n λ`). With this identification HY's simple reflections
+`s_1, …, s_{n-1}` and `s_0 = t^{-θ^∨} s_θ` (l. 947) are `affSimple n 0, …, affSimple n (n-1)`
+(the last one is `s_0`), and HY's length formulas (2.1), (2.2) (l. 950, 956) are the inversion
+count `affLen`; the opposite sign `p ↦ p + n·λ_{p mod n}` for `t^λ` would make `s_0` a
+non-simple element. Weights of the quantum Bruhat graph (`QPath`) are in simple-coroot
+coordinates (coordinate `m` is the coefficient of `α_{m+1}^∨ = e_m - e_{m+1}`, coordinate
+`n - 1` is `0`); `corootEps` turns them into `e`-coordinates. -/
+
+
+/-- The periodic lift of `z ∈ S_n` to an affine permutation: `q n + r ↦ q n + z(r)` for
+`0 ≤ r < n` (`Int.divModEquiv n` is `p ↦ (p / n, p % n)`). The identity if `n = 0`. -/
+def liftPerm (n : ℕ) (z : Perm n) : Equiv.Perm ℤ :=
+  if h : n = 0 then 1 else
+    haveI : NeZero n := ⟨h⟩
+    (Int.divModEquiv n).trans (((Equiv.refl ℤ).prodCongr z).trans (Int.divModEquiv n).symm)
+
+/-- The translation `p ↦ p + n·λ_{p mod n}`, i.e. `q n + r ↦ (q + λ_r) n + r` for `0 ≤ r < n`.
+The identity if `n = 0`. -/
+def liftTrans (n : ℕ) (lam : Fin n → ℤ) : Equiv.Perm ℤ :=
+  if h : n = 0 then 1 else
+    haveI : NeZero n := ⟨h⟩
+    (Int.divModEquiv n).trans
+      (({ toFun := fun p => (p.1 + lam p.2, p.2)
+          invFun := fun p => (p.1 - lam p.2, p.2)
+          left_inv := fun p => by simp
+          right_inv := fun p => by simp } : ℤ × Fin n ≃ ℤ × Fin n).trans
+        (Int.divModEquiv n).symm)
+
+/-- HY's `t^λ` (`λ ∈ Q^∨` in `e`-coordinates): the affine permutation `p ↦ p - n·λ_{p mod n}`.
+(Forced by HY's `s_0 = t^{-θ^∨} s_θ` being a simple reflection, l. 947; see the module doc.) -/
+def hyT (n : ℕ) (lam : Fin n → ℤ) : Equiv.Perm ℤ := liftTrans n (-lam)
+
+/-- HY's `wt(x, z) = wt_QBG(x, z)` (Lemma `lem:QBG` (1), l. 855-860): the weight of a shortest
+path from `x` to `z` in the quantum Bruhat graph, in simple-coroot coordinates. HY define it
+as the common weight of all shortest paths (Postnikov); here it is the weight of one chosen
+shortest path, which is the same thing by that lemma. (A path exists, as the QBG is connected;
+the value `0` in the other case never occurs.) -/
+noncomputable def qwt (x z : Perm n) : Fin n → ℤ :=
+  open Classical in
+  if h : ∃ lam, QPath x z (qdist x z) lam then h.choose else 0
+
+/-- A coweight in simple-coroot coordinates `c` (`Σ_m c_m α_{m+1}^∨`, `α_{m+1}^∨ = e_m - e_{m+1}`)
+in `e`-coordinates: `λ_p = c_p - c_{p-1}` (`c_{-1} = 0`). For `c` with `c_{n-1} = 0` (every QBG
+weight) the result has coordinate sum `0`. -/
+def corootEps (c : Fin n → ℤ) : Fin n → ℤ :=
+  fun p => c p - if h : 0 < p.val then c ⟨p.val - 1, by omega⟩ else 0
+
+/-- HY's type I affine realization (`eq:psi`, l. 978-985; Definition `def:tilted-R-poly`,
+l. 1507-1513): `w_{μ,x}(z) = z t^{-(μ + wt(x,z))} x^{-1}`, `μ` in `e`-coordinates. -/
+noncomputable def hyEmb (n : ℕ) (μ : Fin n → ℤ) (x z : Perm n) : Equiv.Perm ℤ :=
+  liftPerm n z * hyT n (-(μ + corootEps (qwt x z))) * (liftPerm n x)⁻¹
+
+/-- HY's tilted Bruhat order (`def:tilted-Bruhat-order` (1), l. 895-900): `u ≤_x v` iff
+`wt(x,u) + wt(u,v) = wt(x,v)`. -/
+def tiltLe (x u v : Perm n) : Prop := qwt x u + qwt u v = qwt x v
+
+/-- `μ ∈ Q^∨` (coordinate sum `0`, `e`-coordinates) is sufficiently dominant regular (HY §3.2,
+l. 970): `⟨μ, α⟩ ≥ 3 ℓ(w_0) + 3` for every positive root `α = e_i - e_j` (`i < j`), where
+`w_0` (`Fin.revPerm`, `i ↦ n - 1 - i`) is the longest element of `S_n`. -/
+def SuffDomReg (n : ℕ) (μ : Fin n → ℤ) : Prop :=
+  ∑ i, μ i = 0 ∧
+    ∀ i j : Fin n, i < j → 3 * (invCount (Fin.revPerm : Perm n) : ℤ) + 3 ≤ μ i - μ j
+
 end TiltedCore
 
 open TiltedCore
@@ -359,8 +526,39 @@ def PointCountClaim : Prop :=
     ∀ L : List (PosRoot n), IsReflOrd L → ∀ t : ℝˣ, (t : ℝ) ^ 2 = (Fintype.card K : ℝ) →
       (Nat.card (openTilted K u v a) : ℝ) = (t : ℝ) ^ qdist u v * igSum t L u v
 
+/-- Theorem B (HY Conjecture 4.15, in the path-formula form of GGG's side). For every `n`,
+every sufficiently dominant regular `μ`, all `u, v, x ∈ S_n` with `u ≤_x v`, and every family
+`R` satisfying HY's three rules for `R`-polynomials of `W_aff` (`HYRules`, l. 1485-1500, "define
+the affine `R`-polynomial in the same way"), HY's tilted `R`-polynomial
+`R^{μ,x,tilt}_{u,v} = R̃_{w_{μ,x}(u), w_{μ,x}(v)}` (`def:tilted-R-poly`) at `q = t^2` equals
+`q^{ℓ(u,v)/2} Σ_P (q^{1/2} - q^{-1/2})^{ℓ(P)}` (the right side of GGG Conj. 6.23, which is
+`R^{tilt,GGG}_{u,v}` by `PointCountClaim`), for every reflection ordering `L`. -/
+def TheoremBClaim : Prop :=
+  ∀ (n : ℕ) (μ : Fin n → ℤ) (x u v : Perm n), SuffDomReg n μ → tiltLe x u v →
+    ∀ R : Equiv.Perm ℤ → Equiv.Perm ℤ → Polynomial ℤ, HYRules n R →
+      ∀ L : List (PosRoot n), IsReflOrd L → ∀ t : ℝˣ,
+        Polynomial.aeval ((t : ℝ) ^ 2) (R (hyEmb n μ x u) (hyEmb n μ x v)) =
+          (t : ℝ) ^ qdist u v * igSum t L u v
+
+/-- HY's rules are satisfiable for every `n` (so `TheoremBClaim` is not vacuous). -/
+def TheoremBExists : Prop := ∀ n : ℕ, ∃ R, HYRules n R
+
+/-- Theorem B in the point-count form: with GGG's definition `R^{tilt,GGG}_{u,v}(q) =
+#T°_{u,v}(F_q)` (GGG Prop. 6.18), HY's tilted `R`-polynomial evaluated at `q = #K` is the number
+of `K`-points of GGG's open tilted Richardson variety `T°_{u,v,a}`, for every finite field `K`
+and every `a` with `u ≤_a v`. -/
+def TheoremBPoints : Prop :=
+  ∀ (n : ℕ) (μ : Fin n → ℤ) (x u v : Perm n), SuffDomReg n μ → tiltLe x u v →
+    ∀ R : Equiv.Perm ℤ → Equiv.Perm ℤ → Polynomial ℤ, HYRules n R →
+      ∀ (K : Type) [Field K] [Fintype K] (a : Fin n → Fin n), leA a u v →
+        (R (hyEmb n μ x u) (hyEmb n μ x v)).eval (Fintype.card K : ℤ) =
+          (Nat.card (openTilted K u v a) : ℤ)
+
 /-- `CoreClaim`; the invariance of the marked-path counts under a change of reflection
-ordering, for every `n`; Lemma 3 of PROOF.md for every `n`; and the point count
-`PointCountClaim`, which is GGG Conj. 6.23 (Theorem A of PROOF.md). -/
+ordering, for every `n`; Lemma 3 of PROOF.md for every `n`; the point count
+`PointCountClaim`, which is GGG Conj. 6.23 (Theorem A of PROOF.md); and Theorem B of PROOF.md
+(HY Conjecture 4.15) in the path-formula form `TheoremBClaim`, with `TheoremBExists` (HY's
+rules can be satisfied) and the point-count form `TheoremBPoints`. -/
 def Claim : Prop :=
-  CoreClaim ∧ (∀ n : ℕ, MarkedInv n) ∧ (∀ n : ℕ, Lemma3 n) ∧ PointCountClaim
+  CoreClaim ∧ (∀ n : ℕ, MarkedInv n) ∧ (∀ n : ℕ, Lemma3 n) ∧ PointCountClaim ∧
+    TheoremBClaim ∧ TheoremBExists ∧ TheoremBPoints
