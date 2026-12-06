@@ -1,10 +1,11 @@
 import Mathlib
 
 /-!
-# Tilted R-polynomials: GGG's recurrences determine the path formula
+# Tilted R-polynomials: the path formula of GGG Conjecture 6.23
 
-This file is the statement of the Lean check of the
-combinatorial core of Theorem A of `conjectures/tilted_r_polynomial_comparison/PROOF.md`.
+This file is the statement of the Lean check of Theorem A of
+`conjectures/tilted_r_polynomial_comparison/PROOF.md` (GGG Conj. 6.23): its combinatorial
+core (GGG's recurrences determine the path formula) and, since 2026-12-06, the point count.
 
 Sources. GGG = J. Gao, S. Gao, Y. Gao, *Tilted Richardson varieties*, arXiv:2602.05326v2.
 Definitions and results are cited by their TeX labels (and by the numbers PROOF.md uses):
@@ -27,11 +28,15 @@ tilted Bruhat graph).
   paths. This is the type `A` case, coefficient by coefficient, of Theorem 3.1 of
   Brenti-Fomin-Postnikov and of Schremmer's `cor:reflectionOrderInvariance`;
 * `Lemma3 n`: Lemma 3 of PROOF.md, which follows from `MarkedInv n` (Claim 2 of its proof).
-With GGG Prop. 6.19 itself (the point count of the open tilted Richardson variety satisfies
-the rules; C7 of PROOF.md, not formalised here), this gives GGG Conj. 6.23.
+* `PointCountClaim` (added 2026-12-06; C7 of PROOF.md): for every finite field `K` and all
+  `u, v, a` with `u ≤_a v`, the set of `K`-points of GGG's open tilted Richardson variety
+  `T°_{u,v,a}` (GGG Def. 4.1, by rank conditions) does not depend on `a`, and its number of
+  points is the right side of GGG Conj. 6.23 at `q = #K`. Since GGG define
+  `R^tilt_{u,v}(q) := #T°_{u,v}(F_q)` (Prop. 6.18), this is GGG Conj. 6.23 itself, i.e.
+  Theorem A of PROOF.md. The proof shows that the point counts satisfy the four rules
+  (GGG Prop. 6.19), by linear algebra over `K`, and then uses the second item.
 
-What stays on paper: GGG Prop. 6.19 itself (C7 of PROOF.md), which links the four rules to
-the point counts of the open tilted Richardson varieties, and Theorem B of PROOF.md.
+What stays on paper: Theorem B of PROOF.md.
 
 Conventions: everything is 0-indexed. Positions and values of a permutation are `Fin n`;
 GGG's `w_i` (`i ∈ [n]`) is `w (i-1) + 1` here, GGG's `a_k ∈ [n]` is `a (k-1) + 1`, and the
@@ -289,6 +294,40 @@ noncomputable def pathFamily {K : Type} [CommRing K] (t : Kˣ) (L : List (PosRoo
   open Classical in
   if lessA a u v then (t : K) ^ qdist u v * igSum t L u v else 0
 
+/-! ### Complete flags over a field and the open tilted Richardson variety (GGG Section 4) -/
+
+/-- A candidate complete flag of `K^n`: subspaces `V 0, V 1, …, V n` of `K^n`; `V k` plays the
+role of GGG's `F_k`. -/
+abbrev Flags (K : Type) [Field K] (n : ℕ) : Type := Fin (n + 1) → Submodule K (Fin n → K)
+
+/-- `V` is a complete flag: `V 0 ⊆ V 1 ⊆ ⋯ ⊆ V n` and `dim V k = k`. -/
+def IsFlag {K : Type} [Field K] (V : Flags K n) : Prop :=
+  Monotone V ∧ ∀ k : Fin (n + 1), Module.finrank K (V k) = k.val
+
+/-- `rank_S(W)` of GGG Def. 4.1: the rank of the rows indexed by `S` of a matrix whose columns
+span `W`, that is, the dimension of the image of `W` under the projection `K^n → K^S` onto the
+coordinates in `S`. -/
+noncomputable def rankOn {K : Type} [Field K] (S : Finset (Fin n))
+    (W : Submodule K (Fin n → K)) : ℕ :=
+  Module.finrank K (W.map (LinearMap.funLeft K K (fun s : {x // x ∈ S} => s.1)))
+
+/-- The open tilted Richardson variety `T°_{u,v,a}` of GGG Def. 4.1, as the set of its points
+over the field `K`: the complete flags `F` with
+`rank_{[a_k, i)_c}(F_k) = #(u[k] ∩ [a_k, i)_c)` and `rank_{[i, a_k)_c}(F_k) = #(v[k] ∩ [i, a_k)_c)`
+for all `i, k ∈ [n]`. Here `k : Fin n` stands for GGG's `k + 1`, so `F_k` is `V k.succ` and
+`u[k]` is `pre u (k + 1)`. For `i = a_k` the interval is empty here and both conditions read
+`0 = 0`; with the other reading (`[a, a)_c` the whole of `[n]`) they would read
+`dim F_k = k`, which holds for every flag, so the set is the same either way. -/
+def openTilted (K : Type) [Field K] (u v : Perm n) (a : Fin n → Fin n) : Set (Flags K n) :=
+  {V | IsFlag V ∧ ∀ k i : Fin n,
+      rankOn (cycIco (a k) i) (V k.succ) = (pre u (k.val + 1) ∩ cycIco (a k) i).card ∧
+      rankOn (cycIco i (a k)) (V k.succ) = (pre v (k.val + 1) ∩ cycIco i (a k)).card}
+
+/-- `u ≤_a v` (the first half of GGG `def:tilted-bruhat-order`): `u[k] ≤_{a_k} v[k]` for all
+`k ∈ [n]`. It is the first component of `lessA`. -/
+def leA (a : Fin n → Fin n) (u v : Perm n) : Prop :=
+  ∀ k : Fin n, galeLe (a k) (pre u (k.val + 1)) (pre v (k.val + 1))
+
 end TiltedCore
 
 open TiltedCore
@@ -306,7 +345,22 @@ def CoreClaim : Prop :=
       GGGRules t (pathFamily t L) ∧
       ∀ R : Perm n → Perm n → (Fin n → Fin n) → K, GGGRules t R → R = pathFamily t L
 
+/-- The point count (GGG Section 4, Prop. 6.18 and Conj. 6.23; C7 of PROOF.md). For every
+`n`, every finite field `K` and all `u, v, a` with `u ≤_a v`:
+* the set of `K`-points of `T°_{u,v,a}` is the same for every `a'` with `u ≤_{a'} v` (GGG's
+  justification for writing `T°_{u,v}`);
+* its number of points is the path formula of GGG Conj. 6.23 at `q = #K`, written with
+  `t = q^{1/2}` as in `pathFamily`: `#T°_{u,v}(F_q) = q^{ℓ(u,v)/2} Σ_P (q^{1/2} - q^{-1/2})^{ℓ(P)}`,
+  for every reflection ordering `L`. -/
+def PointCountClaim : Prop :=
+  ∀ (n : ℕ) (K : Type) [Field K] [Fintype K] (u v : Perm n) (a : Fin n → Fin n),
+    leA a u v →
+    (∀ a' : Fin n → Fin n, leA a' u v → openTilted K u v a' = openTilted K u v a) ∧
+    ∀ L : List (PosRoot n), IsReflOrd L → ∀ t : ℝˣ, (t : ℝ) ^ 2 = (Fintype.card K : ℝ) →
+      (Nat.card (openTilted K u v a) : ℝ) = (t : ℝ) ^ qdist u v * igSum t L u v
+
 /-- `CoreClaim`; the invariance of the marked-path counts under a change of reflection
-ordering, for every `n`; and Lemma 3 of PROOF.md for every `n`. -/
+ordering, for every `n`; Lemma 3 of PROOF.md for every `n`; and the point count
+`PointCountClaim`, which is GGG Conj. 6.23 (Theorem A of PROOF.md). -/
 def Claim : Prop :=
-  CoreClaim ∧ (∀ n : ℕ, MarkedInv n) ∧ ∀ n : ℕ, Lemma3 n
+  CoreClaim ∧ (∀ n : ℕ, MarkedInv n) ∧ (∀ n : ℕ, Lemma3 n) ∧ PointCountClaim
