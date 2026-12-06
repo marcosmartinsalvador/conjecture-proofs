@@ -19,10 +19,8 @@ All the results are in the [tables below](#results). The repository is updated a
 results are checked and reviewed; [HISTORY.md](HISTORY.md) records every addition,
 correction and reclassification.
 
-> **Status of this work.** Every proof here but one is checked by the Lean proof
-> assistant, so each of those is a correct proof of the statement written in Lean. The
-> exception is checked in Lean in part and proved on paper for the rest; it has a table
-> of its own. Two things Lean cannot settle: whether each Lean statement says exactly
+> **Status of this work.** Every proof here is checked by the Lean proof assistant, so
+> each is a correct proof of the statement written in Lean. Two things Lean cannot settle: whether each Lean statement says exactly
 > what the original authors meant, and whether nobody solved these before. Both were
 > checked carefully, and each page says how. None of this has been through peer review
 > yet. If you find a mistake or know of earlier work, please open an issue and I will
