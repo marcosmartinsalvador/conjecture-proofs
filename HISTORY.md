@@ -5,6 +5,21 @@ file.
 
 ## 2026-12-06
 
+- **Added: [outerthickness of complete graphs, K_{4t−1}](conjectures/outerthickness_complete_graphs/)**,
+  a partial result, partly machine-checked (label lean-partial): θ_o(K_{4t−1}) = t for every
+  t ≥ 3 unless t − 1 is a prime ≥ 23, twice a prime p with p ≥ 11, or a power of 2 ≥ 32.
+  Those t stay open (infinitely many; the smallest is t = 23). The upper bounds are checked in
+  Lean for every t covered except twelve small values; the lower bound, the step from circular
+  drawings to outerplanar graphs and the twelve small values (explicit certificates, checked
+  by a script) are proved on paper and were reviewed. **Stated doubt:** that the case
+  n ≡ 3 (mod 4) was open rests on arXiv:2601.05885 and on a problem R. K. Guy posed in 2002;
+  the 1990 papers of Guy and Nowakowski could not be read in full, and if they contain a
+  correct proof of this case the result is known. The case t = 4 is in T. Poranen's thesis
+  (2004) and is credited. Searched for earlier work on 6 December 2026 (00:12 to 00:32 UTC):
+  nothing found beyond t = 4. It is listed in the table of partly machine-checked results,
+  so the status note on the front page now speaks of two such results. In the order of
+  significance it stands tenth, after the Kourovka result, and every result after it
+  moved one place down.
 - **Tilted R-polynomials: the first of the two conjectures is now machine-checked in
   full.** Gao, Gao and Gao's Conjecture 6.23 is proved in Lean from the definitions, with
   no hypothesis. The Lean claim now also says that, over every finite field K, for all
