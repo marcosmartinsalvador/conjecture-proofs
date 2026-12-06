@@ -5,6 +5,29 @@ file.
 
 ## 2026-12-06
 
+- **Tilted R-polynomials: the second conjecture is now machine-checked too.** He and
+  Yu's Conjecture 4.15 (their tilted R-polynomial equals Gao, Gao and Gao's in type A) is
+  proved in Lean from the definitions of the two papers, with no hypothesis, using none of
+  their theorems; until now it was a proof on paper resting on Theorem 4.8 of He and Yu's
+  preprint. The Lean claim now also says: with He and Yu's affine Weyl group modelled as
+  the group of affine permutations of the integers, for every n, every sufficiently
+  dominant regular μ (their bound 3ℓ(w_0) + 3), all permutations x, u, v with u ≤_x v and
+  every family of polynomials obeying their three rules for R-polynomials, the polynomial
+  at w_{μ,x}(u), w_{μ,x}(v) is the path formula of Gao, Gao and Gao's Conjecture 6.23
+  and, at q = #K, the number of points of their open tilted Richardson variety over every
+  finite field K; and such families exist. The proof applies Dyer's path formula for
+  Coxeter groups to the affine symmetric group and matches the increasing chains it
+  counts with the paths of the formula. The checker accepts the 74 files with the three
+  standard axioms (statement sha256 `6512be1db6891266`, proof sha256 `7bc59508afc5639b`;
+  before: `058fa52f2789e1c7` and `77a079709a847543`, 36 files). 21 of the new files are
+  copies, with credit, of Lean files from two public projects under the Apache License
+  2.0, openai/math (15 files) and TauCeti (6 files); `THIRD_PARTY.md` in the result's
+  folder lists them and what was changed. The new part of the statement was compared
+  with He and Yu's paper by AI reviewers that did not write the proofs. The result is
+  now listed among the machine-checked results (label `lean`, was `lean-partial`); the
+  written proof and its reviews stay on its page as history. No new search for earlier
+  work was made for this update; the search of the same afternoon (below) found nothing
+  new. Kind, rank and grade unchanged.
 - **Tilted R-polynomials: the first of the two conjectures is now machine-checked in
   full.** Gao, Gao and Gao's Conjecture 6.23 is proved in Lean from the definitions, with
   no hypothesis. The Lean claim now also says that, over every finite field K, for all

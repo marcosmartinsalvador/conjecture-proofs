@@ -1,16 +1,18 @@
 # Tilted R-polynomials in type A: the proof
 
-**This is a written proof. As a whole it is not machine-checked: Theorem A is (since
-6 December 2026), Theorem B is not (see below).** It was read line by line twice, by
-two sessions that did not write it, worked separately and tried to break it; neither
-found a hole. Three sets of programs, written separately, test the two theorems and the
-steps of the argument on small cases (section 6). For the parts outside the Lean check
-that is weaker than a machine check, and this page does not claim more.
+**This is the written proof. Both theorems are now also machine-checked (Theorem A
+since 6 December 2026, Theorem B since the evening of the same day), by Lean proofs that
+use none of the cited statements below, only the definitions of the two papers.** The
+written proof was read line by line twice, by two sessions that did not write it, worked
+separately and tried to break it; neither found a hole. Three sets of programs, written
+separately, test the two theorems and the steps of the argument on small cases (section
+6). The text below is unchanged and is kept as the written argument it was; it is no
+longer what the result rests on.
 
-**What is checked in Lean (since 6 December 2026): all of Theorem A.** The Lean claim
-([`Statement.lean`](Statement.lean), [`Proof.lean`](Proof.lean) and 34 helper files; the
-checker's output is on the [result's page](README.md#how-it-was-checked)) has no
-hypothesis. It contains Conjecture 6.23 itself: for every finite field K with q
+**What is checked in Lean (since 6 December 2026): both theorems.** The Lean claim
+([`Statement.lean`](Statement.lean), [`Proof.lean`](Proof.lean) and 72 helper files; the
+checker's output is on the [result's page](README.md#machine-check)) has no hypothesis.
+For Theorem A it contains Conjecture 6.23 itself: for every finite field K with q
 elements, all permutations u, v and every **a** with u ≤_**a** v, the set of complete
 flags of K^n that satisfy the rank conditions of GGG Definition 4.1 does not depend on
 **a**, and its number of elements is the path formula of Conjecture 6.23, for every
@@ -23,30 +25,27 @@ and Lemma 3. The Lean files prove what they need of C1 to C6 and of sections 2 t
 themselves, prove Claim 1 of Lemma 3 directly for the symmetric group, and prove that
 the point counts satisfy the four rules (the content of C7) by their own route, with
 linear algebra over K rather than GGG's Deodhar decomposition and Plücker coordinates.
-So the Lean proof of Theorem A uses no theorem of GGG and none of C1 to C9, only GGG's
-definitions. **Not checked in Lean:** all of Theorem B (C10 and the affine
-R-polynomial); it stays a proof on paper. From 4 to 6 December 2026 only the
-combinatorial core was in Lean, and C7 was cited. The text below is unchanged; it is
-the written argument, which the Lean proof follows except for C7.
+For Theorem B it contains Conjecture 4.15: with HY's affine Weyl group modelled as the
+group of affine permutations of the integers, for every sufficiently dominant regular μ,
+all x, u, v with u ≤_x v and every family obeying HY's three rules for R-polynomials,
+HY's tilted R-polynomial equals the path formula and, at q = #K, the number of points of
+GGG's variety over K. **The Lean proof of Theorem B uses none of C1 to C10 and takes a
+different route from section 5:** it does not use HY Theorem 4.8 (C10), HY Proposition
+2.2 or Schremmer's theorem, but applies Dyer's path formula for Coxeter groups (from a
+public Lean library) to the affine symmetric group and shows directly that the
+increasing chains it counts are the increasing minimal-weight paths of section 2 (the
+route is on the [result's page](README.md#idea-of-the-proof)). So the Lean proofs use no
+theorem of GGG or HY and none of C1 to C10, only the definitions. From 4 to 6 December
+2026 only the combinatorial core was in Lean and C7 was cited; until the evening of
+6 December 2026 Theorem B was a proof on paper only.
 
 **What the written proof rests on.** It uses theorems that the two source papers
 state with proofs (C2 to C7 and C10 in section 1). Both papers are preprints and are
 not refereed. Those theorems were tested by computer on small cases. The second review
 also read the proofs behind C2 to C7 in the source (one of them, GGG Theorem 3.3, only
 in outline) and the steps of the proof of C10; it did not go below them, to the
-earlier facts those proofs start from. A mistake in one of them would be a mistake
-here.
-
-**Why Theorem B is not in Lean.** Mathlib has no affine Weyl groups and no affine
-R-polynomials, and Theorem B is a statement about an affine R-polynomial defined in a
-2026 preprint, reached through a theorem of that preprint (C10). A Lean statement of it
-would first need all of that formalised. Mathlib has no flag varieties over finite
-fields either; for Theorem A the Lean statement models the points of the variety over a
-finite field directly, as the complete flags of K^n that satisfy GGG's rank conditions.
-(Until 4 December 2026 no part was in Lean, and until 6 December 2026 this paragraph
-counted Theorem A among the parts not in Lean. Mathlib also has no quantum Bruhat graph,
-no reflection orders and no Kazhdan-Lusztig R-polynomials; the Lean files define the
-combinatorial ones they need themselves.)
+earlier facts those proofs start from. A mistake in one of them would be a mistake in
+this written proof, but not in the Lean proofs.
 
 ## Claims
 
@@ -75,6 +74,9 @@ HY's tilted R-polynomial.
 *Kind:* full resolution of Conjecture 4.15. *Rests on:* Theorem A and, in addition,
 Theorem 4.8 of HY (`thm:R-poly`; a preprint, not refereed). Of that theorem only the
 case of one reflection order is needed, the order HY build in their proof (see C10).
+(This is what the written proof below rests on. The Lean proof of Theorem B,
+machine-checked since 6 December 2026, uses neither HY Theorem 4.8 nor any other of the
+cited statements, only the definitions of GGG and HY, and takes another route.)
 
 Both proofs are short once the cited theorems are granted. The work is in section 3:
 the path sum satisfies the four recurrences that define GGG's polynomial.
@@ -556,6 +558,9 @@ $`u`$ to $`v`$ in the tilted Bruhat interval graph. $`\blacksquare`$
 
 ## 5. Proof of Theorem B
 
+(The Lean proof of Theorem B, since 6 December 2026, does not follow this section and does
+not use C10; see the top of this file.)
+
 Only one reflection order is needed from HY: the order $`\preceq_0`$ for which they prove
 their Theorem 4.8 directly (C10). By C10 for $`\preceq_0`$,
 $`R^{\mathrm{tilt}}_{u,v} = q^{\ell(u,v)/2}\sum_p (q^{1/2}-q^{-1/2})^{\ell(p)}`$ over
@@ -625,13 +630,12 @@ definitions in the two papers, sharing nothing with the first two sets. Outputs 
   4.6 and Theorem 4.7), and HY Proposition 2.2 and Dyer's formula, on which the proof
   of C10 rests. The independence of the reflection ordering, which HY
   quote with "cf.", is proved here as Lemma 3 from the published Yang-Baxter theorem.
-  (Since 6 December 2026 a reader can instead take the Lean proof for Theorem A, which
-  uses none of C1 to C9, only GGG's definitions; what remains to be trusted for
-  Theorem A is that [`Statement.lean`](Statement.lean) says what GGG say. For Theorem B,
-  which is on paper only, C10 and the rest of section 5 are still needed, with Lemma 3
-  and Theorem A, which are in Lean. From 4 to 6 December 2026 the Lean check covered
-  only the combinatorial core of Theorem A, and C7 still had to be trusted. See the top
-  of this file.)
+  (Since 6 December 2026 a reader can instead take the Lean proofs of both theorems,
+  which use none of C1 to C10, only the definitions of GGG and HY; what remains to be
+  trusted is that [`Statement.lean`](Statement.lean) says what GGG and HY say. From 4 to
+  6 December 2026 the Lean check covered only the combinatorial core of Theorem A, and
+  C7 still had to be trusted; until the evening of 6 December 2026 Theorem B needed C10
+  and section 5. See the top of this file.)
 - **Not proved here:** the combinatorial invariance conjecture for tilted intervals
   (GGG Conjecture 6.22), HY's geometric comparison conjecture, the other conjectures
   of GGG, and anything outside type A.
