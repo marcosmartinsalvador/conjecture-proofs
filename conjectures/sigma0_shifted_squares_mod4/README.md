@@ -18,10 +18,12 @@ For N = 16n + 6, add up the number of divisors of N − k² over all k with 1 �
 
 S. Jirattikansakul, T. Kittipassorn, K. Kongsiri, N. Moonwichit, K. Sriamorn, "Congruences via Partitions with Exactly Two Part Sizes", arXiv:2604.25394v1 (28 April 2026), first conjecture of the concluding remarks.
 
-> **Conjecture.** Let $N = 16n+6$ for some nonnegative integer $n$. Then
-> $$\sum_{1 \leq k < \sqrt{N}} \sigma_0(N - k^2) \equiv 0 \pmod 4.$$
+> **Conjecture.** Let $`N = 16n+6`$ for some nonnegative integer $`n`$. Then
+> ```math
+> \sum_{1 \leq k < \sqrt{N}} \sigma_0(N - k^2) \equiv 0 \pmod 4.
+> ```
 
-Here $\sigma_0(m)$ is the number of positive divisors of $m$.
+Here $`\sigma_0(m)`$ is the number of positive divisors of $`m`$.
 
 ## What is proved
 
@@ -29,7 +31,7 @@ Here $\sigma_0(m)$ is the number of positive divisors of $m$.
 
 **How the Lean statement reads the source.**
 
-- "$1 \le k < \sqrt N$" with $k$ an integer is "$k \ge 1$ and $k^2 < N$". In
+- "$`1 \le k < \sqrt N`$" with $`k`$ an integer is "$`k \ge 1`$ and $`k^2 < N`$". In
   `Statement.lean` this is `(Finset.range N).filter (fun k => 1 ≤ k ∧ k ^ 2 < N)`
   (every such `k` is below `N`, so `range N` loses nothing).
 - For these `k`, `N - k^2 > 0`, so natural-number subtraction is the true difference.

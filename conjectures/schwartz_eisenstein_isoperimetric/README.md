@@ -68,19 +68,19 @@ R. E. Schwartz, "Continued Fractions and the 4-Color Theorem", arXiv:2208.05254v
 149–168. Quoted from the TeX source of version 7, Section 1.2; theorems and conjectures
 share one counter there.
 
-> **Theorem 1.2.** Let $\mathcal C$ be any good coloring of any triangulation with degree
-> sequence $6,...,6,2,2,2$. Then $\eta(\mathcal C)\ge3$.
+> **Theorem 1.2.** Let $`\mathcal C`$ be any good coloring of any triangulation with degree
+> sequence $`6,...,6,2,2,2`$. Then $`\eta(\mathcal C)\ge3`$.
 
-> **Conjecture 1.3.** Suppose $\{\mathcal G_n\}$ is any infinite sequence of distinct
-> colorings of primitive sphere triangulations with degree sequence $6,...,6,2,2,2$. Then
-> $\liminf_{n\to\infty}\eta(\mathcal G_n)\ge\phi^6$.
+> **Conjecture 1.3.** Suppose $`\{\mathcal G_n\}`$ is any infinite sequence of distinct
+> colorings of primitive sphere triangulations with degree sequence $`6,...,6,2,2,2`$. Then
+> $`\liminf_{n\to\infty}\eta(\mathcal G_n)\ge\phi^6`$.
 >
-> Here *primitive* means that the triangulation has the form $\mathcal T(\beta)$ for a
-> primitive Eisenstein integer $\beta$.
+> Here *primitive* means that the triangulation has the form $`\mathcal T(\beta)`$ for a
+> primitive Eisenstein integer $`\beta`$.
 
-> **Conjecture 1.4.** There is a constant $\Omega$ with the following property. For any
-> triangulation $\mathcal T$ with degree sequence $6,....,6,2,2,2$ there is a good coloring
-> $\mathcal C$ of $\mathcal T$ with $\eta(\mathcal C)<\Omega$.
+> **Conjecture 1.4.** There is a constant $`\Omega`$ with the following property. For any
+> triangulation $`\mathcal T`$ with degree sequence $`6,....,6,2,2,2`$ there is a good coloring
+> $`\mathcal C`$ of $`\mathcal T`$ with $`\eta(\mathcal C)<\Omega`$.
 
 The definitions, in other words than the paper's. An Eisenstein integer is a + bα with a, b
 integers and α = (1 + i√3)/2; it is primitive when a and b are coprime. The Eisenstein

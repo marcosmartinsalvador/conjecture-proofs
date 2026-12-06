@@ -20,7 +20,7 @@ This closes one route the paper proposed. It does not refute the paper's Conject
 
 K.-H. Ku, "Monochromatic k in a row", arXiv:2606.12880v1 (June 2026), Conjecture 5.4.
 
-> **Conjecture 5.4.** For every $k\in 3\mathbb{N}$, there is no subset $A\subseteq (\mathbb{Z}/k\mathbb{Z})^2$ with $|A|\leq 2k+2$ satisfying $|L\cap A|\geq 2$ for every axis-parallel or diagonal line $L$.
+> **Conjecture 5.4.** For every $`k\in 3\mathbb{N}`$, there is no subset $`A\subseteq (\mathbb{Z}/k\mathbb{Z})^2`$ with $`|A|\leq 2k+2`$ satisfying $`|L\cap A|\geq 2`$ for every axis-parallel or diagonal line $`L`$.
 
 ## What is proved
 
@@ -30,7 +30,7 @@ multiples k of 3, is false).
 
 **How the Lean statement reads the source.**
 
-- "$k \in 3\mathbb{N}$" is read as "k is a positive multiple of 3" (`0 < k` and `3 ∣ k`
+- "$`k \in 3\mathbb{N}`$" is read as "k is a positive multiple of 3" (`0 < k` and `3 ∣ k`
   in `KuConjecture`).
 - k = 3: here 2k+2 = 8 and the whole board has 9 points. Removing any one point leaves 8
   points, and every line (3 points) still has at least 2 of them. So the conjecture is

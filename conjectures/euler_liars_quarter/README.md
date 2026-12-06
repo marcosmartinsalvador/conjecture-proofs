@@ -18,9 +18,9 @@ For an odd squarefree composite number n: if exactly half of the numbers coprime
 
 A. Alcantarilla Sánchez, J. Cottaar, T. Lange, B. de Weger, "Ours go to 211: Euler pseudoprimes to 47 prime bases (from Carmichael numbers)", arXiv:2602.21840v1 (25 February 2026), the conjecture closing the appendix on "Sophie Germinus pseudoprimes".
 
-> **Conjecture.** If an odd squarefree composite integer $n$ has $\varphi(n)/2$ Euler
-> liars in $\mathbb{Z}_n^*$ then it is a Carmichael number, and if it has $\varphi(n)/4$
-> Euler liars in $\mathbb{Z}_n^*$ then it is either a Carmichael number or a Sophie
+> **Conjecture.** If an odd squarefree composite integer $`n`$ has $`\varphi(n)/2`$ Euler
+> liars in $`\mathbb{Z}_n^*`$ then it is a Carmichael number, and if it has $`\varphi(n)/4`$
+> Euler liars in $`\mathbb{Z}_n^*`$ then it is either a Carmichael number or a Sophie
 > Germinus pseudoprime.
 
 ## What is proved
@@ -32,17 +32,17 @@ A. Alcantarilla Sánchez, J. Cottaar, T. Lange, B. de Weger, "Ours go to 211: Eu
 - `IsEulerLiar n a` is the paper's congruence, read in `ZMod n`:
   `(jacobiSym a n : ZMod n) = (a : ZMod n) ^ ((n - 1) / 2)`.
 - `numEulerLiars n` counts the residues `0 ≤ a < n` that are coprime to `n` and are
-  Euler liars. This is "Euler liars in $\mathbb{Z}_n^*$": one count per residue class.
-- "has $\varphi(n)/2$ Euler liars" is written `2 * numEulerLiars n = φ(n)`, and
-  "$\varphi(n)/4$" is `4 * numEulerLiars n = φ(n)`. No rounding question arises: for an
+  Euler liars. This is "Euler liars in $`\mathbb{Z}_n^*`$": one count per residue class.
+- "has $`\varphi(n)/2`$ Euler liars" is written `2 * numEulerLiars n = φ(n)`, and
+  "$`\varphi(n)/4`$" is `4 * numEulerLiars n = φ(n)`. No rounding question arises: for an
   odd squarefree composite `n` there are at least two odd prime factors, so `4 ∣ φ(n)`.
 - `Claim` quantifies over `n` with `Odd n`, `Squarefree n`, `1 < n`, `¬ n.Prime`
   ("odd squarefree composite integer").
 - `IsCarmichael n` is `1 < n ∧ ¬ n.Prime ∧ ∀ a, a.Coprime n → a^(n-1) ≡ 1 [MOD n]`.
 - `IsSophieGerminusPsp n` is `∃ p₁ p₂, p₁.Prime ∧ p₂.Prime ∧ p₂ = 2 p₁ - 1 ∧ n = p₁ p₂`
   (natural-number subtraction is harmless: `p₁ ≥ 2`).
-- The paper's Lemma on Sophie Germinus pseudoprimes (they have $\varphi(n)/4$ Euler liars
-  when $p_1 > 3$) is the converse direction. It is not part of the conjecture and is not
+- The paper's Lemma on Sophie Germinus pseudoprimes (they have $`\varphi(n)/4`$ Euler liars
+  when $`p_1 > 3`$) is the converse direction. It is not part of the conjecture and is not
   formalized here.
 - Sanity check by computer (Python, not part of the proof): for every odd composite
   `n < 6000` the Euler liars were counted directly. Exactly half: 2 numbers, both
@@ -53,7 +53,7 @@ A. Alcantarilla Sánchez, J. Cottaar, T. Lange, B. de Weger, "Ours go to 211: Eu
 ## Idea of the proof
 
 Work in the group `G` of units modulo `n`. The Euler liars form a subgroup `E`, so
-"$\varphi(n)/2$ liars" means index 2 and "$\varphi(n)/4$" means index 4. Every Euler liar
+"$`\varphi(n)/2`$ liars" means index 2 and "$`\varphi(n)/4`$" means index 4. Every Euler liar
 `u` satisfies `u^(n-1) = 1`, and if `u²` is an Euler liar then `u^(n-1) = 1` too.
 
 - Index 2: every square lies in `E`, so `u^(n-1) = 1` for every unit. That is Carmichael.

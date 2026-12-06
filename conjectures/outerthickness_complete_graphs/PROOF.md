@@ -69,7 +69,8 @@ the Corollary (6 December 2026) found none either. The upper bounds of part (4) 
 Corollary (t - 1 ≥ 22) were machine-checked the same night (see the Label above); what still
 rests on the written proof alone is listed there. Author and reviewers are all AI sessions;
 no mathematician has read this file. In sections 0 to 6 below, references to working files
-and review records that are not published with this page were reworded; nothing else differs
+and review records that are not published with this page were reworded, and the labels
+(\*), (\*\*) and (\*\*') are written so that they display on GitHub; nothing else differs
 from the reviewed text.
 
 ## 0. Statement
@@ -369,7 +370,7 @@ integers that partition {0, ..., N-1}; we read them in Z_N, and for any integer 
 Run(v) be the run of v mod 4q (as a subset of Z_N it is {π(v) + i : 0 ≤ i ≤ k g(v)} again).
 So:
 
-(*) every vertex y of Z_N can be written as y = π(x) + i with 0 ≤ i ≤ k g(x), where x is
+(\*) every vertex y of Z_N can be written as y = π(x) + i with 0 ≤ i ≤ k g(x), where x is
 unique mod 4q and i is unique.
 
 *The new items.* For every item or diameter I of the base and every i with 0 ≤ i ≤ k g(I):
@@ -394,8 +395,8 @@ v - u = q - 2P - e and by (G2),
 and i ≤ k g(u) = k g(v). For a diameter, π(u) + i + 2m = π(u + 2q) + i by (G3), and
 i ≤ k g(u) = k g(u + 2q).
 
-*(S2).* Let y = π(x) + i as in (*). If a new item J_j contains y, then by the Claim
-y = π(x') + j for a vertex x' of J, with π(x') + j in Run(x'); by (*) x' = x and j = i.
+*(S2).* Let y = π(x) + i as in (\*). If a new item J_j contains y, then by the Claim
+y = π(x') + j for a vertex x' of J, with π(x') + j in Run(x'); by (\*) x' = x and j = i.
 Conversely, if x is a vertex of a base item J, then i ≤ k g(x) = k g(J), so J_i exists and
 contains y. So the new items containing y are exactly I_i and J_i, where I and J are the two
 base items containing x; they belong to different letters, and the zone of y is the zone of x.
@@ -420,7 +421,7 @@ diameters contain exactly one diameter of each class. Call their set D'.
 *(S1).* The edge of a tripod or ear of class c is a zigzag edge of G_c (Section 2), and the
 graphs G_c are edge-disjoint (Lemma 1(d)); so two tripods or ears with the same edge have the
 same class. Suppose now that two new items I_i and J_j of different letters have the same edge.
-By the Claim and (*), i = j and I and J have the same edge; so I and J are base items of
+By the Claim and (\*), i = j and I and J have the same edge; so I and J are base items of
 different letters, of the same class, with the same edge. This contradicts (S1) for the base.
 
 *(S3).* The ends of the edge of a new tripod I_i are π(l) + i and π(r) + i, whose zones are
@@ -430,7 +431,7 @@ those of l and r; these agree by (S3) for the base. The ends of a new diameter a
 *(S4).* Let R be the graph of the base (tripod edges and D) and R' the new one (new tripod
 edges and D'). By the Claim the edges of R' are the pairs {π(x) + i, π(x') + i} with {x, x'}
 an edge of R and 0 ≤ i ≤ k g(x) = k g(x') (the two ends of an edge of R have the same growth
-by (G1) and (G3)). By (*) different pairs ({x, x'}, i) give different edges; since R has no
+by (G1) and (G3)). By (\*) different pairs ({x, x'}, i) give different edges; since R has no
 repeated edge, neither has R'. For a fixed i the vertices π(x) + i with k g(x) ≥ i and the
 edges of R' with this i form a copy of the subgraph of R induced on {x : k g(x) ≥ i}. Since g
 is constant along the edges of R, this vertex set is a union of components of R, so the copy is
@@ -459,7 +460,7 @@ ears exists, then a strict solution of size d·u without middle ears exists. Hen
 an ear) as an integer a with 0 ≤ a < 4u. For t = 0, ..., d - 1 let I_t be the item of size m
 of the same kind with the anchor a + 4ut and the same p and e. Its shape is allowed:
 1 ≤ 2p + e ≤ u - 1 ≤ m - 1. The vertex set of the tripod of size m with anchor z' is
-{z', z' + m + p, z' + 2m - p - e}; by (**) π maps it to {z, z + u + p, z + 2u - p - e} with
+{z', z' + m + p, z' + 2m - p - e}; by (\*\*) π maps it to {z, z + u + p, z + 2u - p - e} with
 z = π(z'), the vertex set of T(z; p, e) of size u. For an ear, {b' + p, b' + m - p - e} is
 mapped to {b + p, b + u - p - e}. So π maps the vertex set of I_t onto the vertex set of I, and
 the edge of I_t onto the edge of I. The vertices of I are different elements of Z_{4u} (their
@@ -472,7 +473,7 @@ elements of the fibre of v, each once:
 exactly one of I_0, ..., I_{d-1}; otherwise of none.
 
 *The new diameters.* For {a, a + 2u} ∈ D with 0 ≤ a < 2u take the d diameters
-{a + 4ut, a + 4ut + 2m} of Z_{4m}, t = 0, ..., d - 1. By (**) π maps each onto {a, a + 2u}, the
+{a + 4ut, a + 4ut + 2m} of Z_{4m}, t = 0, ..., d - 1. By (\*\*) π maps each onto {a, a + 2u}, the
 first ends run through the fibre of a and the second ends through the fibre of a + 2u.
 
 *(S0).* The class of I_t is a + 4ut mod m. Let I, J be items of the same letter with anchors
@@ -571,7 +572,7 @@ and since ε is odd, 2(ε - 1)u is one too; hence
 *The new items.* For an item I with anchor a (taken in {0, ..., 4u - 1}) and t = 0, ..., d - 1
 let I_t be the item of size m (in the sense of section 2) of the same kind with anchor a + 4ut
 and the same p and e. Its shape is allowed: 1 ≤ 2p + e ≤ βu - 1 ≤ du - 1 = m - 1. The vertices
-of the tripod of size m with anchor z' are z', z' + m + p, z' + 2m - p - e; by (**') π maps
+of the tripod of size m with anchor z' are z', z' + m + p, z' + 2m - p - e; by (\*\*') π maps
 them, position by position, to z, z + εu + p, z + 2u - p - e with z = π(z'), the vertices of
 I. For an ear, b' + p and b' + m - p - e are mapped to b + p and b + εu - p - e. Moreover the
 vertex of I_t at a given position is the vertex of I_0 at that position plus 4ut. So for every
@@ -582,7 +583,7 @@ elements of the fibre of the vertex of I at that position, each once. Hence
 to the pairs (item, position) with vertex π(x), an item I_t corresponding to I.
 
 *The new diameters.* For {a, a + 2u} ∈ D with 0 ≤ a < 2u take the d diameters
-{a + 4ut, a + 4ut + 2m} of Z_{4m}; by (**') π maps each onto {a, a + 2u}, the first ends run
+{a + 4ut, a + 4ut + 2m} of Z_{4m}; by (\*\*') π maps each onto {a, a + 2u}, the first ends run
 through the fibre of a and the second ends through the fibre of a + 2u.
 
 *(S2), (S3).* By (F') and (T2) every x ∈ Z_{4m} is the vertex of exactly two pairs
@@ -646,7 +647,7 @@ other vertices are the integers given by the formulas of the Definition above).
 twisted solution of size q + ks, of type ε and reach β.
 
 *Proof.* The proof of Theorem C with the following changes. Fix k ≥ 0, put m = q + ks, N = 4m,
-π(v) = v + kΛ(v), and define the runs as there; statement (*) holds unchanged.
+π(v) = v + kΛ(v), and define the runs as there; statement (\*) holds unchanged.
 *The new items:* for 0 ≤ i ≤ k g(I), the tripod I = (z; P, e) gives the tripod
 I_i = (π(z) + i; P + kγ(I), e) of size m, and the ear I = (b; P, e), x = b + P, gives the ear
 I_i = (π(x) + i - P - kγ(I); P + kγ(I), e); a diameter {a, a + 2q} gives
@@ -665,14 +666,14 @@ since y - x = εq - 2P - e and by (G2'),
     π(x) + i + εm - 2p - e = x + (εq - 2P - e) + k(Λ(x) + εs - 2γ) + i = y + kΛ(y) + i = π(y) + i,
 
 and i ≤ k g(x) = k g(y). Diameters as in Theorem C.
-*(T2), (T3), (T4) and the classes* follow from the Claim and (*) exactly as (S2), (S3), (S4)
+*(T2), (T3), (T4) and the classes* follow from the Claim and (\*) exactly as (S2), (S3), (S4)
 and (S0) do in the proof of Theorem C, the (S2) step being read for pairs (item, position)
 instead of items, since (T2) counts such pairs and the Claim is stated position by position
 (those four steps use nothing else about the items,
 except, in the step on the classes, that the anchor of I_i is a(I) + kλ(I) + i; this holds
 here by the same computation, because hq ≡ -hks (mod m)).
 *(T1):* suppose two new items I_i and J_j of different letters have the same edge. By the
-Claim and (*), i = j and the base items I and J have the same edge. They are items of
+Claim and (\*), i = j and the base items I and J have the same edge. They are items of
 different letters, which contradicts (T1) for the base. ∎
 
 (Theorem C is the case ε = 1, β = 1 of Theorem G. Theorem F is not a special case of
