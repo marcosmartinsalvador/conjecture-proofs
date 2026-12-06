@@ -20,6 +20,21 @@ file.
   so the status note on the front page now speaks of two such results. In the order of
   significance it stands tenth, after the Kourovka result, and every result after it
   moved one place down.
+- **Tilted R-polynomials: the first of the two conjectures is now machine-checked in
+  full.** Gao, Gao and Gao's Conjecture 6.23 is proved in Lean from the definitions, with
+  no hypothesis. The Lean claim now also says that, over every finite field K, for all
+  permutations u, v and every sequence **a** with u ≤_**a** v, the set of complete flags of
+  K^n cut out by the rank conditions of their Definition 4.1 does not depend on **a**, and
+  its number of points is the path formula, for every reflection ordering. Until now the
+  step from the varieties to the four rules of their Proposition 6.19 was cited from their
+  preprint; ten new Lean files prove it, by a linear-algebra argument that is not theirs.
+  The checker accepts the 36 files with the three standard axioms (statement sha256
+  `058fa52f2789e1c7`, proof sha256 `77a079709a847543`; before: `0ae9dd963f7990a8` and
+  `d3b5f70bba87c555`, 26 files). The new part of the statement was compared with their
+  Definition 4.1 by an AI reviewer that did not write the proof. The comparison with He
+  and Yu (their Conjecture 4.15) stays a proof on paper, resting on Theorem 4.8 of their
+  preprint, so the result as a whole is still listed as partly machine-checked. Searched
+  again for earlier work on 6 December 2026: nothing new. Kind, rank and grade unchanged.
 - **Ultra-Euclidean pages: the division step is stated precisely.** The step that removes
   negative powers now gives the inverse of `T` modulo `Q` explicitly (`u = -h/c` for
   `Q = c + T·h`), says that the unit `T^k` changes only the quotient, and says that the

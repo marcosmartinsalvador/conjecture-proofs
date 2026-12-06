@@ -1,43 +1,51 @@
 # Tilted R-polynomials in type A: the proof
 
-**This is a written proof. As a whole it is not machine-checked; one part of it is
-(see below).** It was read line by line twice, by two sessions that did not write it,
-worked separately and tried to break it; neither found a hole. Three sets of programs,
-written separately, test the two theorems and the steps of the argument on small cases
-(section 6). For the parts outside the Lean check that is weaker than a machine check,
-and this page does not claim more.
+**This is a written proof. As a whole it is not machine-checked: Theorem A is (since
+6 December 2026), Theorem B is not (see below).** It was read line by line twice, by
+two sessions that did not write it, worked separately and tried to break it; neither
+found a hole. Three sets of programs, written separately, test the two theorems and the
+steps of the argument on small cases (section 6). For the parts outside the Lean check
+that is weaker than a machine check, and this page does not claim more.
 
-**What is checked in Lean (since 4 December 2026).** The combinatorial core of
-Theorem A is proved in Lean, with no hypothesis ([`Statement.lean`](Statement.lean),
-[`Proof.lean`](Proof.lean) and 24 helper files; the checker's output is on the
-[result's page](README.md#how-it-was-checked)): for every n, every pair u, v has some
-**a** with u ≲_**a** v; for every commutative ring, unit t and reflection ordering, the
-path formula of Conjecture 6.23 satisfies the four rules (1) to (4) of GGG Proposition
-6.19 (C7 below) and is the only family that does; the numbers of increasing marked paths
-do not depend on the reflection ordering (Claim 1 in the proof of Lemma 3); and Lemma 3.
-The Lean files prove what they need of C1 to C6 and of sections 2 to 4 themselves, and
-prove Claim 1 of Lemma 3 directly for the symmetric group, so the checked claim uses none
-of C1 to C6, C8 and C9. **Not checked in Lean:** C7 itself (that the point counts of the
-varieties satisfy the four rules: GGG Propositions 6.18 and 6.19, a theorem of their
-preprint, cited), and all of Theorem B (C10 and the affine R-polynomial). So Theorem A
-follows from the Lean claim together with the one cited proposition C7; Theorem B stays a
-proof on paper. The text below is unchanged; it is the argument the Lean proof follows.
+**What is checked in Lean (since 6 December 2026): all of Theorem A.** The Lean claim
+([`Statement.lean`](Statement.lean), [`Proof.lean`](Proof.lean) and 34 helper files; the
+checker's output is on the [result's page](README.md#how-it-was-checked)) has no
+hypothesis. It contains Conjecture 6.23 itself: for every finite field K with q
+elements, all permutations u, v and every **a** with u ≤_**a** v, the set of complete
+flags of K^n that satisfy the rank conditions of GGG Definition 4.1 does not depend on
+**a**, and its number of elements is the path formula of Conjecture 6.23, for every
+reflection ordering. On the way it also proves the combinatorial core: for every n,
+every pair u, v has some **a** with u ≲_**a** v; for every commutative ring, unit t and
+reflection ordering, the path formula satisfies the four rules (1) to (4) of GGG
+Proposition 6.19 (C7 below) and is the only family that does; the numbers of increasing
+marked paths do not depend on the reflection ordering (Claim 1 in the proof of Lemma 3);
+and Lemma 3. The Lean files prove what they need of C1 to C6 and of sections 2 to 4
+themselves, prove Claim 1 of Lemma 3 directly for the symmetric group, and prove that
+the point counts satisfy the four rules (the content of C7) by their own route, with
+linear algebra over K rather than GGG's Deodhar decomposition and Plücker coordinates.
+So the Lean proof of Theorem A uses no theorem of GGG and none of C1 to C9, only GGG's
+definitions. **Not checked in Lean:** all of Theorem B (C10 and the affine
+R-polynomial); it stays a proof on paper. From 4 to 6 December 2026 only the
+combinatorial core was in Lean, and C7 was cited. The text below is unchanged; it is
+the written argument, which the Lean proof follows except for C7.
 
-**What it rests on.** The proof uses theorems that the two source papers state with
-proofs (C2 to C7 and C10 in section 1). Both papers are preprints and are not
-refereed. Those theorems were tested by computer on small cases. The second review
+**What the written proof rests on.** It uses theorems that the two source papers
+state with proofs (C2 to C7 and C10 in section 1). Both papers are preprints and are
+not refereed. Those theorems were tested by computer on small cases. The second review
 also read the proofs behind C2 to C7 in the source (one of them, GGG Theorem 3.3, only
 in outline) and the steps of the proof of C10; it did not go below them, to the
 earlier facts those proofs start from. A mistake in one of them would be a mistake
 here.
 
-**Why the rest is not in Lean.** Mathlib has no flag varieties over finite fields, no
-affine Weyl groups and no affine R-polynomials, and both theorems below are statements
-about objects defined in two 2026 preprints (a point count of a variety, an affine
-R-polynomial), reached through theorems of those preprints. A Lean statement of either
-theorem as a whole would first need all of that formalised. (Until 4 December 2026 this
-paragraph said that no part was in Lean: Mathlib also has no quantum Bruhat graph, no
-reflection orders and no Kazhdan-Lusztig R-polynomials, and the Lean files define the
+**Why Theorem B is not in Lean.** Mathlib has no affine Weyl groups and no affine
+R-polynomials, and Theorem B is a statement about an affine R-polynomial defined in a
+2026 preprint, reached through a theorem of that preprint (C10). A Lean statement of it
+would first need all of that formalised. Mathlib has no flag varieties over finite
+fields either; for Theorem A the Lean statement models the points of the variety over a
+finite field directly, as the complete flags of K^n that satisfy GGG's rank conditions.
+(Until 4 December 2026 no part was in Lean, and until 6 December 2026 this paragraph
+counted Theorem A among the parts not in Lean. Mathlib also has no quantum Bruhat graph,
+no reflection orders and no Kazhdan-Lusztig R-polynomials; the Lean files define the
 combinatorial ones they need themselves.)
 
 ## Claims
@@ -56,7 +64,9 @@ of $`[u,v]`$ whose labels strictly increase for $`\gamma`$.
 
 *Kind:* full resolution of Conjecture 6.23 as printed. *Rests on:* theorems of GGG (a
 preprint, not refereed) listed in section 1, and published results of Postnikov,
-Björner, and Brenti-Fomin-Postnikov. It does **not** use HY.
+Björner, and Brenti-Fomin-Postnikov. It does **not** use HY. (This is what the written
+proof below rests on. The Lean proof of Theorem A, machine-checked since 6 December
+2026, uses none of these theorems, only GGG's definitions.)
 
 **Theorem B (Conjecture 4.15 of HY).** For all $`u, v \in S_n`$,
 $`R^{\mathrm{tilt}}_{u,v}(q) = R^{\mathrm{tilt,GGG}}_{u,v}(q)`$, where the left side is
@@ -186,6 +196,13 @@ $`\ell_{\mathbf a}(w) = \#\{(i,j) : i<j,\ w_i >_{a_i} w_j\}`$.
   facts that Theorem 4.21 starts from (GGG Proposition 4.6 and Theorem 4.7) were not
   checked. The second review also counted the points again with a program of its own
   (`scripts/second_review/rv2_points.py`, section 6).
+  *Since 6 December 2026* C7 is no longer only cited: the Lean files prove, by a
+  different route (tops of vectors and rank conditions over a finite field, not GGG's
+  Deodhar decomposition or Plücker coordinates), that for every finite field the set of
+  points of $`\mathcal T^\circ_{u,v,\mathbf a}`$ does not depend on $`\mathbf a`$ with
+  $`u \le_{\mathbf a} v`$ and that its number of points is the path formula of
+  Conjecture 6.23 (on the way, that the point counts satisfy (1) to (4)). The text
+  above is kept as the written citation it was.
 - **C8** (Björner 1984, as GGG Lemma 2.3 `lemma:bjorner-reflection-order`). The map
   sending a reduced word $`s_{i_1}\cdots s_{i_N}`$ of $`w_0`$ to the sequence
   $`\gamma_j = s_{i_1}\cdots s_{i_{j-1}}(\alpha_{i_j})`$ is a bijection onto the
@@ -608,10 +625,13 @@ definitions in the two papers, sharing nothing with the first two sets. Outputs 
   4.6 and Theorem 4.7), and HY Proposition 2.2 and Dyer's formula, on which the proof
   of C10 rests. The independence of the reflection ordering, which HY
   quote with "cf.", is proved here as Lemma 3 from the published Yang-Baxter theorem.
-  (Since 4 December 2026 the Lean check removes C1 to C6, C8 and C9 from this list for
-  the combinatorial core of Theorem A; what remains to be trusted for Theorem A is C7
-  and that [`Statement.lean`](Statement.lean) says what GGG say, and for Theorem B also
-  C10 and the rest of section 5. See the top of this file.)
+  (Since 6 December 2026 a reader can instead take the Lean proof for Theorem A, which
+  uses none of C1 to C9, only GGG's definitions; what remains to be trusted for
+  Theorem A is that [`Statement.lean`](Statement.lean) says what GGG say. For Theorem B,
+  which is on paper only, C10 and the rest of section 5 are still needed, with Lemma 3
+  and Theorem A, which are in Lean. From 4 to 6 December 2026 the Lean check covered
+  only the combinatorial core of Theorem A, and C7 still had to be trusted. See the top
+  of this file.)
 - **Not proved here:** the combinatorial invariance conjecture for tilted intervals
   (GGG Conjecture 6.22), HY's geometric comparison conjecture, the other conjectures
   of GGG, and anything outside type A.
