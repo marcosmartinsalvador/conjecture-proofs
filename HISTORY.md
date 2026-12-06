@@ -5,6 +5,11 @@ file.
 
 ## 2026-12-06
 
+- **Ultra-Euclidean pages: the division step is stated precisely.** The step that removes
+  negative powers now gives the inverse of `T` modulo `Q` explicitly (`u = -h/c` for
+  `Q = c + T·h`), says that the unit `T^k` changes only the quotient, and says that the
+  step applies to every Laurent polynomial. The earlier wording ("`T` is invertible
+  modulo `Q`") was too loose to follow. The argument and the Lean proof are unchanged.
 - **Pages easier to read; no result changed.** Every result page now has a line of
   links under its title (idea of the proof, written proof where there is one, Lean
   statement, Lean proof). On the two pages about ultra-Euclidean functions the step
