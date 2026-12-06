@@ -48,22 +48,24 @@ argument.
 J. Gao, S. Gao, Y. Gao, "Tilted Richardson Varieties", arXiv:2602.05326v2, Conjecture
 6.23:
 
-> **Conjecture.** For a tilted Bruhat interval $[u, v]$, define the *tilted Bruhat
-> interval graph* as the directed graph with vertex set $[u, v]$ and an edge
-> $w \xrightarrow{e_i - e_j} wt_{ij}$ whenever $w \prec wt_{ij}$ in the poset $[u, v]$.
-> [...] For any reflection ordering $\gamma$ of the set of positive roots $\Phi^+$, we
+> **Conjecture.** For a tilted Bruhat interval $`[u, v]`$, define the *tilted Bruhat
+> interval graph* as the directed graph with vertex set $`[u, v]`$ and an edge
+> $`w \xrightarrow{e_i - e_j} wt_{ij}`$ whenever $`w \prec wt_{ij}`$ in the poset $`[u, v]`$.
+> [...] For any reflection ordering $`\gamma`$ of the set of positive roots $`\Phi^+`$, we
 > have
-> $$R^{\mathrm{tilt}}_{u,v}(q)=q^{\frac{\ell(u,v)}{2}}\sum_{P:u\to v}\left(q^{\frac{1}{2}}-q^{-\frac{1}{2}}\right)^{\ell(P)},$$
-> where the sum is over all directed paths $P$ from $u$ to $v$ in the tilted Bruhat
+> ```math
+> R^{\mathrm{tilt}}_{u,v}(q)=q^{\frac{\ell(u,v)}{2}}\sum_{P:u\to v}\left(q^{\frac{1}{2}}-q^{-\frac{1}{2}}\right)^{\ell(P)},
+> ```
+> where the sum is over all directed paths $`P`$ from $`u`$ to $`v`$ in the tilted Bruhat
 > interval graph whose sequence of edge labels is strictly increasing with respect to
-> $\gamma$ and $\ell(P)$ denotes the number of edges in the path $P$.
+> $`\gamma`$ and $`\ell(P)`$ denotes the number of edges in the path $`P`$.
 
 X. He, Q. Yu, "Affine realization of tilted Richardson varieties", arXiv:2610.14991v1,
 Conjecture 4.15:
 
-> **Conjecture.** In type $A$, the tilted $R$-polynomial
-> $R_{u,v}^{\mathrm{tilt}}(\mathbf q)$ coincides with the polynomial
-> $R_{u,v}^{\mathrm{tilt,GGG}}(\mathbf q)$ of Gao--Gao--Gao [GGG26].
+> **Conjecture.** In type $`A`$, the tilted $`R`$-polynomial
+> $`R_{u,v}^{\mathrm{tilt}}(\mathbf q)`$ coincides with the polynomial
+> $`R_{u,v}^{\mathrm{tilt,GGG}}(\mathbf q)`$ of Gao--Gao--Gao [GGG26].
 
 The "[...]" stands for one sentence that recalls an earlier corollary of the paper.
 The numbers 6.23 and 4.15 were counted from the TeX sources of these versions. Both

@@ -20,10 +20,10 @@ A number n has the "Δ property" when one difference of two divisors that multip
 V. N. Schvöllner, "The Δ property: a bridge between split graphs and Number Theory", arXiv:2605.25264v1 (24 May 2026). The conjecture is already in the author's 2025 thesis (arXiv:2507.13479).
 
 > Based on experimental evidence, we conjecture that 24 and 40 are the only
-> $\Delta$-primitive numbers using exactly two primes in their decomposition.
+> $`\Delta`$-primitive numbers using exactly two primes in their decomposition.
 >
-> Let $n$ be a natural number of the form $p^x q^y$, where $p$ and $q$ are distinct
-> primes and $x, y\in\mathbb{N}$. If $n$ is $\Delta$-primitive, then $n \in \{24, 40\}$.
+> Let $`n`$ be a natural number of the form $`p^x q^y`$, where $`p`$ and $`q`$ are distinct
+> primes and $`x, y\in\mathbb{N}`$. If $`n`$ is $`\Delta`$-primitive, then $`n \in \{24, 40\}`$.
 
 ## What is proved
 

@@ -18,16 +18,18 @@ A conjecture on when a product of q-analogs is unimodal. One clause of its secon
 
 B. B. Connelly, E. Ito, T. C. Martinez, O. Shevchenko, K. Yang, "Unimodality of q-Fibonomial coefficients for small cases", arXiv:2605.12822v1 (12 May 2026), the conjecture of the last section.
 
-> **Conjecture.** Let $p \geq 2, k \geq 1$ and let $a_1,\ldots, a_k,b$ be positive
-> integers. Then if $p \mid a_i$ for any $1 \leq i \leq k$ or
-> $$b \leq 1+\sum_{i=1}^{k}\left\lfloor\frac{a_i}{p}\right\rfloor,$$
-> the polynomial $[a_1]_q\dots[a_k]_q[b]_{q^{p}}$ is unimodal. Moreover, if
-> $k \leq 3$ or $p \leq 3$, this condition is also necessary.
+> **Conjecture.** Let $`p \geq 2, k \geq 1`$ and let $`a_1,\ldots, a_k,b`$ be positive
+> integers. Then if $`p \mid a_i`$ for any $`1 \leq i \leq k`$ or
+> ```math
+> b \leq 1+\sum_{i=1}^{k}\left\lfloor\frac{a_i}{p}\right\rfloor,
+> ```
+> the polynomial $`[a_1]_q\dots[a_k]_q[b]_{q^{p}}`$ is unimodal. Moreover, if
+> $`k \leq 3`$ or $`p \leq 3`$, this condition is also necessary.
 >
-> We have computationally verified [the conjecture] for $k \leq 5, p \leq 6$ and
-> $\max\{a_i,b\} \leq 15$. In general, the condition is not necessary:
-> $([3]_q)^4 [2]_{q^4}$ is unimodal despite violating the inequality
-> $b \leq 1 + \sum_{i=1}^{k}\lfloor \frac{a_i}{p} \rfloor$.
+> We have computationally verified [the conjecture] for $`k \leq 5, p \leq 6`$ and
+> $`\max\{a_i,b\} \leq 15`$. In general, the condition is not necessary:
+> $`([3]_q)^4 [2]_{q^4}`$ is unimodal despite violating the inequality
+> $`b \leq 1 + \sum_{i=1}^{k}\lfloor \frac{a_i}{p} \rfloor`$.
 
 ## What is proved
 

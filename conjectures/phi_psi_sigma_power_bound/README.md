@@ -18,30 +18,32 @@ Conjecture 1 of the paper: a lower bound, for every n ≥ 2 and every power k �
 
 S. I. Dimitrov, "Lower bounds on expressions depending on the functions φ(n), ψ(n) and σ(n), III", arXiv:2606.12484v1 (June 2026), Conjecture 1.
 
-> **Conjecture 1.** For every integers $k\geq1$ and $n\geq2$, we have
-> $$\big(\varphi^k(n)+\psi^k(n)+\sigma^k(n)\big)\left(\frac{1}{\varphi^k(n)}+\frac{1}{\psi^k(n)}+\frac{1}{\sigma^k(n)}\right)\geq\frac{5(n^2-1)^k+2(n+1)^{2k}+2(n-1)^{2k}}{(n^2-1)^k}\,.$$
+> **Conjecture 1.** For every integers $`k\geq1`$ and $`n\geq2`$, we have
+> ```math
+> \big(\varphi^k(n)+\psi^k(n)+\sigma^k(n)\big)\left(\frac{1}{\varphi^k(n)}+\frac{1}{\psi^k(n)}+\frac{1}{\sigma^k(n)}\right)\geq\frac{5(n^2-1)^k+2(n+1)^{2k}+2(n-1)^{2k}}{(n^2-1)^k}\,.
+> ```
 >
 > **Remark.** Following the method used in the proof of Theorem 1, it is not
-> difficult to see that Conjecture 1 holds for $k=2$ and $k=3$.
+> difficult to see that Conjecture 1 holds for $`k=2`$ and $`k=3`$.
 
 ## What is proved
 
 `Claim` is the displayed inequality for all integers k ≥ 1 and n ≥ 2, with φᵏ(n) read as the k-th power of φ(n).
 
-The three functions, for $n = \prod_i p_i^{a_i} \ge 2$:
+The three functions, for $`n = \prod_i p_i^{a_i} \ge 2`$:
 
-- $\varphi(n) = \prod_i p_i^{a_i-1}(p_i-1)$, $\varphi(1)=1$: Euler's totient,
-  "the number of integers up to $n$ that are relatively prime to $n$".
-- $\psi(n) = \prod_i p_i^{a_i-1}(p_i+1)$, $\psi(1)=1$: the Dedekind psi function.
-- $\sigma(n) = \prod_i \frac{p_i^{a_i+1}-1}{p_i-1}$, $\sigma(1)=1$: "the sum-of-divisors function".
+- $`\varphi(n) = \prod_i p_i^{a_i-1}(p_i-1)`$, $`\varphi(1)=1`$: Euler's totient,
+  "the number of integers up to $`n`$ that are relatively prime to $`n`$".
+- $`\psi(n) = \prod_i p_i^{a_i-1}(p_i+1)`$, $`\psi(1)=1`$: the Dedekind psi function.
+- $`\sigma(n) = \prod_i \frac{p_i^{a_i+1}-1}{p_i-1}`$, $`\sigma(1)=1`$: "the sum-of-divisors function".
 
 **How the Lean statement reads the source.**
 
-- $\varphi^k(n)$ means the $k$-th power $(\varphi(n))^k$, not the $k$-fold iterate.
-  Evidence: the $k=1$ case is the paper's Theorem 1, whose right-hand side
-  $(9n^2-1)/(n^2-1)$ equals the conjecture's right-hand side at $k=1$; and at a
-  prime $n$ (φ = n−1, ψ = σ = n+1) the two sides are equal with powers.
-  The paper's introduction also uses $\varphi^k(n)$ for powers throughout.
+- $`\varphi^k(n)`$ means the $`k`$-th power $`(\varphi(n))^k`$, not the $`k`$-fold iterate.
+  Evidence: the $`k=1`$ case is the paper's Theorem 1, whose right-hand side
+  $`(9n^2-1)/(n^2-1)`$ equals the conjecture's right-hand side at $`k=1`$; and at a
+  prime $`n`$ (φ = n−1, ψ = σ = n+1) the two sides are equal with powers.
+  The paper's introduction also uses $`\varphi^k(n)`$ for powers throughout.
 - In `Statement.lean`, φ is Mathlib's `Nat.totient`; ψ and σ are defined in the
   file itself (ψ by the paper's product formula, σ as the sum over `n.divisors`).
   Values for n = 1..12 were compared with OEIS A001615 (ψ) and A000203 (σ).
