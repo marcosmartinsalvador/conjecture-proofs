@@ -153,14 +153,12 @@ Marcos Martín Salvador
 4. **A review**, by a session that did not write the proof, compares `Statement.lean`
    with the source, hypotheses and all, and searches for an earlier solution.
 
-**The exception: a result proved on paper only.** Where Mathlib does not reach the
-objects of a conjecture, a written proof can be listed instead, in a table of its own
-and never among the results above. Its `Statement.lean` and `Proof.lean`, if it has
-any, cover one part of the proof only, and its page says which. In place of a machine
-check of the whole: a complete proof in `PROOF.md`; a review by a session that did not
-write it, which reads the proof line by line trying to break it and compares the
-theorems with the source; and programs that test the statement and each step on small
-cases, written twice by separate sessions. None of this is a machine check.
+**If Lean cannot reach a result.** One result here is in that position at present,
+[the outerthickness of complete graphs](conjectures/outerthickness_complete_graphs/):
+Mathlib has no outerplanar graphs, so only its constructions are checked in Lean. Such a
+result is listed in a table of its own, never among the machine-checked results, and
+its page says exactly which part is checked in Lean and which is proved on paper. The
+rules are in [docs/adding-a-result.md](docs/adding-a-result.md#a-result-proved-on-paper-only).
 
 Details, limits, and what the checker's output means: [docs/verification.md](docs/verification.md).
 

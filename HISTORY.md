@@ -20,6 +20,12 @@ file.
   full: it has a table of its own on the front page, "Partly machine-checked", and the
   status note there says so. In the order of significance it stands tenth, after the
   Kourovka result, and every result after it moved one place down.
+- **Ultra-Euclidean pages: standard terms, and an acknowledgement.** Both pages now use
+  the words *support* and *order* of a Laurent polynomial, as suggested by Neil Epstein,
+  and the page that answers Elliott and Epstein's Problem 8.6 thanks him for a useful
+  conversation about the proof. On the front page, the paragraph about results proved on
+  paper is shortened, since no result is in that position now. No statement or proof
+  changed.
 - **Tilted R-polynomials: the second conjecture is now machine-checked too.** He and
   Yu's Conjecture 4.15 (their tilted R-polynomial equals Gao, Gao and Gao's in type A) is
   proved in Lean from the definitions of the two papers, with no hypothesis, using none of
