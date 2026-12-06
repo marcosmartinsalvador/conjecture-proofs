@@ -2,6 +2,8 @@
 
 **Disproved. A known result:** someone else published the same disproof first, about fifteen hours before the proof here. See [is it new?](#is-it-new)
 
+**Read:** [idea of the proof](#idea-of-the-proof) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean)
+
 | | |
 |---|---|
 | Kind | Full resolution |

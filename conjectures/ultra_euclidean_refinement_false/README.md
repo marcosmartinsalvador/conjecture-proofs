@@ -2,6 +2,8 @@
 
 **Disproved.** A full resolution of the conjecture as stated in the source.
 
+**Read:** [idea of the proof](#idea-of-the-proof) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean)
+
 | | |
 |---|---|
 | Kind | Full resolution |
@@ -51,13 +53,24 @@ and cover all of ℤ. Put `f(a) = ` the least `n` with `a ∈ B_n`.
 
 - **Ultra inequality.** Each `B_n` is closed under addition and the `B_n` increase, so
   `f(a+b) ≤ max(f(a), f(b))`.
-- **Euclidean.** Let `b ≠ 0` with `f(b) = n`. Up to a power of `T` (a unit), `b` is an
-  ordinary polynomial `Q` with nonzero constant term and degree `d ≤ n`. Since `T` is
-  invertible modulo `Q`, every Laurent polynomial is congruent modulo `Q` to an ordinary
-  polynomial, hence to one of degree `< d`. Applying this to `a·T^s` and shifting back,
-  `a ≡ r (mod b)` with `r` having exponents in any chosen window of `d ≤ n` consecutive
-  integers, in particular inside `B_{n-1}` when `n ≥ 1`; so `r = 0` or `f(r) ≤ n-1 < f(b)`.
-  If `n = 0` then `d = 0`, `b` is a unit and `r = 0`.
+- **Euclidean.** Take `a` and `b ≠ 0`, with `f(b) = n`. Division with a smaller remainder
+  works in three steps.
+  1. *Strip the power of `T`.* Write `b = T^k · Q`, where `Q` is an ordinary polynomial
+     with nonzero constant term, of degree `d`. The exponents of `b` run from `k` to
+     `k + d` and lie in the window of `B_n`, which has `n + 1` integers, so `d ≤ n`. Since
+     `T^k` is a unit, dividing by `b` is the same as dividing by `Q`. If `d = 0` then `b`
+     is a unit and the remainder is `0`; so let `d ≥ 1`.
+  2. *Remove the negative powers.* Because `Q` has nonzero constant term, `T` is
+     invertible modulo `Q`. So every Laurent polynomial is congruent modulo `Q` to an
+     ordinary polynomial and then, by the usual division of polynomials, to one of degree
+     less than `d`.
+  3. *Slide the remainder into the smaller window.* Let `-m` be the smallest exponent in
+     the window of `B_{n-1}`. Apply step 2 to `T^m · a`: `T^m · a = q·Q + r₀`, with `r₀`
+     an ordinary polynomial of degree less than `d`. Multiplying by `T^{-m}` gives
+     `a = (q·T^{-m-k})·b + T^{-m}·r₀`. The remainder `r = T^{-m}·r₀` has its exponents in
+     `{-m, …, -m + d - 1}`: these are `d ≤ n` consecutive integers starting at the left
+     end of a window of `n` integers, so they lie in it. Hence `r = 0` or
+     `f(r) ≤ n - 1 < f(b)`.
 - **The refinement is not ultra-Euclidean.** `f̃(1) = f(1) = 0` and
   `f̃(-T) ≤ f((-T)(-T⁻¹)) = f(1) = 0`. But `1 - T` is not a unit (it is killed by `T ↦ 1`),
   so no nonzero multiple of it is a constant, so `f̃(1 - T) ≥ 1 > max(f̃(1), f̃(-T))`.

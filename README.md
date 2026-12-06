@@ -3,20 +3,30 @@
 Proofs and disproofs of conjectures taken from recent mathematics papers and from
 problem lists. Every result here was found with AI agents, checked by the Lean 4 proof
 assistant against Mathlib, and then reviewed for whether the Lean statement says what
-the source says. One result is only partly machine-checked: its core is checked in
-Lean and the rest is proved on paper. It is marked wherever it appears and has a table
-of its own.
+the source says.
 
-The repository is updated as new results are checked and reviewed.
-[HISTORY.md](HISTORY.md) records every addition, correction and reclassification.
+**Highlights**
+
+- **[The Tree Product Conjecture fails for linear growth](conjectures/tree_product_linear_growth/).**
+  A conjecture of 2022, which two papers of 2026 restated as open, is disproved.
+- **[Kourovka problem 20.52, the odd half](conjectures/kourovka_20_52_class_deficiency/).**
+  A partial result on a problem from the Kourovka Notebook, an established list of open
+  problems in group theory, which the Notebook now cites.
+- **[A recursively differentiable quasigroup of order 18](conjectures/cgmn_recursive_mds_q18/).**
+  The last open case of a 1998 conjecture on recursive MDS codes.
+
+All the results are in the [tables below](#results). The repository is updated as new
+results are checked and reviewed; [HISTORY.md](HISTORY.md) records every addition,
+correction and reclassification.
 
 > **Status of this work.** Every proof here but one is checked by the Lean proof
 > assistant, so each of those is a correct proof of the statement written in Lean. The
-> exception is proved on paper and is marked as such. Two things Lean cannot settle:
-> whether each Lean statement says exactly what the original authors meant, and whether
-> nobody solved these before. Both were checked carefully, and each page says how. None
-> of this has been through peer review yet. If you find a mistake or know of earlier
-> work, please open an issue and I will correct the record.
+> exception is checked in Lean in part and proved on paper for the rest; it has a table
+> of its own. Two things Lean cannot settle: whether each Lean statement says exactly
+> what the original authors meant, and whether nobody solved these before. Both were
+> checked carefully, and each page says how. None of this has been through peer review
+> yet. If you find a mistake or know of earlier work, please open an issue and I will
+> correct the record.
 
 ## Results
 
@@ -24,7 +34,7 @@ The repository is updated as new results are checked and reviewed.
 
 **7 full resolutions, 4 partial results, 14 known results.** All of these are checked in Lean. **1 more result is partly machine-checked**, in a table of its own: its core is checked in Lean and the rest is proved on paper. Each table is in rough order of significance.
 
-**Is each one a first?** Every result here was searched for earlier work before it was released, and all of them again on 2 December 2026 ([what was searched](docs/prior-art.md)). For the full resolutions and partial results, nothing earlier was found, except where a row carries a ⚠ note. Results that someone else had first are in the last table, with credit.
+**Is each one a first?** Every result here was searched for earlier work before it was released, all of them again on 2 December 2026, and the ones listed as new once more on 5 December 2026 ([what was searched](docs/prior-art.md)). For the full resolutions and partial results, nothing earlier was found, except where a row carries a ⚠ note. Results that someone else had first are in the last table, with credit.
 
 ### Full resolutions
 
@@ -63,6 +73,9 @@ Each of these settles part of a question. The question itself is still open, unl
 
 These were proved and machine-checked here, but someone else had them first. They are not claimed as new.
 
+<details>
+<summary>Show the 14 known results, each with who had it first</summary>
+
 | Result | Outcome | Source | Who had it first |
 |---|---|---|---|
 | [Stable consecutive patterns need not be monotone](conjectures/stable_consecutive_pattern_nonmonotone/)<br>"A consecutive pattern is stable if and only if it is monotone" is false: 12435 is stable. | Disproved | [S. Chen, H. Fang, S. Kitaev](https://arxiv.org/abs/2602.13566) | Alex Chengyu Li, "Stable Consecutive Patterns and Chain Clusters", Zenodo, 7 September 2026 (DOI 10.5281/zenodo.22568329). It proves that the stable consecutive patterns are exactly the chain patterns, says that 12435 is stable, and so disproves the conjecture, with more besides. Its proofs are written, not machine-checked; the proof here was found independently on 26 November 2026 and is, as far as we know, the first one checked in Lean, but the result is his. Found in the search of 2 December 2026. |
@@ -73,29 +86,22 @@ These were proved and machine-checked here, but someone else had them first. The
 | [A conjecture on Davenport constants of cosets is false as stated](conjectures/relative_davenport_coset_difference/)<br>d_β(G) = d_{β∖α}(G) fails for G = ℤ/4. | Disproved as stated | [J. Kettinger, G. Moles](https://arxiv.org/abs/2605.17595) | The same counterexample in words in `the-omega-institute/trureturing`, 5 November 2026. The version here is the first machine-checked one known to this repository. |
 | [Unimodal products of q-analogs: one clause of the conjecture is false](conjectures/qanalog_product_unimodality/)<br>The clause "necessary when p ≤ 3" fails for (1+q)⁶(1+q³). | Disproved as printed | [B. B. Connelly, E. Ito, T. C. Martinez, O. Shevchenko, K. Yang](https://arxiv.org/abs/2605.12822) | The same counterexample with a Lean proof, in `the-omega-institute/trureturing`, merged 10 September 2026. |
 | [Dimitrov's Conjecture 7](conjectures/dimitrov3_conj7/)<br>A lower bound on an expression in φ(n), ψ(n) and σ(n), for all n ≥ 2 and k ≥ 1. | Proved | [S. I. Dimitrov](https://arxiv.org/abs/2606.12484) | `the-omega-institute/trureturing`, issue 30579: that group's public record says the full statement was proved in Lean and checked independently on their side on 14 to 15 November 2026, twelve days before the proof here. They had not published the proof when this was checked, so it could not be read or compared. |
-| [Dimitrov's Conjecture 4](conjectures/dimitrov3_conj4/)<br>A lower bound on an expression in φ(n), ψ(n) and σ(n), for all n ≥ 2 and k ≥ 1. | Proved | [S. I. Dimitrov](https://arxiv.org/abs/2606.12484) | A public Lean proof in `the-omega-institute/trureturing`, merged 14 November 2026. |
-| [Dimitrov's Conjecture 5](conjectures/dimitrov3_conj5/)<br>A lower bound on an expression in φ(n), ψ(n) and σ(n), for all n ≥ 2 and k ≥ 1. | Proved | [S. I. Dimitrov](https://arxiv.org/abs/2606.12484) | A public Lean proof in `the-omega-institute/trureturing`, merged 14 November 2026. |
-| [Dimitrov's Conjecture 6](conjectures/dimitrov3_conj6/)<br>A lower bound on an expression in φ(n), ψ(n) and σ(n), for all n ≥ 2 and k ≥ 1. | Proved | [S. I. Dimitrov](https://arxiv.org/abs/2606.12484) | A public Lean proof in `the-omega-institute/trureturing`, merged 14 November 2026. |
-| [Dimitrov's Conjecture 8](conjectures/dimitrov3_conj8/)<br>A lower bound on an expression in φ(n), ψ(n) and σ(n), for all n ≥ 2 and k ≥ 1. | Proved | [S. I. Dimitrov](https://arxiv.org/abs/2606.12484) | A public Lean proof in `the-omega-institute/trureturing`, merged 14 November 2026. |
+| [Dimitrov's Conjecture 4](conjectures/dimitrov3_conj4/)<br>[Dimitrov's Conjecture 5](conjectures/dimitrov3_conj5/)<br>[Dimitrov's Conjecture 6](conjectures/dimitrov3_conj6/)<br>[Dimitrov's Conjecture 8](conjectures/dimitrov3_conj8/)<br>A lower bound on an expression in φ(n), ψ(n) and σ(n), for all n ≥ 2 and k ≥ 1. | Proved | [S. I. Dimitrov](https://arxiv.org/abs/2606.12484) | A public Lean proof in `the-omega-institute/trureturing`, merged 14 November 2026. |
 | [Dimitrov's Conjecture 1](conjectures/phi_psi_sigma_power_bound/)<br>A lower bound on an expression in φ(n), ψ(n) and σ(n), for all n ≥ 2 and k ≥ 1. | Proved | [S. I. Dimitrov](https://arxiv.org/abs/2606.12484) | A public Lean proof, `pro20541/dimitrov-conjectures-lean`, September 2026. |
 | [Ku's Conjecture 5.4 on the torus board is false](conjectures/ku_kinarow_conj54/)<br>Sets of 2k+2 points meeting every line of the k × k torus at least twice exist for k = 6 and 9. | Disproved | [K.-H. Ku](https://arxiv.org/abs/2606.12880) | `vixhal-baraiya/k-in-a-row-conjectures` (GitHub; repository created 25 November 2026, 20:39 UTC, in one commit): sets of 2k+2 points for k = 6, 9, ..., 33 and 39, so Conjecture 5.4 is false. That was about fifteen hours before the proof here (26 November, 11:46 UTC). Found on 4 December 2026; its k = 6 set was checked here. Later, independent disproofs: Mariscal Fernández (Zenodo DOI 10.5281/zenodo.24672602, 30 November) and two Lean ones (2 and 3 December). |
+
+</details>
 
 <!-- END RESULTS -->
 
 ## What these results are
 
-- **Machine-checked proofs.** Every proof here is checked by Lean, apart from one that is
-  proved on paper and kept in a table of its own. Lean guarantees that a proof proves
-  its Lean statement; that each Lean statement is the source's statement was checked by
-  reading the two side by side.
+- **Machine-checked proofs.** Lean guarantees that a proof proves its Lean statement;
+  that each Lean statement is the source's statement was checked by reading the two side
+  by side.
 - **Answers to questions that researchers asked.** Each result settles, or partly
-  settles, a conjecture printed in a research paper or on a problem list. The most
-  significant are the disproof of the Tree Product Conjecture for linear growth, a
-  conjecture of 2022 that two papers of 2026 restated as open, and a partial result on
-  problem 20.52 of the Kourovka Notebook, an established list of open problems in group
-  theory, which the Notebook now cites. The others are conjectures from papers of 2025
-  and 2026, apart from the last open case (order 18) of a 1998 conjecture on recursive
-  MDS codes.
+  settles, a conjecture printed in a research paper or on a problem list. Apart from the
+  three highlights above, they are conjectures from papers of 2025 and 2026.
 - **"Full resolution" means the statement as printed.** Where a result depends on how a
   sentence of the source is read, its page says which reading was taken.
 - **"New" means that no earlier solution was found**, after the searches described in
@@ -106,22 +112,28 @@ These were proved and machine-checked here, but someone else had them first. The
 
 ## How these results were produced
 
-The proofs here were found and written by Anthropic's Claude Fable 5.2 (an AI model),
-through agentic work in Claude Code; in some results part of the work, mostly Lean proofs,
-was done by Claude Opus 5.5 under its direction, and the written proofs behind
-[the result on Schwartz's colourings](conjectures/schwartz_eisenstein_isoperimetric/) were
-found by Claude Opus 5.5. Each attempt to prove or disprove a conjecture is
-written in Lean; a separate agent then compares the Lean statement with the original
-source and searches for any previous solution. A fixed checker script, which the agents
-cannot change, decides whether a proof is accepted. The checker, the rules and the pages
-in this repository, the harness as a whole, were closely directed by me and written by
-Claude. I set up the project and the harness, decided what counts as a result, read the
-results, and decided what to publish. So far I have studied four of these proofs closely
-enough to explain them myself ([Ku's Conjecture 5.4](conjectures/ku_kinarow_conj54/), the
-[cycle formula](conjectures/cycle_consistency_probability/), the
-[partial result on Kourovka problem 20.52](conjectures/kourovka_20_52_class_deficiency/) and the
-[disproof of the Tree Product Conjecture for linear growth](conjectures/tree_product_linear_growth/));
-more will follow.
+- **Who found the proofs.** The proofs here were found and written by Anthropic's Claude
+  Fable 5.2 (an AI model), through agentic work in Claude Code. In some results part of
+  the work, mostly Lean proofs, was done by Claude Opus 5.5 under its direction, and the
+  written proofs behind
+  [the result on Schwartz's colourings](conjectures/schwartz_eisenstein_isoperimetric/)
+  were found by Claude Opus 5.5.
+- **How a result is accepted.** Each attempt to prove or disprove a conjecture is written
+  in Lean; a separate agent then compares the Lean statement with the original source
+  and searches for any previous solution. A fixed checker script, which the agents
+  cannot change, decides whether a proof is accepted.
+- **What I did.** The checker, the rules and the pages in this repository, the harness as
+  a whole, were closely directed by me and written by Claude. I set up the project and
+  the harness, decided what counts as a result, read the results, and decided what to
+  publish.
+- **What I have studied.** So far I have studied six of these proofs closely enough to
+  explain them myself: [Ku's Conjecture 5.4](conjectures/ku_kinarow_conj54/), the
+  [cycle formula](conjectures/cycle_consistency_probability/), the
+  [partial result on Kourovka problem 20.52](conjectures/kourovka_20_52_class_deficiency/),
+  the [disproof of the Tree Product Conjecture for linear growth](conjectures/tree_product_linear_growth/)
+  and the two results on ultra-Euclidean functions
+  ([the refinement](conjectures/ultra_euclidean_refinement_false/) and
+  [the rings](conjectures/ultra_euclidean_ring_not_poly/)). More will follow.
 
 Marcos Martín Salvador
 
@@ -174,6 +186,20 @@ turns out to be wrong is marked withdrawn, with the reason; it is not deleted.
 
 Each conjecture belongs to the authors of its source, cited on the result's page. Where
 somebody else solved a problem first, the page says who.
+
+**Author.** Marcos Martín Salvador, ORCID
+[0009-0004-0341-8151](https://orcid.org/0009-0004-0341-8151).
+
+**Archived copies.** Five results have a fixed copy on Zenodo (version 1 of 5 December
+2026); the pages here are the current versions.
+
+| Result | Archived copy |
+|---|---|
+| [Tree Product Conjecture, linear growth](conjectures/tree_product_linear_growth/) | [doi:10.5281/zenodo.24858301](https://doi.org/10.5281/zenodo.24858301) |
+| [Kourovka problem 20.52, the odd half](conjectures/kourovka_20_52_class_deficiency/) | [doi:10.5281/zenodo.24858377](https://doi.org/10.5281/zenodo.24858377) |
+| [Schwartz's triangulated spheres](conjectures/schwartz_eisenstein_isoperimetric/) | [doi:10.5281/zenodo.24858417](https://doi.org/10.5281/zenodo.24858417) |
+| [Cycle formula](conjectures/cycle_consistency_probability/) | [doi:10.5281/zenodo.24858441](https://doi.org/10.5281/zenodo.24858441) |
+| [Tilted R-polynomials](conjectures/tilted_r_polynomial_comparison/) | [doi:10.5281/zenodo.24858461](https://doi.org/10.5281/zenodo.24858461) |
 
 To cite this repository, see [CITATION.cff](CITATION.cff); please cite the original
 source of the conjecture as well. The code and text are under the

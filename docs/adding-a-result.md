@@ -95,7 +95,9 @@ above all apply, with these differences:
 
 Use the same sections as the existing pages, in the same order:
 
-1. Title, a one-line status, and the summary table.
+1. Title, a one-line status, a line of links that starts with `**Read:**` (idea of the
+   proof, written proof if there is a `PROOF.md`, Lean statement, Lean proof), and the
+   summary table.
 2. **Overview**: what the question is and what was established, for a reader who
    is not a specialist. For a partial result, say plainly what is not proved.
 3. **The statement as printed**: the reference, and the conjecture quoted exactly.

@@ -5,6 +5,17 @@ file.
 
 ## 2026-12-06
 
+- **Pages easier to read; no result changed.** Every result page now has a line of
+  links under its title (idea of the proof, written proof where there is one, Lean
+  statement, Lean proof). On the two pages about ultra-Euclidean functions the step
+  showing that the function is Euclidean is written out in three steps; the argument is
+  the same. The front page opens with three highlights, states once that one result is
+  only partly machine-checked, folds the table of known results (the four rows for
+  Dimitrov's Conjectures 4, 5, 6 and 8 share one row), gives the date of the last search
+  for earlier work (5 December 2026), lists six proofs as studied by the author (the two
+  on ultra-Euclidean functions are added), and gives the author's ORCID iD and the five
+  Zenodo DOIs, which are in `CITATION.cff` as well. No statement, proof or grade
+  changed.
 - **Formulas display on every page.** A scan of all pages found eleven more files in
   which GitHub did not display some formulas (set braces dropped, or the formula shown as
   raw text): the pages of delta_primitive_two_primes, euler_liars_quarter,

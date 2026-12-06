@@ -2,6 +2,8 @@
 
 **Partial result, checked in Lean: the last open case of the Couselo–González–Markov–Nechaev conjecture.** There is a full recursive [4, 2, 3]₁₈ code, that is, a quasigroup of order 18 whose recursive derivative is again a quasigroup. Only this case, q = 18, is proved here. Every other case of the conjecture was settled earlier by other people (one of them in a note that is not refereed), so with those results the conjecture holds for every q ∉ {2, 6}. What rests on others, and what could not be read, is set out in the [overview](#overview).
 
+**Read:** [idea of the proof](#idea-of-the-proof) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean)
+
 | | |
 |---|---|
 | Kind | Partial result: the case q = 18 of the conjecture, which was the last open case |
