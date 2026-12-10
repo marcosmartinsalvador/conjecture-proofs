@@ -215,9 +215,9 @@ The 32 Lean files define their own versions of the strict solutions, growing fam
 twisted families, and the solutions the proof uses are written into table files, whose
 conditions Lean's kernel checks by `decide` (no `native_decide`).
 
-The checker in [`tools/check_lean.sh`](../../tools/check_lean.sh), run on 6 December 2026 in
-the repository where the work was done (the Lean files were then copied here unchanged),
-printed:
+The checker in [`tools/check_lean.sh`](../../tools/check_lean.sh), run on 10 December 2026 in
+the repository where the work was done (the Lean files here are copies of the files
+there, unchanged), printed:
 
 ```
 ACCEPTED  slug=outerthickness_complete_graphs  result : Claim  (Claim as defined in conjectures/outerthickness_complete_graphs/Statement.lean)
@@ -227,13 +227,15 @@ ACCEPTED  slug=outerthickness_complete_graphs  result : Claim  (Claim as defined
           not checked here: that Claim says what the paper says. That is REVIEW.md.
 ```
 
-The block above is the run of 10 December 2026. That day one comment line of
-`Statement.lean` was corrected (the name of an author of arXiv:2601.05885); with comments
-removed the file is the same as before, and only the statement fingerprint changed (it was
-`af2704eb204034c6`). The earlier file was also checked on 6 December 2026 in this repository
-(`tools/check_lean.sh outerthickness_complete_graphs --trusted-ref origin/main`), which
-printed the same block with the old fingerprint, except that the note on the checker reads
-"(same as origin/main)", the name of the reference it was compared with.
+That day one comment line of `Statement.lean` was corrected (the name of an author of
+arXiv:2601.05885); with comments removed the file is the same as before, and only the
+statement fingerprint changed (it was `af2704eb204034c6`). The automatic check of this
+repository accepted the corrected files the same day. The earlier files were checked on
+6 December 2026, there and in this repository
+(`tools/check_lean.sh outerthickness_complete_graphs --trusted-ref origin/main`): both runs
+printed the same block with the old fingerprint, except that in this repository the note
+on the checker reads "(same as origin/main)", the name of the reference it was compared
+with.
 
 This says that Lean's kernel accepts `result : Claim` with the three standard axioms only.
 It does not say that `Claim` is a faithful reading of the question; the last line of the
