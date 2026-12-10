@@ -5,7 +5,7 @@ import Mathlib.Data.Fin.VecNotation
 # The case q = 18 of the Couselo–González–Markov–Nechaev conjecture
 
 **Conjecture (Couselo–González–Markov–Nechaev, 1998)**, in the wording of
-V. M. Klimov, arXiv:2604.01105v2 (= Diskretnaya Matematika 38(3) (2026) 54–68):
+P. I. Klimov, arXiv:2604.01105v2 (= Diskretnaya Matematika 38(3) (2026) 54–68):
 
 > For every q ∉ {2, 6} there exists a full recursive [4, 2, 3]_q-code.
 

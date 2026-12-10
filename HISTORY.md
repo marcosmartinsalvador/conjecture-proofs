@@ -3,6 +3,19 @@
 What was added, corrected or reclassified, newest first. Nothing is removed from this
 file.
 
+## 2026-12-10
+
+- **Author names corrected on two pages.** The page on Schwartz's triangulated spheres
+  gave wrong first initials for three of the four authors of arXiv:2611.12065; it now
+  reads L. Fernando, E. Dhananjaya, R. Ranasinghe and D. Priyadarshani, as on arXiv. The
+  page on the quasigroup of order 18 called the author of arXiv:2604.01105 "V. M. Klimov";
+  it now reads P. I. Klimov (Petr Igorevich Klimov), as on arXiv and in the journal
+  version. On the front page, the names of the four 1998 authors now link to their 1998
+  paper, not to Klimov's. The wrong name was also in a comment of that result's
+  `Statement.lean`. Only that comment changed: with comments removed the file is
+  identical to before. The result was checked again, and its page shows the new
+  fingerprint. No statement or proof changed.
+
 ## 2026-12-06
 
 - **Ultra-Euclidean pages: standard terms, and an acknowledgement.** Both pages now use
