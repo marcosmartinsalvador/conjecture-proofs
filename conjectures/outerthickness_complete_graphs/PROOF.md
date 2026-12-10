@@ -14,7 +14,7 @@ of `Statement.lean`, which says: (A) for every j ≥ 1 the complete graph on 12j
 is the union of 3j + 1 graphs with circular drawings; (B) for all u ≥ 4, u ≠ 6, and all odd
 d ≥ 5 the complete graph on 4ud + 3 vertices is the union of ud + 1 such graphs; (C) for
 every m ≥ 22 that is not a prime, not twice a prime and not a power of 2 the complete graph
-on 4m + 3 vertices is the union of m + 1 such graphs (statement sha256 `af2704eb204034c6`,
+on 4m + 3 vertices is the union of m + 1 such graphs (statement sha256 `e1332760efb63e42`,
 proof sha256 `2b365d647eaa8c9e`; the checker's output is on the
 [result's page](README.md#how-it-was-checked)). (A) was compared with the source by a session
 that did not write the Lean files; (B) and (C) were compared with this file by the author of

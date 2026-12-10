@@ -4,7 +4,7 @@ import Mathlib.Data.Nat.Prime.Defs
 /-!
 # Outerthickness of complete graphs: K_{4t-1} for t ≡ 1 (mod 3) and for composite t - 1
 
-**Source of the problem.** Y. Okada, Y. Otachi, F. Volk, *On Edge-Disjoint Maximal Outerplanar
+**Source of the problem.** Y. Okada, Y. Otachi, L. Volk, *On Edge-Disjoint Maximal Outerplanar
 Graphs*, arXiv:2601.05885v1 (9 January 2026): "Guy and Nowakowski determined the outerthickness
 of K_n in most cases, but as they stated in the follow-up paper, the case of n ≡ 3 mod 4
 actually remains open." The *outerthickness* of a graph is the least number of outerplanar

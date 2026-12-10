@@ -17,7 +17,7 @@ proof of this case, the result is known. See [is it new?](#is-it-new)
 |---|---|
 | Kind | Partial result: the question is settled for every t ≥ 3 except t with t − 1 a prime ≥ 23, twice a prime p with p ≥ 11, or a power of 2 ≥ 32 |
 | Outcome | θ_o(K_{4t−1}) = t proved for all other t ≥ 3; the question stays open for those three kinds |
-| Source | [Y. Okada, Y. Otachi, F. Volk, "On Edge-Disjoint Maximal Outerplanar Graphs", arXiv:2601.05885v1 (9 January 2026), Introduction](https://arxiv.org/abs/2601.05885); the formula is R. K. Guy and R. J. Nowakowski's (1990), and Guy posed this case as a problem in 2002 |
+| Source | [Y. Okada, Y. Otachi, L. Volk, "On Edge-Disjoint Maximal Outerplanar Graphs", arXiv:2601.05885v1 (9 January 2026), Introduction](https://arxiv.org/abs/2601.05885); the formula is R. K. Guy and R. J. Nowakowski's (1990), and Guy posed this case as a problem in 2002 |
 | Machine check | **Part only.** Lean 4.36.0 with Mathlib v4.36.0 accepts `result : Claim`, where `Claim` ([`Statement.lean`](Statement.lean)) says that K_{4t−1} is the union of t graphs drawn on a circle without crossings, for three families of t that together cover every t − 1 ≥ 22 that is not a prime, twice a prime or a power of 2 (32 files). Not in Lean: the lower bound, the step from such drawings to outerplanar graphs, and twelve small values of t. See [how it was checked](#how-it-was-checked) |
 | Review | The written proof was read line by line by an AI session that did not write it, which also checked every certificate with a program of its own and compared the Lean statement with the source (6 December 2026; earlier parts of the proof had three passes of a first review on 5 December). No mathematician has read it |
 | Earlier work (not from here) | The single case t = 4 (K_15 into 4 outerplanar graphs) was found by computer in T. Poranen's PhD thesis (University of Tampere, 2004). The graphs the constructions start from are Guy and Nowakowski's, as described in arXiv:2601.05885 |
@@ -65,7 +65,7 @@ could not be read in full, and the first of them states the full formula as its 
 
 ## The statement as printed
 
-Y. Okada, Y. Otachi, F. Volk, "On Edge-Disjoint Maximal Outerplanar Graphs",
+Y. Okada, Y. Otachi, L. Volk, "On Edge-Disjoint Maximal Outerplanar Graphs",
 [arXiv:2601.05885v1](https://arxiv.org/abs/2601.05885) (9 January 2026, the only version),
 Introduction:
 
@@ -222,15 +222,18 @@ printed:
 ```
 ACCEPTED  slug=outerthickness_complete_graphs  result : Claim  (Claim as defined in conjectures/outerthickness_complete_graphs/Statement.lean)
           axioms: Classical.choice Quot.sound propext   kernel replay: slug files   sandbox: on
-          statement sha256: af2704eb204034c6   proof sha256: 2b365d647eaa8c9e   files:Statement Core Pos Tab Assemble Nine GenNC GenA GenC TabS03 TabS06 TabS12 TabS15 TabF21 TabF24 GenT TabW04e1 TabW04e3 TabW05e1 TabW05e3 TabW07e3 TabG07e1 TabG08e1 TabG08e3 TabG09e1 TabG09e3 TabG10e1 TabG10e3 TabG11e3 PartB PartC Proof
+          statement sha256: e1332760efb63e42   proof sha256: 2b365d647eaa8c9e   files:Statement Core Pos Tab Assemble Nine GenNC GenA GenC TabS03 TabS06 TabS12 TabS15 TabF21 TabF24 GenT TabW04e1 TabW04e3 TabW05e1 TabW05e3 TabW07e3 TabG07e1 TabG08e1 TabG08e3 TabG09e1 TabG09e3 TabG10e1 TabG10e3 TabG11e3 PartB PartC Proof
           lean: v4.36.0 (611c117bfaf7)   mathlib: fc4f59e577fe   checker: b28f6f42387a1525 (same as main)
           not checked here: that Claim says what the paper says. That is REVIEW.md.
 ```
 
-The checker was run again on 6 December 2026 in this repository, on the files exactly as
-they are here (`tools/check_lean.sh outerthickness_complete_graphs --trusted-ref origin/main`).
-It printed the same block, with the same fingerprints, except that the note on the checker
-reads "(same as origin/main)", the name of the reference it was compared with.
+The block above is the run of 10 December 2026. That day one comment line of
+`Statement.lean` was corrected (the name of an author of arXiv:2601.05885); with comments
+removed the file is the same as before, and only the statement fingerprint changed (it was
+`af2704eb204034c6`). The earlier file was also checked on 6 December 2026 in this repository
+(`tools/check_lean.sh outerthickness_complete_graphs --trusted-ref origin/main`), which
+printed the same block with the old fingerprint, except that the note on the checker reads
+"(same as origin/main)", the name of the reference it was compared with.
 
 This says that Lean's kernel accepts `result : Claim` with the three standard axioms only.
 It does not say that `Claim` is a faithful reading of the question; the last line of the
