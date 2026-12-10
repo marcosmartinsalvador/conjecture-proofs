@@ -8,9 +8,9 @@
 |---|---|
 | Kind | Partial result: the case q = 18 of the conjecture, which was the last open case |
 | Outcome | Case q = 18 proved; with the earlier cases cited below, the conjecture holds for every q ∉ {2, 6} |
-| Source | [E. Couselo, S. González, V. T. Markov, A. A. Nechaev, "Recursive MDS-codes and recursive differentiable quasigroups", Discrete Math. Appl. 8(3) (1998) 217–245; conjecture as stated by V. M. Klimov, arXiv:2604.01105v2 (16 June 2026)](https://arxiv.org/abs/2604.01105) |
+| Source | [E. Couselo, S. González, V. T. Markov, A. A. Nechaev, "Recursive MDS-codes and recursive differentiable quasigroups", Discrete Math. Appl. 8(3) (1998) 217–245](https://doi.org/10.1515/dma.1998.8.3.217); conjecture as stated by [P. I. Klimov, arXiv:2604.01105v2 (16 June 2026)](https://arxiv.org/abs/2604.01105) |
 | Earlier cases (not from here) | All q except 2, 6, 14, 18, 26, 42: Couselo, González, Markov, Nechaev (1998). q = 42: Markov, Nechaev, Skazhenik, Tveritinov (2008/09). q = 26: Klimov (2026). q = 14: Nithil R, [Zenodo note](https://doi.org/10.5281/zenodo.21499739) (23 July 2026), not refereed |
-| Machine check | Lean 4.36.0 with Mathlib v4.36.0; accepted on 2026-12-05. The Lean statement is the case q = 18 only |
+| Machine check | Lean 4.36.0 with Mathlib v4.36.0; accepted on 2026-12-05, and again on 2026-12-10 after a comment was corrected. The Lean statement is the case q = 18 only |
 | How the table was found | A computer search (SAT solver, a few seconds) in a family of tables that the q = 14 note had set up and named as the natural next step for order 18 |
 | New? | Fairly sure, with one small gap: Russian-language literature could not be searched in full. See [is it new?](#is-it-new) |
 
@@ -33,7 +33,7 @@ Nothing is claimed about higher recursive differentiability: the operation found
 
 ## The statement as printed
 
-E. Couselo, S. González, V. T. Markov, A. A. Nechaev, "Recursive MDS-codes and recursive differentiable quasigroups", Discrete Math. Appl. 8(3) (1998) 217–245 (Russian original: Diskret. Mat. 10(2) (1998) 3–29). The original was not opened; the conjecture is quoted as V. M. Klimov states it, "On the Construction of Recursively Differentiable Quasigroups and an Example of a Recursive [4,2,3]₂₆-Code", [arXiv:2604.01105v2](https://arxiv.org/abs/2604.01105) (16 June 2026; journal version Diskret. Mat. 38(3) (2026)):
+E. Couselo, S. González, V. T. Markov, A. A. Nechaev, "Recursive MDS-codes and recursive differentiable quasigroups", Discrete Math. Appl. 8(3) (1998) 217–245 (Russian original: Diskret. Mat. 10(2) (1998) 3–29). The original was not opened; the conjecture is quoted as P. I. Klimov states it, "On the Construction of Recursively Differentiable Quasigroups and an Example of a Recursive [4,2,3]₂₆-Code", [arXiv:2604.01105v2](https://arxiv.org/abs/2604.01105) (16 June 2026; journal version Diskret. Mat. 38(3) (2026)):
 
 > **Conjecture (Couselo-González-Markov-Nechaev).** For every q ∉ {2, 6} there exists a full recursive [4, 2, 3]_q-code.
 
@@ -85,10 +85,12 @@ The checker in [`tools/check_lean.sh`](../../tools/check_lean.sh) printed:
 ```
 ACCEPTED  slug=cgmn_recursive_mds_q18  result : Claim  (Claim as defined in conjectures/cgmn_recursive_mds_q18/Statement.lean)
           axioms: Classical.choice Quot.sound propext   kernel replay: slug files   sandbox: on
-          statement sha256: fd1f89ea22245ff7   proof sha256: fa0cf8ebe7a3ff32   files:Statement Proof
+          statement sha256: 8b2cfefa3cbfff71   proof sha256: fa0cf8ebe7a3ff32   files:Statement Proof
           lean: v4.36.0 (611c117bfaf7)   mathlib: fc4f59e577fe   checker: b28f6f42387a1525 (same as main)
           not checked here: that Claim says what the paper says. That is REVIEW.md.
 ```
+
+This is the run of 10 December 2026. One comment line of `Statement.lean` was corrected that day (the name of the author of arXiv:2604.01105); nothing else in the file changed, so only the statement fingerprint is new (it was `fd1f89ea22245ff7`).
 
 This says that Lean's kernel accepts `result : Claim`, that the proof rests on no axioms beyond the three standard ones (it uses kernel `decide` only, no `native_decide`), and which versions were used. It does not say that `Claim` is a faithful reading of the conjecture; that was compared by hand in a separate review, and the reading choices are listed above. See [how results are checked](../../docs/verification.md).
 

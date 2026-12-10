@@ -44,7 +44,7 @@ proof.
 | R. E. Schwartz, "Continued Fractions and the 4-Color Theorem", arXiv:2208.05254v7; J. Exp. Math. 1 (2025) | the definitions of section 0.1, Theorem 1.2 (η ≥ 3) and Conjectures 1.3 and 1.4 | yes | the definitions are the setting; Theorem 1.2 is what Theorem 1 sharpens |
 | the same paper, Section 1.2 | every triangulation with degrees 6, …, 6, 2, 2, 2 is a 𝒯(β) (stated without proof) | yes, but not proved there | only in the sentence that 9/2 is the best constant in Theorem 1.2 (section 0.2) |
 | the same paper, Section 3.1 (attributed to Rafi) | a good colouring has equally many black and white faces | yes | in the parity of Theorem 1; a direct proof is given below, after the proof of Theorem 1, and the parity is checked in Lean |
-| N. Fernando, D. Dhananjaya, M. Ranasinghe, D. Priyadarshani, arXiv:2611.12065v1 (November 2026), Theorem 1.1 | f ≥ 3n on 𝒯(n), with the two-sided colouring attaining 3n | not known to be refereed (arXiv preprint, version 1) | no; Theorem 1 contains it, by another argument |
+| L. Fernando, E. Dhananjaya, R. Ranasinghe, D. Priyadarshani, arXiv:2611.12065v1 (November 2026), Theorem 1.1 | f ≥ 3n on 𝒯(n), with the two-sided colouring attaining 3n | not known to be refereed (arXiv preprint, version 1) | no; Theorem 1 contains it, by another argument |
 
 Standard facts used without proof: the combinatorial Gauss–Bonnet formula for flat
 triangulated surfaces (its two-line proof is in Lemma 3), the Schoenflies theorem, and
