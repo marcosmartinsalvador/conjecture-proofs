@@ -1,0 +1,13 @@
+{
+  "slug": "tripartite_c5",
+  "title": "The Mahmoodian–Mirzakhani conjecture: complete tripartite graphs split into 5-cycles whenever the three necessary conditions hold",
+  "kind": "full",
+  "outcome": "Proved",
+  "summary": "For positive integers r ≤ s ≤ t that are all even or all odd, with 5 dividing rs + rt + st and t ≤ 4rs/(r + s), the edges of the complete tripartite graph K_{r,s,t} can be partitioned into 5-cycles. Mahmoodian and Mirzakhani proved in 1995 that these conditions are necessary and conjectured that they are sufficient. The whole proof is checked in Lean. The proof was found by OpenAI's GPT-6.3 Astra, then reviewed and formalised in Lean with Claude.",
+  "source": "E. S. Mahmoodian, M. Mirzakhani, \"Decomposition of complete tripartite graphs into 5-cycles\", in Combinatorics Advances (1995), pp. 235–241; the conjecture is in the abstract.",
+  "url": "https://doi.org/10.1007/978-1-4613-3554-2_15",
+  "label": "lean",
+  "checked": "2026-12-11",
+  "rank": 1,
+  "new": "fairly sure"
+}
