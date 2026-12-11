@@ -17,6 +17,20 @@ file.
   statements proved on paper only are mentioned in a remark on the page and are not part of
   the result. Graded "partly anticipated" (the matrix lemma is Luo's). It is placed after
   the result on Schwartz's spheres; every result below it moved down one place.
+- **Added: [the Mahmoodian–Mirzakhani conjecture](conjectures/tripartite_c5/)**, a full
+  resolution checked in Lean: for positive integers r ≤ s ≤ t that are all even or all
+  odd, with 5 dividing rs + rt + st and t ≤ 4rs/(r + s), the complete tripartite graph
+  K_{r,s,t} splits into 5-cycles. Mahmoodian and Mirzakhani proved in 1995 that these
+  conditions are necessary and conjectured that they are sufficient; the case of three
+  odd, different sizes had stayed open. The proof was found by OpenAI's GPT-6.3 Astra,
+  then reviewed and formalised in Lean with Claude; the page and the written proof were
+  written afresh for this repository. The checker accepts the 27 files with the three
+  standard axioms (statement sha256 `904638c0a2407940`, proof sha256
+  `b58ef634c1bb8c04`). The proof uses 1703 tables found by a computer search, each
+  checked inside Lean's kernel. Searched for earlier work twice on 11 December 2026:
+  no proof or announcement of one was found. Of the 1995 chapter only the first two
+  pages could be read. It is listed first among the full resolutions; every other
+  result moved one place down in the order.
 
 ## 2026-12-10
 
