@@ -3,6 +3,23 @@
 What was added, corrected or reclassified, newest first. Nothing is removed from this
 file.
 
+## 2026-12-11
+
+- **Added: [the Mahmoodian–Mirzakhani conjecture](conjectures/tripartite_c5/)**, a full
+  resolution checked in Lean: for positive integers r ≤ s ≤ t that are all even or all
+  odd, with 5 dividing rs + rt + st and t ≤ 4rs/(r + s), the complete tripartite graph
+  K_{r,s,t} splits into 5-cycles. Mahmoodian and Mirzakhani proved in 1995 that these
+  conditions are necessary and conjectured that they are sufficient; the case of three
+  odd, different sizes had stayed open. The proof was found by OpenAI's GPT-6.3 Astra,
+  then reviewed and formalised in Lean with Claude; the page and the written proof were
+  written afresh for this repository. The checker accepts the 27 files with the three
+  standard axioms (statement sha256 `904638c0a2407940`, proof sha256
+  `b58ef634c1bb8c04`). The proof uses 1703 tables found by a computer search, each
+  checked inside Lean's kernel. Searched for earlier work twice on 11 December 2026:
+  no proof or announcement of one was found. Of the 1995 chapter only the first two
+  pages could be read. It is listed first among the full resolutions; every other
+  result moved one place down in the order.
+
 ## 2026-12-10
 
 - **Author names corrected on two pages.** The page on Schwartz's triangulated spheres
@@ -31,7 +48,7 @@ file.
   (2004) and is credited. Searched for earlier work on 6 December 2026 (00:12 to 00:32 UTC):
   nothing found beyond t = 4. It is the only result here that is not checked in Lean in
   full: it has a table of its own on the front page, "Partly machine-checked", and the
-  status note there says so. In the order of significance it stands tenth, after the
+  status note there says so. In the order of significance it stands eleventh, after the
   Kourovka result, and every result after it moved one place down.
 - **Ultra-Euclidean pages: standard terms, and an acknowledgement.** Both pages now use
   the words *support* and *order* of a Laurent polynomial, as suggested by Neil Epstein,
