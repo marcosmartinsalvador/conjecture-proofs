@@ -8,7 +8,7 @@
   "url": "https://arxiv.org/abs/2602.21840",
   "label": "lean",
   "checked": "2026-11-26",
-  "rank": 17,
+  "rank": 18,
   "new": "no",
   "first_by": "The half case is in a 2011 paper (Di Biagio, arXiv:1109.3596). The quarter case is reported to be stated as a theorem on the web page of the paper's own authors, which says a proof exists and a write-up is in preparation; that page could not be opened from here and its content is as reported by a public record. No earlier machine-checked proof was found."
 }
