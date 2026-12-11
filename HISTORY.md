@@ -3,6 +3,21 @@
 What was added, corrected or reclassified, newest first. Nothing is removed from this
 file.
 
+## 2026-12-11
+
+- **Added: Procesi's embedding problem, a partial result, checked in Lean.** For every
+  prime p and every k ≥ 1, the algebra A/(θ) × A over A = F_p[θ]/(θ²), with the norm
+  x^{pk}·b, is a Cayley–Hamilton algebra of degree pk + 1 in the sense of Procesi's
+  Definition 2.1 (Serdica Math. J. 51, 2025), and no ring homomorphism from it to
+  (pk + 1) × (pk + 1) matrices over a commutative ring that respects the norm is injective.
+  The Lean statement also contains J. Luo's trace lemma for 2 × 2 matrices, with a proof by
+  hand. The page says plainly that this sharpens the problem and does not settle it in the
+  form Procesi intends: every example fails through a scalar that every representation
+  kills, and nothing is said in degrees d ≤ p, so nothing in degree 2. Three further
+  statements proved on paper only are mentioned in a remark on the page and are not part of
+  the result. Graded "partly anticipated" (the matrix lemma is Luo's). It is placed after
+  the result on Schwartz's spheres; every result below it moved down one place.
+
 ## 2026-12-10
 
 - **Author names corrected on two pages.** The page on Schwartz's triangulated spheres
