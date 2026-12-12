@@ -8,7 +8,7 @@
   "url": "https://arxiv.org/abs/2602.13566",
   "label": "lean",
   "checked": "2026-11-26",
-  "rank": 20,
+  "rank": 21,
   "new": "no",
   "first_by": "Alex Chengyu Li, \"Stable Consecutive Patterns and Chain Clusters\", Zenodo, 7 September 2026 (DOI 10.5281/zenodo.22568329). It proves that the stable consecutive patterns are exactly the chain patterns, says that 12435 is stable, and so disproves the conjecture, with more besides. Its proofs are written, not machine-checked; the proof here was found independently on 26 November 2026 and is, as far as we know, the first one checked in Lean, but the result is his. Found in the search of 2 December 2026."
 }

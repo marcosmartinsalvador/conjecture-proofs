@@ -1,0 +1,14 @@
+{
+  "slug": "tripartite_odd",
+  "title": "Odd cycles of length 9 and more in complete tripartite graphs: the exact conditions when the parts are large",
+  "kind": "partial",
+  "outcome": "Proved for large parts: for odd L = 2k + 1 ≥ 9 and r ≤ s ≤ t with r ≥ 2·10⁹·k⁸, K_{r,s,t} splits into L-cycles if and only if r, s, t have the same parity, L divides rs + rt + st and t(r + s) ≤ 2k·rs; also for all sizes with a suitable common divisor (at length 9, all multiples of 4); smaller sizes in general stay open",
+  "summary": "For every odd length L = 2k + 1 ≥ 9 and positive integers r ≤ s ≤ t with r ≥ 2·10⁹·k⁸, the edges of the complete tripartite graph K_{r,s,t} can be partitioned into L-cycles if and only if r, s and t have the same parity, L divides rs + rt + st, and t(r + s) ≤ 2k·rs, equality included. A second theorem gives the same for parts of any size that share a suitable divisor (at length 9: all multiples of 4), and for small parts one more necessary condition is recorded. No single length from 9 on is settled completely: the bound is far beyond any computation. Written proof, not machine-checked. The proof was found by OpenAI's GPT-6.3 Astra, then reviewed with Claude.",
+  "source": "E. J. Billington, \"Multipartite graph decomposition: cycles and closed trails\", Le Matematiche 59 (2004), 53–72, section 2.4.",
+  "url": "https://lematematiche.dmi.unict.it/index.php/lematematiche/article/view/162",
+  "label": "written",
+  "machine_checked": false,
+  "checked": "2026-12-12",
+  "rank": 17,
+  "new": "fairly sure"
+}
