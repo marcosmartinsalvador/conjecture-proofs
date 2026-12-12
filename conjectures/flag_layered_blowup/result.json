@@ -8,6 +8,6 @@
   "url": "https://arxiv.org/abs/2611.08071",
   "label": "lean; one consequence (no linear bound uniform in r) rests on a cited theorem of 2010, not machine-checked",
   "checked": "2026-12-04",
-  "rank": 19,
+  "rank": 20,
   "new": "the lower bounds: fairly sure; the disproof and the upper bound are other people's"
 }
