@@ -1,0 +1,7 @@
+mode=small args=['small', '40', '--swap', '15', '--final'] tasks=924 final=True lib=True networkx=3.7 planarity=1.0.0
+  [1/924] m=39 n=39 ok=True 0.0s elapsed=0s
+  [201/924] m=25 n=26 ok=True 0.0s elapsed=1s
+  [401/924] m=10 n=33 ok=True 0.0s elapsed=2s
+  [601/924] m=13 n=11 ok=True 0.0s elapsed=2s
+  [801/924] m=10 n=4 ok=True 0.0s elapsed=2s
+TOTAL mode=small: pairs=924 layers=4294 edges=353849 failures=0 time=2.5s

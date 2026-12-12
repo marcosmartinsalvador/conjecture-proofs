@@ -5,6 +5,21 @@ file.
 
 ## 2026-12-12
 
+- **Added: [the thickness of complete bipartite graphs](conjectures/bipartite_thickness/)**,
+  proved on paper and not machine-checked; a Lean version is in progress. For all positive
+  m, n with m + n ≥ 3, the thickness of K_{m,n} is ⌈mn/(2(m + n − 2))⌉: the formula of
+  Beineke, Harary and Moon (1964), who proved it for all sizes but a family with m and n
+  both odd; that it holds there too is Conjecture 5.1 of Mäkinen and Poranen's
+  bibliography and "the long-standing conjecture" of Hu and Chen (2024). The proof is one
+  construction for every size (two hubs a layer, runs of consecutive columns for the other
+  rows, one changed layer for the odd sizes). It was found by OpenAI's GPT-6.3 Astra, then
+  reviewed with Claude: read line by line by a session that did not write it, rebuilt from
+  the text by a separate program (every size left open in 1964 with m ≤ 200 among the
+  sizes tried), its arithmetic steps tested for every case up to k = 400. Graded "partly
+  anticipated": most sizes are of 1964, the open sizes with n = m + 4 and n = m + 8 are Hu
+  and Chen's (2018, 2024), and Poranen and Mäkinen reported computer-found layers for the
+  open sizes with m < 30 (2005); a proof for every size was found nowhere (searched
+  12 December 2026). Listed second on the front page; the ranks below it move down by one.
 - **Now fully machine-checked: [queue-number is not bounded by stack-number](conjectures/queue_by_stack/).**
   The three classical theorems about the Hilbert transform of step functions that the
   Lean statement took as hypotheses (it preserves the L² norm; it is bounded on L⁴; a
