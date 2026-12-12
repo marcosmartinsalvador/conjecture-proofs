@@ -28,8 +28,19 @@ file.
   is proved here directly. On the front page the result is a sixth highlight, and three
   sentences that spoke of "a case of White's conjecture" now name the conjecture. In the
   order of results it is second, after the result on queue-number and stack-number;
-  every result from the Mahmoodian–Mirzakhani conjecture down to Procesi's embedding
-  problem moved down one place.
+  every result from the Mahmoodian–Mirzakhani conjecture down to the Heffter array sets
+  moved down one place.
+- **Added: [integer Heffter array sets of widths three and five](conjectures/heffter_arrays/),
+  a result proved on paper, not machine-checked.** For c ≥ 1 and odd m with
+  mkc ≡ 0, 3 (mod 4), an integer Heffter array set IHS(m, k; c) exists for k = 3, m ≥ 5 and
+  for k = 5, m ≥ 7. This answers Problems 1 and 2 of F. Morini and M. A. Pellegrini
+  (arXiv:2510.08302, October 2025). Partly anticipated: Y. Zhang and G. Chen had the cases
+  of width three with three or four arrays (a manuscript on GitHub, October 2026), and the
+  case of one array is classical. Together with published results and one preprint that is
+  not refereed, the theorem gives the integer clause of Archdeacon's conjecture of 2015 on
+  Heffter arrays; the page does not claim that. The proof was found by OpenAI's GPT-6.3
+  Astra, then reviewed with Claude. It is listed in the table of results proved on paper,
+  above the case of White's conjecture, and every result below it moved down one place.
 - **Added: [complete tripartite graphs split into 7-cycles exactly when four simple
   conditions hold](conjectures/tripartite_c7/)**, a partial result checked in Lean as a
   whole. For positive integers r ≤ s ≤ t, K_{r,s,t} has a decomposition into 7-cycles if
