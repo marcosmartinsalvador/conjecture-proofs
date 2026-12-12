@@ -1,0 +1,16 @@
+rejected, as it should be: one sign changed in the array of section 2  [AssertionError]
+rejected, as it should be: one walk of a table of 64 replaced by a copy of another  [AssertionError]
+rejected, as it should be: two equal walks in the basis of 31  [AssertionError]
+rejected, as it should be: one of the 31 rows replaced  [AssertionError]
+rejected, as it should be: insertion rule using the same pair of C types for every B type  [AssertionError]
+rejected, as it should be: two types swapped in one walk of the table for profile (3,3,3)  [AssertionError]
+rejected, as it should be: square assignments changed in the table for profile (1,1,7)  [AssertionError]
+rejected, as it should be: profiles with the AC and AB columns exchanged  [AssertionError]
+rejected, as it should be: boundary family r = s, t = kr with one cycle repeated  [AssertionError]
+rejected, as it should be: boundary family s = t = (2k-1)r with two vertices of a cycle swapped  [AssertionError]
+rejected, as it should be: marked walks Y and Z exchanged in section 6  [AssertionError]
+rejected, as it should be: one entry of the inverse matrix changed  [AssertionError]
+rejected, as it should be: half of the link witnesses at one type removed  [AssertionError]
+rejected, as it should be: transfer lemma applied to a vector that is not legal  [AssertionError]
+ALL 14 BROKEN VARIANTS REJECTED
+EXIT 0
