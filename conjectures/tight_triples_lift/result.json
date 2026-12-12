@@ -1,0 +1,14 @@
+{
+  "slug": "tight_triples_lift",
+  "title": "Tight Hamilton cycles for triples: every admissible number of points up to 64, and two steps to larger ones",
+  "kind": "partial",
+  "outcome": "Proved for finitely many orders and two infinite families: a decomposition exists for every n from 5 to 64 not divisible by 3 (checked in Lean), and existence passes from m to 2m and, for odd t, from t to 7t (proved on paper); the conjecture stays open, first at n = 65",
+  "summary": "For every n from 5 to 64 that 3 does not divide, the sets of three points among n points can be divided among tight Hamilton cycles (placements of all the points on a circle, each using its n sets of three neighbours in a row), every set used exactly once. Lean checks this; in print it was known up to 46, with 43 missing. Two steps proved on paper, not machine-checked, extend it: from m points to 2m, and for odd t from t points to 7t. The Bailey–Stevens conjecture for triples, that this is possible whenever 3 does not divide n, stays open from 65 on. The proof and the Lean files were produced by OpenAI's GPT-6.3 Astra, then reviewed with Claude, and the Lean check was re-run independently.",
+  "source": "R. F. Bailey, B. Stevens, \"Hamiltonian decompositions of complete k-uniform hypergraphs\", Discrete Mathematics 310 (2010), 3088–3095, the conjecture, for k = 3.",
+  "url": "https://doi.org/10.1016/j.disc.2009.03.047",
+  "label": "lean; the two steps to larger orders (doubling and the sevenfold step) are proved on paper, not machine-checked",
+  "checked": "2026-12-12",
+  "rank": 18,
+  "new": "fairly sure",
+  "doubt": "A theorem for all large orders was announced in November 2026 (Piga, Lang and Sanhueza-Matamala) without a bound or a paper; and doubling extends a 2024 theorem of Saengchampa and Uiyyasathian (for t ≡ 4, 8 mod 12) whose proof could not be read."
+}

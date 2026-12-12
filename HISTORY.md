@@ -5,6 +5,21 @@ file.
 
 ## 2026-12-12
 
+- **Added: [tight Hamilton cycles for triples, every admissible number of points up to
+  64, and two steps to larger ones](conjectures/tight_triples_lift/)**, a partial result
+  on the Bailey–Stevens conjecture of 2010 for triples. Checked in Lean: for every n from
+  5 to 64 not divisible by 3, the sets of three points among n can be divided among tight
+  Hamilton cycles (in print this was known up to 46, with 43 missing). Proved on paper,
+  not machine-checked: existence passes from m ≥ 5 points to 2m, and from an odd number
+  t ≥ 5 of points to 7t. The conjecture stays open, first at 65 points. The page says
+  that a theorem for all large orders was announced by others in November 2026 without
+  a bound or a paper, and that doubling extends a theorem of 2024. Its list of earlier
+  work includes two papers of 2025 that were checked against the eleven new orders before
+  release and cover none of them: one decomposes into shorter tight cycles, the other
+  uses the weaker Berge kind of cycle. The proof and the
+  Lean files were produced by OpenAI's GPT-6.3 Astra; it was then reviewed with Claude,
+  and the Lean checker was re-run independently. In the order of results it sits after
+  the two problems on Heffter array sets, and every result below it moved down one place.
 - **Widened: [White's conjecture on the genus of complete tripartite graphs](conjectures/white_genus/)
   is now proved for all sizes, on paper, not machine-checked.** The page added earlier
   today (next entry) covered two odd smaller parts. It now carries a proof that for all

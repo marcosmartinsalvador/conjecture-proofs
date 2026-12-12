@@ -1,0 +1,16 @@
+tables: the ordinary table gives the 294 mixed triples once each, the special table
+        those and the 35 triples of the first group (329), for both signs      ok
+start:  decompositions on 7 and 11 points                                       ok
+double:   7 ->  14 points,    26 orders, every triple once             ok
+double:  11 ->  22 points,    70 orders, every triple once             ok
+double:  14 ->  28 points,   117 orders, every triple once             ok
+double:  22 ->  44 points,   301 orders, every triple once             ok
+double:  28 ->  56 points,   495 orders, every triple once             ok
+double:  44 ->  88 points,  1247 orders, every triple once             ok
+seven:    7 ->  49 points,   376 orders, every triple once             ok
+seven:   11 ->  77 points,   950 orders, every triple once             ok
+seven:   49 -> 343 points, 19437 orders, every triple once             ok
+seven:   77 -> 539 points, 48151 orders, every triple once             ok
+both:     7 ->  49 ->  98 points                                                ok
+broken: five deliberately wrong variants are all rejected                       ok
+ALL PASS (14 s)
