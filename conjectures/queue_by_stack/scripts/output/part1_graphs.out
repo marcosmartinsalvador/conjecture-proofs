@@ -1,0 +1,29 @@
+Lemma 2.1 (a) for h <= 6, (b), (c) for h <= 7: True
+Lemma 2.2 for h <= 5 (1548 pairs): True
+Lemma 2.4 for m = 1..10: True
+Lemma 2.5 for m = 1..8, all residues and levels (all pairs also checked for m <= 5): True
+Lemma 2.3, G_m with m=1: h=7, pages=65, vertices=1020, edges=1053, simple=True, vertex count as in Theorem A=True, omega injective=True, no crossing in colours 0,1,2: [True, True, True]
+Lemma 2.3, G_m with m=2: h=8, pages=130, vertices=5110, edges=5323, simple=True, vertex count as in Theorem A=True, omega injective=True, no crossing in colours 0,1,2: [True, True, True]
+Lemma 2.3, G_m with m=3: h=8, pages=195, vertices=11242, edges=11920, simple=True, vertex count as in Theorem A=True, omega injective=True, no crossing in colours 0,1,2: [True, True, True]
+Lemma 2.3, G_m with m=4: h=9, pages=260, vertices=47058, edges=48999, simple=True, vertex count as in Theorem A=True, omega injective=True, no crossing in colours 0,1,2: [True, True, True]
+Lemma 2.3, G_m with m=5: h=9, pages=325, vertices=96162, edges=101178, simple=True, vertex count as in Theorem A=True, omega injective=True, no crossing in colours 0,1,2: [True, True, True]
+Lemma 2.3, G_m with m=6: h=9, pages=390, vertices=194370, edges=206645, simple=True, vertex count as in Theorem A=True, omega injective=True, no crossing in colours 0,1,2: [True, True, True]
+  control m=2, odd depths not reversed: no crossing per colour [False, False, False]
+  control m=2, page colour kappa(leaf): no crossing per colour [False, False, False]
+  control m=3, odd depths not reversed: no crossing per colour [False, False, False]
+  control m=3, page colour kappa(leaf): no crossing per colour [False, False, False]
+  small tree (m=3, h=3, 5 pages), sweep and all-pairs check agree: layout [True, True, True], control [False, False, False]
+  [1s]
+Lemmas 3.1, 3.2: m=2 residues [1, 2] levels [1, 2] h=2, 71 edges, 1500 orders: queues 3..22, largest record class 4, pairs tested for 3.1(a) 1279, for 3.1(b,c) 9000, same-colour pairs 3808, largest support/(2 M_j 2^j) 0.500 | violations 0
+Lemmas 3.1, 3.2: m=2 residues [0, 3] levels [2] h=2, 67 edges, 1500 orders: queues 2..21, largest record class 4, pairs tested for 3.1(a) 1154, for 3.1(b,c) 9000, same-colour pairs 3900, largest support/(2 M_j 2^j) 0.500 | violations 0
+Lemmas 3.1, 3.2: m=3 residues [1, 4, 6] levels [1, 2, 3] h=3, 342 edges, 1500 orders: queues 4..69, largest record class 8, pairs tested for 3.1(a) 13140, for 3.1(b,c) 30000, same-colour pairs 20112, largest support/(2 M_j 2^j) 0.500 | violations 0
+Lemmas 3.1, 3.2: m=3 residues [5] levels [3] h=1, 56 edges, 1500 orders: queues 3..26, largest record class 6, pairs tested for 3.1(a) 6478, for 3.1(b,c) 12000, same-colour pairs 6292, largest support/(2 M_j 2^j) 0.250 | violations 0
+Lemmas 3.1, 3.2: m=4 residues [3, 10] levels [2, 4] h=2, 323 edges, 1500 orders: queues 5..97, largest record class 10, pairs tested for 3.1(a) 38297, for 3.1(b,c) 45000, same-colour pairs 46896, largest support/(2 M_j 2^j) 0.438 | violations 0
+Lemmas 3.1, 3.2: m=4 residues [0, 7, 9, 13] levels [1, 3] h=3, 707 edges, 1500 orders: queues 5..143, largest record class 12, pairs tested for 3.1(a) 59463, for 3.1(b,c) 93000, same-colour pairs 93448, largest support/(2 M_j 2^j) 0.500 | violations 0
+  control, all edges in one queue (invalid): queues 1..1, largest record class 8, pairs tested for 3.1(a) 3470, for 3.1(b,c) 1200, same-colour pairs 3120, largest support/(2 M_j 2^j) 1.000 | violations 1539 (viol_31a=1101, viol_constraint2=438)
+Lemmas 3.1, 3.2, all queue assignments: m=1 residues [1] levels [1] h=1, 11 edges, 60 orders, all valid assignments with <= qmin+1 queues, at most 5000 per order (146415 assignments; 9 orders reached the cap): queues 2..6, largest record class 2, pairs tested for 3.1(a) 1114, for 3.1(b,c) 292830, same-colour pairs 0, largest support/(2 M_j 2^j) 0.500 | violations 0
+Lemmas 3.1, 3.2, all queue assignments: m=2 residues [1] levels [2] h=1, 26 edges, 60 orders, all valid assignments with <= qmin+0 queues, at most 5000 per order (225332 assignments; 43 orders reached the cap): queues 3..12, largest record class 4, pairs tested for 3.1(a) 97981, for 3.1(b,c) 901328, same-colour pairs 91584, largest support/(2 M_j 2^j) 0.500 | violations 0
+Lemmas 3.1, 3.2, all queue assignments: m=2 residues [0] levels [1] h=1, 25 edges, 60 orders, all valid assignments with <= qmin+0 queues, at most 5000 per order (222732 assignments; 42 orders reached the cap): queues 2..11, largest record class 4, pairs tested for 3.1(a) 42233, for 3.1(b,c) 445464, same-colour pairs 445464, largest support/(2 M_j 2^j) 0.500 | violations 0
+Lemma 3.5 (Section 3.4): (2q')^(2h+1)+1 <= m^c with c = 2e+2, e = 2q', for q' = 1..6 and the tested m >= m_1: True
+
+All checks pass: True   [49s]

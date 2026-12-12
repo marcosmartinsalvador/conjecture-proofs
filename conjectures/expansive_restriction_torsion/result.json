@@ -8,7 +8,7 @@
   "url": "https://arxiv.org/abs/2604.24556",
   "label": "lean",
   "checked": "2026-11-26",
-  "rank": 16,
+  "rank": 17,
   "new": "no",
   "first_by": "Known in another form. The source paper's Theorem 5.1 says that, by Pontryagin duality, this statement is the same as one about profinite groups: a quotient of a positively expansive profinite group, by a closed subgroup the map sends into itself, is again positively expansive. That is Lemma 3.5(ii) of M. Wibmer, \"Expansive dynamics on profinite groups\", arXiv:2008.00755 (2020), Fund. Math. 256 (2022). Nobody was found to have written the few lines joining the two, but the content was published first. Found in the search of 2 December 2026."
 }
