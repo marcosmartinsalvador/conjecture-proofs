@@ -13,7 +13,10 @@ file.
   not machine-checked: existence passes from m ≥ 5 points to 2m, and from an odd number
   t ≥ 5 of points to 7t. The conjecture stays open, first at 65 points. The page says
   that a theorem for all large orders was announced by others in November 2026 without
-  a bound or a paper, and that doubling extends a theorem of 2024. The proof and the
+  a bound or a paper, and that doubling extends a theorem of 2024. Its list of earlier
+  work includes two papers of 2025 that were checked against the eleven new orders before
+  release and cover none of them: one decomposes into shorter tight cycles, the other
+  uses the weaker Berge kind of cycle. The proof and the
   Lean files were produced by OpenAI's GPT-6.3 Astra; it was then reviewed with Claude,
   and the Lean checker was re-run independently. In the order of results it sits after
   the two problems on Heffter array sets, and every result below it moved down one place.

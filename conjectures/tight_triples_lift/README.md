@@ -184,7 +184,9 @@ machine proof.
 extends a published theorem whose proof could not be read.** A result for all large
 orders has been announced by others, without a paper; see below.
 
-**What was found in print** (searched on 12 December 2026, 07:40 to 08:05 UTC):
+**What was found in print** (searched on 12 December 2026, 07:40 to 08:05 UTC; the two
+papers of 2025 at the end of the list were read, and the papers citing Bailey and Stevens
+listed again, at 09:15 to 09:40 UTC):
 
 - Bailey and Stevens (2010): n = 7, 8, 10, 11, 16.
 - [M. Meszka and A. Rosa, *Australasian Journal of Combinatorics* 45 (2009), 291–302](https://ajc.maths.uq.edu.au/pdf/45/ajc_v45_p291.pdf):
@@ -193,12 +195,35 @@ orders has been announced by others, without a paper; see below.
 - Huo, Zhao, Feng, Yang and Jirimutu, *Acta Mathematica Sinica (Chinese
   Series)* 58 (2015), 965–976: "all admissible n ≤ 46 and n ≠ 43", read only through its
   zbMATH summary. The classes that summary lists do not include 37, so 37 may not be in
-  print either.
+  print either; the two papers of 2025 below both cite it as covering every admissible n
+  from 33 to 46 except 43.
 - Saengchampa and Uiyyasathian, *Discrete Mathematics* 347 (2024), article 114197:
   from a decomposition on t points to one on 2t points **when t ≡ 4 or 8 (mod 12)**,
   which gives 2^m, 5·2^m, 7·2^m and 11·2^m. Read only in abstract. Theorem A here has no
   condition on m, but it is the same kind of statement, and whether their method
   already gives more could not be checked.
+- [T. Sivakaran and R. Sampathkumar, "On cycle decompositions of complete 3-uniform
+  hypergraphs", *Filomat* 39(5) (2025), 1683–1695](https://doi.org/10.2298/FIL2505683S):
+  for ℓ ≥ 1 and m ∈ {8, 16, 20, 28, 32, 40, 44}, the sets of three points among 2^ℓ·m
+  points can be divided among tight cycles **of length m** (their Theorem 1.3). Such a
+  cycle passes through only m of the 2^ℓ·m points, so it is not a Hamilton cycle, and the
+  paper gives no new order for the question here. The seven values of m are the
+  admissible multiples of 4 up to 46, and for the cycles through all m points it quotes
+  the papers above. Its introduction gives the same state of knowledge as this list:
+  every admissible n ≤ 32, and every admissible n from 33 to 46 except 43. Read: the
+  introduction, the three theorems and the whole section on tight cycles; the rest of
+  the paper is about loose cycles.
+- [J. Maheri and P. Elia, "Constructing Hamiltonian decompositions of complete k-uniform
+  hypergraphs", arXiv:2504.18434](https://arxiv.org/abs/2504.18434) (2025; also in the
+  proceedings of ISIT 2025): "explicit designs for all k and n prime". Read in full. Its
+  cycles are **Berge cycles**, where each set only has to contain two consecutive points
+  of the circle, not tight cycles: each of its classes consists of the n shifts of one
+  set. For n = 7 one class is {1, 2, 4} with its shifts, in which any two points lie in
+  exactly one set, whereas in a tight Hamilton cycle on 7 points two neighbours lie in two
+  sets. So it answers the Berge version of the question, which was already settled (for
+  sets of three by Bermond in 1978 and Verrall in 1994), and it covers none of the orders
+  here, not even the prime ones 43, 47, 53, 59 and 61. The paper lists the works above
+  as earlier cases of its own problem; they are about tight cycles.
 
 No decomposition on 43, 47, 49, 50, 52, 53, 55, 58, 59, 61 or 62 points, no step from t
 to 7t, and no infinite family of odd orders was found in papers, theses, zbMATH,
