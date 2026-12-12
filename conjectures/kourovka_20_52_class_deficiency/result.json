@@ -8,7 +8,7 @@
   "url": "https://arxiv.org/abs/1401.0300",
   "label": "lean",
   "checked": "2026-11-27",
-  "rank": 11,
+  "rank": 12,
   "new": "partly anticipated",
   "doubt": "Partly anticipated: Alper Ferudun's preprint of 27 October 2026 already covers every m in which 2 occurs to an odd power up to 2¹¹⁹. What is new here is the whole infinite family. The Kourovka Notebook (30 November 2026) cites this result. A public, unrefereed claim of 28 November 2026 (GitHub `MortisQAQ/kourovka-20-52`) answers the rest of the problem in the negative: no odd-order group has deficiency 262,144 = 16 · 2¹⁴. It is consistent with the result here and has not been checked here."
 }
