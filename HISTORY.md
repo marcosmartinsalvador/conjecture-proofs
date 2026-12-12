@@ -30,6 +30,17 @@ file.
   order of results it is second, after the result on queue-number and stack-number;
   every result from the Mahmoodian–Mirzakhani conjecture down to Procesi's embedding
   problem moved down one place.
+- **Added: [complete tripartite graphs split into 7-cycles exactly when four simple
+  conditions hold](conjectures/tripartite_c7/)**, a partial result checked in Lean as a
+  whole. For positive integers r ≤ s ≤ t, K_{r,s,t} has a decomposition into 7-cycles if
+  and only if r + s + t ≥ 7, r, s, t have the same parity, 7 divides rs + rt + st and
+  t(r + s) ≤ 6rs. This settles the length-7 case of the question in Billington's survey
+  of 2004 (section 2.4), which asks for every odd length greater than 3; lengths 9 and
+  more stay open. The proof and its Lean formalisation were produced by OpenAI's GPT-6.3
+  Astra, the Lean files building on the Lean proof of the 5-cycle theorem here; it was
+  then reviewed with Claude, and the Lean checker was re-run independently. In the order
+  of results it sits after the 5-cycle theorem, and every result below it moved down one
+  place.
 - **Added: [a case of White's conjecture on the genus of complete tripartite graphs](conjectures/white_genus/),
   a partial result proved on paper, not machine-checked.** For all l ≥ m ≥ n ≥ 3 with m
   and n odd, the orientable genus of K_{l,m,n} is ⌈(l − 2)(m + n − 2)/4⌉, the value White

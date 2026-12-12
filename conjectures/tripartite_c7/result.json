@@ -1,0 +1,13 @@
+{
+  "slug": "tripartite_c7",
+  "title": "Complete tripartite graphs split into 7-cycles exactly when four simple conditions hold",
+  "kind": "partial",
+  "outcome": "Settled for cycles of length 7: for positive integers r ≤ s ≤ t, K_{r,s,t} splits into 7-cycles if and only if r + s + t ≥ 7, r, s, t have the same parity, 7 divides rs + rt + st and t(r + s) ≤ 6rs; the question stays open for odd lengths 9 and more",
+  "summary": "For positive integers r ≤ s ≤ t, the edges of the complete tripartite graph K_{r,s,t} can be partitioned into 7-cycles if and only if r + s + t ≥ 7, r, s and t have the same parity, 7 divides rs + rt + st, and t(r + s) ≤ 6rs. The whole proof, both directions, is checked in Lean. Billington's question for odd cycle lengths 9 and more stays open. The proof and its Lean formalisation were produced by OpenAI's GPT-6.3 Astra, then reviewed with Claude, and the Lean check was re-run independently.",
+  "source": "E. J. Billington, \"Multipartite graph decomposition: cycles and closed trails\", Le Matematiche 59 (2004), 53–72, section 2.4.",
+  "url": "https://lematematiche.dmi.unict.it/index.php/lematematiche/article/view/162",
+  "label": "lean",
+  "checked": "2026-12-12",
+  "rank": 4,
+  "new": "fairly sure"
+}
