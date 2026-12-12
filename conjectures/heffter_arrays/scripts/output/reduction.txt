@@ -1,0 +1,14 @@
+$ python3 reduction.py 150
+R1  admissible (M, N, s, k) with M, N <= 150: 50162, every one routed (none falls through)
+      MP22 Thm 1.4(1)           11259
+      MP22 Thm 1.4(2)            1228
+      MP22 Thm 1.4(3)           13653
+      MP22 Thm 1.4(4)            8076
+      MP22 Thm 1.5               6834
+      MP25 Lemmas 4.1-4.2         238
+      MP25 Thm A                 4434
+      PT Thm 1.8                 2632
+      PT Thm 1.8 (halved)        1134
+      Theorem 1                   316
+      Theorem 1 (halved)          358
+R2  PASS  arrays built from Theorem 1 and tested as integer Heffter arrays: 674, failures: 0

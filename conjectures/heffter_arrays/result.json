@@ -1,0 +1,15 @@
+{
+  "slug": "heffter_arrays",
+  "title": "Integer Heffter array sets of widths three and five (Morini and Pellegrini's Problems 1 and 2)",
+  "kind": "full",
+  "outcome": "Proved: for c ≥ 1 and odd m with mkc ≡ 0, 3 (mod 4), an IHS(m, k; c) exists for k = 3, m ≥ 5 and for k = 5, m ≥ 7",
+  "summary": "For every c ≥ 1 and every odd m with mkc ≡ 0, 3 (mod 4) there are c full m × k arrays with all row and column sums zero whose entries are ±1, …, ±mkc, each absolute value once, when k = 3 and m ≥ 5 and when k = 5 and m ≥ 7; this answers Problems 1 and 2 of Morini and Pellegrini. Together with published results and one unrefereed preprint it gives the integer clause of Archdeacon's Conjecture 6.3 (not claimed here). Written proof, not machine-checked. The proof was found by OpenAI's GPT-6.3 Astra, then reviewed with Claude.",
+  "source": "F. Morini, M. A. Pellegrini, \"An update on the existence of integer Heffter arrays\", arXiv:2510.08302v1 (October 2025), Problems 1 and 2.",
+  "url": "https://arxiv.org/abs/2510.08302",
+  "label": "written",
+  "machine_checked": false,
+  "checked": "2026-12-12",
+  "rank": 15,
+  "new": "partly anticipated",
+  "doubt": "Partly anticipated: Yong Zhang and Guangzhou Chen's manuscript of October 2026 (GitHub) already constructs the width-three sets with three and four arrays, and its README lists c = 5, c = 7 and width five as unfinished work; the case of one array is the known tight case."
+}
