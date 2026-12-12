@@ -1,0 +1,8 @@
+$ python3 check.py --max-m 151 --max-c 100   (Python 3.13.18)
+PASS  C0 tables printed in PROOF.md = data.json  23 tables
+PASS  C1 Lemma 4: 16 base records, symbolic in T; Lemma 3: shapes needed (m, c < 400)  560 lines
+PASS  C2 Lemmas 8, 9(b): 7 patterns, symbolic in x, y, u, v, z; labels = segment labels  7 patterns
+PASS  C3 Lemmas 5(b), 6, 7, 9(a): labels partition 1..mkc (T <= 80, every cut of T)  1008 (record, T) pairs
+PASS  C4 Theorem 1: IHS(m,k;c) built and tested from scratch  k=3: 3723 sets, k=5: 3667 sets (7350 admissible with m <= 151, c <= 100, plus 40 random with m <= 453, c <= 300)
+PASS  C5 negative controls: corrupted data or sets rejected  6 of 6 caught
+SUMMARY: ALL PASS, 80s
