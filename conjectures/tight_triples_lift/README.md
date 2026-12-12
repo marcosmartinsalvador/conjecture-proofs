@@ -186,7 +186,7 @@ orders has been announced by others, without a paper; see below.
 
 **What was found in print** (searched on 12 December 2026, 07:40 to 08:05 UTC; the two
 papers of 2025 at the end of the list were read, and the papers citing Bailey and Stevens
-listed again, at 09:15 to 09:40 UTC):
+listed again, at 09:12 to 09:20 UTC):
 
 - Bailey and Stevens (2010): n = 7, 8, 10, 11, 16.
 - [M. Meszka and A. Rosa, *Australasian Journal of Combinatorics* 45 (2009), 291–302](https://ajc.maths.uq.edu.au/pdf/45/ajc_v45_p291.pdf):
