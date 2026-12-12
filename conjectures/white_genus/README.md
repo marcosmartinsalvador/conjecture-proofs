@@ -281,6 +281,13 @@ or construction for the range below was found anywhere.
   $`K_{17,15,3}`$.
 - *Small cases.* l ≤ 5 (Ellingham, Stephens and Zha, 2005), and $`K_{7,5,3}`$, which
   follows from $`K_{5,5,3}`$ by the gluing step that all these papers use.
+- *Genus at most 2.* H. Su and G. Tang, "The genus of complete multipartite graphs",
+  Discrete Math. Algorithms Appl. 18 (2026), no. 5, article 2550075 (online since May
+  2025), determine all complete multipartite graphs of orientable genus 0, 1 and 2. That
+  touches the theorem here in two graphs only, $`K_{3,3,3}`$ (genus 1) and $`K_{4,3,3}`$
+  (genus 2), both among the cases above: every other graph of the theorem has genus at
+  least 3, and every graph in the range below has genus at least 5. Read here by its
+  abstract only.
 
 **New in print, as far as searched.** The range
 
@@ -315,8 +322,9 @@ White's formula, and gives no general construction for them.
 were seen only through abstracts, reviews and later papers that describe them:
 Kawarabayashi, Stephens and Zha, "Orientable and nonorientable genera for some complete
 tripartite graphs", SIAM J. Discrete Math. 18 (2004); Craft's thesis (1991) and paper
-(1998) on the genus of joins; Hartsfield and Ringel's paper of 1990; White's thesis; and
-the journal versions of the papers read in preprint. The later literature describes the
+(1998) on the genus of joins; Hartsfield and Ringel's paper of 1990; White's thesis; the
+paper of Su and Tang (2026) beyond its abstract; and the journal versions of the papers
+read in preprint. The later literature describes the
 first two as covering other families (equal smaller parts, one part twice another, a
 large largest part), and Kurauskas (2017), Wan (2023) and Pulgam and Malavadkar (2026)
 all list the conjecture as open with no mention of the range above. But if one of these
