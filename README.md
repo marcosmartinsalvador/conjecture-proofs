@@ -16,8 +16,9 @@ hypotheses; the other is proved on paper only.
   does not have, are assumed.
 - **[White's conjecture on the genus of complete tripartite graphs](conjectures/white_genus/).**
   A conjecture of 1969 on drawing complete tripartite graphs on surfaces is proved for
-  all sizes. Unlike the other results here, the proof is on paper only: it is long, no
-  proof assistant has checked it, and part of the statement was known or announced before.
+  all sizes: proved on paper, not machine-checked. Unlike the other results here, no
+  proof assistant has checked any part of it; the proof is long, and part of the
+  statement was known or announced before.
 - **[The Mahmoodian–Mirzakhani conjecture](conjectures/tripartite_c5/).**
   A conjecture of 1995 on splitting complete tripartite graphs into 5-cycles, listed as
   open in a survey of 2004 and in papers up to 2026, is proved.

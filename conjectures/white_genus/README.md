@@ -244,8 +244,7 @@ patterns to every m. Sizes with l far above m + n come from the diamond sum and 
 tested only in samples. The proof was found and reviewed by AI models, the review by
 models of one family, and the line-by-line reading was done by a single session. No
 mathematician has read the proof. A written proof of this length can still hide a gap
-after such a review; the reviewing session's own estimate of that chance is about one in
-ten.
+after such a review.
 
 To run the programs (Python 3, no packages needed; a C compiler is used if present):
 
