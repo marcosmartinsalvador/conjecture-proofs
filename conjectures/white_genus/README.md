@@ -1,27 +1,25 @@
-# White's conjecture on the genus of complete tripartite graphs: the case of two odd smaller parts
+# White's conjecture on the genus of complete tripartite graphs
 
-**Proved on paper, not machine-checked. A partial result: White's conjecture itself stays
-open.** In 1969 A. T. White conjectured a formula for the smallest genus of an orientable
-surface on which the complete tripartite graph $`K_{l,m,n}`$ can be drawn without
-crossings. This page proves the formula whenever the two smaller parts both have an odd
-number of vertices, at least three each. Part of that was already known; the part that is
-new, as far as searched, is a range of sizes of the largest part. With two published
-results on a part of size one, the formula now holds **whenever the two smaller parts are
-both odd**. The proof was found by OpenAI's
-GPT-6.3 Astra, then reviewed with Claude. No proof assistant has checked it: it is a
-written proof, read line by line by a session that did not write it, and tested by the
-programs in [`scripts/`](scripts/).
+**Proved on paper, not machine-checked.** In 1969 A. T. White conjectured a formula for
+the smallest genus of an orientable surface on which the complete tripartite graph
+$`K_{l,m,n}`$ can be drawn without crossings. This page proves the formula for all
+sizes. A good part of the cases was already in print, and the specialists announced
+many more without publishing proofs; a proof of the whole conjecture was found nowhere.
+The proof was found by OpenAI's GPT-6.3 Astra, then reviewed with Claude. No proof
+assistant has checked it: it is a written proof of about 1,200 lines, in many cases,
+read line by line by a session that did not write it, and tested by the programs in
+[`generator/`](generator/) and [`checkers/`](checkers/). No mathematician has read it.
 
 **Read:** [written proof](PROOF.md) · [idea of the proof](#idea-of-the-proof) · [how it was checked](#how-it-was-checked) · [is it new?](#is-it-new)
 
 | | |
 |---|---|
-| Kind | Partial result. White's conjecture stays open; nothing is proved here when m or n is even |
-| Outcome | Proved: for all integers l ≥ m ≥ n ≥ 3 with m and n odd, the orientable genus of $`K_{l,m,n}`$ is ⌈(l − 2)(m + n − 2)/4⌉ |
+| Kind | Full resolution: the conjecture as printed |
+| Outcome | Proved: for all integers l ≥ m ≥ n ≥ 1, the orientable genus of $`K_{l,m,n}`$ is ⌈(l − 2)(m + n − 2)/4⌉ |
 | Source | A. T. White, Ph.D. thesis (Michigan State University, 1969); printed as Conjecture 1 in M. N. Ellingham, C. Stephens and X. Zha, "The nonorientable genus of complete tripartite graphs", J. Combin. Theory Ser. B 96 (2006), and as display (1) in [V. Kurauskas, "On the genus of the complete tripartite graph K_{n,n,1}", arXiv:1612.07888](https://arxiv.org/abs/1612.07888) |
 | Machine check | **None.** Mathlib has no graph genus and no embeddings of graphs in surfaces. See [how it was checked](#how-it-was-checked) |
-| Review | The proof was found by GPT-6.3 Astra and reviewed with Claude, in a session that read it line by line on 2026-12-12 and found no hole; the constructions were rebuilt from the text by separate programs, and the resulting embeddings were verified by a program that shares no code with the construction |
-| New? | Partly anticipated. See [is it new?](#is-it-new) |
+| Review | The proof was found by GPT-6.3 Astra and reviewed with Claude, in a session that read all of it line by line on 11 and 12 December 2026 and found no hole; the constructions were rebuilt from the text by separate programs, and the resulting embeddings were verified by two programs that share no code with the construction |
+| New? | The conjecture as a whole: no proof found anywhere. Part by part: partly anticipated. See [is it new?](#is-it-new) |
 
 ## Overview
 
@@ -44,36 +42,37 @@ W(l,m,n)=\left\lceil\frac{(l-2)(m+n-2)}{4}\right\rceil .
 White's conjecture says that this is always the answer: the m·n deleted edges can be put
 back without adding a single handle. The conjecture has been proved for many families of
 sizes over fifty years (equal smaller parts, small cases, a large largest part, a part of
-size one in most cases), and the matching statement for
-nonorientable surfaces was settled by Ellingham, Stephens and Zha in 2006, with three
-exceptions. The orientable conjecture is still open; it is restated as open in a survey
-of 2023 and in a paper of November 2026.
+size one in most cases), and the matching statement for nonorientable surfaces was
+settled by Ellingham, Stephens and Zha in 2006, with three exceptions. The orientable
+conjecture stayed open; it is restated as open in a survey of 2023 and in a paper of
+November 2026.
 
-**This page proves the conjecture when m and n are both odd and n ≥ 3**, for every
-l ≥ m. For l ≥ m + n this was already known (Ellingham and Stephens, 2009), and so were
-the cases m = n. Most of the range m ≤ l < m + n with m > n was open, as far as we could
-find ([is it new?](#is-it-new) lists the exceptions). Together with two published results
-for n = 1, the result gives:
+**This page proves the conjecture**: for all l ≥ m ≥ n ≥ 1 the genus of $`K_{l,m,n}`$ is
+W(l,m,n).
 
-> White's formula holds for all l ≥ m ≥ n ≥ 1 with m and n both odd.
-
-**What is not proved.** The conjecture. Nothing is claimed here when m or n is even. The
-consequence displayed above also rests on two published papers by other authors, one read
-here in the authors' preprint and one only by its title and abstract (see
-[what is proved](#what-is-proved)).
+**What a reader should weigh.** This is a proof on paper. It is long, it splits into
+many cases with tables, and it was found by one AI model and reviewed by another. Nothing
+in it is checked by a proof assistant, and no mathematician has read it. The programs on
+this page test the constructions on thousands of sizes; that they work for every size is
+the written argument. A good part of the statement was known or announced before
+([is it new?](#is-it-new)).
 
 **Who did what.** The proof was found by OpenAI's GPT-6.3 Astra, then reviewed with
-Claude. In more detail: GPT-6.3 Astra found the proof on 11 December 2026, working in the
-same project as the Claude sessions behind the other results in this repository. A Claude
-session then treated it as it would any other candidate: it read the proof line by line,
-had the constructions rebuilt from the text and the embeddings verified by programs
-written without sight of Astra's programs, and repeated the search for earlier work. That
-search found that more of the statement was already in print than first thought, and
-this page claims accordingly. [`PROOF.md`](PROOF.md), the programs in
-[`scripts/`](scripts/) and this page were then written from scratch. So the mathematics,
-including the six small embeddings in
-[`scripts/small_cases.json`](scripts/small_cases.json), is GPT-6.3 Astra's; the written
-proof as it stands here, the programs and this page were made with Claude.
+Claude. In more detail: GPT-6.3 Astra found the proof on 11 and 12 December 2026, in five
+steps, working in the same project as the Claude sessions behind the other results in
+this repository. After each step a Claude session treated the new part as it would any
+other candidate: it read the proof line by line, had the constructions rebuilt from the
+text and the embeddings verified by programs written without sight of Astra's programs,
+and repeated the search for earlier work. That search found that more of the statement
+was already in print than first thought, and this page says so. [`PROOF.md`](PROOF.md)
+is Astra's text with the corrections of that review, which are listed at its end. The
+programs in [`generator/`](generator/) are Astra's, unchanged. The two checkers in
+[`checkers/`](checkers/), this page, and the separate write-up of one case in
+[`both_odd/`](both_odd/) were made with Claude.
+
+This page first appeared on 12 December 2026 for the case of two odd smaller parts only.
+That first version, a self-contained proof of that case written from scratch with its
+own programs, is kept in [`both_odd/`](both_odd/).
 
 ## The statement as printed
 
@@ -109,42 +108,32 @@ closed orientable surface of genus g.
 
 ## What is proved
 
-**Theorem** ([`PROOF.md`](PROOF.md)). Let l ≥ m ≥ n ≥ 3 be integers with m and n both
-odd. Then the orientable genus of $`K_{l,m,n}`$ is ⌈(l − 2)(m + n − 2)/4⌉.
+**Theorem** ([`PROOF.md`](PROOF.md)). Let l ≥ m ≥ n ≥ 1 be integers. Then the orientable
+genus of $`K_{l,m,n}`$ is ⌈(l − 2)(m + n − 2)/4⌉.
 
 Reading choices:
 
 - **The range.** None of the three sources gives a lower limit for the sizes; a complete
   tripartite graph has three nonempty parts, so the conjecture is read for
-  l ≥ m ≥ n ≥ 1. The theorem covers the part of that range with m and n odd and n ≥ 3.
+  l ≥ m ≥ n ≥ 1, and the theorem covers all of that range.
 - **Genus.** Orientable genus, as defined above. The proof works with rotation systems
   (a cyclic order of the neighbours at every vertex), which describe exactly the
   drawings of a connected graph on orientable surfaces in which every face is a disc; a
-  drawing of smallest genus is always of this kind. This is a textbook theorem and is
-  the first of the three statements the proof takes from the literature.
+  drawing of smallest genus is always of this kind. This is a textbook theorem.
 - **The lower bound is not ours.** That the genus is at least W(l,m,n) follows from
   Ringel's theorem of 1965, as in the overview. What is proved here is a drawing on the
-  surface of genus exactly W(l,m,n).
+  surface of genus exactly W(l,m,n), for every l ≥ m ≥ n ≥ 1.
 
-**A consequence, together with published results.** White's formula holds for all
-l ≥ m ≥ n ≥ 1 with m and n both odd. This is not part of the claim of this page, because
-the case n = 1 is other people's:
+**What the proof takes from the literature.** Four statements, listed with their sources
+at the end of `PROOF.md`: the correspondence between rotation systems and drawings;
+Ringel's theorem; the "diamond sum", a standard way to glue two drawings, whose short
+proof is included; and, only when the smallest part has one vertex and the middle part
+is even, a theorem of Kurauskas (2017) that gives the drawing of $`K_{m,m,1}`$. All four
+are refereed; the last was read in its arXiv version.
 
-- m and n odd, n ≥ 3: the theorem above.
-- m odd and n = 1: for l = m, S. Lv and Y. Chen (Discrete Math. 342, 2019); for
-  l ≥ m + 1, M. N. Ellingham and D. C. Stephens (Discrete Math. 309, 2009, Corollary 3.2).
-
-The paper of Ellingham and Stephens was read in the authors' preprint, the paper of Lv
-and Chen by its title and abstract only.
-
-**Nothing is said here about two even smaller parts.** Two of the papers we read
-(Kurauskas 2017; Wan's survey, 2023) say that White's conjecture was confirmed for three
-even parts by Hartsfield and Ringel in 1990. If so, White's formula would now hold
-whenever m + n is even. We could not read that paper and do not rely on it: its title is
-about drawings in which every face has four sides, and for a complete tripartite graph
-such a drawing needs more handles than White's formula allows; and the list of proved
-cases in Ellingham, Stephens and Zha (2006, read in the preprint of 2003) does not
-contain it. `PROOF.md`, section 10, has the details.
+**Not part of the claim.** `PROOF.md` states one consequence at the end of its section 7,
+a genus formula for certain products of graphs. It rests on a reduction in a preprint of
+November 2026 that is not refereed and was not reviewed here.
 
 ## Idea of the proof
 
@@ -160,188 +149,217 @@ $`K_{l,s}`$, provided that around each vertex of B ∪ C they form one fan and n
 the proof calls this "the link is a single cycle". Counting faces, the genus is exactly
 (l − 2)(s − 2)/4. The missing edges between B and C are then drawn as diagonals of
 squares, at no cost, as long as every pair b, c sits at opposite corners of some square.
-When (l − 2)(s − 2)/4 is a half-integer, exactly one vertex is allowed two fans; joining
-them costs half a handle, which is the rounding in White's formula. So the problem
-becomes: find l cyclic lists with a matching of this kind.
+So the problem becomes: find l cyclic lists with a matching of this kind.
 
-**m rows by translation.** Take B = ℤ/m and one list P of all residues that climbs by
-one for half its length, jumps, and comes down by one. The m rows are the translates
-P + r. The n vertices of C ("marks") are inserted at n of the m places of P, at the same
-places in every row; this produces every b, c square at once, and the fans at the marks
-are single because the jumps are coprime to m. At the k = (m − n)/2 unmarked places on
-the way up and the k on the way down, a step b → b + 1 is matched with a step b + 1 → b.
-The fans at a residue are then described by the same permutation for every residue, a
-rotation by k + 1 of 2k points: one cycle if k is even, two if k is odd. For odd k ≥ 3,
-exchanging two partners along a matching of all residues but one joins the two fans
-everywhere except at that one residue, which is exactly what the half-integer case
-needs.
+**Where the rounding goes.** The number (l − 2)(s − 2)/4 is an integer, a half-integer or
+a quarter-integer, and White's formula rounds it up. The proof spends exactly that room:
+a vertex whose squares form two fans in place of one costs half a handle to repair, and
+one face with six sides in place of four costs a quarter. Each construction below allows
+itself as many of these as the rounding gives, and no more.
 
-**The case k = 1.** With one unmarked place there is nothing to exchange. Here four of
-the marks sit in five neighbouring places in an order that changes from row to row,
-following a cyclic word of length m over seven five-letter strings. A finite table
-(nine pairs of neighbouring strings) shows that all fans are single except at one
-residue. The word needs m ≥ 11; the three smaller cases are covered by six explicit
-drawings, which are verified, not derived.
+**m rows by translation.** Take B = ℤ/m and one list of all residues that climbs by one,
+jumps, and comes down by one. The m rows are its translates. The n vertices of C
+("marks") are inserted at n places of the list, at the same places in every row; this
+produces every b, c square at once. At the unmarked places a step b → b + 1 in one row
+is matched with a step b + 1 → b in another. The fans at a residue are then described by
+one permutation, the same for every residue, and its cycles can be read off. Where it
+has too many cycles, the partners of two steps are exchanged along a matching of the
+residues, which joins the cycles.
 
-**One more row.** In the half-integer case l = m + 1 needs a drawing with all fans
-single. Two rows that lie in different fans at the special vertex are cut and reassembled
-into three rows. Every old square is kept, a few new ones are added, and the bookkeeping
-shows that the two fans join while every other fan stays single. A long stretch of one
-row has to be shared out between two of the new rows; this is done four symbols at a
-time by a rule that provably leaves the fans at those symbols alone.
+**More rows.** Gluing a drawing to Ringel's drawing of a complete bipartite graph along
+one vertex of each (the diamond sum) adds rows and exactly the right number of handles,
+as long as nothing is lost to rounding. So it is enough to build the drawings for l = m
+and for the next few values of l, up to the first l at which (l − 2)(s − 2)/4 is an
+integer. Passing from one l to the next is the delicate part: a few rows are cut and
+reassembled into more rows, every old square is kept, and the bookkeeping shows that the
+defect allowed at the smaller l is repaired at the larger.
 
-**More rows.** Gluing the drawing to Ringel's drawing of $`K_{4,s}`$ along one vertex of
-each (the "diamond sum", a standard step going back to Bouchet) adds two rows and
-exactly the right number of handles. So l = m and l = m + 1 give every l ≥ m. In the
-integer case, l = m + 1 comes from l = m by gluing $`K_{3,s}`$ in the same way.
+**The cases.** What the list and the repairs look like depends on m and n modulo 4.
+
+- *m and n both odd* (sections 2 to 6 of `PROOF.md`). One list, one exchange of
+  partners, and a cut-and-reassemble step from l = m to l = m + 1. An independent
+  write-up of this case, with its own programs, is in [`both_odd/`](both_odd/).
+- *m even and n odd* (sections 7 and 8). The same kind of list, now with two steps of
+  size two and a half-turn. A part of size one is handled by reduction to n = 3 and,
+  for even m, starts from Kurauskas's drawing of $`K_{m,m,1}`$.
+- *m odd and n even* (sections 9 to 11). Here quarter-handles appear. The rows are no
+  longer translates of one list: near a few places they follow a table that repeats
+  with period two along the rows. The proof checks the table on finitely many windows
+  of rows and passes to all m by showing that removing four rows of the repeating part
+  gives the same system for m − 4. For the 28 smallest sizes, where the tables do not
+  fit, complete drawings are stored in a file and verified.
+- *m and n both even* (section 12). A direct construction of twenty lines: the list
+  (0, 1, …, h − 1, 2h − 1, …, h) with m = 2h, and one exchange of partners when
+  (m − n − 2)/2 is odd. Here l = m needs no rounding at all.
 
 ## How it was checked
 
 **There is no machine check.** Lean's library Mathlib has no definition of the genus of
 a graph and no theory of graphs drawn on surfaces, and building them would cost far more
-than this result is worth at present. So this is a proof on paper, and a proof on paper
-can read well and still have a hole in it. What was done instead:
+than could be done here. So this is a proof on paper, and a proof on paper can read well
+and still have a hole in it. What was done instead:
 
-1. **A review of the original proof.** A Claude session that had not written the proof
-   read GPT-6.3 Astra's text line by line, trying to break it, and recomputed every
-   table in it by hand. It compared the statement with the three printed versions quoted
-   above. It found no hole.
-2. **The constructions rebuilt from the text.** Programs were written from the words of
-   the original proof alone, without sight of Astra's programs. They rebuilt every
-   construction and found each claim true in every case tried (for example all 436
-   pairs of odd numbers 3 ≤ n ≤ m ≤ 61 with k ≠ 1, and every odd m from 11 to 61 with
-   k = 1).
-3. **The embeddings verified independently.** Two more programs that share no code (one
-   in Python, one in C), written from a specification, took the rotation systems
-   produced by Astra's generator and checked for each that the graph is exactly
-   $`K_{l,m,n}`$, traced its faces and computed the genus. For every pair of odd numbers
-   n ≤ m ≤ 75 and l = m, …, m + 5 (4,446 embeddings, 4,218 of them with n ≥ 3), and for
-   320 random larger ones up to $`K_{159,151,139}`$, the genus is White's number.
-4. **A fresh text, read again.** [`PROOF.md`](PROOF.md) on this page was then written
-   from scratch by one Claude agent and read line by line by the reviewing session,
-   which recomputed its tables by hand (the eleven windows and nine pairs of section 3,
-   the tables of visits and chains of section 5, the six small maps).
-5. **The programs on this page.** [`scripts/construct.py`](scripts/construct.py) builds
-   the embeddings as `PROOF.md` describes them; [`scripts/check.py`](scripts/check.py)
-   verifies an embedding and shares no code with it;
-   [`scripts/run_tests.py`](scripts/run_tests.py) tests the lemmas one by one and the
-   final genus. The saved run ([`scripts/output/run_tests.txt`](scripts/output/run_tests.txt))
-   covers every pair of odd numbers 3 ≤ n ≤ m ≤ 51 with l = m, …, m + 5: 18 tests,
-   910,884 checks, none failed. A longer run up to m = 75
-   ([`scripts/output/run_tests_large.txt`](scripts/output/run_tests_large.txt)) made
-   3,966,799 checks, none failed. To see that the tests can fail, ten deliberate errors
-   were put into a copy of the construction: eight were caught, and the other two
-   changed nothing that matters (a renamed label, and a check that is redundant).
+1. **A review of every part.** A Claude session that had not written the proof read
+   GPT-6.3 Astra's text line by line, trying to break it, in four rounds as the proof
+   grew, and recomputed its tables of paths and owners by hand. It compared the
+   statement with the three printed versions quoted above. It found no hole; the
+   corrections it asked for were matters of wording, and are listed at the end of
+   `PROOF.md`. The shortest part, the twenty lines for two even smaller parts, was
+   checked in full by hand, because a short argument for cases that specialists
+   announced and never published deserves the most suspicion.
+2. **The constructions rebuilt from the text.** Six times, once for each group of
+   sections, programs were written from the words of the proof, without using Astra's
+   programs (for section 11 they took its table of words from the file, since the text
+   did not print it then). They rebuilt every construction and found each claim true in
+   every case tried: for example, for two odd parts, all 436 pairs 3 ≤ n ≤ m ≤ 61 with
+   (m − n)/2 ≠ 1 and every odd m from 11 to 61 with (m − n)/2 = 1; all 465 pairs of even
+   numbers n ≤ m ≤ 60; the tables of sections 10 and 11 for every odd m up to 81; the
+   removal of four rows for m from 45 to 121.
+3. **The embeddings verified independently.** Two programs that share no code (one in
+   Python, one in C), written from a specification, took the rotation systems printed by
+   Astra's generator and checked for each that the graph is exactly $`K_{l,m,n}`$,
+   traced its faces and computed the genus. In the review they made 17,461 such checks
+   (some sizes more than once), in all sixteen classes of (m, n) modulo 4 and up to
+   $`K_{249,249,242}`$, and checked the 28 stored embeddings. In every case the genus is
+   White's number.
+4. **Coverage.** A separate program confirmed that every pair (m, n) up to 120 falls
+   under one of the sections, and that the starting drawings reach the first l with no
+   rounding, from where the diamond sum takes over.
+5. **The programs on this page.** [`generator/rotations.py`](generator/rotations.py)
+   prints the embedding of any $`K_{l,m,n}`$ as the proof builds it, and
+   [`generator/verify.py`](generator/verify.py) tests the steps of the proof on small
+   cases; both are Astra's. [`checkers/run_checks.py`](checkers/run_checks.py) runs the
+   two independent checkers on the generator's output. The saved runs cover every triple
+   with n ≤ m ≤ 12 and l ≤ m + n + 3 and 100 random larger ones
+   ([776 embeddings](checkers/output/run_checks.txt)), and every triple with n ≤ m ≤ 24
+   and 300 random larger ones
+   ([4,100 embeddings](checkers/output/run_checks_large.txt)); none failed.
+6. **One case written out twice.** For two odd smaller parts there is a second,
+   self-contained proof in [`both_odd/`](both_odd/), written from scratch after the
+   review, with its own construction program and tests (3,966,799 checks, none failed).
 
-**What this does not give.** The programs test finitely many cases; the statement for
-all sizes rests on the written proof. The proof was found, reviewed and written out
-again by AI models, and the review and the rewriting were done by models of one family.
-No mathematician has read the proof. Three statements are taken from the literature (the
-correspondence between rotation systems and drawings, Ringel's theorem, and the diamond
-sum, whose short proof is included); `PROOF.md`, section 9, lists them.
+**What this does not give.** The programs test finitely many sizes; the statement for
+all sizes rests on the written proof, including its passage from finitely many checked
+patterns to every m. Sizes with l far above m + n come from the diamond sum and were
+tested only in samples. The proof was found and reviewed by AI models, the review by
+models of one family, and the line-by-line reading was done by a single session. No
+mathematician has read the proof. A written proof of this length can still hide a gap
+after such a review.
 
-To run the programs (Python 3, no packages needed):
+To run the programs (Python 3, no packages needed; a C compiler is used if present):
 
 ```bash
-cd conjectures/white_genus/scripts
-python3 run_tests.py                      # about a minute
-python3 construct.py 12 9 5 > k.json      # one embedding, here of K_{12,9,5}
-python3 check.py k.json                   # prints its genus and White's number
+cd conjectures/white_genus/generator
+python3 rotations.py 10 9 4 > k.json      # one embedding, here of K_{10,9,4}
+python3 rotations.py --test 45            # every n <= m <= 45 with l = m .. m+4
+python3 verify.py                         # the steps of the proof on small cases
+cd ../checkers
+python3 run_checks.py                     # two independent checkers, under a minute
 ```
 
 ## Is it new?
 
-**Partly anticipated.** The theorem as a whole was found nowhere, but part of it was
-published first, and most of it was announced, without proof, by the specialists.
+**As a whole, no proof was found anywhere. Part by part, partly anticipated.** A good
+part of the theorem was published first, and much of the rest was announced, without
+proof, by the specialists.
 
-The search (11 and 12 December 2026) covered zbMATH Open and OpenAlex, with the lists of
-works citing the main papers on the problem; arXiv; MathOverflow; GitHub; Zenodo; the
-public collections of machine-found proofs and the registries listed in
+The searches (11 and 12 December 2026, five in all, the last on the morning of 12
+December) covered zbMATH Open and OpenAlex, with the lists of works citing the main
+papers on the problem; arXiv; Crossref; MathOverflow; GitHub; Zenodo; the public
+collections of machine-found proofs and the registries listed in
 [docs/prior-art.md](../../docs/prior-art.md); and the pages of the authors who have
-worked on the problem. Nobody was found to have proved White's conjecture, and no proof
-or construction for the range below was found anywhere.
+worked on the problem. Nobody was found to claim a proof of White's conjecture, and the
+most recent papers restate it as open (Kurauskas 2017; Wan's survey, 2023; Pulgam and
+Malavadkar, November 2026).
 
 **Already in print.**
 
-- *l ≥ m + n.* M. N. Ellingham and C. Stephens, "The orientable genus of some joins of
-  complete graphs with large edgeless graphs", Discrete Math. 309 (2009) 1190–1198,
-  Corollary 3.2: if G is a simple graph on an even number k of vertices and l ≥ k, then
-  the graph obtained from G by adding l new vertices joined to all of G has the genus of
-  $`K_{l,k}`$. With G = $`K_{m,n}`$ and m + n even this is White's formula for every
-  l ≥ m + n. The later papers on White's conjecture that we read (Kurauskas 2017, Wan
-  2023, Pulgam and Malavadkar 2026) do not draw this consequence, and our own first
-  search missed it too. Read here in the authors' preprint of 2005.
-- *m = n.* $`K_{l,n,n}`$ for all l ≥ n (Craft; Kawarabayashi, Stephens and Zha, 2004;
-  Shao and Liu, 2010), as reported by Kurauskas and in Wan's survey.
-- *l = m + n − 1, for special values of m + n.* When m + n is 10, 18, 34, 66, 78, 130, …
-  (the numbers 2^p + 2 with p ≥ 3, and a related family), the same kind of theorem is in
-  print already for l ≥ m + n − 1: Ellingham and Stephens (2009), Corollary 4.6, and
-  M. N. Ellingham and J. Z. Schroeder, J. Graph Theory 77 (2014) 219–236, Corollary 5.7
-  (both read in the authors' preprints). This covers for example $`K_{9,7,3}`$ and
-  $`K_{17,15,3}`$.
-- *Small cases.* l ≤ 5 (Ellingham, Stephens and Zha, 2005), and $`K_{7,5,3}`$, which
-  follows from $`K_{5,5,3}`$ by the gluing step that all these papers use.
-- *Genus at most 2.* H. Su and G. Tang, "The genus of complete multipartite graphs",
-  Discrete Math. Algorithms Appl. 18 (2026), no. 5, article 2550075 (online since May
-  2025), determine all complete multipartite graphs of orientable genus 0, 1 and 2. That
-  touches the theorem here in two graphs only, $`K_{3,3,3}`$ (genus 1) and $`K_{4,3,3}`$
-  (genus 2), both among the cases above: every other graph of the theorem has genus at
-  least 3, and every graph in the range below has genus at least 5. Read here by its
-  abstract only.
+- *m + n even and l ≥ m + n.* M. N. Ellingham and C. Stephens, "The orientable genus of
+  some joins of complete graphs with large edgeless graphs", Discrete Math. 309 (2009)
+  1190–1198, Corollary 3.2: if G is a simple graph on an even number k of vertices and
+  l ≥ k, then the graph obtained from G by adding l new vertices joined to all of G has
+  the genus of $`K_{l,k}`$. With G = $`K_{m,n}`$ this is White's formula for every
+  l ≥ m + n. The later papers on White's conjecture that we read do not draw this
+  consequence, and our own first search missed it too. Read in the authors' preprint.
+- *Families of pairs (m, n).* m = n; and for even m, n = m − 2 and n = m/2 (Stahl and
+  White, 1976; Craft, 1991; Kawarabayashi, Stephens and Zha, 2004; Shao and Liu, 2010),
+  as reported in Wan's survey and in the preprint of Ellingham, Stephens and Zha.
+- *A part of size one.* $`K_{m,m,1}`$ for even m (Kurauskas, 2017) and for odd m (Lv and
+  Chen, 2019); with the first item and Kurauskas's remarks this gives all of n = 1 for
+  odd m and for m ≡ 2 (mod 4), and part of it when 4 divides m.
+- *Special values of m + n.* When m + n is 2^p + 1 or 2^p + 2, or in one of two related
+  families (27, 51, 77, 78, …), the formula is in print for l from about m + n on
+  (Ellingham and Stephens 2009, Corollary 4.6; M. N. Ellingham and J. Z. Schroeder,
+  J. Graph Theory 77 (2014), Corollaries 5.7 and 5.9; read in the authors' preprints).
+- *Small or large cases.* m + n ≤ 6 (White); l ≤ 5 (Ellingham, Stephens and Zha, 2005);
+  l large compared with m + n (Craft, known here only from later papers); genus at most
+  2 (H. Su and G. Tang, Discrete Math. Algorithms Appl. 18 (2026), read by its abstract).
 
-**New in print, as far as searched.** The range
+**New in print, as far as searched.** Everything else, which is most of the range
+m ≤ l < m + n and, when m + n is odd, most of the range above it too:
 
-```math
-m\le l\le m+n-1,\qquad m>n\ge 3,\quad m,n\ \text{odd},
-```
-
-apart from the cases just listed. The smallest graphs in it are $`K_{6,5,3}`$,
-$`K_{7,7,3}`$, $`K_{8,7,3}`$ and $`K_{7,7,5}`$. This is what was missing for "White's
-formula holds whenever m and n are both odd".
+- m > n ≥ 3 both odd, m ≤ l < m + n (smallest: $`K_{6,5,3}`$, $`K_{7,7,3}`$);
+- m and n both even, m ≤ l < m + n, outside n = m, m − 2, m/2 (smallest: $`K_{6,6,2}`$);
+- m even and n ≥ 3 odd, from l = m up (for example $`K_{6,4,3}`$), and a part of size
+  one when 4 divides m, m ≥ 12 is not a power of 2 and l ≡ 2, 3 (mod 4);
+- m odd and n even, from l = m up (smallest: $`K_{6,5,2}`$, $`K_{6,5,4}`$,
+  $`K_{7,7,6}`$, $`K_{9,9,8}`$).
 
 **Announced, but never published.** This matters, and a reader should weigh it.
 Ellingham, Stephens and Zha wrote in the 2003 preprint of their paper on the
 nonorientable genus that they could prove the orientable conjecture in eight of the
-sixteen classes of (m, n) modulo 4, among them (1, 1) and (3, 3). A preprint of
-Ellingham and Stephens dated 3 September 2004 says, about work with Zha: "We have
-results for all but very small n in five other cases: (1, 1) for n ≥ 5, (0, 3) and
-(1, 3) for n ≥ 7, and (0, 1) and (3, 1) for n ≥ 9." So all four classes with m and n odd
-were announced, two of them only for n not too small. No proof of these announcements
-has appeared in the twenty-two years since; Kurauskas wrote in 2016 that "no proofs have
-appeared", and we found none on the authors' pages. So the specialists very probably
-knew how to do most of what is proved here, by other methods, and did not publish it.
-The proof on this page is the only written one we know of.
+sixteen classes of (m, n) modulo 4: the four with m and n both even, (1, 1), (3, 3),
+and (2, 1), (2, 3). A preprint of Ellingham and Stephens dated 3 September 2004 says,
+about work with Zha: "We have results for all but very small n in five other cases:
+(1, 1) for n ≥ 5, (0, 3) and (1, 3) for n ≥ 7, and (0, 1) and (3, 1) for n ≥ 9." No proof
+of these announcements has appeared in the twenty-two years since; Kurauskas wrote in
+2016 that "no proofs have appeared", and we found none on the authors' pages. So the
+specialists very probably knew how to do a large part of what is proved here, by other
+methods, and did not publish it.
+
+**Never announced, as far as we found.** The classes with m odd and n even, and the
+classes with 4 dividing m and n = 3 or 5.
+
+**A citation that looks wrong.** Three texts (Kurauskas 2017; Wan's survey, 2023; Pulgam
+and Malavadkar, 2026) say that White's conjecture was confirmed for three even parts by
+Hartsfield and Ringel in 1990. We could not read that paper. Its title and its review in
+zbMATH are about drawings in which every face has four sides, and for a complete
+tripartite graph such a drawing has genus W + mn/4, which is more than White's formula
+allows; and the list of proved cases in Ellingham, Stephens and Zha (2006, read in the
+preprint of 2003) does not contain it. We therefore did not count three even parts as
+known, and section 12 of `PROOF.md` proves that case directly. If the paper does prove
+it, then that part of the two-even classes was known since 1990.
 
 **Computed cases.** A table of the genus of 3,663 complete tripartite graphs, each
 computed separately by a search program, was posted on
 [A. Ulrigg's website](https://austinulrigg.com) on 9 and 10 December 2026. It contains
-some small graphs from the new range (for example $`K_{6,5,3}`$), all agreeing with
-White's formula, and gives no general construction for them.
+small graphs from the new ranges (for example $`K_{6,5,3}`$ and $`K_{6,6,2}`$), all
+agreeing with White's formula, and gives no general construction for them.
 
 **What could not be read.** Several hosts refuse the machines used here, so these texts
 were seen only through abstracts, reviews and later papers that describe them:
 Kawarabayashi, Stephens and Zha, "Orientable and nonorientable genera for some complete
 tripartite graphs", SIAM J. Discrete Math. 18 (2004); Craft's thesis (1991) and paper
-(1998) on the genus of joins; Hartsfield and Ringel's paper of 1990; White's thesis; the
-paper of Su and Tang (2026) beyond its abstract; and the journal versions of the papers
-read in preprint. The later literature describes the
-first two as covering other families (equal smaller parts, one part twice another, a
-large largest part), and Kurauskas (2017), Wan (2023) and Pulgam and Malavadkar (2026)
-all list the conjecture as open with no mention of the range above. But if one of these
-texts does contain that range, the new part of this page is not new. This is the stated
-doubt on the front page.
+(1998) on the genus of joins; Stahl and White (1976); Hartsfield and Ringel's paper of
+1990; White's thesis and book; the paper of Su and Tang (2026) beyond its abstract; and
+the journal versions of the papers read in preprint. The later literature describes
+them as covering the families listed above, and three papers from 2017 to 2026 list the
+conjecture as open. But if one of these texts contains more than the later papers
+report, the new part of this page is smaller. This is the stated doubt on the front
+page.
 
 ## Files
 
 | File | What it is |
 |---|---|
-| [`PROOF.md`](PROOF.md) | The written proof, complete, with the three statements taken from the literature listed in its section 9 |
-| [`scripts/construct.py`](scripts/construct.py) | Builds the embedding of $`K_{l,m,n}`$ described in `PROOF.md`, for any l ≥ m ≥ n ≥ 3 with m, n odd |
-| [`scripts/check.py`](scripts/check.py) | Verifies an embedding: the graph is exactly $`K_{l,m,n}`$, faces traced, genus computed. Shares no code with `construct.py` |
-| [`scripts/run_tests.py`](scripts/run_tests.py) | Tests the lemmas of `PROOF.md` and the final genus over a range of sizes |
-| [`scripts/small_cases.json`](scripts/small_cases.json) | The six small embeddings of `PROOF.md`, section 6, found by GPT-6.3 Astra |
-| [`scripts/output/`](scripts/output/) | The saved output of the two test runs quoted above |
-| [`scripts/README.md`](scripts/README.md) | What each program does and how to run it |
+| [`PROOF.md`](PROOF.md) | The written proof: GPT-6.3 Astra's text with the corrections of the review, which are listed at its end, together with the statements taken from the literature |
+| [`generator/rotations.py`](generator/rotations.py) | Prints the embedding of $`K_{l,m,n}`$ that the proof builds, for any l ≥ m ≥ n ≥ 1, as one cyclic list of neighbours per vertex. With `--test N` it builds and traces every case up to m = N |
+| [`generator/oddstart.py`](generator/oddstart.py), [`generator/sparse.py`](generator/sparse.py), [`generator/extendall.py`](generator/extendall.py) | The parts of the construction for sections 9 to 11 and for the diamond sums. They contain the tables the proof refers to |
+| [`generator/seeds.json`](generator/seeds.json), [`generator/small_even.json`](generator/small_even.json) | The small embeddings the proof uses as data: three for two odd parts, 28 for odd m with n = 2, 4, 6 |
+| [`generator/verify.py`](generator/verify.py) | Tests the steps of the proof on small cases |
+| [`checkers/check_py.py`](checkers/check_py.py), [`checkers/check_c.c`](checkers/check_c.c) | Two independent verifiers of an embedding: the graph is exactly $`K_{l,m,n}`$, faces traced, genus computed. They share no code with each other or with the generator |
+| [`checkers/run_checks.py`](checkers/run_checks.py) | Runs both verifiers on the generator's output over a range of sizes; [`checkers/output/`](checkers/output/) holds two saved runs |
+| [`both_odd/`](both_odd/) | The first version of this page's proof: the case of two odd smaller parts, written out from scratch, with its own programs |
 | `result.json` | The data behind this result's row on the front page |
 
 There is no `Statement.lean` and no `Proof.lean`: nothing here is checked in Lean.

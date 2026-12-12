@@ -1,0 +1,8 @@
+Checkers: check_py.py and check_c.c (compiled with cc)
+Self-test passed: planar K_{2,1,1} accepted, 200 random rotation systems treated alike, 600 damaged ones rejected.
+Grid: every 1 <= n <= m <= 12 with l = m .. m+n+3 (676 triples); random: 100 triples with m <= 60.
+  m and n even     219 checked,   219 accepted, longest face 6
+  m and n odd      198 checked,   198 accepted, longest face 7
+  m even, n odd    206 checked,   206 accepted, longest face 10
+  m odd, n even    153 checked,   153 accepted, longest face 10
+776 embeddings checked, 776 accepted, 0 failed.

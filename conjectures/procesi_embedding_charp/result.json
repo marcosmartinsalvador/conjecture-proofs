@@ -9,7 +9,7 @@
   "label": "lean",
   "machine_checked": true,
   "checked": "2026-12-11",
-  "rank": 14,
+  "rank": 15,
   "new": "partly anticipated",
   "doubt": "Partly anticipated: the third part of the Lean statement, a lemma on 2 × 2 matrices, is J. Luo's (arXiv:2310.16953), proved there by computer; what is new in that part is only a proof by hand, checked in Lean. For the examples themselves nothing earlier was found."
 }

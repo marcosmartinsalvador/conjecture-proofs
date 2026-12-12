@@ -5,6 +5,31 @@ file.
 
 ## 2026-12-12
 
+- **Widened: [White's conjecture on the genus of complete tripartite graphs](conjectures/white_genus/)
+  is now proved for all sizes, on paper, not machine-checked.** The page added earlier
+  today (next entry) covered two odd smaller parts. It now carries a proof that for all
+  l ≥ m ≥ n ≥ 1 the orientable genus of K_{l,m,n} is ⌈(l − 2)(m + n − 2)/4⌉: White's
+  conjecture of 1969 as printed. The result changes from a partial result to a full
+  resolution and stays in the table "Proved on paper, not machine-checked". The proof was
+  found by OpenAI's GPT-6.3 Astra, then reviewed with Claude. `PROOF.md` is now Astra's
+  text with the corrections of the review, which are listed at its end; Astra's generator
+  of the embeddings and two independent checkers are on the page; the earlier write-up of
+  the case of two odd parts, with its programs, is kept unchanged in `both_odd/`. How it
+  was checked: a separate session read all of it line by line, the constructions were
+  rebuilt from the text six times by separate programs, and two programs that share no
+  code made more than 17,000 checks of embeddings printed by the generator. Its limits: the
+  proof is about 1,200 lines in many cases, nothing in it is machine-checked, and no
+  mathematician has read it. Graded "partly anticipated": every case with m + n even and
+  l ≥ m + n (Ellingham and Stephens, 2009), several families and most of the case of a
+  part of size one were in print, and Ellingham, Stephens and Zha announced many classes
+  in 2003 and 2004 without publishing a proof; a proof of the whole conjecture was found
+  nowhere (searched 11 and 12 December 2026). Three papers say the case of three even
+  parts was settled in 1990; that citation looks wrong, the page says why, and the case
+  is proved here directly. On the front page the result is a sixth highlight, and three
+  sentences that spoke of "a case of White's conjecture" now name the conjecture. In the
+  order of results it is second, after the result on queue-number and stack-number;
+  every result from the Mahmoodian–Mirzakhani conjecture down to the Heffter array sets
+  moved down one place.
 - **Added: [integer Heffter array sets of widths three and five](conjectures/heffter_arrays/),
   a result proved on paper, not machine-checked.** For c ≥ 1 and odd m with
   mkc ≡ 0, 3 (mod 4), an integer Heffter array set IHS(m, k; c) exists for k = 3, m ≥ 5 and

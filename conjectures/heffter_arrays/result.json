@@ -9,7 +9,7 @@
   "label": "written",
   "machine_checked": false,
   "checked": "2026-12-12",
-  "rank": 15,
+  "rank": 16,
   "new": "partly anticipated",
   "doubt": "Partly anticipated: Yong Zhang and Guangzhou Chen's manuscript of October 2026 (GitHub) already constructs the width-three sets with three and four arrays, and its README lists c = 5, c = 7 and width five as unfinished work; the case of one array is the known tight case."
 }
