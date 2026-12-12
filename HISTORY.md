@@ -22,6 +22,12 @@ file.
   the page. The page and the written proof were written afresh for this repository.
   Searched for earlier work on 11 and 12 December 2026: nothing found. It is placed first;
   every other result moved down one place.
+- **Front page corrected.** Two general sentences were out of date after the addition
+  above. "What these results are" still spoke of four highlights; there are five, and it
+  now says that nearly all the other results are conjectures from papers of 2025 and
+  2026. The summary in `CITATION.cff` described an earlier state (one result proved on
+  paper with one part in Lean); it now says that a result which Lean does not check in
+  full is listed in a table of its own and marked as such. No claim was added or removed.
 
 ## 2026-12-11
 
