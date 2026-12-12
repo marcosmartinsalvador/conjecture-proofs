@@ -1,26 +1,28 @@
 # The thickness of complete bipartite graphs: the formula of Beineke, Harary and Moon holds for every size
 
-**Proved on paper, not machine-checked; a Lean version is in progress.** The thickness of a
-graph is the smallest number of planar graphs into which its edges can be split. In 1964
-L. W. Beineke, F. Harary and J. W. Moon found the thickness of the complete bipartite graph
-$`K_{m,n}`$ for most sizes: it is ⌈mn / (2(m + n − 2))⌉. They left open a thin family of
-sizes with m and n both odd, and whether the formula holds there too has been asked ever
-since. This page proves it: **the formula holds for every m and n**. Two families of the
-open sizes and eleven small ones had been settled before by others (see
-[is it new?](#is-it-new)). The proof was found by OpenAI's GPT-6.3 Astra, then reviewed with
-Claude. No proof assistant has checked it yet: it is a written proof of about six pages,
-read line by line by a session that did not write it, and tested by the programs in
-[`generator/`](generator/) and [`checkers/`](checkers/). No mathematician has read it.
+**Proved, and machine-checked.** The thickness of a graph is the smallest number of planar
+graphs into which its edges can be split. In 1964 L. W. Beineke, F. Harary and J. W. Moon
+found the thickness of the complete bipartite graph $`K_{m,n}`$ for most sizes: it is
+⌈mn / (2(m + n − 2))⌉. They left open a thin family of sizes with m and n both odd, and
+whether the formula holds there too has been asked ever since. This page proves it: **the
+formula holds for every m and n**. Lean accepts a theorem whose statement is this formula,
+with no hypotheses, so the whole proof is checked by machine (12 December 2026): that this
+many planar layers are enough, and that fewer are not. Two families of the open sizes and
+eleven small ones had been settled before by others (see [is it new?](#is-it-new)). The
+proof and its Lean formalisation were produced by OpenAI's GPT-6.3 Astra, then reviewed
+with Claude. The one thing Lean cannot check is that the 42-line statement says what the
+conjecture says; it was compared with the sources by an AI session that did not write it.
+No mathematician has read the proof.
 
-**Read:** [written proof](PROOF.md) · [idea of the proof](#idea-of-the-proof) · [how it was checked](#how-it-was-checked) · [is it new?](#is-it-new)
+**Read:** [written proof](PROOF.md) · [idea of the proof](#idea-of-the-proof) · [machine check](#machine-check) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean) · [is it new?](#is-it-new)
 
 | | |
 |---|---|
 | Kind | Full resolution: the conjecture as printed |
 | Outcome | Proved: for all positive integers m, n with m + n ≥ 3, the thickness of $`K_{m,n}`$ is ⌈mn / (2(m + n − 2))⌉ |
 | Source | L. W. Beineke, F. Harary, J. W. Moon, "On the thickness of the complete bipartite graph", Proc. Cambridge Philos. Soc. 60 (1964) 1–5 (the formula and the sizes left open); stated as a conjecture by E. Mäkinen and T. Poranen, "An annotated bibliography on the thickness, outerthickness, and arboricity of a graph", Missouri J. Math. Sci. 24 (2012), Conjecture 5.1, and by S. Hu and Y. Chen, Acta Math. Appl. Sin. Engl. Ser. 40 (2024) 1001–1014 |
-| Machine check | **None yet.** A Lean version is in progress. See [how it was checked](#how-it-was-checked) |
-| Review | The proof was found by GPT-6.3 Astra and reviewed with Claude, in a session that read all of it line by line on 12 December 2026 and found no hole; the construction was rebuilt from the text by a separate program, and the arithmetic steps of the proof were tested for every case up to k = 400 |
+| Machine check | **Checked in Lean: the whole statement, with no hypotheses** (12 December 2026). See [machine check](#machine-check) |
+| Review | The Lean statement was compared with the printed conjecture by a Claude session that did not write it. Before the Lean version existed, the same session read the proof on paper line by line (12 December 2026) and found no hole; the construction was rebuilt from the text by a separate program, and the arithmetic steps of the proof were tested for every case up to k = 400 |
 | New? | The formula for every size: no proof found anywhere. Most sizes were settled in 1964 and some of the rest later: partly anticipated. See [is it new?](#is-it-new) |
 
 ## Overview
@@ -52,23 +54,27 @@ the formula makes no sense), the thickness of $`K_{m,n}`$ is ⌈mn / (2(m + n �
 is one construction that works for every size, the sizes of 1964 included; it does not use
 the earlier constructions.
 
-**What a reader should weigh.** This is a proof on paper, found and reviewed by AI models.
-It is short for a problem that has been open since 1964, and a short proof of an old problem
-deserves more suspicion, not less. Against that: every step is elementary, the review redid
-each computation, and programs written from the text alone rebuilt the layers for thousands
-of sizes, among them every open size with smaller side up to 200, and tested each
-arithmetic step of the proof in every case up to k = 400. A Lean version is in progress;
-until it exists, nothing here is machine-checked.
+**What a reader should weigh.** The proof is checked by Lean from the definitions in
+[`Statement.lean`](Statement.lean), which use nothing but points and continuous curves in
+the plane. That rules out a gap in the argument. It leaves two things that Lean cannot
+settle: whether those definitions say what the conjecture means (a judgement, made by
+reading them against the sources; see [what is proved](#what-is-proved)), and whether
+somebody had the result before (see [is it new?](#is-it-new)). The proof was found,
+formalised and reviewed by AI models; no mathematician has read it. This page was first
+published earlier on 12 December 2026 as a proof on paper, before the Lean version was
+finished.
 
-**Who did what.** The proof was found by OpenAI's GPT-6.3 Astra, then reviewed with Claude.
-In more detail: GPT-6.3 Astra found the construction and wrote the proof and the programs in
-[`generator/`](generator/) on 12 December 2026, working in the same project as the Claude
-sessions behind the other results in this repository. A Claude session then treated it as it
-would any other candidate: it read the proof line by line, had the construction rebuilt by a
-program written from the text without sight of Astra's programs, and repeated the search for
-earlier work. [`PROOF.md`](PROOF.md) is Astra's text with the few corrections of the review,
-listed at its end; this page and the programs in [`checkers/`](checkers/) were written with
-Claude.
+**Who did what.** The proof and its Lean formalisation were produced by OpenAI's GPT-6.3
+Astra, then reviewed with Claude. In more detail: GPT-6.3 Astra found the construction, wrote
+the proof on paper and the programs in [`generator/`](generator/), and then wrote the Lean
+files, all on 12 December 2026, working in the same project as the Claude sessions behind
+the other results in this repository. A Claude session treated it as it would any other
+candidate: it read the proof on paper line by line, had the construction rebuilt by a
+program written from the text without sight of Astra's programs, and repeated the search
+for earlier work; when the Lean version was finished it ran the checker itself and compared
+the Lean statement with the sources. [`PROOF.md`](PROOF.md) is Astra's text with the few
+corrections of the review, listed at its end; this page and the programs in
+[`checkers/`](checkers/) were written with Claude.
 
 ## The statement as printed
 
@@ -99,8 +105,52 @@ of G.
 
 ## What is proved
 
-**Theorem** ([`PROOF.md`](PROOF.md)). Let m and n be positive integers with m + n ≥ 3. Then
-the thickness of the complete bipartite graph $`K_{m,n}`$ is ⌈mn / (2(m + n − 2))⌉.
+**Theorem** (`result : Claim`, checked by Lean; proof on paper in [`PROOF.md`](PROOF.md)).
+Let m and n be positive integers with m + n ≥ 3. Then the thickness of the complete
+bipartite graph $`K_{m,n}`$ is ⌈mn / (2(m + n − 2))⌉.
+
+**What `Claim` says.** [`Statement.lean`](Statement.lean) has 42 lines and imports only
+Mathlib. Its definitions, with the rows numbered by `Fin m` and the columns by `Fin n`, so
+that an edge is a pair of a row and a column:
+
+```lean
+abbrev Point := ℝ × ℝ
+
+def Plane {m n : ℕ} (A : Finset (Fin m × Fin n)) : Prop :=
+  ∃ (row : Fin m → Point) (col : Fin n → Point)
+    (arc : Fin m × Fin n → ℝ → Point),
+    Function.Injective row ∧ Function.Injective col ∧
+    (∀ x y, row x ≠ col y) ∧
+    (∀ e ∈ A, ContinuousOn (arc e) (Icc 0 1) ∧ Set.InjOn (arc e) (Icc 0 1) ∧
+      arc e 0 = row e.1 ∧ arc e 1 = col e.2 ∧
+      ∀ t ∈ Ioo (0 : ℝ) 1, (∀ x, arc e t ≠ row x) ∧ (∀ y, arc e t ≠ col y)) ∧
+    ∀ e ∈ A, ∀ f ∈ A, e ≠ f → ∀ t ∈ Ioo (0 : ℝ) 1, ∀ u ∈ Ioo (0 : ℝ) 1,
+      arc e t ≠ arc f u
+
+def Layers (m n k : ℕ) : Prop :=
+  ∃ colour : Fin m × Fin n → Fin k, ∀ i : Fin k,
+    Plane (Finset.univ.filter (fun e => colour e = i))
+
+def bound (m n : ℕ) := (m*n + (2*(m+n-2)-1)) / (2*(m+n-2))
+
+def Claim : Prop :=
+  ∀ m n : ℕ, 0 < m → 0 < n → 3 ≤ m+n →
+    BT.Layers m n (BT.bound m n) ∧
+    (∀ k, BT.Layers m n k → BT.bound m n ≤ k)
+```
+
+- `Plane A` says that the set A of edges can be drawn in the plane. The m rows and the n
+  columns are m + n different points. Each edge of A is a continuous curve, parametrised by
+  [0, 1], that never passes twice through a point, starts at its row and ends at its
+  column. Strictly between its ends it meets no vertex, and no point of the inside of
+  another edge of A. This is the usual definition of a planar graph in topology: a drawing
+  whose edges are simple curves that meet only at shared ends.
+- `Layers m n k` says that the mn edges of $`K_{m,n}`$ can be given k colours so that each
+  colour class has such a drawing: the thickness is at most k.
+- `bound m n` is ⌈mn / (2(m + n − 2))⌉, written with division of whole numbers (for
+  m + n ≥ 3 the divisor is at least 2).
+- `Claim` says, for all m, n ≥ 1 with m + n ≥ 3, that `bound m n` layers exist and that no
+  smaller number of layers does. That is the theorem.
 
 Reading choices:
 
@@ -109,9 +159,16 @@ Reading choices:
   theorem covers every other size.
 - **Union or partition.** Some texts ask for planar graphs whose edge sets partition the
   edges, others for planar graphs whose union is the graph. The two give the same number,
-  since an edge that appears twice can be deleted from one layer.
-- **All sizes, not only the open ones.** The proof builds the layers for every m and n. It
-  takes from the literature only the lower bound, which is Euler's formula.
+  since an edge that appears twice can be deleted from one layer. The Lean statement uses
+  a partition.
+- **What a drawing is.** The Lean statement allows any continuous simple curves, not only
+  straight segments or polygonal lines. This is the widest of the usual definitions, and
+  they all give the same planar graphs. Every layer's drawing places all m + n vertices,
+  also those that have no edge in that layer, and a layer may be empty; neither changes
+  the number.
+- **All sizes, not only the open ones.** The proof builds the layers for every m and n. The
+  proof on paper takes from the literature only the lower bound, which is Euler's formula;
+  the Lean proof takes nothing, and proves that bound too.
 
 **The open sizes, concretely.** Write k for the number in the formula, m = 2k + a and
 n = 2k + b. The sizes left open in 1964 are exactly those with a and b both odd and
@@ -159,11 +216,63 @@ a pair that survives the move.
 **One extra row.** When a = 1 the proof uses a different, simpler drawing with three rows
 in the middle of each layer.
 
-## How it was checked
+**How Lean proves it.** The Lean proof follows the proof on paper, with a few variations
+that are listed in Section 8 of [`PROOF.md`](PROOF.md). For the layers, it puts the
+vertices of each layer in an order along a line and assigns every edge to one of two sides
+of the line so that no two edges on the same side cross; the edges are then drawn as arcs
+of parabolas above and below the line, and Lean checks that these curves meet only where
+they may. For the other direction it needs Euler's bound, that a bipartite graph drawn in
+the plane on v ≥ 3 vertices has at most 2v − 4 edges, for drawings with arbitrary
+continuous curves. Mathlib has no planar graphs, so the Lean files prove this from
+scratch: the curves are cut in half and covered by the small squares of a fine grid, which
+exhibits the graph inside a grid graph (as a minor); a count of the faces of the grid,
+kept through the deletions and contractions, gives the bound.
 
-**There is no machine check yet.** A Lean version of the proof is in progress. Until it is
-finished and accepted by the checker of this repository, this is a proof on paper, and a
-proof on paper can read well and still have a hole in it. What was done instead:
+## Machine check
+
+**The whole proof is checked in Lean, with no hypotheses.** The checker in
+[`tools/check_lean.sh`](../../tools/check_lean.sh), run in this repository on
+12 December 2026 (`tools/check_lean.sh bipartite_thickness --trusted-ref origin/main --require-sandbox`,
+a few minutes), printed:
+
+```
+ACCEPTED  slug=bipartite_thickness  result : Claim  (Claim as defined in conjectures/bipartite_thickness/Statement.lean)
+          axioms: Classical.choice Quot.sound propext   kernel replay: slug files   sandbox: on
+          statement sha256: 890875a453664127   proof sha256: acfcc1d91398b6c9   files:Statement Dual Grid Faces Minor Regions Tiles Stars Euler Curves Layout Geometric Book Theta OneExtra Fans Circle Slots Spokes Realize Parameters Cuts Schedule Pairs Walk Neighbours Single Split Assembly Upper Proof
+          lean: v4.36.0 (611c117bfaf7)   mathlib: fc4f59e577fe   checker: b28f6f42387a1525 (same as origin/main)
+          not checked here: that Claim says what the paper says. That is REVIEW.md.
+```
+
+The same block, with the same fingerprints, was printed in the repository where the work
+was done, once by the proof's author and once by the reviewing session; the Lean files
+here are copies of the files there, unchanged. (`REVIEW.md` in the last line is the review
+file of that repository; what it found is summarised here.) This output says that Lean's
+kernel accepts `result : Claim` with the three standard axioms only, and `Claim` has no
+hypotheses: nothing is assumed beyond Lean and Mathlib. In particular Euler's bound is not
+assumed; it is proved in [`Euler.lean`](Euler.lean) and the files it imports, directly
+from the definition of a drawing. Whether `Claim` says what the conjecture says is a
+judgement made by reading [`Statement.lean`](Statement.lean) against the sources; see
+[what is proved](#what-is-proved), the check of the statement below, and
+[how results are checked](../../docs/verification.md).
+
+**Check of the statement.** `Statement.lean` was written by GPT-6.3 Astra, with the proof.
+A Claude session that wrote none of the Lean files compared it with the sources on
+12 December 2026. A drawing in the file is the usual plane drawing: different points for
+the vertices, and for each edge a continuous curve without self-intersections that joins
+its two ends and, away from them, meets no vertex and no other edge. A set of k layers is
+a partition of the mn edges into k sets that each have such a drawing. `bound` is the
+ceiling of the formula whenever m + n ≥ 3. `Claim` has both directions (that many layers
+exist, and no fewer do) and the same range of sizes as the theorem on this page. The file
+imports only Mathlib, declares no axiom and leaves no step unproved. The Lean proofs
+themselves were not read in review; the kernel checked them.
+
+### Review of the proof on paper
+
+Before the Lean version existed, the proof on paper was reviewed in the usual way, and
+this page was first published on that review. Lean has since checked the whole theorem, so
+what follows is now a second line of evidence. It concerns the construction as it is
+written in [`PROOF.md`](PROOF.md); the Lean proof varies it in a few places (Section 8
+there).
 
 1. **A review of every step.** A Claude session that had not written the proof read
    GPT-6.3 Astra's text line by line, trying to break it, and redid each computation in it.
@@ -206,13 +315,14 @@ proof on paper can read well and still have a hole in it. What was done instead:
    five sweeps listed in Section 7 of `PROOF.md` were run again in the review and gave the
    same totals, among them all 1,029 sizes left open in 1964 with m ≤ 200 (51,154 layers).
 
-**What this does not give.** The programs test finitely many sizes; the statement for all
-sizes rests on the written proof. The proof was found and reviewed by AI models, the review
-by models of one family, and the line-by-line reading was done by a single session. No
-mathematician has read the proof. It is a short proof of a problem that has been open for
-sixty years, and a written proof can still hide a gap after such a review.
+**What these checks do not give.** The programs test finitely many sizes; the statement
+for all sizes rests on the Lean proof, and before it rested on the proof on paper. The
+proof was found, formalised and reviewed by AI models, the review by models of one family,
+and the line-by-line reading of the proof on paper was done by a single session. No
+mathematician has read the proof.
 
-To run the programs (Python 3.10 or later; the checkers need the packages `networkx` and
+To run the Lean checker, see [the front page](../../README.md#check-them-yourself). To run
+the programs (Python 3.10 or later; the checkers need the packages `networkx` and
 `planarity`, the generator needs `networkx` only for `direct.py`):
 
 ```bash
@@ -286,8 +396,18 @@ papers say, the list of what is new above would shrink; the theorem would not ch
 
 ## Files
 
-- [`PROOF.md`](PROOF.md): the written proof (GPT-6.3 Astra's text; the review's changes are
-  listed at its end).
+- [`Statement.lean`](Statement.lean): the definitions and `Claim`.
+- [`Proof.lean`](Proof.lean): `theorem result : Claim`, from the two bounds.
+- Lean, the layers (GPT-6.3 Astra's files, unchanged): `Parameters`, `Cuts`, `Schedule`,
+  `Walk`, `Neighbours`, `Pairs`, `Single`, `Split`, `Fans`, `Assembly` (the schedule and
+  the cover of every edge), `Circle`, `Slots`, `Spokes`, `Realize`, `Layout`, `Book`
+  (the order of the vertices and the two sides), `Theta`, `OneExtra` (one extra row),
+  `Curves`, `Geometric` (the parabolic arcs), `Upper`.
+- Lean, Euler's bound for drawings by continuous curves: `Stars`, `Tiles`, `Regions`
+  (from a drawing to a grid), `Grid`, `Dual`, `Minor`, `Faces` (the count on the grid),
+  `Euler`.
+- [`PROOF.md`](PROOF.md): the proof on paper (GPT-6.3 Astra's text; the review's changes
+  are listed at its end), with a guide to the Lean files in its Section 8.
 - [`generator/`](generator/): Astra's programs, unchanged. `construct.py` prints the layers
   of any $`K_{m,n}`$, each with its drawing (the cyclic order of the edges at every vertex);
   `verify.py` checks such a list of layers (every edge once, the right number of layers,
