@@ -1,0 +1,32 @@
+lemma_check k=2..400, all 2<=a<=2k-2; time 584.0s
+    tested  failed  claim
+    159201       0  S1: 0 <= s < a
+    159201       0  S1: b >= 2k
+     72676       0  S3 odd: a >= 5
+     72676       0  S3 odd: block 0 whole block of X_0
+     72676       0  S3 odd: block 2k-1 whole block of X_{a-1}
+     72676       0  S3 odd: k >= 4
+  20353995       0  S3 odd: part misses >= 2 layers
+  20353995       0  S3 odd: part touches <= k-2 blocks
+  85172402       0  S3: block has 1 or 2 intervals, interiors sum d
+  42586201       0  S3: blocks of a part in distinct layers
+    159201       0  S3: table pairs blocks
+     72676       0  S4 odd: layer-zero intervals inside 1..N-2
+  41898064       0  S4: h == xb mod d
+    159201       0  S4: last part has no ending piece
+  41898064       0  S4: split block pieces from X_{x-1}, X_x
+  41898064       0  S4: split intervals overlap only in stated column
+  41898064       0  S4: split table last/first columns
+  41898064       0  S4: split table parities
+  42586201       0  S4: walk consumes N (N+s last)
+     72676       0  S5 note: (N-1,0) still consecutive in changed order
+  28929145       0  S5 odd: hub needing layer-0 pair has one (changed order)
+  20208643       0  S5 odd: middle row has >= 2 pairs
+  20208643       0  S5 odd: middle row has pair consecutive in changed order
+  20208643       0  S5 odd: middle row pairs avoid column 0
+  20353995       0  S5 odd: rows missing layer 0 are exactly X_1..X_{a-2}
+  85172402       0  S5: hub has k-1 pairs covering missed columns
+  10157457       0  S5: odd split removes N-1 and 1
+  10157457       0  S5: special pair consecutive in changed order
+  10157457       0  S5: special pair goes to a layer the hub misses (layer 0 not its own)
+TOTAL failures: 0

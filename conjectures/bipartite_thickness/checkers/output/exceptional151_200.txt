@@ -1,0 +1,14 @@
+mode=exceptional args=['exceptional', '200', '151'] tasks=480 final=False lib=True networkx=3.7 planarity=1.0.0
+  [1/480] m=183 n=6443 ok=True 30.6s elapsed=31s
+  [2/480] m=189 n=6881 ok=True 35.5s elapsed=36s
+  [3/480] m=193 n=7181 ok=True 37.7s elapsed=38s
+  [4/480] m=199 n=7643 ok=True 42.9s elapsed=43s
+  [5/480] m=179 n=6159 ok=True 27.2s elapsed=58s
+  [6/480] m=195 n=5183 ok=True 22.3s elapsed=60s
+  [7/480] m=199 n=5403 ok=True 24.6s elapsed=61s
+  [8/480] m=173 n=5745 ok=True 23.1s elapsed=66s
+  [10/480] m=193 n=5075 ok=True 21.7s elapsed=80s
+  [11/480] m=169 n=5477 ok=True 20.2s elapsed=81s
+  [201/480] m=185 n=537 ok=True 1.4s elapsed=269s
+  [401/480] m=191 n=207 ok=True 0.5s elapsed=309s
+TOTAL mode=exceptional: pairs=480 layers=30688 edges=74912968 failures=0 time=316.4s

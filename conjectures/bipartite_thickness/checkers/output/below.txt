@@ -1,0 +1,7 @@
+mode=below args=['below', '60', '--final'] tasks=840 final=True lib=True networkx=3.7 planarity=1.0.0
+  [1/840] m=57 n=3078 ok=True 11.8s elapsed=12s
+  [201/840] m=30 n=391 ok=True 0.8s elapsed=115s
+  [401/840] m=57 n=92 ok=True 0.4s elapsed=137s
+  [601/840] m=42 n=63 ok=True 0.1s elapsed=148s
+  [801/840] m=21 n=24 ok=True 0.0s elapsed=152s
+TOTAL mode=below: pairs=840 layers=13020 edges=10218674 failures=0 time=152.3s

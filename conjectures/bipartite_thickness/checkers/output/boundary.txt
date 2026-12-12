@@ -1,0 +1,7 @@
+mode=boundary args=['boundary', '90'] tasks=968 final=False lib=True networkx=3.7 planarity=1.0.0
+  [1/968] m=83 n=6642 ok=True 12.9s elapsed=13s
+  [201/968] m=75 n=424 ok=True 0.5s elapsed=111s
+  [401/968] m=64 n=221 ok=True 0.3s elapsed=134s
+  [601/968] m=60 n=135 ok=True 0.2s elapsed=145s
+  [801/968] m=47 n=79 ok=True 0.0s elapsed=152s
+TOTAL mode=boundary: pairs=968 layers=22264 edges=29463587 failures=0 time=153.9s
