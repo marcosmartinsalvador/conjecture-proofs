@@ -5,6 +5,23 @@ file.
 
 ## 2026-12-12
 
+- **Added: [odd cycles of length 9 and more in complete tripartite graphs, the exact
+  conditions when the parts are large](conjectures/tripartite_odd/)**, a partial result on
+  the question in Billington's survey of 2004, proved on paper and not machine-checked.
+  For every odd length L = 2k + 1 from 9 on and r ≤ s ≤ t with r ≥ 2·10⁹·k⁸, the graph
+  K_{r,s,t} splits into L-cycles if and only if r, s, t have the same parity, L divides
+  rs + rt + st and t(r + s) ≤ 2k·rs, the boundary case included. A second theorem gives
+  the same for parts of any size with a suitable common divisor (at length 9: all multiples
+  of 4), and the page records one more necessary condition for small parts. No single
+  length is settled completely, unlike lengths 5 and 7 on their own pages: the bound is
+  far beyond any computation, and most small sizes stay open. The proof was found by
+  OpenAI's GPT-6.3 Astra, then reviewed with Claude: a separate session read it line by
+  line, reran the author's programs and wrote its own checking program from the text. Its
+  limits: a written proof of about 550 lines, nothing machine-checked, no mathematician has
+  read it. Graded "fairly sure" as new: theorems of 2026 on dense graphs cover large
+  nearly balanced sizes only and give no bound. It is the third result in the table
+  "Proved on paper, not machine-checked"; in the order of results it sits after the two
+  problems on Heffter array sets, and every result below it moved down one place.
 - **Added: [tight Hamilton cycles for triples, every admissible number of points up to
   64, and two steps to larger ones](conjectures/tight_triples_lift/)**, a partial result
   on the Bailey–Stevens conjecture of 2010 for triples. Checked in Lean: for every n from

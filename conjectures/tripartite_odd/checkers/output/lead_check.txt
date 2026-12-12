@@ -1,0 +1,38 @@
+1. Finite lemma of section 2: sign array, squares, the three tables of 64 walks at lengths 9 and 11,
+   rank 17, minors -1 and -1, inverse norms 37 and 77, links (1 component at B and C types,
+   2 at A types), marked walks Y and Z for every A type: all as stated.
+2. Sections 3 and 5, lengths 9 to 19: both insertion rules give turning walks with one visit to
+   the single part; every packet (64 m^2 words on m = k+1 clones, enumerated word by word) has 4 on each
+   label edge at the single part and 4(2k-1) on the others; links stay connected as claimed.
+3. Second finite lemma (section 8): exactly the 38 profiles; each table has 16 turning walks with the
+   stated count on every type edge, at most 1 (length 9) or 2 (length 11) visits to a type, four turning
+   squares per pair of parts covering its 16 edges, each assigned to four walks that it meets.
+4. Section 8 end to end: 1512 cases (lengths 9 to 21, two values of m) pass the three tests of section 1
+   exactly; 342 of them were split down to single vertices and checked edge by edge as decompositions
+   of K_(r,s,t) into simple cycles (links two-coloured from scratch, not from the sign array).
+5. Section 9: (2,2,8) at length 9 passes (1) and fails (3); the family s = t = (2k-1)r checked edge by edge
+   in 24 cases and the family r = s, t = kr in 22 cases (lengths 9 to 19, from the smallest allowed r).
+6. Sections 4, 6 and 7 in exact signed arithmetic (the size bound of the theorem is far out of reach, so
+   the number J of packets is not large enough here; everything else is as in the proof):
+   length 9, K_(58,58,70) [t(r+s) < 2krs]: D' legal; E (norm 44968) rebuilt exactly from 279698 signed words, bound 7914368000
+   length 9, K_(58,58,232) [t(r+s) = 2krs]: D' legal; E (norm 97852) rebuilt exactly from 460588 signed words, bound 17221952000
+   length 9, K_(58,60,66) [t(r+s) < 2krs]: D' legal; E (norm 44956) rebuilt exactly from 286042 signed words, bound 7912256000
+   length 9, K_(58,174,348) [t(r+s) = 2krs]: D' legal; E (norm 87060) rebuilt exactly from 406440 signed words, bound 15322560000
+   length 9, K_(59,59,65) [t(r+s) < 2krs]: D' legal; E (norm 44914) rebuilt exactly from 283432 signed words, bound 7904864000
+   length 11, K_(65,65,83) [t(r+s) < 2krs]: D' legal; E (norm 74390) rebuilt exactly from 1502554 signed words, bound 20457250000
+   length 11, K_(65,65,325) [t(r+s) = 2krs]: D' legal; E (norm 180187) rebuilt exactly from 2269995 signed words, bound 49551425000
+   length 11, K_(65,69,73) [t(r+s) < 2krs]: D' legal; E (norm 73531) rebuilt exactly from 1548839 signed words, bound 20221025000
+   length 11, K_(65,185,481) [t(r+s) = 2krs]: D' legal; E (norm 201749) rebuilt exactly from 2554157 signed words, bound 55480975000
+   length 11, K_(66,66,66) [t(r+s) < 2krs]: D' legal; E (norm 72242) rebuilt exactly from 1507714 signed words, bound 19866550000
+   length 13, K_(72,72,94) [t(r+s) < 2krs]: D' legal; E (norm 113152) rebuilt exactly from 1239434 signed words, bound 44808192000
+   length 13, K_(72,72,432) [t(r+s) = 2krs]: D' legal; E (norm 341538) rebuilt exactly from 3349248 signed words, bound 135249048000
+   length 13, K_(72,74,96) [t(r+s) < 2krs]: D' legal; E (norm 152552) rebuilt exactly from 1546086 signed words, bound 60410592000
+   length 13, K_(72,90,480) [t(r+s) = 2krs]: D' legal; E (norm 370794) rebuilt exactly from 3645510 signed words, bound 146834424000
+   length 13, K_(73,73,87) [t(r+s) < 2krs]: D' legal; E (norm 111536) rebuilt exactly from 1230696 signed words, bound 44168256000
+   length 15, K_(79,79,103) [t(r+s) < 2krs]: D' legal; E (norm 219399) rebuilt exactly from 4714899 signed words, bound 118256061000
+   length 15, K_(79,79,553) [t(r+s) = 2krs]: D' legal; E (norm 592964) rebuilt exactly from 7789632 signed words, bound 319607596000
+   length 15, K_(79,85,115) [t(r+s) < 2krs]: D' legal; E (norm 229980) rebuilt exactly from 4998878 signed words, bound 123959220000
+   length 15, K_(80,80,80) [t(r+s) < 2krs]: D' legal; E (norm 155524) rebuilt exactly from 4198680 signed words, bound 83827436000
+   length 15, K_(80,80,86) [t(r+s) < 2krs]: D' legal; E (norm 155254) rebuilt exactly from 4223210 signed words, bound 83681906000
+ALL PASS
+EXIT 0
