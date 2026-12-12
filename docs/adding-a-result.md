@@ -51,7 +51,8 @@ start with a letter and contain only letters, digits and underscores.
 
 Use Lean whenever the mathematics allows it. A result may be listed without a Lean
 proof only when Mathlib does not reach its objects and formalising them would cost far
-more than the result is worth. Then:
+more than the result is worth. A result may also be listed as proved on paper while its
+Lean version is still in progress, and its page says so. In both cases:
 
 - `result.json` has `"label": "written"` and `"machine_checked": false`. The index
   script lists such a result in a table of its own, "Proved on paper, not
