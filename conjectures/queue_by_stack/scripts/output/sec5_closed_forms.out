@@ -1,0 +1,20 @@
+(5.1) closed formula for Hg against numerical principal value
+  6 step functions, 48 points: max |closed - numerical| = 1.4e-15
+(5.2) pairing in closed form against nested numerical integration
+  N=2: closed 1.0159118915+0.1458934495j  numerical 1.0159118915+0.1458934495j
+  N=3: closed 0.5315354884+1.8894455106j  numerical 0.5315354884+1.8894455106j
+  N=4: closed 0.6922235262-0.9482752227j  numerical 0.6922235262-0.9482752227j
+  N=2: closed 0.0474240254-0.0613138533j  numerical 0.0474240254-0.0613138533j
+  max |closed - numerical| = 4.1e-15
+  skew symmetry, 200 random cases: max |int conj(h)Hg + conj(int conj(g)Hh)| = 1.3e-13
+  dilation by lambda in [e^-3, e^3], 200 cases: max relative deviation = 2.8e-13
+Lemma 5.3: kappa(i - j) against int_i^(i+1) H 1_[j,j+1)
+  k = -6..6: max |kappa(k) - integral| = 7.1e-16;  kappa(1) = 0.441271, kappa(0) = 0.0
+  random labelling of 32 points (4 labels): max |J_W g (definition) - unit average of H| = 4.5e-13
+  Proposition 5.4(5): <h, J_W g> = 0.1743504597-0.4251733189j, (1/n) sum of pairings (5.2) = 0.1743504597-0.4251733189j
+Proposition 5.4(1),(3): the matrix (kappa(i-j)), i,j < L
+  L=    2: largest singular value 0.441271 (claim <= 1);  max|M + M^T| = 0.0e+00
+  L=    8: largest singular value 0.910986 (claim <= 1);  max|M + M^T| = 2.8e-16
+  L=   64: largest singular value 0.997294 (claim <= 1);  max|M + M^T| = 9.0e-15
+  L=  512: largest singular value 0.999933 (claim <= 1);  max|M + M^T| = 1.8e-14
+  L= 2048: largest singular value 0.999995 (claim <= 1);  max|M + M^T| = 2.9e-13

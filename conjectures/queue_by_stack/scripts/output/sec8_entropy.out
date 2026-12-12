@@ -1,0 +1,10 @@
+(2) and (4): m=6..10, 9660 inequalities, violations 0; largest H/k0 in (2): 1.0000; largest lhs/rhs in (4): 0.9000
+Lemma 8.1 and 8.2: 3000 random labellings each, violations 0; largest lhs/rhs: 8.1 0.4999, 8.2 0.7213
+Lemma 8.3: m=1..9, all s, a, u: 47102 cases, violations 0
+(3a) and (3b): m=6..9, 56994 inequalities, violations 0
+  (3a) largest ratio per frequency ||E_U f_r||^2 / (4 ln2 (H(Y_t|Z_(r+1)) - H(Y_t|Z_r))): 0.5000
+  (3a) largest ratio sum_r ||E_U f_r||^2 / (4 ln2 H(Y_t|X_a)): 0.3607
+  (3a) text form with L=2 (42 cases): largest ratio E_r||E_U f||^2 / (4 ln2 (2L+k0)/L^2): 0.180337
+  (3b) largest ratio lhs/rhs: 0.180327
+
+Total violations: 0

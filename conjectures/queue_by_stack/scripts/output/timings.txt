@@ -1,0 +1,9 @@
+part1_graphs.py          exit 0  wall time 49 s
+odd_residues_example.py  exit 0  wall time 3 s
+sec5_closed_forms.py     exit 0  wall time 7 s
+lemma5_2_jump_form.py    exit 0  wall time 15 s
+sec7_reflection.py       exit 0  wall time 21 s
+sec8_entropy.py          exit 0  wall time 29 s
+lemma7_derivative.py     exit 0  wall time 2 s
+lemma7_attack.py         exit 0  wall time 99 s
+machine: 4 cores, run while other jobs were running

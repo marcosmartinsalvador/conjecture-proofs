@@ -1,0 +1,22 @@
+=== m=6, n=64, d=384 residues; max_k |E_i exp(2 pi i k s_i/n)| = 0.0896 (condition (1): <= 1/2; draws needed: 1)
+  Lemma 7.2: least E_i||Z o R_i - conj Z||^2/||Z||^2 with Re E Z = 0: 1.8209 (claim >= 1); without Re E Z = 0: 0.0000; odd residues (spectral value 1.00): 0.0000
+  ranking identity      : colours used  65; largest ratio in Proposition 7.3 over a<r: 0.2500
+  ranking reverse       : colours used  65; largest ratio in Proposition 7.3 over a<r: 0.2500
+  ranking bitrev        : colours used  65; largest ratio in Proposition 7.3 over a<r: 0.3562
+  ranking random        : colours used  21; largest ratio in Proposition 7.3 over a<r: 0.2653
+  ranking blockshuffle2 : colours used  33; largest ratio in Proposition 7.3 over a<r: 0.2722
+  ranking blockshuffle3 : colours used  49; largest ratio in Proposition 7.3 over a<r: 0.2500
+  ranking localshuffle3 : colours used  35; largest ratio in Proposition 7.3 over a<r: 0.2907
+  Lemma 7.1: (A,D_i) lists mapped onto lists in order: 16128/16128 cases
+  control, (P,D_i) with P=(X_a,Y_(a+1)) in place of (A,D_i): fails in 6106/16128 cases
+  identity Z_i(R_i x) = conj Z_i(x): max deviation 4.9e-14; J(g o R_i) = (J g) o R_i: max deviation 0.0e+00
+  Proposition 7.3: largest ratio ||J_A f||^2 / (4 E_i||J_(A,D_i)f - J_A f||^2) = 0.3562 (ranking bitrev, a=0, r=5; 0.8441 vs 2.3696); claim <= 1: True
+=== m=7, n=128, d=448 residues; max_k |E_i exp(2 pi i k s_i/n)| = 0.0933 (condition (1): <= 1/2; draws needed: 1)
+  Lemma 7.2: least E_i||Z o R_i - conj Z||^2/||Z||^2 with Re E Z = 0: 1.8135 (claim >= 1); without Re E Z = 0: 0.0000; odd residues (spectral value 1.00): 0.0000
+  ranking bitrev        : colours used 129; largest ratio in Proposition 7.3 over a<r: 0.3581
+  ranking random        : colours used  27; largest ratio in Proposition 7.3 over a<r: 0.2529
+  ranking localshuffle3 : colours used  71; largest ratio in Proposition 7.3 over a<r: 0.3022
+  Lemma 7.1: (A,D_i) lists mapped onto lists in order: 9408/9408 cases
+  control, (P,D_i) with P=(X_a,Y_(a+1)) in place of (A,D_i): fails in 4660/9408 cases
+  identity Z_i(R_i x) = conj Z_i(x): max deviation 9.4e-14; J(g o R_i) = (J g) o R_i: max deviation 0.0e+00
+  Proposition 7.3: largest ratio ||J_A f||^2 / (4 E_i||J_(A,D_i)f - J_A f||^2) = 0.3581 (ranking bitrev, a=1, r=6; 0.8441 vs 2.3576); claim <= 1: True
