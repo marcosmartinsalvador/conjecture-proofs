@@ -1,0 +1,21 @@
+Example with all residues odd: Y(x) = x (x even), n - x (x odd); C_s(x) = (x mod 2, [x <= s])
+Number of colours K = 4; constraint 4 allows at most 2K*2^j = 8*2^j pairs at level j.
+
+m= 1 n=    2 odd residues checked=    1  constraint1=True constraint2=True constraint3=True constraint4=True  max_j #pairs/2^j = 1.00  (constraint 2 also checked over all pairs)
+m= 2 n=    4 odd residues checked=    2  constraint1=True constraint2=True constraint3=True constraint4=True  max_j #pairs/2^j = 2.00  (constraint 2 also checked over all pairs)
+m= 3 n=    8 odd residues checked=    4  constraint1=True constraint2=True constraint3=True constraint4=True  max_j #pairs/2^j = 2.00  (constraint 2 also checked over all pairs)
+m= 4 n=   16 odd residues checked=    8  constraint1=True constraint2=True constraint3=True constraint4=True  max_j #pairs/2^j = 2.00  (constraint 2 also checked over all pairs)
+m= 5 n=   32 odd residues checked=   16  constraint1=True constraint2=True constraint3=True constraint4=True  max_j #pairs/2^j = 2.00  (constraint 2 also checked over all pairs)
+m= 6 n=   64 odd residues checked=   32  constraint1=True constraint2=True constraint3=True constraint4=True  max_j #pairs/2^j = 2.00  (constraint 2 also checked over all pairs)
+m= 7 n=  128 odd residues checked=   64  constraint1=True constraint2=True constraint3=True constraint4=True  max_j #pairs/2^j = 2.00  (constraint 2 also checked over all pairs)
+m= 8 n=  256 odd residues checked=  128  constraint1=True constraint2=True constraint3=True constraint4=True  max_j #pairs/2^j = 2.00
+m= 9 n=  512 odd residues checked=  256  constraint1=True constraint2=True constraint3=True constraint4=True  max_j #pairs/2^j = 2.00
+m=10 n= 1024 odd residues checked=  512  constraint1=True constraint2=True constraint3=True constraint4=True  max_j #pairs/2^j = 2.00
+m=11 n= 2048 odd residues checked= 1024  constraint1=True constraint2=True constraint3=True constraint4=True  max_j #pairs/2^j = 2.00
+m=12 n= 4096 odd residues checked= 2048  constraint1=True constraint2=True constraint3=True constraint4=True  max_j #pairs/2^j = 2.00
+
+All four constraints hold for every odd residue, m = 1..12: True
+
+m=6, d=64m=384 random odd residues (seed 20261212): max_k |E_i exp(2 pi i k s_i/n)| = 1.0000 at k = 32  (condition (1) asks for <= 1/2)
+Proposition 7.3 for this instance (m=6): largest ||J_A f||^2 / (4 E_i||J_(A,D_i) f - J_A f||^2) = 3.8685 at a=1, r=3 (||J_A f||^2 = 0.5491, 4 E_i||...||^2 = 0.1419)
+A ratio above 1 shows that the inequality of Proposition 7.3 fails when (1) fails.

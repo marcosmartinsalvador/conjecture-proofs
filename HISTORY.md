@@ -3,6 +3,26 @@
 What was added, corrected or reclassified, newest first. Nothing is removed from this
 file.
 
+## 2026-12-12
+
+- **Added: [queue-number is not bounded by stack-number](conjectures/queue_by_stack/)**, a
+  negative answer, checked in Lean except for three classical theorems of analysis. For
+  every q there is a finite graph with a layout on three stacks and no layout on q queues.
+  The question goes back to Heath, Leighton and Rosenberg (1992) and is Open Problem 2 of
+  Dujmović and Wood (2005). Unlike every other result in this repository, the Lean theorem
+  has hypotheses: `Claim` says that the answer follows from three statements about the
+  Hilbert transform of step functions (it preserves the L² norm; it is bounded on L⁴; a
+  form of Calderón's first commutator estimate). Lean's library has no Hilbert transform,
+  so these are taken from the literature, and the derivation of the third from the theorem
+  as printed is a proof on paper. The result is therefore labelled as partly
+  machine-checked and has a table of its own on the front page. The checker accepts the 72
+  files with the three standard axioms (statement sha256 `eddceb1547908e7a`, proof sha256
+  `5e53a97db4e5e47f`). The proof was found by OpenAI's GPT-6.3 Astra, then reviewed and formalised
+  in Lean with Claude; it starts from an unfinished public draft by Pat Morin, credited on
+  the page. The page and the written proof were written afresh for this repository.
+  Searched for earlier work on 11 and 12 December 2026: nothing found. It is placed first;
+  every other result moved down one place.
+
 ## 2026-12-11
 
 - **Added: Procesi's embedding problem, a partial result, checked in Lean.** For every
