@@ -35,6 +35,6 @@ keywords:
 abstract: >-
   Unrefereed proofs, disproofs and partial results on conjectures from recent
   mathematics papers and problem lists, found with AI agents and checked in
-  Lean 4 against Mathlib (two results are checked in Lean only in part, and
-  are marked as such). Each result states its source, what exactly is
-  proved, how it was checked, and how sure it is to be new.
+  Lean 4 against Mathlib (a result that Lean does not check in full is listed
+  in a table of its own and is marked as such). Each result states its source,
+  what exactly is proved, how it was checked, and how sure it is to be new.

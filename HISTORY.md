@@ -5,6 +5,26 @@ file.
 
 ## 2026-12-12
 
+- **Added: [a case of White's conjecture on the genus of complete tripartite graphs](conjectures/white_genus/),
+  a partial result proved on paper, not machine-checked.** For all l ≥ m ≥ n ≥ 3 with m
+  and n odd, the orientable genus of K_{l,m,n} is ⌈(l − 2)(m + n − 2)/4⌉, the value White
+  conjectured in 1969. The proof was found by OpenAI's GPT-6.3 Astra, then reviewed with
+  Claude; the written proof, the programs and the page were written afresh for this
+  repository. There is no Lean proof, because Mathlib has no graph genus and no
+  embeddings of graphs in surfaces: a separate session read the proof line by line, the
+  constructions were rebuilt from the text by separate programs, and the programs on the
+  page test every pair of odd sizes 3 ≤ n ≤ m ≤ 75 with l up to m + 5. Graded "partly
+  anticipated": the cases l ≥ m + n (Ellingham and Stephens, 2009) and m = n were in
+  print, a few single cases too, and Ellingham, Stephens and Zha announced most of the
+  rest in 2003 and 2004 without publishing a proof; the range m ≤ l < m + n with m > n is
+  new in print as far as searched (11 and 12 December 2026). With two published results
+  for a part of size one, White's formula now holds whenever the two smaller parts are
+  both odd. Nothing is claimed when m or n is even. It is the only result here with no
+  machine check at all, and it is listed in a table of its own, "Proved on paper, not
+  machine-checked", apart from the table of the partly machine-checked result; the script
+  that builds the front page (`scripts/build_index.py`) was changed to keep these two
+  tables apart. In the order of results it sits after Procesi's embedding problem, and
+  every result below it moved down one place.
 - **Added: [queue-number is not bounded by stack-number](conjectures/queue_by_stack/)**, a
   negative answer, checked in Lean except for three classical theorems of analysis. For
   every q there is a finite graph with a layout on three stacks and no layout on q queues.
@@ -78,9 +98,9 @@ file.
   the 1990 papers of Guy and Nowakowski could not be read in full, and if they contain a
   correct proof of this case the result is known. The case t = 4 is in T. Poranen's thesis
   (2004) and is credited. Searched for earlier work on 6 December 2026 (00:12 to 00:32 UTC):
-  nothing found beyond t = 4. It is one of two results here that are not checked in Lean
-  in full: both are in the table "Partly machine-checked" on the front page, and the
-  status note there says so. In the order of significance it stands twelfth, after the
+  nothing found beyond t = 4. It is one of three results here that are not checked in Lean
+  in full: with one other it is in the table "Partly machine-checked" on the front page,
+  and the status note there says so. In the order of significance it stands twelfth, after the
   Kourovka result, and every result after it moved one place down.
 - **Ultra-Euclidean pages: standard terms, and an acknowledgement.** Both pages now use
   the words *support* and *order* of a Laurent polynomial, as suggested by Neil Epstein,

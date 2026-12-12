@@ -1,0 +1,21 @@
+$ python3 run_tests.py --max-m 75    (max m = 75; Python 3.13.18)
+PASS  T1 Theorem: embedding(l,m,n) has genus W, odd n <= m <= M, l = m..m+5   4218 checks  155.3s
+PASS  T1 Theorem: random larger cases                                           8 checks    0.9s
+PASS  T2 sec. 2 rules 1-2: rows, pairing, admissible; Lemma 2.1 (marks)    2121598 checks   11.6s
+PASS  T2 Lemmas 2.2, 2.3: psi on positions, cycles before the switch       117912 checks    4.5s
+PASS  T2 Lemma 2.4, sec. 3 summary, sec. 4: only residue 2 split; X, Y      18213 checks    2.4s
+PASS  T2 Lemmas 1, A, B at l = m: F = ms/2 + mn (- 1 if k odd), genus W       700 checks   26.6s
+PASS  T3 Lemma 3.1 and the table of nine pairs (sec. 3)                       141 checks    0.0s
+PASS  T3 sec. 3 links at residues: true first-return map = tau_u            74404 checks    0.4s
+PASS  T4 sec. 5 new rows, relocation, chains (one-letter [4])                  25 checks    0.0s
+PASS  T4 Expansion Lemma: chains cross both rows, beta = id                 11332 checks    0.3s
+PASS  T4 Lemma D on the real systems: admissible, single links, genus W     64222 checks   37.9s
+PASS  T5 sec. 6: the six small maps (data), V, E, F, g                          6 checks    0.0s
+PASS  T6 (F2) values: quadrangular K_{3,s} (s = 2 mod 4), K_{4,s}             224 checks    6.9s
+PASS  T6 (F3), Lemmas 7.1, 7.2: sums add (s-2)/2 and (s-2)/4                 2128 checks   91.5s
+      (240 of 240 swaps raised the genus and were reported)
+PASS  T7 negative controls for check.py                                       613 checks    0.1s
+PASS  T8 printed objects, secs. 1-3: K_{4,s} remark, rules, switch, windows 1534854 checks   20.1s
+PASS  T8 printed objects, secs. 4-6: X, Y, A_I, A_J, new rows, tables       14881 checks    3.7s
+PASS  T8 printed (F3): p_i <-> p'_(d+1-i) and every other start at v'        1320 checks    2.1s
+SUMMARY: ALL PASS: 18 tests, 3966799 checks, 0 failed tests, max m = 75, 364s
