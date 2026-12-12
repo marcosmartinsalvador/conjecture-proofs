@@ -5,6 +5,20 @@ file.
 
 ## 2026-12-12
 
+- **Now fully machine-checked: [queue-number is not bounded by stack-number](conjectures/queue_by_stack/).**
+  The three classical theorems about the Hilbert transform of step functions that the
+  Lean statement took as hypotheses (it preserves the L² norm; it is bounded on L⁴; a
+  form of Calderón's first commutator estimate) are now proved in Lean, for step
+  functions, through an explicit analytic function in the upper half-plane, in twenty
+  new files. `Claim` is now `NoBound` alone, with no hypotheses. The definitions of
+  layouts and of `NoBound` did not change, and the three statements moved unchanged to
+  `Classical.lean`; a session that wrote none of the Lean files checked the new
+  `Statement.lean`. The checker accepts the 92 files with the three standard axioms
+  (statement sha256 `8ce869846db007f9`, proof sha256 `9a67a3e9d3637769`). The label
+  changes from partly machine-checked to `lean`: the result moves from the table "Partly
+  machine-checked", now empty and no longer shown, to the full resolutions, where it is
+  still first. The page, the header of the written proof and the front page say so. A
+  short search for earlier work the same day found nothing new.
 - **Added: [odd cycles of length 9 and more in complete tripartite graphs, the exact
   conditions when the parts are large](conjectures/tripartite_odd/)**, a partial result on
   the question in Billington's survey of 2004, proved on paper and not machine-checked.
