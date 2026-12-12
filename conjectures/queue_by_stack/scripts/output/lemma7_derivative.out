@@ -1,0 +1,16 @@
+(a) B by the jump form (5.2) against the cell form
+  N = 1, 3, 10, 100, 500: max |jump form - cell form| = 1.0e-14
+(b), (c) derivative of G(t) = B(p(t); u, v): formula of Section 10, Step 3 decomposition, and the decomposition with the commutator sign flipped, against finite differences
+  N=  10 t=0.778: finite difference 0.0557068771-0.0858200973j  formula 0.0557068771-0.0858200973j  T1+T2-Cald/pi 0.0557068771-0.0858200973j  sign flipped -0.0943-0.3201j
+  N=   2 t=0.189: finite difference 0.0060615165+0.0965524825j  formula 0.0060615165+0.0965524825j  T1+T2-Cald/pi 0.0060615165+0.0965524825j  sign flipped 0.0107+0.1706j
+  N=  10 t=0.184: finite difference -0.0564901421+0.0299569048j  formula -0.0564901421+0.0299569048j  T1+T2-Cald/pi -0.0564901421+0.0299569048j  sign flipped -0.0234+0.1845j
+  N=   3 t=0.508: finite difference 0.0719306012+0.1224523481j  formula 0.0719306012+0.1224523481j  T1+T2-Cald/pi 0.0719306012+0.1224523481j  sign flipped 0.1249+0.3142j
+  N=   3 t=0.710: finite difference -0.1085572244-0.0914525927j  formula -0.1085572244-0.0914525927j  T1+T2-Cald/pi -0.1085572244-0.0914525927j  sign flipped -0.2552-0.1643j
+  N=   2 t=0.161: finite difference 0.0578455719-0.0644334068j  formula 0.0578455719-0.0644334068j  T1+T2-Cald/pi 0.0578455719-0.0644334068j  sign flipped 0.0964-0.1073j
+  N=   3 t=0.292: finite difference -0.1639177704-0.0746623348j  formula -0.1639177704-0.0746623348j  T1+T2-Cald/pi -0.1639177704-0.0746623348j  sign flipped -0.2015-0.1688j
+  N=  10 t=0.580: finite difference -0.1232507138-0.0315925551j  formula -0.1232507138-0.0315925551j  T1+T2-Cald/pi -0.1232507138-0.0315925551j  sign flipped -0.2845-0.2106j
+  60 instances: max relative error, formula of Section 10: 4.4e-11; T1+T2-Cald/pi: 4.7e-11
+  control, commutator sign flipped: smallest relative error over the 60 instances 2.07e-01 (the flipped formula fails in every instance: True)
+(d) elementary steps of the proof of Lemma (7)
+  20000 random instances: largest sum_j (p'_j-p_j)^2/p_j(t) divided by ||p-p'||_1/min(t,1-t): 0.9928 (claim <= 1)
+  int_0^1 min(t,1-t)^(-1/2) dt = 2.828427124746, 2 sqrt 2 = 2.828427124746

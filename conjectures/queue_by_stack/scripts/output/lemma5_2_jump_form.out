@@ -1,0 +1,22 @@
+(i) Step 3 of the proof: Lambda = Cald - pi (T1 + T2)
+  Cald entry (0,2): closed -0.0159626305  quadrature -0.0159626305
+  Cald entry (3,1): closed  0.0119267523  quadrature  0.0119267523
+  Cald entry (0,1) (adjacent cells): closed -0.6566733882  quadrature -0.6566733882
+  Cald entry (2,3) (adjacent cells): closed -0.2047652091  quadrature -0.2047652091
+  Cald entry (4,3) (adjacent cells): closed  0.5293679241  quadrature  0.5293679241
+  Cald entry (1,4): closed -0.1025367857  quadrature -0.1025367857
+  max |closed - quadrature| = 1.9e-15
+  200 random instances (N = 1..59, all cells >= 1e-6): max relative |Lambda - (Cald - pi(T1+T2))| = 2.7e-11
+
+(ii) largest ratio Q = |Lambda| / (||h||_4 ||g||_4 ||b||_2) found
+  N=    2: equal 1.3863, dirichlet0.3 2.0637, six_decades 1.6731, geometric_two_sided 1.3863, cantor 1.7375 | best 2.0637 (extended precision 2.0637)  [0s]
+  N=    4: equal 2.3992, dirichlet0.3 2.8232, six_decades 2.7211, geometric_two_sided 1.7804, cantor 2.1568 | best 2.8232 (extended precision 2.8232)  [0s]
+  N=    8: equal 3.0281, dirichlet0.3 3.1606, six_decades 4.7802, geometric_two_sided 5.2594, cantor 3.6653 | best 5.2594 (extended precision 5.2594)  [0s]
+  N=   16: equal 3.8645, dirichlet0.3 4.2402, six_decades 5.1719, geometric_two_sided 6.9281, cantor 4.1286 | best 6.9281 (extended precision 6.9281)  [0s]
+  N=   32: equal 4.4821, dirichlet0.3 5.4720, six_decades 5.0629, geometric_two_sided 7.3992, cantor 4.3809 | best 7.3992 (extended precision 7.3992)  [1s]
+  N=   64: equal 4.9826, dirichlet0.3 5.6608, six_decades 5.5938, geometric_two_sided 7.5657, cantor 5.5529 | best 7.5657 (extended precision 7.5657)  [1s]
+  N=  128: equal 5.4866, dirichlet0.3 6.0766, six_decades 6.4204, geometric_two_sided 7.6444, cantor 5.7709 | best 7.6444 (extended precision 7.6444)  [1s]
+  N=  256: equal 5.7998, dirichlet0.3 6.2675, six_decades 6.5275, geometric_two_sided 7.7224, cantor 5.7881 | best 7.7224 (extended precision 7.7224)  [5s]
+  N=  512: equal 5.9246, dirichlet0.3 6.7882, six_decades 6.8755, geometric_two_sided 7.7316, cantor 6.2534 | best 7.7316 (extended precision 7.7316)  [7s]
+  N= 1024: equal 6.3975, dirichlet0.3 6.9513, six_decades 6.7624, geometric_two_sided 7.8920, cantor 6.5824 | best 7.8920 (extended precision 7.8920)  [15s]
+Largest ratio found: 7.8920; for comparison 2 pi cot(pi/8) = 15.1690 <= C_J.

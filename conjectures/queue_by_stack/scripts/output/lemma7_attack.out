@@ -1,0 +1,30 @@
+N=    2  dirichlet_indep 0.5063  small_perturb 0.3975  sparse_delete 0.5063  periodic_delete 0.4413  adjacent_moves 0.0984  tiny_cells 0.2230  geometric 0.5058  cantor 0.1096  alternate 0.1930  sublist 0.5063
+         best 0.5063 (sparse_delete, ||p-p'||_1 = 4.71e-01; extended precision 0.5063)  [0s]
+N=    4  dirichlet_indep 1.0059  small_perturb 0.4891  sparse_delete 1.0160  periodic_delete 1.0160  adjacent_moves 0.3107  tiny_cells 0.3247  geometric 1.0288  cantor 0.7369  alternate 0.8283  sublist 1.1115
+         best 1.1115 (sublist, ||p-p'||_1 = 8.00e-01; extended precision 1.1115)  [2s]
+N=    8  dirichlet_indep 1.0161  small_perturb 0.4776  sparse_delete 1.2391  periodic_delete 1.0531  adjacent_moves 0.3775  tiny_cells 0.4936  geometric 1.0266  cantor 0.7516  alternate 0.8033  sublist 1.2339
+         best 1.2391 (sparse_delete, ||p-p'||_1 = 7.50e-01; extended precision 1.2391)  [3s]
+N=   16  dirichlet_indep 1.2248  small_perturb 0.5131  sparse_delete 1.2847  periodic_delete 1.2759  adjacent_moves 0.3586  tiny_cells 0.5658  geometric 0.9108  cantor 0.9277  alternate 0.8459  sublist 1.3446
+         best 1.3446 (sublist, ||p-p'||_1 = 1.14e+00; extended precision 1.3446)  [5s]
+N=   32  dirichlet_indep 1.2352  small_perturb 0.8207  sparse_delete 1.3558  periodic_delete 1.2886  adjacent_moves 0.1866  tiny_cells 0.5433  geometric 1.0646  cantor 0.9860  alternate 0.5792  sublist 1.4441
+         best 1.4441 (sublist, ||p-p'||_1 = 9.63e-01; extended precision 1.4441)  [6s]
+N=   64  dirichlet_indep 1.3244  small_perturb 1.0654  sparse_delete 1.3801  periodic_delete 1.1423  adjacent_moves 0.3364  tiny_cells 0.4145  geometric 1.1052  cantor 1.1304  alternate 0.2349  sublist 1.4377
+         best 1.4377 (sublist, ||p-p'||_1 = 8.03e-01; extended precision 1.4377)  [9s]
+N=  128  dirichlet_indep 1.3749  small_perturb 0.2357  sparse_delete 1.4190  periodic_delete 0.9431  adjacent_moves 0.2137  tiny_cells 0.5773  geometric 1.1826  cantor 0.7605  alternate 0.3188  sublist 1.4753
+         best 1.4753 (sublist, ||p-p'||_1 = 1.07e+00; extended precision 1.4753)  [12s]
+N=  256  dirichlet_indep 1.3390  small_perturb 0.3243  sparse_delete 1.4436  periodic_delete 0.8551  adjacent_moves 0.2302  tiny_cells 0.2224  geometric 1.1842  cantor 0.3840  alternate 0.1491  sublist 1.4791
+         best 1.4791 (sublist, ||p-p'||_1 = 8.87e-01; extended precision 1.4791)  [21s]
+N=  512  dirichlet_indep 1.3428  small_perturb 0.0495  sparse_delete 0.5977  periodic_delete 0.5114  adjacent_moves 0.5562  tiny_cells 0.1535  geometric 1.1663  cantor 0.3867  alternate 0.8072  sublist 1.4580
+         best 1.4580 (sublist, ||p-p'||_1 = 1.60e+00; extended precision 1.4580)  [76s]
+
+first_cell family (equal cells, p' with delta/2 more mass in the first cell):
+  delta=0.002 N=  128: R = 0.0765  [76s]
+  delta=0.002 N=  256: R = 0.0856  [76s]
+  delta=0.002 N=  512: R = 0.0940  [77s]
+  delta=0.002 N= 1024: R = 0.1014  [87s]
+  delta=0.02 N=  128: R = 0.2236  [87s]
+  delta=0.02 N=  256: R = 0.2415  [87s]
+  delta=0.02 N=  512: R = 0.2547  [89s]
+  delta=0.02 N= 1024: R = 0.2639  [99s]
+
+Largest R found: 1.4791 (N=256, sublist).  For comparison, the constant of Lemma (7) satisfies C_7 = 2 sqrt2 C_J/pi >= 4 sqrt2 cot(pi/8) = 13.6569, since C_J >= 2 pi A_4 and A_4 >= cot(pi/8).
