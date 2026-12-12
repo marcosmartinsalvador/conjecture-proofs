@@ -1,15 +1,15 @@
 {
   "slug": "white_genus",
-  "title": "White's conjecture on the genus of complete tripartite graphs: the case of two odd smaller parts",
-  "kind": "partial",
-  "outcome": "Proved when the two smaller parts are both odd and at least 3; the conjecture stays open",
-  "summary": "For all integers l ≥ m ≥ n ≥ 3 with m and n odd, the orientable genus of the complete tripartite graph K_{l,m,n} is ⌈(l − 2)(m + n − 2)/4⌉, as White conjectured in 1969. This was in print for l ≥ m + n and for m = n; most of the range m ≤ l < m + n with m > n is new, as far as searched. Nothing is proved when m or n is even. The proof was found by OpenAI's GPT-6.3 Astra, then reviewed with Claude.",
+  "title": "White's conjecture on the genus of complete tripartite graphs",
+  "kind": "full",
+  "outcome": "Proved",
+  "summary": "For all integers l ≥ m ≥ n ≥ 1, the orientable genus of the complete tripartite graph K_{l,m,n} is ⌈(l − 2)(m + n − 2)/4⌉, as White conjectured in 1969. A good part of the cases was already in print, and the specialists announced many more in 2003 and 2004 without publishing proofs; a proof of the whole conjecture was found nowhere. It is a long proof on paper, in many cases, and no mathematician has read it. The proof was found by OpenAI's GPT-6.3 Astra, then reviewed with Claude.",
   "source": "A. T. White (1969, as printed by V. Kurauskas), \"The genus of cartesian products of graphs\", Ph.D. thesis, Michigan State University (1969); quoted here from V. Kurauskas, arXiv:1612.07888, display (1), and from M. N. Ellingham, C. Stephens, X. Zha, J. Combin. Theory Ser. B 96 (2006), Conjecture 1.",
   "url": "https://arxiv.org/abs/1612.07888",
   "label": "written",
   "machine_checked": false,
   "checked": "2026-12-12",
-  "rank": 17,
+  "rank": 2,
   "new": "partly anticipated",
-  "doubt": "Partly anticipated: the cases l ≥ m + n and m = n were in print, and Ellingham, Stephens and Zha announced most of the rest in 2003 and 2004 without ever publishing a proof. Two papers on these graphs (2004, 1998) could not be read."
+  "doubt": "Partly anticipated: every case with m + n even and l ≥ m + n and several families were in print, and Ellingham, Stephens and Zha announced many classes in 2003 and 2004 without ever publishing a proof. Six texts on these graphs (1969 to 2004) could not be read. The proof is long, splits into many cases and is checked on paper only."
 }

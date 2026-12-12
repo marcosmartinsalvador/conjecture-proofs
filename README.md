@@ -15,6 +15,10 @@ the other two are proved on paper only.
   2025, is answered in the negative. Unlike the other results here, the Lean proof has
   hypotheses: three classical theorems about the Hilbert transform, which Lean's library
   does not have, are assumed.
+- **[White's conjecture on the genus of complete tripartite graphs](conjectures/white_genus/).**
+  A conjecture of 1969 on drawing complete tripartite graphs on surfaces is proved for
+  all sizes: proved on paper, not machine-checked. No proof assistant has checked any
+  part of it; the proof is long, and part of the statement was known or announced before.
 - **[The Mahmoodian–Mirzakhani conjecture](conjectures/tripartite_c5/).**
   A conjecture of 1995 on splitting complete tripartite graphs into 5-cycles, listed as
   open in a survey of 2004 and in papers up to 2026, is proved.
@@ -80,8 +84,8 @@ No proof assistant has checked these proofs. Each one is a written proof that a 
 
 | Result | Kind and outcome | Source | Reviewed |
 |---|---|---|---|
+| [White's conjecture on the genus of complete tripartite graphs](conjectures/white_genus/)<br>For all integers l ≥ m ≥ n ≥ 1, the orientable genus of the complete tripartite graph K_{l,m,n} is ⌈(l − 2)(m + n − 2)/4⌉, as White conjectured in 1969. A good part of the cases was already in print, and the specialists announced many more in 2003 and 2004 without publishing proofs; a proof of the whole conjecture was found nowhere. It is a long proof on paper, in many cases, and no mathematician has read it. The proof was found by OpenAI's GPT-6.3 Astra, then reviewed with Claude.<br>⚠ Partly anticipated: every case with m + n even and l ≥ m + n and several families were in print, and Ellingham, Stephens and Zha announced many classes in 2003 and 2004 without ever publishing a proof. Six texts on these graphs (1969 to 2004) could not be read. The proof is long, splits into many cases and is checked on paper only. | Full resolution. Proved | [A. T. White (1969, as printed by V. Kurauskas)](https://arxiv.org/abs/1612.07888) | 2026-12-12 |
 | [Integer Heffter array sets of widths three and five (Morini and Pellegrini's Problems 1 and 2)](conjectures/heffter_arrays/)<br>For every c ≥ 1 and every odd m with mkc ≡ 0, 3 (mod 4) there are c full m × k arrays with all row and column sums zero whose entries are ±1, …, ±mkc, each absolute value once, when k = 3 and m ≥ 5 and when k = 5 and m ≥ 7; this answers Problems 1 and 2 of Morini and Pellegrini. Together with published results and one unrefereed preprint it gives the integer clause of Archdeacon's Conjecture 6.3 (not claimed here). Written proof, not machine-checked. The proof was found by OpenAI's GPT-6.3 Astra, then reviewed with Claude.<br>⚠ Partly anticipated: Yong Zhang and Guangzhou Chen's manuscript of October 2026 (GitHub) already constructs the width-three sets with three and four arrays, and its README lists c = 5, c = 7 and width five as unfinished work; the case of one array is the known tight case. | Full resolution. Proved: for c ≥ 1 and odd m with mkc ≡ 0, 3 (mod 4), an IHS(m, k; c) exists for k = 3, m ≥ 5 and for k = 5, m ≥ 7 | [F. Morini, M. A. Pellegrini](https://arxiv.org/abs/2510.08302) | 2026-12-12 |
-| [White's conjecture on the genus of complete tripartite graphs: the case of two odd smaller parts](conjectures/white_genus/)<br>For all integers l ≥ m ≥ n ≥ 3 with m and n odd, the orientable genus of the complete tripartite graph K_{l,m,n} is ⌈(l − 2)(m + n − 2)/4⌉, as White conjectured in 1969. This was in print for l ≥ m + n and for m = n; most of the range m ≤ l < m + n with m > n is new, as far as searched. Nothing is proved when m or n is even. The proof was found by OpenAI's GPT-6.3 Astra, then reviewed with Claude.<br>⚠ Partly anticipated: the cases l ≥ m + n and m = n were in print, and Ellingham, Stephens and Zha announced most of the rest in 2003 and 2004 without ever publishing a proof. Two papers on these graphs (2004, 1998) could not be read. | Partial result. Proved when the two smaller parts are both odd and at least 3; the conjecture stays open | [A. T. White (1969, as printed by V. Kurauskas)](https://arxiv.org/abs/1612.07888) | 2026-12-12 |
 
 ### Partial results
 
@@ -128,7 +132,7 @@ These were proved and machine-checked here, but someone else had them first. The
   by side.
 - **Answers to questions that researchers asked.** Each result settles, or partly
   settles, a conjecture printed in a research paper or on a problem list. Apart from the
-  five highlights above, nearly all are conjectures from papers of 2025 and 2026.
+  six highlights above, nearly all are conjectures from papers of 2025 and 2026.
 - **"Full resolution" means the statement as printed.** Where a result depends on how a
   sentence of the source is read, its page says which reading was taken.
 - **"New" means that no earlier solution was found**, after the searches described in
@@ -151,7 +155,7 @@ These were proved and machine-checked here, but someone else had them first. The
   [the 7-cycle classification](conjectures/tripartite_c7/) and its Lean formalisation
   were both produced by OpenAI's GPT-6.3 Astra, then reviewed with Claude; and the proofs
   of [the two problems on Heffter array sets](conjectures/heffter_arrays/) and of
-  [a case of White's conjecture](conjectures/white_genus/) were found by OpenAI's
+  [White's conjecture](conjectures/white_genus/) were found by OpenAI's
   GPT-6.3 Astra, then reviewed with Claude (both are proved on paper only).
 - **How a result is accepted.** Each attempt to prove or disprove a conjecture is written
   in Lean; a separate agent then compares the Lean statement with the original source
@@ -191,7 +195,7 @@ fourth is proved on paper for now. In
 the proof except for three classical theorems of analysis, which Lean's library does not
 have and which it takes as hypotheses. Mathlib has no outerplanar graphs, so in
 [the result on the outerthickness of complete graphs](conjectures/outerthickness_complete_graphs/)
-Lean checks only the constructions. [A case of White's conjecture on the genus of complete tripartite graphs](conjectures/white_genus/)
+Lean checks only the constructions. [White's conjecture on the genus of complete tripartite graphs](conjectures/white_genus/)
 is proved on paper only: Mathlib has no theory of graphs drawn on surfaces.
 [The two problems on Heffter array sets](conjectures/heffter_arrays/) are also proved on
 paper only, for a different reason: Lean could reach them, but the written proof was
