@@ -1,11 +1,12 @@
 import conjectures.queue_by_stack.Statement
+import conjectures.queue_by_stack.Classical
 
 /-!
 # The statement about orderings
 
 `Core` is a statement about orderings of `ℤ/2^m` only (no graphs). The graph half of the
 proof (`Graph.lean`) shows that `Core` implies `NoBound`; the analytic half (`Main.lean`)
-proves `Core` from the three classical theorems of `Statement.lean`.
+proves `Core` from the three classical theorems of `Classical.lean`.
 -/
 
 namespace QueueByStack
