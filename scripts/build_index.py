@@ -14,10 +14,12 @@ and it is listed in a table of its own, never among the results checked in Lean.
 A result proved on paper may have one part of its proof checked in Lean. Its result.json
 then also says "lean_part": one sentence saying which part the checker accepts. Its label
 must be "lean-partial", its folder must hold README.md, result.json, PROOF.md,
-Statement.lean and Proof.lean, it stays in the table of results proved on paper (never
+Statement.lean and Proof.lean, it is listed in the table "Partly machine-checked" (never
 counted among the results checked in Lean), and the text of its row there ends with a
 line break and "Checked in Lean: only <lean_part>". Without "lean_part" a result proved
-on paper has the label "written" and must not hold Statement.lean or Proof.lean.
+on paper has the label "written", must not hold Statement.lean or Proof.lean, and is
+listed in the table "Proved on paper, not machine-checked". The two tables are separate,
+so that no row is described as partly checked in Lean when nothing of it is.
 
 The front page has no column saying whether a result is new. One line above the tables
 says what was searched for earlier work, and when (LAST_SEARCH). A result with a stated
@@ -152,25 +154,26 @@ def tables(results):
     out = [BEGIN, '']
     counts = (f'**{len(full)} full resolutions, {len(part)} partial '
               f'result{"" if len(part) == 1 else "s"}, {len(known)} known results.** ')
+    # two kinds of result are not checked in Lean as a whole, and each kind has a table
+    # of its own: those with one part checked in Lean ("lean_part"), and those proved on
+    # paper only
+    partly = [r for r in paper if lean_part(r)]
+    written = [r for r in paper if not lean_part(r)]
     if paper:
-        # with a "lean_part" result in the table, "no machine has checked" holds only
-        # for the proof as a whole
-        whole = ' as a whole' if any(lean_part(r) for r in paper) else ''
-        one = len(paper) == 1
-        if whole:
-            out.append(counts + 'All of these are checked in Lean. '
-                       f'**{len(paper)} more result{" is" if one else "s are"} partly '
-                       f'machine-checked**, in a table of {"its" if one else "their"} own: '
-                       f'{"its core is" if one else "their cores are"} checked in Lean and '
-                       'the rest is proved on paper. '
-                       'Each table is in rough order of significance.')
-        else:
-            out.append(counts + 'All of these are checked in Lean. '
-                       f'**{len(paper)} more result{" is" if one else "s are"} '
-                       f'proved on paper only**, in a table of '
-                       f'{"its" if one else "their"} own: no machine has checked '
-                       f'{"it" if one else "them"}. '
-                       'Each table is in rough order of significance.')
+        line = counts + 'All of these are checked in Lean. '
+        if partly:
+            one = len(partly) == 1
+            line += (f'**{len(partly)} more result{" is" if one else "s are"} partly '
+                     f'machine-checked**, in a table of {"its" if one else "their"} own: '
+                     f'{"its core is" if one else "their cores are"} checked in Lean and '
+                     'the rest is proved on paper. ')
+        if written:
+            one = len(written) == 1
+            line += (f'**{len(written)} more result{" is" if one else "s are"} '
+                     f'proved on paper only**, in a table of '
+                     f'{"its" if one else "their"} own: no machine has checked '
+                     f'{"it" if one else "them"}. ')
+        out.append(line + 'Each table is in rough order of significance.')
     else:
         out.append(counts +
                    'All are checked in Lean. They are listed in rough order of significance.')
@@ -192,9 +195,11 @@ def tables(results):
     for i, r in enumerate(full, 1):
         out.append(f"| {i} | {link(r)}<br>{cell(r['summary'])}{doubt(r)} | "
                    f"{cell(r['outcome'])} | {source_link(r)} | {r['checked']} |")
-    if paper:
+    for group in (partly, written):
+        if not group:
+            continue
         out.append('')
-        if whole:
+        if group is partly:
             out.append('### Partly machine-checked')
             out.append('')
             out.append('The core of each of these proofs is checked in Lean; the row says '
@@ -214,7 +219,7 @@ def tables(results):
         out.append('| Result | Kind and outcome | Source | Reviewed |')
         out.append('|---|---|---|---|')
         kinds = {'full': 'Full resolution', 'partial': 'Partial result', 'known': 'Known result'}
-        for r in paper:
+        for r in group:
             out.append(f"| {link(r)}<br>{cell(r['summary'])}{doubt(r)}{lean_part_note(r)} | "
                        f"{kinds[r['kind']]}. {cell(r['outcome'])} | "
                        f"{source_link(r)} | {r['checked']} |")
