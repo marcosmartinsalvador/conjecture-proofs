@@ -1,28 +1,27 @@
 # Queue-number is not bounded by stack-number: graphs on three stacks that need arbitrarily many queues
 
-**Answered in the negative. Lean checks the proof except for three classical theorems of
-harmonic analysis, which it takes as hypotheses; so the proof as a whole is not
-machine-checked.** Stack layouts and queue layouts are two ways of drawing a graph with
-all its vertices on a line. Whether the number of queues a graph needs is bounded by a
-function of the number of stacks it needs is a question that goes back to Heath, Leighton
-and Rosenberg (1992) and was stated as an open problem by Dujmović and Wood (2005). The
-answer is no: for every q there is a graph with a layout on three stacks and no layout on
-q queues. What Lean has checked is this: if three theorems about the Hilbert transform
-hold, then the answer is no. Two of the three are textbook theorems and the third is a
-form of Calderón's commutator theorem of 1965; Lean's library has none of them, so they
-are taken from the literature. No mathematician has checked how they are stated in Lean,
-or any other part of this work. The proof was found by OpenAI's GPT-6.3 Astra, then
-reviewed and formalised in Lean with Claude.
+**Answered in the negative, and machine-checked.** Stack layouts and queue layouts are
+two ways of drawing a graph with all its vertices on a line. Whether the number of queues
+a graph needs is bounded by a function of the number of stacks it needs is a question
+that goes back to Heath, Leighton and Rosenberg (1992) and was stated as an open problem
+by Dujmović and Wood (2005). The answer is no: for every q there is a graph with a layout
+on three stacks and no layout on q queues. Lean accepts a theorem whose statement is this
+answer, with no hypotheses, so the whole proof is checked by machine (12 December 2026),
+including three theorems of harmonic analysis that the proof uses and that Lean's library
+does not have. The proof was found by OpenAI's GPT-6.3 Astra, then reviewed and
+formalised in Lean with Claude. The one thing Lean cannot check is that the 48-line
+statement asks the question of Dujmović and Wood; it was compared with the sources by AI
+sessions that did not write it.
 
-**Read:** [written proof](PROOF.md) · [idea of the proof](#idea-of-the-proof) · [how it was checked](#how-it-was-checked) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean)
+**Read:** [written proof](PROOF.md) · [idea of the proof](#idea-of-the-proof) · [machine check](#machine-check) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean)
 
 | | |
 |---|---|
-| Kind | Full resolution (a negative answer). Checked in Lean except for three classical theorems of analysis, which are hypotheses of the Lean statement |
+| Kind | Full resolution (a negative answer) |
 | Outcome | Answered in the negative: for every q there is a finite graph with a 3-stack layout and no q-queue layout, so queue-number is not bounded by any function of stack-number |
 | Source | [V. Dujmović, D. R. Wood, "Stacks, queues and tracks: layouts of graph subdivisions", Discrete Math. Theor. Comput. Sci. 7 (2005) 155–202, Open Problem 2](https://doi.org/10.46298/dmtcs.346); the question goes back to L. S. Heath, F. T. Leighton, A. L. Rosenberg, SIAM J. Discrete Math. 5 (1992) 398–412 |
-| Machine check | **Part only.** Lean 4.36.0 with Mathlib v4.36.0 accepts `result : Claim`, where `Claim` ([`Statement.lean`](Statement.lean)) says: *if* three classical theorems about the Hilbert transform of step functions hold (`HilbertL2`, `HilbertL4`, `CalderonJump`), *then* for every q there is a finite graph with a 3-stack layout and no q-queue layout (72 files, about 12,800 lines). Not in Lean: the three theorems themselves, and the step on paper that derives the third from Calderón's theorem as printed. See [how it was checked](#how-it-was-checked) |
-| Review | Two reviews of the proof on paper, by AI sessions that did not write it (11 and 12 December 2026). The first read it line by line, had each part read again by further AI sessions told to break it, and attacked the key inequalities numerically. The second read the analysis half again without having seen the first review. Neither found a hole. Two further sessions, which wrote none of the Lean, compared the Lean statement and its three hypotheses with the sources, derived the third hypothesis again from the printed theorem and attacked it numerically. No mathematician has read the proof or the Lean statement |
+| Machine check | **The whole proof.** Lean 4.36.0 with Mathlib v4.36.0 accepts `result : Claim`, where `Claim` ([`Statement.lean`](Statement.lean)) says, with no hypotheses, that for every q there is a finite graph with a 3-stack layout and no q-queue layout (92 files, about 16,300 lines). An earlier version of `Claim` took three classical theorems about the Hilbert transform as hypotheses; they are now proved in Lean as well, for step functions. See [machine check](#machine-check) |
+| Review | Two reviews of the proof on paper, by AI sessions that did not write it (11 and 12 December 2026). The first read it line by line, had each part read again by further AI sessions told to break it, and attacked the key inequalities numerically. The second read the analysis half again without having seen the first review. Neither found a hole. AI sessions that wrote none of the Lean files compared the Lean statement with the sources |
 | Earlier work (not from here) | The construction starts from an unfinished public draft by Pat Morin and the programs beside it ([github.com/patmorin/qn-vs-sn](https://github.com/patmorin/qn-vs-sn), 2021–2022). The reduction to three stacks adapts Dujmović and Wood (2005) and Katheder, Kaufmann, Pupyrev and Ueckerdt (2025); the lemma on paths is essentially one of Hickingbotham and Wood (2021). The analysis uses the theorems of M. Riesz and of Calderón on the Hilbert transform and its first commutator. See [is it new?](#is-it-new) |
 | New? | Fairly sure. See [is it new?](#is-it-new) |
 | Who did the work | The proof was found by OpenAI's GPT-6.3 Astra. The reviews, the Lean proof, the written proof as it stands here and this page were made with Claude (AI models of Anthropic) |
@@ -63,29 +62,16 @@ queue-number in terms of stack-number, and with the result of 2022 neither of th
 numbers is bounded by the other. Three stacks cannot be replaced by two: a graph with a
 2-stack layout is planar, and planar graphs have bounded queue-number.
 
-**How far to trust it.** Lean has checked the argument from start to end, with one
-exception: it does not prove three theorems of harmonic analysis that the argument uses,
-because Lean's mathematical library has no Hilbert transform. They are hypotheses of the
-Lean statement.
-
-- *What the machine check covers.* The graphs, their 3-stack layouts, and the proof that
-  a layout with few queues would force a certain pattern on an ordering of the numbers
-  0, …, 2^m − 1 (Part I of [PROOF.md](PROOF.md)); and the whole proof that the pattern is
-  impossible, with entropy and the Hilbert transform (Part II), given the three theorems.
-- *What it does not cover.* First, the three theorems: the Hilbert transform preserves
-  the L² norm; it is bounded on L⁴ (M. Riesz, 1928); and Calderón's commutator estimate.
-  The first two are in every textbook on the subject. The third is used in a form adapted
-  to step functions. That this form follows from the theorem as printed is shown on
-  paper (Lemma 5.2 of [PROOF.md](PROOF.md)); AI sessions derived it several times, two
-  of them starting from the Lean statement, and tested it numerically, and Lean has not
-  checked it. Second, that the Lean statement
-  says what it should: AI sessions compared it with the sources, and no mathematician
-  has.
-
-A Lean statement with hypotheses is only as good as its hypotheses: if one of the three
-were false as written, the statement would say nothing. That is the place to look for a
-mistake. The question is 34 years old and the argument is short for such a question,
-which is a reason for more suspicion, not less.
+**How far to trust it.** Lean has checked the whole argument: the graphs, their 3-stack
+layouts, and the proof that a layout with few queues would force a certain pattern on an
+ordering of the numbers 0, …, 2^m − 1 (Part I of [PROOF.md](PROOF.md)); and the proof that
+the pattern is impossible, with entropy and the Hilbert transform (Part II). That
+includes three theorems of harmonic analysis which the argument uses and which Lean's
+mathematical library does not have: the Hilbert transform preserves the L² norm; it is
+bounded on L⁴ (M. Riesz, 1928); and a form of Calderón's commutator estimate (1965).
+They were proved in Lean for step functions, which is all the argument needs (see
+[machine check](#machine-check)). That the Lean statement asks the question of Dujmović
+and Wood was checked by AI sessions that compared it with the sources.
 
 **Who did what.** The proof was found by OpenAI's GPT-6.3 Astra, then reviewed and
 formalised in Lean with Claude. In more detail: GPT-6.3 Astra found the proof on
@@ -95,10 +81,14 @@ A Claude session then treated it as it would any other candidate: it read the pr
 by line, had each part read again and tested by programs written without sight of
 Astra's programs, searched for earlier work, and put the graph half in Lean. A second
 Claude session reviewed the analysis half again, blind. Then the analysis half was put
-in Lean as well, with the three classical theorems as hypotheses, and this page and
-[PROOF.md](PROOF.md) were written from scratch. So the mathematics is GPT-6.3 Astra's,
-building on the work credited [below](#is-it-new); the Lean proof, the written proof as
-it stands here and this page were made with Claude.
+in Lean as well, at first with the three classical theorems as hypotheses, and this page
+and [PROOF.md](PROOF.md) were written from scratch. Last, the three theorems were proved
+in Lean for step functions, by a route through analytic functions in the upper
+half-plane (see [idea of the proof](#idea-of-the-proof)), so that the Lean statement has
+no hypotheses left. So the mathematics is GPT-6.3 Astra's,
+building on the work credited [below](#is-it-new); the Lean proof (including its proofs
+of the three classical theorems), the written proof as it stands here and this page were
+made with Claude.
 
 ## The statement as printed
 
@@ -154,8 +144,8 @@ describes, with s = 3.
 The proof ([PROOF.md](PROOF.md)) is the combination of two statements:
 
 - **Theorem A: `Core` implies the Theorem.** Checked in Lean, with no hypothesis.
-- **Theorem B: `Core` holds.** Checked in Lean from three hypotheses, which are three
-  classical theorems of analysis.
+- **Theorem B: `Core` holds.** Checked in Lean, with no hypothesis. It uses three
+  classical theorems of analysis, which are proved in Lean as well, for step functions.
 
 `Core` is a statement with no graphs in it. Take the n = 2^m residues modulo 2^m, written
 as numbers 0, …, n − 1 with m binary digits. Given a list of 64m residues s, a ranking Y
@@ -174,15 +164,13 @@ C_s of the residues with K colours, say that *the constraints hold* if
 of 64m residues for which the constraints hold for **no** ranking Y and **no** colourings
 with K = m^c colours.
 
-**In Lean** ([`Statement.lean`](Statement.lean), 133 lines, importing only Mathlib):
+**In Lean** ([`Statement.lean`](Statement.lean), 48 lines, importing only Mathlib):
 
-> `Claim : Prop := HilbertL2 → HilbertL4 → CalderonJump → NoBound`
+> `Claim : Prop := QueueByStack.NoBound`
 
-`NoBound` is the Theorem above. So what the machine has checked is: **if** the three
-statements `HilbertL2`, `HilbertL4` and `CalderonJump` hold, **then** queue-number is not
-bounded by stack-number.
+`NoBound` is the Theorem above, and `Claim` has no hypotheses.
 
-The three hypotheses are about *step functions* on the real line: N cells with edges
+The proof uses three statements about *step functions* on the real line: N cells with edges
 e₀ ≤ e₁ ≤ … ≤ e_N, a complex value on each cell, and zero elsewhere. The *jump* of a step
 function at an edge is its value on the right of the edge minus its value on the left.
 The Hilbert transform of a step function g has a closed formula,
@@ -212,9 +200,16 @@ so the three statements need no principal-value integral. In words:
   1965; C. P. Calderón, 1975; Muscalu, 2014), after the bound of M. Riesz and Hölder's
   inequality are applied.
 
-The first two hypotheses are the classical theorems themselves, restricted to step
-functions. The third is not the theorem as printed but a consequence of it. Its
-derivation is Lemma 5.2 of [PROOF.md](PROOF.md), on paper.
+The first two are the classical theorems themselves, restricted to step functions. The
+third is a consequence of Calderón's theorem, derived from it on paper in Lemma 5.2 of
+[PROOF.md](PROOF.md). An earlier version of `Claim` took the three statements as
+hypotheses, because Lean's library has no Hilbert transform. They are now proved in
+Lean, directly and without that derivation: they are stated in
+[`Classical.lean`](Classical.lean), word for word as they stood in the earlier statement,
+and proved in [`Bridge2.lean`](Bridge2.lean) (`hilbertL2`, and `hilbertL4` with the
+constant 68) and [`Bridge5.lean`](Bridge5.lean) (`calderonJump`, with the constant 240).
+So they are steps of the proof, like `Core`, and how they are worded does not affect
+what Lean has checked.
 
 The file also defines, in its own words: `HasStackLayout G k` and `HasQueueLayout G k`
 for a simple graph `G` (an injective position of the vertices in the natural numbers, a
@@ -223,8 +218,9 @@ a < c < b < d, respectively a < c < d < b), and `NoBound`. The statement `Core` 
 structure `Constraints m K S Y C` (the conditions 1 to 3 above and the condition that Y
 is a bijection onto 0, …, 2^m − 1) are in [`CoreDef.lean`](CoreDef.lean); they are steps
 of the proof and no longer part of the statement. Theorem A is `noBound_of_core` in
-[`Graph.lean`](Graph.lean), and Theorem B from the three hypotheses is
-`core_of_classical` in [`Main.lean`](Main.lean).
+[`Graph.lean`](Graph.lean). Theorem B is `core_of_classical` in [`Main.lean`](Main.lean),
+which proves `Core` from the three classical statements; [`Proof.lean`](Proof.lean)
+supplies them as `hilbertL2`, `hilbertL4` and `calderonJump`.
 
 Reading choices:
 
@@ -238,16 +234,6 @@ Reading choices:
   numbers. Every total order of a finite set arises this way.
 - **Finite graphs.** `NoBound` asks for a graph on a finite type, so the graphs are
   finite and simple, as in the sources.
-- **Step functions only.** The hypotheses are stated for step functions with finitely
-  many cells, which is all the proof uses. They are weaker than the classical theorems,
-  which hold for all functions in L², respectively L⁴.
-- **Cells of length zero.** The hypotheses allow them, with Lean's conventions
-  ln 0 = 0 and x/0 = 0, because the proof moves cell lengths down to zero. For
-  `HilbertL2` and `HilbertL4` such a cell changes nothing. For `CalderonJump` the case
-  is reduced to cells of positive length in a remark after Lemma 5.2 of
-  [PROOF.md](PROOF.md).
-- **Constants.** `HilbertL4` and `CalderonJump` say that some constant works, the same
-  for all N, all cells and all values. No value is assumed.
 
 `Core` is not a statement that could be true for a silly reason, and it is not
 obviously false: with K = 2^m colours the constraints can always be met (take the natural
@@ -343,81 +329,81 @@ contradiction, as it must: the graphs do have layouts on few stacks. And with
 translations x ↦ x + s in place of reflections it gives Z ∘ T_s close to Z, again no
 contradiction, as it must: the natural order handles translations with two queues.
 
-## How it was checked
+**The three classical theorems, in Lean.** The written proof takes them from the
+literature (Section 13 of [PROOF.md](PROOF.md)). The Lean proof proves them, for step
+functions only, from one explicit analytic function. Split the values into real and
+imaginary parts. If a real step function has jumps a_k at the edges e_k, the function
+F(z) = (i/π) Σ a_k Log(z − e_k) is analytic in the upper half-plane, decays like 1/|z|
+because the jumps add up to 0, and on the real line equals the step function plus i
+times its Hilbert transform. The functions F² and F⁴ decay like 1/|z|², so their
+integrals along every horizontal line vanish (Cauchy's theorem on rectangles); letting
+the line come down to the real axis and taking real parts gives ∫ (Hg)² = ∫ g² and
+∫ (Hg)⁴ ≤ 34 ∫ g⁴, which is the argument of M. Riesz. For the commutator bound, the
+double sum of `CalderonJump` equals a sum over the cells of the increments of the B_k
+times the values of a function T that is constant on each cell; T is read off from the
+boundary values of a primitive P of F_a′·F_c, where a and c are the jumps of the two step
+functions. Green's formula on rectangles bounds ∫ |P|² on every horizontal line by
+½ ∫ (|F_a|² + |F_c|²)², so ∫ T² is at most a constant times ∫ g⁴ + ∫ h⁴; a scaling and
+the Cauchy–Schwarz inequality over the cells finish. None of this needs the Hilbert
+transform of a general function.
 
-**The proof as a whole is not machine-checked.** Lean checks it except for three
-classical theorems of harmonic analysis, which are hypotheses of the Lean statement.
-Mathlib v4.36.0 has no Hilbert transform on the line, no principal-value integrals and
-no commutator estimates, so these three could not be proved in Lean here. The entropy
-estimates and the form of Pinsker's inequality that the proof needs are not in Mathlib
-either; those are proved in the Lean files.
+## Machine check
 
-### The part checked in Lean
-
-**Machine-checked:** `Claim : HilbertL2 → HilbertL4 → CalderonJump → NoBound`. If the
-three statements about the Hilbert transform of step functions hold, then for every q
-there is a finite simple graph with a 3-stack layout and no q-queue layout. This covers
-the graphs, their 3-stack layouts, the lemma on records, the conditions forced by a
-layout with few queues, the choice of the residues, the entropy estimates over a band of
-scales, the Hilbert transform on lists and its localisation, the stability lemma (from
-`CalderonJump`), the passage to sublists and the final contradiction.
-
-**Not machine-checked:**
-
-1. `HilbertL2` and `HilbertL4`, that is, the theorems that the Hilbert transform
-   preserves the L² norm and is bounded on L⁴, for step functions. They are classical
-   and refereed (sources in Section 13 of [PROOF.md](PROOF.md)).
-2. `CalderonJump`. The theorem as printed (C. P. Calderón, Studia Math. 53 (1975),
-   Theorem A; C. Muscalu, Rev. Mat. Iberoam. 30 (2014), Theorem 1.1) is about a
-   principal-value integral and general functions. `CalderonJump` is what it gives for
-   step functions after the L⁴ bound and Hölder's inequality are applied. That step is
-   Lemma 5.2 of [PROOF.md](PROOF.md), with a remark for cells of length zero. It is a
-   proof on paper of about a page.
-3. That `Claim` and its hypotheses say what they are meant to say.
-
-The checker in [`tools/check_lean.sh`](../../tools/check_lean.sh), run in this repository
-on 12 December 2026 (`tools/check_lean.sh queue_by_stack`), printed:
+**The whole proof is checked in Lean, with no hypotheses.** The checker in
+[`tools/check_lean.sh`](../../tools/check_lean.sh), run in this repository on
+12 December 2026 (`tools/check_lean.sh queue_by_stack --trusted-ref origin/main --require-sandbox`,
+about twelve minutes), printed:
 
 ```
 ACCEPTED  slug=queue_by_stack  result : Claim  (Claim as defined in conjectures/queue_by_stack/Statement.lean)
           axioms: Classical.choice Quot.sound propext   kernel replay: slug files   sandbox: on
-          statement sha256: eddceb1547908e7a   proof sha256: 5e53a97db4e5e47f   files:Statement CoreDef Defs TreeStack Record Forced Graph Basic Blueprint JAlgebra ReflLists SpectralIneq Endgame SpectralSet Final Lists Toolkit1 Toolkit2 Toolkit3 Toolkit Lemma7a Lemma7b Lemma7 R9a R9b R9c R9 R10a R10b R10c R10d R10e R10 Chain Ent1 Ent2 Ent3 Ent4 Ent5 S3Avg Ent6 S3Lim S3a S3b S3c1 S3c2 S5 Section3 Step1 Step2 Step3 Step9 Step10 Step11 S4a1 S4a2 Step12 S4a3 S4a4 S4c1 S4c2 S4c3 S4d1 S4d2 Step4 Step5 Step6 Step7 Step8 Section4 Main Proof
-          lean: v4.36.0 (611c117bfaf7)   mathlib: fc4f59e577fe   checker: b28f6f42387a1525
+          statement sha256: 8ce869846db007f9   proof sha256: 9a67a3e9d3637769   files:Statement Classical CoreDef Defs TreeStack Record Forced Graph Basic Blueprint JAlgebra ReflLists SpectralIneq Endgame SpectralSet Final Lists Toolkit1 Toolkit2 Toolkit3 Toolkit Lemma7a Lemma7b Lemma7 R9a R9b R9c R9 R10a R10b R10c R10d R10e R10 Chain Ent1 Ent2 Ent3 Ent4 Ent5 S3Avg Ent6 S3Lim S3a S3b S3c1 S3c2 S5 Section3 Step1 Step2 Step3 Step9 Step10 Step11 S4a1 S4a2 Step12 S4a3 S4a4 S4c1 S4c2 S4c3 S4d1 S4d2 Step4 Step5 Step6 Step7 Step8 Section4 Main HPlane1 CStep1 Bridge1 CStep2 CStep3 Riesz1 Riesz2 Bridge2 Prim1 Prim2 Prim3 Bridge3 HPlane2 HPlane3 Cald1 Cald2 Cald3 Bridge4 Bridge5 Proof
+          lean: v4.36.0 (611c117bfaf7)   mathlib: fc4f59e577fe   checker: b28f6f42387a1525 (same as origin/main)
           not checked here: that Claim says what the paper says. That is REVIEW.md.
 ```
 
-The same files were accepted, with the same fingerprints, in the repository where the
-work was done; the Lean files here are copies of the files there, unchanged.
+The same block, with the same fingerprints, was printed twice in the repository where
+the work was done; the Lean files here are copies of the files there, unchanged.
+(`REVIEW.md` in the last line is the review file of that repository; what it found is
+summarised here.) This output says that Lean's kernel accepts `result : Claim` with the
+three standard axioms only, and `Claim` has no hypotheses: nothing is assumed beyond Lean
+and Mathlib. Whether `Claim` says what the question asks is a judgement made by reading
+[`Statement.lean`](Statement.lean) against the sources; see
+[what is proved](#what-is-proved) and the checks of the statement below, and
+[how results are checked](../../docs/verification.md).
 
-This says that Lean's kernel accepts `result : Claim` with the three standard axioms
-only. The three theorems are hypotheses of `Claim`, not axioms: nothing was added to
-Lean's foundations. It does not say that `Claim` is a faithful reading of the question,
-and it does not say that the three hypotheses are true. The last line of the output
-refers to the review record, which is not in this repository; what it found is
-summarised here. See [how results are checked](../../docs/verification.md).
+Mathlib v4.36.0 has no Hilbert transform on the line, no commutator estimates, and not
+the entropy estimates or the form of Pinsker's inequality that the proof needs. All of
+these are proved in the Lean files, for what the proof uses. The three classical
+theorems take twenty of the 92 files, about 3,500 lines (see [files](#files)).
 
-**Who compared the statement.** `Statement.lean` was written by the first review session.
-Two other AI sessions, which wrote none of the Lean files, compared it with the sources.
-The first (11 December 2026) read the definitions of stack and queue layouts against
-both papers of Dujmović and Wood, quoted word for word, and tested them in Lean on
-small graphs: a path on three vertices has a 1-stack and a 1-queue layout, and K₄ has
-neither but has a 2-stack layout. The second (12 December 2026) checked the file as it
-stands here: the definitions of layouts and `NoBound` are character for character those
-of the first check; the closed formula for the Hilbert transform has the standard sign
-and the factor 1/π; each of the three hypotheses is true as written, also when there are
-no cells, when cells have length zero and when edges coincide; and `Claim` refers to the
-four statements meant. It derived `CalderonJump` again by its own route and reached the
-same constant, and it ran its own numerical search (item 6 below).
-The Lean proofs themselves were not read in review; the kernel checked them. No
-mathematician has compared the statement with the sources.
+**History of the Lean statement.** The page was first published on 12 December 2026 with
+`Claim : HilbertL2 → HilbertL4 → CalderonJump → NoBound`, the three classical theorems
+as hypotheses (statement sha256 `eddceb1547908e7a`, proof sha256 `5e53a97db4e5e47f`,
+72 files). Later the same day the three were proved in Lean, moved unchanged from
+`Statement.lean` to [`Classical.lean`](Classical.lean), and `Claim` became `NoBound`
+alone. The definitions of layouts and of `NoBound` did not change.
 
-### Besides the Lean check
+**Checks of the statement.** `Statement.lean` was written by the session that first
+reviewed the proof. Three AI sessions that wrote none of the Lean files compared it with
+the sources. The first (11 December 2026) read the definitions of stack and queue
+layouts against both papers of Dujmović and Wood, quoted word for word, and tested them
+in Lean on small graphs: a path on three vertices has a 1-stack and a 1-queue layout, and
+K₄ has neither but has a 2-stack layout. The second (12 December 2026) checked the
+version with three hypotheses: the definitions of layouts and `NoBound` were character
+for character those of the first check. The third (12 December 2026) checked the present
+file: its difference from the earlier version touches only its header comment, the three
+statements that moved to `Classical.lean` (identical there) and `Claim`; the file
+imports only Mathlib, and no Lean file of this folder declares an axiom or leaves a step
+unproved. The Lean proofs themselves were not read in review; the kernel checked them.
+
+### Review of the proof on paper
 
 Before the analytic half was in Lean, the proof on paper was reviewed in the usual way.
-These checks now matter most for what Lean does not cover: the three hypotheses, and
-above all the derivation of `CalderonJump` (items 3, 4 and 6). Items 1 to 3 were done on
-the first write-up of the argument, by the system that found it. [PROOF.md](PROOF.md) is
-a new write-up of the same argument; item 5 says how it was checked.
+Lean has since checked the whole proof, so these reviews are now a second line of
+evidence. Items 1 to 3 were done on the first write-up of the argument, by the system
+that found it. [PROOF.md](PROOF.md) is a new write-up of the same argument; item 5 says
+how it was checked.
 
 1. **A first review** (11 to 12 December 2026). An AI session that did not write the
    proof read all of it line by line, trying to break it, and re-derived every display
@@ -463,42 +449,15 @@ a new write-up of the same argument; item 5 says how it was checked.
    and a separate session compared Part II with the reviewed write-up, looking for a
    step that the new text gets wrong or leaves out.
 
-6. **The three hypotheses were tested as they are written in Lean** (12 December 2026),
-   by two sessions that wrote none of the Lean. Each derived `CalderonJump` again from
-   Muscalu's Theorem 1.1, starting from the Lean statement, and found the same identity
-   as Lemma 5.2: the double sum equals the commutator form minus π times two terms that
-   Hölder's inequality and the L⁴ bound control. Numerically, that identity holds to
-   3·10⁻¹⁵ against 30-digit integration (24 complex cases, 2 to 12 cells); `HilbertL2`
-   holds to 4·10⁻¹⁶ on 26 step functions, among them complex ones, very uneven cells and
-   cells of length zero; the largest ratio found for `HilbertL4` is 4.74, against the
-   known sharp constant of about 33.97. For `CalderonJump`, two searches by different
-   sessions looked for the largest ratio of the two sides, over edges, values and
-   velocities. The first reached 7.4 with 50 cells; the second reached 7.93 with 256
-   cells. The worst cases found are cells shrinking geometrically towards one point
-   from both sides. On that family the ratio was 2.30, 4.80, 7.40 and 7.93 with 4, 16,
-   64 and 256 cells: it rises with the number of cells, as it must (finer cells contain
-   the coarser ones), and the last step is by far the smallest. On equal cells it was
-   2.40, 3.86, 5.05 and 5.85. A third search is the program
-   [`scripts/lemma5_2_jump_form.py`](scripts/lemma5_2_jump_form.py) here, which goes to
-   1,024 cells: its best ratios for 32, 64, …, 1,024 cells are 7.40, 7.57, 7.64, 7.72,
-   7.73 and 7.89. (These ratios are for the form with jumps, which has two
-   more terms than the commutator form of item 3, so the numbers of the two items
-   cannot be compared.) Random cases stay below 2. Some families
-   planned for the first search were not run, and no search went beyond 1,024
-   cells. Both sessions also confirmed that the condition on cells of
-   length zero cannot be dropped: without it the inequality fails for two cells.
-
-**What these checks cannot show.** A numerical test cannot prove a bound that is uniform
-in the number of cells, and `CalderonJump` is such a bound: if it were false in some
-case that no test reached, the Lean statement would be empty. The searches of item 6
-show a ratio that is still rising, slowly, at the largest sizes tried; that fits a
-finite bound, which is what the theorem gives, but it does not show one. The author, both reviewers
-and every other session involved are language models, and the two reviewers are sessions of the same
-model. The second review was blind to the first review's argument, but it did see, at
-its start, a note that the first review had passed the proof. A reading by a specialist
-in harmonic analysis of Lemma 5.2 and of the three hypotheses in
-[`Statement.lean`](Statement.lean), or Lean proofs of the three hypotheses, would be
-much stronger evidence than everything in this list.
+6. **The three classical statements were tested** (12 December 2026), while they were
+   still hypotheses of the Lean statement, by two sessions that wrote none of the Lean.
+   Each derived `CalderonJump` again from Muscalu's Theorem 1.1 and found the identity of
+   Lemma 5.2. Numerically, `HilbertL2` held to 4·10⁻¹⁶ on 26 step functions; the largest
+   ratio found for `HilbertL4` was 4.74, against the sharp constant of about 33.97; and
+   for `CalderonJump` the largest ratio found was 7.93, in searches up to 1,024 cells
+   ([`scripts/lemma5_2_jump_form.py`](scripts/lemma5_2_jump_form.py)). Both sessions also
+   confirmed that the condition on cells of length zero cannot be dropped. The Lean
+   proofs, with the constants 68 and 240, have since replaced these tests.
 
 ## Is it new?
 
@@ -507,7 +466,13 @@ no answer in either direction was found anywhere.
 
 **What was searched.** On 11 December 2026 (22:53 to 23:40 UTC), while the proof was
 reviewed, and again on 12 December 2026 (00:29 to 00:46 UTC), before this page was
-prepared. The second search found nothing new. Together they covered:
+prepared. The second search found nothing new. A third, shorter search on 12 December
+2026 (about 14:00 UTC), before the page was updated for the full Lean proof, found
+nothing new either: zbMATH Open and OpenAlex for the same phrases and for the works
+citing Heath, Leighton and Rosenberg, Dujmović and Wood, and Katheder, Kaufmann, Pupyrev
+and Ueckerdt; the arXiv listings (no new listing had appeared since Friday
+11 December); GitHub; and Morin's draft, unchanged since January 2022. Together they
+covered:
 
 - zbMATH Open: the phrases queue number, stack number, queue layout, book thickness and
   3-stack in titles and abstracts, newest first, and the papers that cite Heath, Leighton
@@ -558,30 +523,42 @@ please [open an issue](../../README.md#corrections).
 
 ## Files
 
-- [PROOF.md](PROOF.md): the written proof. Its header says what is machine-checked and
-  what is not. Part I is Theorem A and Part II is Theorem B; Section 13 lists every
+- [PROOF.md](PROOF.md): the written proof. Its header says how it relates to the Lean
+  proof. Part I is Theorem A and Part II is Theorem B; Section 13 lists every
   statement taken from the literature.
 - [`Statement.lean`](Statement.lean): the definitions `HasStackLayout`, `HasQueueLayout`
-  and `NoBound`, the three hypotheses `HilbertL2`, `HilbertL4` and `CalderonJump`, and
-  `Claim`.
+  and `NoBound`, and `Claim`.
 - [`Proof.lean`](Proof.lean): `theorem result : Claim`, from
   - [`Graph.lean`](Graph.lean): Theorem A, `noBound_of_core`, with
     [`CoreDef.lean`](CoreDef.lean) (the statement `Core`), [`Defs.lean`](Defs.lean) (the
     tree of copies, the base set and the pages), [`TreeStack.lean`](TreeStack.lean) (the
     3-stack layout), [`Record.lean`](Record.lean) (the lemma on records) and
     [`Forced.lean`](Forced.lean) (what a layout with q queues forces);
-  - [`Main.lean`](Main.lean): Theorem B from the three hypotheses, `core_of_classical`.
+  - [`Main.lean`](Main.lean): Theorem B from the three classical theorems,
+    `core_of_classical`.
     [`Blueprint.lean`](Blueprint.lean) states the steps (2) to (10) of the written proof
     as propositions. `SpectralSet.lean` chooses the residues; `Ent1.lean` to `Ent6.lean`,
     `S3a.lean` to `S5.lean` and `Section3.lean` are the entropy estimates;
     `Toolkit*.lean`, `Step1.lean` to `Step12.lean`, `S4*.lean` and `Section4.lean` are
     the Hilbert transform on lists; `Lemma7*.lean` is the stability lemma;
     `R9*.lean` and `R10*.lean` are the sublist estimates; `Endgame.lean`, `Final.lean`
-    and `Chain.lean` are the last step. In all, 72 Lean files. The comments in these
-    files speak of "section 2" to "section 7": these are names for the stages of the
-    argument and not section numbers of [PROOF.md](PROOF.md), as `Blueprint.lean` says
-    at its top. Stage 2 is Part I; stages 3 to 7 are Sections 8, 9, 10, 11 and 7 with 12
-    of PROOF.md.
+    and `Chain.lean` are the last step;
+  - the three classical theorems for step functions: [`Classical.lean`](Classical.lean)
+    states them (`HilbertL2`, `HilbertL4`, `CalderonJump`); `HPlane1.lean` to
+    `HPlane3.lean` are facts on analytic functions in the upper half-plane that decay
+    (line integrals vanish, Green's formula on rectangles); `CStep1.lean` to
+    `CStep3.lean` build the analytic function of a step function and its values on the
+    real line; `Riesz1.lean` and `Riesz2.lean` prove the L² identity and the L⁴ bound for
+    real values; `Prim1.lean` to `Prim3.lean` build the primitive P; `Cald1.lean` to
+    `Cald3.lean` bound it; and [`Bridge1.lean`](Bridge1.lean) to
+    [`Bridge5.lean`](Bridge5.lean) pass to the complex step functions of `Classical.lean`
+    and prove `hilbertL2`, `hilbertL4` (in `Bridge2.lean`) and `calderonJump` (in
+    `Bridge5.lean`).
+
+  In all, 92 Lean files. The comments in these files speak of "section 2" to
+  "section 7": these are names for the stages of the argument and not section numbers
+  of [PROOF.md](PROOF.md), as `Blueprint.lean` says at its top. Stage 2 is Part I;
+  stages 3 to 7 are Sections 8, 9, 10, 11 and 7 with 12 of PROOF.md.
 - [`scripts/`](scripts/): eight programs that test statements and steps of the proof on
   small cases, with their saved outputs; [`scripts/README.md`](scripts/README.md) says
   what each one tests and what it found.

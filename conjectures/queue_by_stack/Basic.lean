@@ -4,7 +4,7 @@ import Mathlib
 # Queue-number versus stack-number: the analysis part, basic definitions
 
 The analysis part proves the statement `Core` about orderings (`CoreDef.lean`) from the three
-classical theorems stated in `Statement.lean`. This file holds its basic definitions.
+classical theorems stated in `Classical.lean`. This file holds its basic definitions.
 
 Everything here is finite. The points are the residues modulo `2 ^ m` with the uniform
 measure. A *labelling* is any function on the points; its fibres, ordered by the rank `Y`,

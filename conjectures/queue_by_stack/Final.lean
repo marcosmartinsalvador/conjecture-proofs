@@ -4,7 +4,7 @@ import conjectures.queue_by_stack.SpectralSet
 
 /-!
 the last step of the written proof, last step: the rungs `R6c` and `R10`, with `Endgame.endgame` and
-`exists_spectral`, give the statement `Core` of `conjectures/queue_by_stack/Statement.lean`.
+`exists_spectral`, give the statement `Core` of `conjectures/queue_by_stack/CoreDef.lean`.
 -/
 
 namespace QueueByStack.Analysis

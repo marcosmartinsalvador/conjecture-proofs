@@ -1,45 +1,41 @@
 # Queue-number is not bounded by stack-number: the proof
 
-**Lean checks this proof except for three classical theorems of harmonic analysis, which
-it takes as hypotheses. So the proof as a whole is not machine-checked: it rests on those
-three theorems, taken from the literature, and on the way they are stated in Lean.**
+**The whole proof is checked in Lean, with no hypotheses.** The text below is the
+argument written for a reader; the Lean files are the check.
 
 **Theorem.** For every $`q`$ there is a finite simple graph that has a 3-stack layout
 and no $`q`$-queue layout. So queue-number is not bounded by any function of
 stack-number.
 
 **What is checked in Lean.** The Lean claim ([`Statement.lean`](Statement.lean),
-[`Proof.lean`](Proof.lean) and 70 more files; the checker's output is on the
-[result's page](README.md#how-it-was-checked)) is
+[`Proof.lean`](Proof.lean) and 90 more files; the checker's output is on the
+[result's page](README.md#machine-check)) is
 
 ```
-Claim := HilbertL2 → HilbertL4 → CalderonJump → NoBound
+Claim := NoBound
 ```
 
-`NoBound` is the Theorem. The three hypotheses are statements about the Hilbert
-transform of step functions on the real line (Section 5.2): it preserves the $`L^2`$
-norm (C1), it is bounded on $`L^4`$ (C2, M. Riesz), and Calderón's first commutator
-estimate holds with the derivative in $`L^2`$ (C3), in the form of Lemma 5.2. Everything
-else is checked, in two parts:
+`NoBound` is the Theorem. The Lean proof has the same two parts as the text:
 
 - **Part I (Sections 1 to 3).** Theorem A: the Theorem follows from a statement
   $`\textsf{Core}`$ about orderings of the integers modulo $`2^m`$, which has no graphs
   in it and is stated in Section 1. In Lean this is `noBound_of_core` (file
-  `Graph.lean`), with no hypothesis.
+  `Graph.lean`).
 - **Part II (Sections 4 to 13).** Theorem B: $`\textsf{Core}`$ holds. In Lean this is
-  `core_of_classical` (file `Main.lean`), with the three hypotheses.
+  `core_of_classical` (file `Main.lean`), which proves $`\textsf{Core}`$ from three
+  statements about the Hilbert transform of step functions on the real line
+  (Section 5.2): it preserves the $`L^2`$ norm (C1), it is bounded on $`L^4`$ (C2,
+  M. Riesz), and Calderón's first commutator estimate holds with the derivative in
+  $`L^2`$ (C3), in the form of Lemma 5.2. In Lean these are `HilbertL2`, `HilbertL4`
+  and `CalderonJump` (file `Classical.lean`).
 
-**What is not checked in Lean.**
-
-- The three hypotheses themselves. Mathlib v4.36.0 has no Hilbert transform on the line,
-  so they could not be proved there. `HilbertL2` and `HilbertL4` are the classical
-  theorems C1 and C2 for step functions, where the Hilbert transform has the closed
-  formula (5.1). Section 13 gives their sources and says for each whether it is
-  refereed.
-- That `CalderonJump` follows from the classical theorem C3. `CalderonJump` is not the
-  literal theorem: it is what C3 gives for step functions, after C2 and Hölder's
-  inequality are applied. The derivation is Lemma 5.2 below and the remark on cells of
-  length zero after it. It is on paper only.
+**The three classical theorems.** The text below takes C1 to C3 from the literature
+(Section 13) and derives from C3 the form that it uses (Lemma 5.2). The Lean proof does
+not take them from anywhere: it proves `HilbertL2`, `HilbertL4` and `CalderonJump`
+directly, for step functions, in `Bridge2.lean` and `Bridge5.lean` (with the constants
+68 and 240), through an explicit analytic function in the upper half-plane, as sketched
+on the [result's page](README.md#idea-of-the-proof). An earlier version of the Lean
+statement took the three as hypotheses.
 
 **How the text below relates to the Lean proof.** Part I is the argument that Lean
 checks, written for a reader. Part II proves the same chain of statements as the Lean
@@ -47,7 +43,8 @@ proof, (2) to (10) of Section 4.4, by the same plan. The explicit constants diff
 places, and Section 9 is written with integrals where the Lean proof works with sums
 over unit cells. Names in `code type` are the names of the corresponding Lean
 statements. Where the text and the Lean proof differ, the result rests on the Lean
-proof, except for C1 to C3 and Lemma 5.2, where it rests on the text and its sources.
+proof. That includes C1 to C3 and Lemma 5.2, which the Lean proof proves by its own
+route.
 
 **How this text was checked.** The argument was first written up by the system that
 found it. That write-up was read line by line by two AI review sessions that had not
@@ -55,9 +52,8 @@ written it; the second read it without seeing the first one's notes. Neither fou
 gap. The text below is a new write-up of the same argument. It was read line by line by
 the first review session, and compared with the reviewed write-up and with the Lean
 statements by a separate session, which found no error and three small points that are
-corrected here. No mathematician has read any version. The
-[result's page](README.md#how-it-was-checked) says what else was done and what none of
-it can show.
+corrected here. The [result's page](README.md#machine-check) says what else was
+done.
 
 **Credit.** The proof was found by OpenAI's GPT-6.3 Astra, then reviewed and formalised
 in Lean with Claude. It builds on Pat Morin's unfinished public draft "queue-number
@@ -443,7 +439,7 @@ The logic is short. Choose the residues by (1); they depend on $`m`$ only. Suppo
 
 ## 5. The Hilbert transform on step functions and the operator J
 
-Every function to which the Hilbert transform is applied in this proof is a step function with finitely many cells. For these the transform has a closed form, and the three classical theorems are only needed in that setting. This section corresponds to the Lean propositions `HilbertL2`, `HilbertL4`, `CalderonJump`, `pairing` and `JUnitAverage`, and to `Toolkit` (theorem `toolkit_of_hilbert`).
+Every function to which the Hilbert transform is applied in this proof is a step function with finitely many cells. For these the transform has a closed form, and the three classical theorems are only needed in that setting. This section corresponds to the Lean propositions `HilbertL2`, `HilbertL4`, `CalderonJump` (file `Classical.lean`, proved in the Lean files by another route, as the header says), `pairing` and `JUnitAverage`, and to `Toolkit` (theorem `toolkit_of_hilbert`).
 
 ### 5.1 Step functions and the closed formula
 
@@ -515,7 +511,7 @@ When all $`p_j>0`$, (5.2) expresses $`\mathfrak B(p;u,v)`$ through the edges $`e
 \Bigl|\sum_{k,l}\overline{\alpha_k}\,\beta_l\,(\theta_k-\theta_l)\ln|e_k-e_l|\Bigr|\ \le\ C_J\,\|h\|_4\,\|g\|_4\,\Bigl(\sum_{j=0}^{N-1}\frac{(\theta_{j+1}-\theta_j)^2}{\ell_j}\Bigr)^{1/2}.
 ```
 
-(Terms with $`k=l`$ are zero.) If the edges move with velocities $`\theta_k`$, the sum inside the modulus is $`-\pi`$ times the derivative of (5.2); this is how the lemma is used in Section 10. With $`\theta_k=B_k`$ this is the Lean hypothesis `CalderonJump`, except that the Lean statement also allows cells of length zero; the second remark after the proof treats those.
+(Terms with $`k=l`$ are zero.) If the edges move with velocities $`\theta_k`$, the sum inside the modulus is $`-\pi`$ times the derivative of (5.2); this is how the lemma is used in Section 10. With $`\theta_k=B_k`$ this is the Lean statement `CalderonJump`, except that the Lean statement also allows cells of length zero; the second remark after the proof treats those.
 
 *Proof.* Let $`\mathcal V`$ be the continuous function with $`\mathcal V(e_k)=\theta_k`$, linear on each cell and constant on $`(-\infty,e_0]`$ and on $`[e_N,\infty)`$. Its derivative $`b`$ equals $`\sigma_j=(\theta_{j+1}-\theta_j)/\ell_j`$ on cell $`j`$ and $`0`$ outside $`[e_0,e_N]`$, so $`\|b\|_2^2=\sum_j(\theta_{j+1}-\theta_j)^2/\ell_j`$, and $`bg`$ is again a step function. Write $`\mathcal Q(x,y)=(\mathcal V(x)-\mathcal V(y))/(x-y)`$, $`\mathcal F(x,y)=\mathcal Q(x,y)/(x-y)`$, $`\mathcal Q_k(x)=\mathcal Q(x,e_k)`$; each $`\mathcal Q_k`$ is bounded by $`\max_j|\sigma_j|`$. Let
 
@@ -547,7 +543,7 @@ In particular the truncations converge at every non-edge point. Since a sequence
 
 *Remark (the route through Muscalu's theorem).* Muscalu's Theorem 1.1 is stated for Schwartz functions. To reach step functions from it, mollify $`g,h`$ and $`b`$ with a smooth compactly supported approximate identity and let $`\mathcal V_\nu`$ be the primitive of $`b_\nu`$ with $`\mathcal V_\nu=\theta_0`$ far to the left. Then $`g_\nu\to g`$ and $`h_\nu\to h`$ in every $`L^q`$, $`q<\infty`$, with uniform bounds and a common compact support; $`b_\nu\to b`$ in $`L^2`$ with $`\|b_\nu\|_\infty\le\|b\|_\infty`$; and $`\mathcal V_\nu\to\mathcal V`$ uniformly. For smooth data, Step 1 reads $`\operatorname{pv}\!\int\mathcal F_\nu g_\nu=\pi H(b_\nu g_\nu)-\int\mathcal Q_\nu(x,y)g_\nu'(y)\,dy`$, with $`|\mathcal Q_\nu|\le\|b\|_\infty`$ and $`g_\nu'=\sum_k\beta_k\phi_\nu(\cdot-e_k)`$. The first term converges in $`L^2`$ by C1. The second converges to $`\sum_k\beta_k\mathcal Q_k(x)`$ at every non-edge point, boundedly. So $`\mathrm{Cald}_\nu\to\mathrm{Cald}`$ by dominated convergence, and the bound passes to the limit. C. P. Calderón's theorem needs no such step.
 
-*Remark (cells of length zero).* The Lean hypothesis `CalderonJump` is stated for edges that are only nondecreasing, $`e_0\le\dots\le e_N`$, under the condition that $`\theta_{j+1}=\theta_j`$ on every cell of length $`\ell_j=0`$, and with Lean's conventions $`\ln0=0`$ and $`x/0=0`$. This case follows from Lemma 5.2. Group the edges into maximal runs of coincident edges. Every cell between two edges of one run has length zero, so $`\theta`$ is constant on each run. Let $`E_1<\dots<E_M`$ be the distinct positions of the edges. The cells of positive length are exactly the cells between consecutive positions, so $`g`$ and $`h`$ are step functions on the edges $`E_1,\dots,E_M`$, with the same values on those cells. Their jump at $`E_c`$ is the sum of the jumps $`\beta_k`$, respectively $`\alpha_k`$, over the run at $`E_c`$, because that sum telescopes. In the double sum, two edges $`k,l`$ of the same run contribute $`0`$, since $`\theta_k=\theta_l`$ (and $`\ln0=0`$ by convention); the pairs with $`k`$ in the run at $`E_c`$ and $`l`$ in the run at $`E_d`$, $`c\ne d`$, add up to the term $`(c,d)`$ of the double sum for the merged edges. On the right side, cells of length zero contribute nothing to $`\|g\|_4`$ and $`\|h\|_4`$, and nothing to the sum under the root, where their numerator is $`0`$. So both sides are those of the step functions on the merged edges, to which Lemma 5.2 applies. (If $`M=1`$ both sides vanish.)
+*Remark (cells of length zero).* The Lean statement `CalderonJump` is stated for edges that are only nondecreasing, $`e_0\le\dots\le e_N`$, under the condition that $`\theta_{j+1}=\theta_j`$ on every cell of length $`\ell_j=0`$, and with Lean's conventions $`\ln0=0`$ and $`x/0=0`$. This case follows from Lemma 5.2. Group the edges into maximal runs of coincident edges. Every cell between two edges of one run has length zero, so $`\theta`$ is constant on each run. Let $`E_1<\dots<E_M`$ be the distinct positions of the edges. The cells of positive length are exactly the cells between consecutive positions, so $`g`$ and $`h`$ are step functions on the edges $`E_1,\dots,E_M`$, with the same values on those cells. Their jump at $`E_c`$ is the sum of the jumps $`\beta_k`$, respectively $`\alpha_k`$, over the run at $`E_c`$, because that sum telescopes. In the double sum, two edges $`k,l`$ of the same run contribute $`0`$, since $`\theta_k=\theta_l`$ (and $`\ln0=0`$ by convention); the pairs with $`k`$ in the run at $`E_c`$ and $`l`$ in the run at $`E_d`$, $`c\ne d`$, add up to the term $`(c,d)`$ of the double sum for the merged edges. On the right side, cells of length zero contribute nothing to $`\|g\|_4`$ and $`\|h\|_4`$, and nothing to the sum under the root, where their numerator is $`0`$. So both sides are those of the step functions on the merged edges, to which Lemma 5.2 applies. (If $`M=1`$ both sides vanish.)
 
 ### 5.5 The operator $`J_W`$
 
@@ -1005,7 +1001,7 @@ Since every term of $`\varepsilon_{10}`$ tends to $`0`$ (Sections 8.8 and 9), (1
 
 ## 12. Conclusion
 
-This section corresponds to the Lean theorems `core_of_rungs`, `core_of_sections` and `core_of_classical` (file `Main.lean`); the last one is Theorem B with the three classical theorems as hypotheses, and `result` in `Proof.lean` combines it with Theorem A.
+This section corresponds to the Lean theorems `core_of_rungs`, `core_of_sections` and `core_of_classical` (file `Main.lean`); the last one proves Theorem B from the three classical theorems, and `result` in `Proof.lean` combines it with their Lean proofs (`hilbertL2`, `hilbertL4`, `calderonJump`) and with Theorem A.
 
 *Proof of Theorem B.* Fix $`c`$ and let $`K=m^c`$. By Sections 8.8, 9 and 11, $`\varepsilon_{6c}(m)\to0`$ and $`\varepsilon_{10}(m)\to0`$. Choose $`m_0\ge64`$ such that $`\varepsilon_{6c}(m)\le\frac1{10}`$ and $`\varepsilon_{10}(m)\le\frac1{10}`$ for all $`m\ge m_0`$. Let $`m\ge m_0`$ and take residues $`s_0,\dots,s_{64m-1}`$ satisfying (1) (Proposition 6.1). Suppose that $`Y`$ and colourings $`C_0,\dots,C_{64m-1}`$ with $`m^c`$ colours satisfy the constraints. Proposition 7.3 holds for every $`a`$ and $`r`$; averaging it over $`(a,r)`$ and applying (6c) and (10),
 
@@ -1022,6 +1018,8 @@ a contradiction. Hence no such $`Y,C`$ exist, which is $`\textsf{Core}`$. $`\squ
 The analytic half uses the three classical theorems C1, C2 and C3 as stated in Section 5.2 and nothing else from harmonic analysis.
 
 ## 13. What is taken from the literature
+
+This section concerns the text. The Lean proof takes nothing from the literature: it proves C1, C2 and the form of C3 of Lemma 5.2 for step functions, and the facts on entropy, in its own files.
 
 Every other step of Sections 4 to 12 is proved in the text: the Chernoff-type counting of Section 6, the averaged Pinsker inequality (Lemma 8.1, with constant 4 in place of the optimal 2, which is enough here), the closed formulas of Section 5, and the reduction of C3 to its jump form (Lemma 5.2).
 
