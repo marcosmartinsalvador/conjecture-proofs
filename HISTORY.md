@@ -5,6 +5,17 @@ file.
 
 ## 2026-12-12
 
+- **Added: [integer Heffter array sets of widths three and five](conjectures/heffter_arrays/),
+  a result proved on paper, not machine-checked.** For c ≥ 1 and odd m with
+  mkc ≡ 0, 3 (mod 4), an integer Heffter array set IHS(m, k; c) exists for k = 3, m ≥ 5 and
+  for k = 5, m ≥ 7. This answers Problems 1 and 2 of F. Morini and M. A. Pellegrini
+  (arXiv:2510.08302, October 2025). Partly anticipated: Y. Zhang and G. Chen had the cases
+  of width three with three or four arrays (a manuscript on GitHub, October 2026), and the
+  case of one array is classical. Together with published results and one preprint that is
+  not refereed, the theorem gives the integer clause of Archdeacon's conjecture of 2015 on
+  Heffter arrays; the page does not claim that. The proof was found by OpenAI's GPT-6.3
+  Astra, then reviewed with Claude. It is listed in the table of results proved on paper,
+  above the case of White's conjecture, and every result below it moved down one place.
 - **Added: [complete tripartite graphs split into 7-cycles exactly when four simple
   conditions hold](conjectures/tripartite_c7/)**, a partial result checked in Lean as a
   whole. For positive integers r ≤ s ≤ t, K_{r,s,t} has a decomposition into 7-cycles if
@@ -115,7 +126,7 @@ file.
   the 1990 papers of Guy and Nowakowski could not be read in full, and if they contain a
   correct proof of this case the result is known. The case t = 4 is in T. Poranen's thesis
   (2004) and is credited. Searched for earlier work on 6 December 2026 (00:12 to 00:32 UTC):
-  nothing found beyond t = 4. It is one of three results here that are not checked in Lean
+  nothing found beyond t = 4. It is one of four results here that are not checked in Lean
   in full: with one other it is in the table "Partly machine-checked" on the front page,
   and the status note there says so. In the order of significance it stands thirteenth, after the
   Kourovka result, and every result after it moved one place down.
