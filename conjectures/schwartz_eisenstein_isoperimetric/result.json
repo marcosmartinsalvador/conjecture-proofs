@@ -8,7 +8,7 @@
   "url": "https://arxiv.org/abs/2208.05254",
   "label": "lean",
   "checked": "2026-12-04",
-  "rank": 13,
+  "rank": 14,
   "new": "partly anticipated",
   "doubt": "Partly anticipated: the case β = n of the first bound (at least 3n folds on 𝒯(n), attained) is Theorem 1.1 of Fernando, Dhananjaya, Ranasinghe and Priyadarshani (arXiv:2611.12065, November 2026). New here: the bound for every β, the equality case, and the bound on 𝒯(1 + nα)."
 }

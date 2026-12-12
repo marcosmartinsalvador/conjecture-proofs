@@ -10,7 +10,7 @@
   "machine_checked": false,
   "lean_part": "the upper bounds: K_{4t−1} is the union of t graphs drawn on a circle without crossings, for every t ≥ 4 with t ≡ 1 (mod 3), every t with t − 1 = u·d (u ≥ 4, u ≠ 6, d ≥ 5 odd) and every t with t − 1 ≥ 22 not a prime, twice a prime or a power of 2. Not in Lean: the lower bound (a count of edges), the step from such drawings to outerplanar graphs, and the twelve values t − 1 ∈ {2, 4, 5, 7, 8, 10, 11, 13, 14, 16, 17, 19}, which are certificates checked by a script.",
   "checked": "2026-12-06",
-  "rank": 12,
+  "rank": 13,
   "new": "less sure; the single case t = 4 is in Poranen's thesis (2004)",
   "doubt": "That this case was still open rests on a 2026 paper (arXiv:2601.05885) and on a problem R. K. Guy posed in 2002; the two 1990 papers of Guy and Nowakowski could not be read in full (the first states the full formula as its Theorem 1), and if they, or work of L. S. Mel'nikov that the first one mentions, contain a correct proof of this case, the result is known."
 }
