@@ -140,10 +140,12 @@ These were proved and machine-checked here, but someone else had them first. The
   the work, mostly Lean proofs, was done by Claude Opus 5.5 under its direction, and the
   written proofs behind
   [the result on Schwartz's colourings](conjectures/schwartz_eisenstein_isoperimetric/)
-  were found by Claude Opus 5.5. Three results are different: the proofs of
+  were found by Claude Opus 5.5. Four results are different: the proofs of
   [the result on queue-number and stack-number](conjectures/queue_by_stack/) and of
   [the Mahmoodian–Mirzakhani conjecture](conjectures/tripartite_c5/) were found by
-  OpenAI's GPT-6.3 Astra, then reviewed and formalised in Lean with Claude, and the proof
+  OpenAI's GPT-6.3 Astra, then reviewed and formalised in Lean with Claude; the proof of
+  [the 7-cycle classification](conjectures/tripartite_c7/) and its Lean formalisation
+  were both produced by OpenAI's GPT-6.3 Astra, then reviewed with Claude; and the proof
   of [a case of White's conjecture](conjectures/white_genus/) was found by OpenAI's
   GPT-6.3 Astra, then reviewed with Claude (it is proved on paper only).
 - **How a result is accepted.** Each attempt to prove or disprove a conjecture is written
