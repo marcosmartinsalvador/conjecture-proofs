@@ -5,6 +5,19 @@ file.
 
 ## 2026-12-12
 
+- **Now fully machine-checked: [the thickness of complete bipartite graphs](conjectures/bipartite_thickness/).**
+  Added earlier today as a proof on paper with a Lean version in progress. The Lean version
+  is finished: the checker accepts the whole statement with no hypotheses (statement sha256
+  `890875a453664127`, proof sha256 `acfcc1d91398b6c9`, 31 files), namely that
+  ⌈mn/(2(m + n − 2))⌉ planar layers exist for K_{m,n} and that no smaller number does, for
+  layers drawn in the plane with continuous curves. Euler's bound for such drawings, which
+  Mathlib does not have, is proved in the Lean files. Label `written` → `lean`; the result
+  moves from the table of results proved on paper to the full resolutions, still second.
+  The proof and its Lean formalisation were produced by OpenAI's GPT-6.3 Astra; a session
+  that wrote none of the Lean files ran the checker and compared the Lean statement with
+  the printed conjecture. The grade stays "partly anticipated". On the same occasion three
+  counts on the front page and one in docs/prior-art.md were corrected ("seven highlights",
+  "Eight results are different", "thirty-five results").
 - **Added: [the thickness of complete bipartite graphs](conjectures/bipartite_thickness/)**,
   proved on paper and not machine-checked; a Lean version is in progress. For all positive
   m, n with m + n ≥ 3, the thickness of K_{m,n} is ⌈mn/(2(m + n − 2))⌉: the formula of

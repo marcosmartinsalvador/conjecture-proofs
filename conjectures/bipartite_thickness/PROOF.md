@@ -1,13 +1,16 @@
 # The thickness of complete bipartite graphs
 
-> **About this text.** This is the proof as its author, OpenAI's GPT-6.3 Astra, wrote it,
-> with the corrections of the review made with Claude. Every change to the author's
-> wording is listed at the end, under "Changes made for this page"; the last three
+> **About this text.** This is the proof on paper as its author, OpenAI's GPT-6.3 Astra,
+> wrote it, with the corrections of the review made with Claude. Every change to the
+> author's wording is listed at the end, under "Changes made for this page"; the last three
 > sections ("Statements taken from the literature", "Notes added in review", "Changes
-> made for this page") were added in review. It is a written proof: nothing in it is
-> checked by a proof assistant, and no mathematician has read it. A Lean version is in
-> progress. The programs in [`generator/`](generator/) and [`checkers/`](checkers/) check
-> individual drawings and the arithmetic steps of the proof for finitely many sizes.
+> made for this page") were added in review. **The claim itself is checked in Lean**
+> ([Statement.lean](Statement.lean), [Proof.lean](Proof.lean); see
+> [the page of this result](README.md#machine-check)). The Lean proof follows this text
+> with a few variations, which Section 8 lists; the text below is not itself what Lean
+> checked. No mathematician has read it. The programs in [`generator/`](generator/) and
+> [`checkers/`](checkers/) check individual drawings and the arithmetic steps of the text
+> for finitely many sizes.
 
 **Claim.** For positive integers $m,n$ with $m+n\ge3$,
 
@@ -344,6 +347,102 @@ The 1,029 exceptional pairs include 56 with just one spare edge, 38
 with $a=5$ and 30 with $n-m=12$. Both checkers give twelve layers
 on $K_{41,55}$, which has just one spare edge.
 
+## 8. The Lean proof
+
+The whole claim is checked in Lean: `theorem result : Claim` in [Proof.lean](Proof.lean),
+with `Claim` defined in [Statement.lean](Statement.lean). The checker's output is quoted on
+[the page of this result](README.md#machine-check). This section, by the author, says how
+the Lean proof relates to Sections 1 to 6 and where it varies the construction.
+
+[Statement.lean](Statement.lean) identifies edges with pairs in
+$\mathrm{Fin}(m)\times\mathrm{Fin}(n)$. A colouring assigns each edge
+to exactly one layer. Unused colours are allowed. Each colour class must
+have its own drawing in $\mathbb R^2$, with all $m+n$ vertices distinct
+and with continuous injective arcs on $[0,1]$. Arc interiors avoid every
+vertex and all other arc interiors. Thus isolated vertices are included.
+The two conjuncts of `Claim` give attainment and minimality.
+[Proof.lean](Proof.lean) also checks the ceiling arithmetic and handles
+transposition by reversing the parameter of each arc.
+
+### Upper bound
+
+[Upper.lean](Upper.lean) gives each layer an order on the vertices and
+assigns each edge to one of two pages. On either page no two edges
+have alternating endpoints. [Layout.lean](Layout.lean) defines the
+condition and [Book.lean](Book.lean) selects one occurrence per edge,
+discarding the added columns. [Geometric.lean](Geometric.lean) places
+the vertices on the horizontal axis in this order. For endpoints $a,b$
+the two pages use $y=\pm(x-a)(b-x)$ with $x$ varying linearly from
+$a$ to $b$. [Curves.lean](Curves.lean) proves that the arcs meet only
+as allowed. On the same page, nested intervals give strictly ordered
+heights on their common interior unless both endpoints agree.
+
+For two rows per layer the pages separate the rows. For one extra row
+[Theta.lean](Theta.lean) and [OneExtra.lean](OneExtra.lean) use the
+order $P,L,X,R,Q,u,T,v$ in the notation of Section 6, with $T$ the
+columns outside the group. The foreign hubs go in the gaps of $T$.
+
+For at least two extra rows, [Assembly.lean](Assembly.lean) proves the
+cover specified in [Fans.lean](Fans.lean). The main steps are as follows.
+
+* `Parameters`, `Cuts` and `Schedule` give the padded size, the block
+  intersections and the distinct layers for each row.
+* `Walk` and `Neighbours` locate the intervals. Lean counts the first and
+  last blocks touched as end pieces even when they are whole. Except on
+  the final row, it takes the first piece, the intermediate blocks, the
+  pairs and the last piece in that order. The final row starts at zero
+  and takes its first piece, the last block, the intermediate blocks and
+  the pairs. This variant keeps the last block clear of the moved column
+  and gives the same coverage required in Sections 4 and 5.
+* `Pairs`, `Single` and `Split` distribute the outstanding pairs. On an
+  odd split, the gap from $N-1$ to $1$ goes to layer zero.
+* `Circle`, `Slots`, `Spokes` and `Realize` convert the cover to two
+  pages. Each gap has room for centres on one page, then rows using
+  the two-edge path, then centres on the other page. Each path uses
+  one edge on each page. This allows many rows to use the same gap.
+
+### Lower bound
+
+[Euler.lean](Euler.lean) proves the bipartite edge bound directly from
+the drawing predicate. It applies to arbitrary layers, including
+disconnected ones. The following argument explains the reduction.
+
+1. [Stars.lean](Stars.lean) splits every arc in half. The first halves
+   incident with a row form its star, and the second halves form the
+   column stars. Include the vertices themselves. Two half-arcs from
+   different stars can meet only at the midpoint of their common edge.
+2. [Tiles.lean](Tiles.lean) covers the compact pieces by a finite grid
+   of overlapping open squares. A positive minimum separation for the
+   finitely many disjoint pairs lets us make the squares small enough
+   that no square meets both members of such a pair. The squares
+   containing a single point are connected by horizontal and vertical
+   grid steps. An open-cover argument gives the same property for the
+   squares hitting a connected arc.
+3. Keep all the squares of each column star. For each row, remove all
+   column squares from its star and retain the component containing
+   its vertex. Each first half-arc reaches its own column and avoids
+   all other columns. Hence some grid edge joins the two retained
+   regions, by [Regions.lean](Regions.lean). This exhibits the original
+   graph as a grid minor.
+4. [Grid.lean](Grid.lean) and [Dual.lean](Dual.lean) give each oriented
+   grid edge two face labels. There are $F$ labels, counting the
+   exterior, with $E+2\le V+F$. Taking differences of arbitrary integer
+   face values gives a circulation, since the four contributions around
+   each square telescope. Only constant face values give zero on every
+   edge. Deleting an edge identifies its two labels. Contracting a
+   nonloop preserves the labels and reduces both $V$ and $E$ by one.
+   A circulation cannot be supported on a single nonloop, so the
+   constant-value property survives contraction. [Minor.lean](Minor.lean)
+   contracts until each marked region is a single vertex and the grid
+   has no unmarked vertices. Surplus edges can then be deleted.
+5. [Faces.lean](Faces.lean) tests each face label by giving it value
+   one and all others value zero. If $F\ge2$, each resulting circulation
+   has nonempty support with no degree-one vertex. In a simple bipartite
+   graph this requires at least four edges. Each edge occurs in at most
+   two supports, giving $4F\le2E$. Together the inequalities yield
+   $E\le2(V-2)$. For $F\le1$ the first inequality suffices when $V\ge3$.
+   Summing over the layers proves minimality.
+
 ## Statements taken from the literature
 
 One statement only, used for the lower bound in Section 1.
@@ -356,6 +455,10 @@ One statement only, used for the lower bound in Section 1.
 
 The upper bound uses nothing from the literature: the construction of Sections 1 to 6
 covers every pair, the pairs of Beineke, Harary and Moon (1964) included.
+
+The Lean proof (Section 8) does not take Euler's bound from the literature either: it
+proves it, for drawings by continuous curves, in the file `Euler.lean` and the files that
+file imports.
 
 ## Notes added in review
 
@@ -396,4 +499,8 @@ The text above is the author's, with these changes.
   note 1 above).
 * Section 7: the links and the commands point to the folder `generator/`, where the
   author's four programs are kept unchanged; an internal version label is removed.
-* The three sections after Section 7 are added.
+* Section 8 is the author's guide to the Lean proof, added when the Lean version was
+  finished. Its opening paragraphs, which recorded runs of the checker in the repository
+  where the work was done, are replaced by a pointer to the checker's output on the page
+  of this result.
+* The three sections after Section 8 are added.
