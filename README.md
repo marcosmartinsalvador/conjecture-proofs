@@ -123,7 +123,7 @@ These were proved and machine-checked here, but someone else had them first. The
   by side.
 - **Answers to questions that researchers asked.** Each result settles, or partly
   settles, a conjecture printed in a research paper or on a problem list. Apart from the
-  four highlights above, they are conjectures from papers of 2025 and 2026.
+  five highlights above, nearly all are conjectures from papers of 2025 and 2026.
 - **"Full resolution" means the statement as printed.** Where a result depends on how a
   sentence of the source is read, its page says which reading was taken.
 - **"New" means that no earlier solution was found**, after the searches described in
