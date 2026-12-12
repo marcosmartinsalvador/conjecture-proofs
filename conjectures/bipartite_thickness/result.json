@@ -3,13 +3,13 @@
   "title": "The thickness of complete bipartite graphs: the formula of Beineke, Harary and Moon holds for every size",
   "kind": "full",
   "outcome": "Proved",
-  "summary": "For all positive integers m, n with m + n ≥ 3, the thickness of the complete bipartite graph K_{m,n} is ⌈mn/(2(m + n − 2))⌉. Beineke, Harary and Moon proved this in 1964 for all sizes but a family with m and n both odd, and the general statement has been asked for since; two families of the open sizes and a few small ones were settled later by others, and a proof for every size was found nowhere. It is a short proof on paper, not machine-checked, and no mathematician has read it; a Lean version is in progress. The proof was found by OpenAI's GPT-6.3 Astra, then reviewed with Claude.",
+  "summary": "For all positive integers m, n with m + n ≥ 3, the thickness of the complete bipartite graph K_{m,n} is ⌈mn/(2(m + n − 2))⌉. Beineke, Harary and Moon proved this in 1964 for all sizes but a family with m and n both odd, and the general statement has been asked for since; two families of the open sizes and a few small ones were settled later by others, and a proof for every size was found nowhere. The whole proof is checked in Lean, for layers drawn in the plane with continuous curves, including Euler's bound for such drawings. The proof and its Lean formalisation were produced by OpenAI's GPT-6.3 Astra, then reviewed with Claude.",
   "source": "L. W. Beineke, F. Harary, J. W. Moon, \"On the thickness of the complete bipartite graph\", Proc. Cambridge Philos. Soc. 60 (1964) 1–5; stated as Conjecture 5.1 in E. Mäkinen, T. Poranen, \"An annotated bibliography on the thickness, outerthickness, and arboricity of a graph\", Missouri J. Math. Sci. 24 (2012), and as \"the long-standing conjecture\" in S. Hu, Y. Chen, Acta Math. Appl. Sin. Engl. Ser. 40 (2024) 1001–1014.",
   "url": "https://doi.org/10.1017/S0305004100037385",
-  "label": "written",
-  "machine_checked": false,
+  "label": "lean",
+  "machine_checked": true,
   "checked": "2026-12-12",
   "rank": 2,
   "new": "partly anticipated",
-  "doubt": "Partly anticipated: Beineke, Harary and Moon settled most sizes in 1964, Hu and Chen the open sizes with n = m + 4 (2018) and n = m + 8 (2024), and Poranen and Mäkinen reported computer-found layers for the open sizes with m < 30 (2005). The 1964 paper and three later texts could not be read in full. The proof is short for a problem of this age and is checked on paper only."
+  "doubt": "Partly anticipated: Beineke, Harary and Moon settled most sizes in 1964, Hu and Chen the open sizes with n = m + 4 (2018) and n = m + 8 (2024), and Poranen and Mäkinen reported computer-found layers for the open sizes with m < 30 (2005). The 1964 paper and three later texts could not be read in full."
 }
