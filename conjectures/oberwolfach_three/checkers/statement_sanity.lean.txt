@@ -1,0 +1,74 @@
+/-
+Review checks of `Statement.lean`, written by the reviewing session (not by the author).
+They use nothing but the statement file.  None of this is part of the result.
+
+The file is kept as `.lean.txt` because the checker allows no Lean files in subfolders.
+To compile: copy it to a file ending in `.lean` outside the repository, put a copy of
+`Statement.lean` at `<dir>/conjectures/oberwolfach_three/`,
+then `lean -R <dir> <that file>` with the project's Lean and Mathlib on `LEAN_PATH`
+(the statement file must be compiled to `<lib>/conjectures/oberwolfach_three/Statement.olean`
+first, with `-o`, and `<lib>` put on `LEAN_PATH`).
+-/
+import conjectures.oberwolfach_three.Statement
+import Mathlib.Tactic.IntervalCases
+
+namespace Ober.Sanity
+open Ober
+
+/-- A round table of three gives its three sides, each in both directions. -/
+example : circle [0, 1, 2] = [(0, 1), (1, 0), (1, 2), (2, 1), (2, 0), (0, 2)] := rfl
+
+/-- A round table of five gives five sides (ten ordered pairs), the closing side included. -/
+example : circle [0, 1, 2, 3, 4]
+    = [(0, 1), (1, 0), (1, 2), (2, 1), (2, 3), (3, 2), (3, 4), (4, 3), (4, 0), (0, 4)] := rfl
+
+/-- A table of two would use its one side twice: the definition does not hide this. -/
+example : circle [0, 1] = [(0, 1), (1, 0), (1, 0), (0, 1)] := rfl
+
+/-- The number of nights is the usual one: (n - 1)/2 for odd n, (n - 2)/2 for even n. -/
+example : (9 - 1) / 2 = 4 ∧ (10 - 1) / 2 = 4 ∧ (11 - 1) / 2 = 5 ∧ (12 - 1) / 2 = 5 := by decide
+
+/-- For odd order the only admissible map is the identity (nobody is left out). -/
+example (n : ℕ) (p : ℕ → ℕ) (h : Matching n p) (hn : n % 2 = 1) : ∀ x < n, p x = x :=
+  fun x hx => (h x hx).2.2.mpr hn
+
+/-- For even order the map pairs every diner with a different diner, and pairs back. -/
+example (n : ℕ) (p : ℕ → ℕ) (h : Matching n p) (hn : n % 2 = 0) :
+    ∀ x < n, p x < n ∧ p x ≠ x ∧ p (p x) = x :=
+  fun x hx => ⟨(h x hx).1, fun e => by have := (h x hx).2.2.mp e; omega, (h x hx).2.1⟩
+
+/-- Nine diners at three tables of three: the four parallel classes of the affine plane
+of order 3 (Kirkman's nine schoolgirls for four days) satisfy the definition. -/
+theorem op_3_3_3 : OP 3 3 3 := by
+  refine ⟨[[[0, 1, 2], [3, 4, 5], [6, 7, 8]],
+           [[0, 3, 6], [1, 4, 7], [2, 5, 8]],
+           [[0, 4, 8], [1, 5, 6], [2, 3, 7]],
+           [[0, 5, 7], [1, 3, 8], [2, 4, 6]]], id, ?_⟩
+  refine ⟨by decide, by unfold Seating; decide, by unfold Matching; decide, by decide, ?_⟩
+  intro x hx y hy
+  interval_cases x <;> interval_cases y <;> decide
+
+/-- Ten diners at tables of 3, 3 and 4 (even order: every diner misses exactly one other). -/
+theorem op_3_3_4 : OP 3 3 4 := by
+  refine ⟨[[[0, 1, 7], [3, 4, 9], [2, 8, 5, 6]],
+           [[1, 2, 4], [0, 5, 9], [3, 8, 6, 7]],
+           [[2, 3, 5], [1, 6, 9], [0, 8, 7, 4]],
+           [[3, 0, 6], [2, 7, 9], [1, 8, 4, 5]]],
+          fun x => [2, 3, 0, 1, 6, 7, 4, 5, 9, 8].getD x x, ?_⟩
+  refine ⟨by decide, by unfold Seating; decide, by unfold Matching; decide, by decide, ?_⟩
+  intro x hx y hy
+  interval_cases x <;> interval_cases y <;> decide
+
+/-- A night whose tables are in the wrong order of sizes is not a seating for (3, 3, 4):
+the statement fixes the order of the tables, which loses nothing. -/
+example : ¬ Seating 3 3 4 [[2, 8, 5, 6], [0, 1, 7], [3, 4, 9]] := by unfold Seating; decide
+
+/-- A diner seated twice, or a missing diner, is refused. -/
+example : ¬ Seating 3 3 3 [[0, 1, 2], [3, 4, 5], [6, 7, 7]] := by unfold Seating; decide
+
+/-- The claim, unfolded: for sorted sizes of at least three, a schedule exists
+exactly when the sizes are not 3, 3, 5. -/
+example : Claim ↔ ∀ a b c : ℕ, 3 ≤ a → a ≤ b → b ≤ c →
+    (OP a b c ↔ ¬ (a = 3 ∧ b = 3 ∧ c = 5)) := Iff.rfl
+
+end Ober.Sanity
