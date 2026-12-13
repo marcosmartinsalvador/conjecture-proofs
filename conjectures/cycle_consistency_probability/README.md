@@ -1,10 +1,10 @@
 # Random equations on a cycle: the printed formula is wrong, the corrected one is proved
 
-**Disproved as printed; corrected formula proved.** A full resolution of the conjecture as stated in the source.
+**Disproved as printed; corrected formula proved. A known result:** the corrected formula was proved by someone else first, about a month before the proof here. The proof here is a later, independent one, checked in Lean. See [is it new?](#is-it-new)
 
 **Read:** [idea of the proof](#idea-of-the-proof) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean)
 
-**Archived copy.** Zenodo, version 1 of 5 December 2026: [doi:10.5281/zenodo.24858441](https://doi.org/10.5281/zenodo.24858441). This page is the current version.
+**Archived copy.** Zenodo, version 1 of 5 December 2026: [doi:10.5281/zenodo.24858441](https://doi.org/10.5281/zenodo.24858441). It was made before the correction of 13 December 2026 and still describes the result as new. This page is the current version.
 
 | | |
 |---|---|
@@ -12,14 +12,14 @@
 | Outcome | Disproved as printed; corrected formula proved |
 | Source | [P. Horak, I. Semaev, "Inconsistency Probability of Sparse Equations over F2", arXiv:2603.24890v1 (26 March 2026), the conjecture of the last subsection](https://arxiv.org/abs/2603.24890) |
 | Machine check | Lean 4.36.0 with Mathlib v4.36.0; accepted on 2026-11-26 |
-| New? | Fairly sure. See [is it new?](#is-it-new) |
-| Registry | [PALOMAR-2026-11-28-000107](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000107&version=1) on the Palomar registry, registered on 2026-11-28. Palomar checked the proof again itself; its review is automated, not a mathematician's. The registered files are in [conjecture-proofs-palomar](https://github.com/marcosmartinsalvador/conjecture-proofs-palomar/tree/0790af31e119212df2f03ecaf0a7127960bdece7/cycle_consistency_probability) |
+| New? | No: proved first by someone else, in October 2026. See [is it new?](#is-it-new) |
+| Registry | Registered before the correction of 13 December 2026, as a new result: [PALOMAR-2026-11-28-000107](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000107&version=1) on the Palomar registry, registered on 2026-11-28. Palomar checked the proof again itself; its review is automated, not a mathematician's. The registered files are in [conjecture-proofs-palomar](https://github.com/marcosmartinsalvador/conjecture-proofs-palomar/tree/0790af31e119212df2f03ecaf0a7127960bdece7/cycle_consistency_probability) |
 
 ## Overview
 
 Put one random equation in two variables on each edge of a cycle with n edges. The paper conjectures an exact formula for the chance that the system has a solution. The formula as printed is false for every n ≥ 3, and the correct formula is proved here: the last term must be 1/(2·8ⁿ), not 1/8ⁿ⁻¹.
 
-This should not be described as "the paper's conjecture proved": the corrected formula is a statement made here, and it is not known which formula the authors meant. Most likely the last term is a misprint.
+It became known here in December 2026 that the printed formula was a misprint, and that the corrected formula had already been proved earlier, in October 2026, about a month before the proof here. So this is not a first: it is a later, independent proof, checked in Lean. See [is it new?](#is-it-new)
 
 ## The statement as printed
 
@@ -38,7 +38,7 @@ $$q(C_{n})=s^{n}+t^{n}-\frac{1}{4^{n}}-\frac{1}{2\cdot 8^{n}}\qquad(n\ge 3).$$
 The last term in the paper is 16 times too large. For example the triangle has
 $q(C_3)=2397/4096$ (direct count over all $16^3$ systems), while the printed formula gives
 $2337/4096$. So the paper's statement that the computed values for $n=3,\dots,7$ agree with
-the printed formula cannot be right as printed; most likely the last term is a misprint.
+the printed formula cannot be right as printed. It was a misprint (see [is it new?](#is-it-new)).
 
 `Claim` in `Statement.lean` says both things for every $n\ge3$: the exact value above, and
 that the printed formula is not equal to $q(C_n)$.
@@ -88,7 +88,9 @@ This says that Lean's kernel accepts `result : Claim`, that the proof rests on n
 
 ## Is it new?
 
-**Fairly sure.** Nothing was found anywhere on this conjecture.
+**No.** It became known here in December 2026 that the corrected formula had been proved earlier, in October 2026, and that the formula printed in the paper was a misprint. That is about a month before the proof here, which the checker accepted on 26 November 2026 and which was released the next day. No public note of that earlier proof was found on 13 December 2026 (searched: arXiv, where the paper still has only its first version, other preprint archives, citation indexes, GitHub and the web), so it has not been read here. It will be cited here once it is public.
+
+The proof here was found independently, and it stays as a later, Lean-checked proof of the corrected formula. Until 13 December 2026 this page said "fairly sure": the searches before release, and those of 2, 4 and 5 December 2026, had found nothing on this conjecture.
 
 What was searched, and what could not be, is in [the prior-art note](../../docs/prior-art.md). No search can show that nobody did this before; if you know of earlier work, please [open an issue](../../README.md#corrections).
 

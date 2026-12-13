@@ -27,6 +27,18 @@ file.
   problem for four or more tables is not settled here. Listed third among the full
   resolutions; a highlight was added, and the counts on the front page and in
   docs/prior-art.md were updated.
+- **Reclassified as known: [the cycle formula](conjectures/cycle_consistency_probability/).**
+  Its page said "fairly sure" that the result was new. It was not first: it became known
+  here in December 2026 that the corrected formula had been proved earlier, in October
+  2026, and that the formula printed in the paper was a misprint. The proof here was
+  accepted on 26 November 2026, about a month later, and was found independently; it stays
+  as a later, Lean-checked proof. No public note of the earlier proof was found on
+  13 December 2026 (arXiv, other preprint archives, citation indexes, GitHub and the web
+  were searched), so it is not cited yet; it will be once it is public. The result moves
+  from the full resolutions to the known results: ten full resolutions and fifteen known
+  results now. No Lean file changed. The count in docs/prior-art.md is corrected to
+  fifteen. The archived copy on Zenodo (version 1 of 5 December 2026) and the Palomar
+  registry entry were made before this correction and still describe the result as new.
 
 ## 2026-12-12
 
