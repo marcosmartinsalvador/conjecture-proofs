@@ -5,6 +5,28 @@ file.
 
 ## 2026-12-13
 
+- **Added: [the Oberwolfach problem with three tables](conjectures/oberwolfach_three/)**,
+  a full resolution of the three-table case, checked in Lean. For all integers
+  3 ≤ a ≤ b ≤ c and n = a + b + c, the complete graph K_n (n odd), or K_n minus a perfect
+  matching (n even), splits into copies of the union of three cycles of lengths a, b and
+  c, except for (3, 3, 5), where it does not. The Oberwolfach problem goes back to
+  G. Ringel (1967); two tables were settled by T. Traetta in 2013, who wrote in 2024 that
+  "no complete solution is known as soon as F has 3 or more cycles". The checker accepts
+  the whole statement, both directions, with no hypotheses (statement sha256
+  `d00cca6c075afc6d`, proof sha256 `f4f4eb35595c5b9c`, 54 files). The proof rotates one
+  starting night built from two strips that can be lengthened, with listed plans for
+  n ≤ 100 and 16,483 certified base cases for 101 ≤ n ≤ 132; the exception is proved
+  impossible inside Lean. The proof and its Lean formalisation were produced by OpenAI's
+  GPT-6.3 Astra. A Claude session that wrote none of it ran the checker, compared the Lean
+  statement with the source using test files of its own, ran the programs again, and
+  searched for earlier work; the description of the construction in words was not
+  reviewed line by line. Grade "partly anticipated": every n up to 100 (by computer),
+  every sufficiently large n (by existence proofs with no bound) and several infinite
+  families were known, and a pull request of 1 December 2026 in another public repository
+  gives the cases n = 101 and n = 103; a solution for all sizes was found nowhere. The
+  problem for four or more tables is not settled here. Listed third among the full
+  resolutions; a highlight was added, and the counts on the front page and in
+  docs/prior-art.md were updated.
 - **Reclassified as known: [the cycle formula](conjectures/cycle_consistency_probability/).**
   Its page said "fairly sure" that the result was new. It was not first: it became known
   here in December 2026 that the corrected formula had been proved earlier, in October
@@ -242,7 +264,7 @@ file.
   (2004) and is credited. Searched for earlier work on 6 December 2026 (00:12 to 00:32 UTC):
   nothing found beyond t = 4. It is one of four results here that are not checked in Lean
   in full: it has the table "Partly machine-checked" on the front page to itself,
-  and the status note there says so. In the order of significance it stands fifteenth, after the
+  and the status note there says so. In the order of significance it stands sixteenth, after the
   Kourovka result, and every result after it moved one place down.
 - **Ultra-Euclidean pages: standard terms, and an acknowledgement.** Both pages now use
   the words *support* and *order* of a Laurent polynomial, as suggested by Neil Epstein,
