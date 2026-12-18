@@ -47,8 +47,7 @@ are also sufficient:
 **What is not proved.** Nothing is claimed for odd lengths 9, 11, 13 and beyond. The
 question in the survey asks for all of them, and for those lengths it stays open. A
 partial result for those lengths, which settles them when the parts are very large and is
-partly checked in Lean (the theorem for large parts is proved on paper), is on
-[a page of its own](../tripartite_odd/).
+also checked in Lean, is on [a page of its own](../tripartite_odd/).
 
 ## The statement as printed
 

@@ -32,7 +32,7 @@ def HasCycleDecomposition (L r s t : ℕ) [NeZero L] : Prop :=
 end TripartiteOdd
 
 /-- Decompositions of complete tripartite graphs `K_{r,s,t}` into cycles of one odd length
-`2k + 1 ≥ 9` (Billington's question, §2.4), the parts that need no lower bound on the sizes.
+`2k + 1 ≥ 9` (Billington's question, §2.4).
 
 1. Necessary conditions, for all positive `r ≤ s ≤ t`: the three sizes have the same parity,
    `2k + 1` divides the number of edges, `t (r + s) ≤ 2k r s`, and the further test
@@ -43,7 +43,10 @@ end TripartiteOdd
    exists.
 3. One end of the boundary `t (r + s) = 2k r s`: the sizes `r, (2k - 1) r, (2k - 1) r`.
 4. The other end: the sizes `r, r, k r`, whenever the parity test and the further test of
-   item 1 hold (`r` even if `k` is even, and `k + 1 ≤ 2r`). -/
+   item 1 hold (`r` even if `k` is even, and `k + 1 ≤ 2r`).
+5. Large parts: if `2·10⁹ k⁸ ≤ r ≤ s ≤ t`, the decomposition exists exactly when the three
+   sizes have the same parity, `2k + 1` divides the number of edges and
+   `t (r + s) ≤ 2k r s`. -/
 def Claim : Prop :=
   (∀ k r s t : ℕ, 4 ≤ k → 0 < r → r ≤ s → s ≤ t →
     TripartiteOdd.HasCycleDecomposition (2 * k + 1) r s t →
@@ -56,4 +59,8 @@ def Claim : Prop :=
   (∀ k r : ℕ, 4 ≤ k → 0 < r →
     TripartiteOdd.HasCycleDecomposition (2 * k + 1) r ((2 * k - 1) * r) ((2 * k - 1) * r)) ∧
   (∀ k r : ℕ, 4 ≤ k → 0 < r → (k % 2 = 0 → r % 2 = 0) → k + 1 ≤ 2 * r →
-    TripartiteOdd.HasCycleDecomposition (2 * k + 1) r r (k * r))
+    TripartiteOdd.HasCycleDecomposition (2 * k + 1) r r (k * r)) ∧
+  (∀ k r s t : ℕ, 4 ≤ k → 2000000000 * k ^ 8 ≤ r → r ≤ s → s ≤ t →
+    (TripartiteOdd.HasCycleDecomposition (2 * k + 1) r s t ↔
+      r % 2 = s % 2 ∧ s % 2 = t % 2 ∧ (2 * k + 1) ∣ r * s + r * t + s * t ∧
+      t * (r + s) ≤ 2 * k * r * s))

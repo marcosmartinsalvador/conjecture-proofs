@@ -10,12 +10,12 @@
 > used; they are part of the proof. Billington's question, the review and the earlier work
 > are on [the page](README.md).
 >
-> **Partly machine-checked since 18 December 2026.** The parts of this text that need no
-> lower bound on the sizes are also proved in Lean: the necessary conditions (1) and (3)
-> for all sizes (sections 1 and 9), the second partial theorem (section 8) and the two
-> constructions of section 9. See [`Statement.lean`](Statement.lean) and
-> [how it was checked](README.md#how-it-was-checked). **The theorem below, for large parts
-> (sections 2 to 7), is not in Lean**; for it this text is the proof.
+> **Machine-checked since 18 December 2026.** Every theorem of this text is also proved in
+> Lean: the theorem below for large parts (sections 2 to 7), the necessary conditions (1)
+> and (3) for all sizes (sections 1 and 9), the second partial theorem (section 8) and the
+> two constructions of section 9. See [`Statement.lean`](Statement.lean) and
+> [the machine check](README.md#machine-check). Only the search of section 10, a
+> computation, is not in Lean.
 
 **Theorem.** Let $k\ge4$, $L=2k+1$ and $2\cdot10^9 k^8\le r\le s\le t$
 be integers. Then the edges of $K_{r,s,t}$ partition into simple cycles

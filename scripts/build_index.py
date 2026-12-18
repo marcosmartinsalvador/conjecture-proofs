@@ -165,7 +165,7 @@ def tables(results):
             one = len(partly) == 1
             line += (f'**{len(partly)} more result{" is" if one else "s are"} partly '
                      f'machine-checked**, in a table of {"its" if one else "their"} own: '
-                     f'{"part of it is" if one else "part of each is"} checked in Lean and '
+                     f'{"its core is" if one else "their cores are"} checked in Lean and '
                      'the rest is proved on paper. ')
         if written:
             one = len(written) == 1
@@ -202,7 +202,7 @@ def tables(results):
         if group is partly:
             out.append('### Partly machine-checked')
             out.append('')
-            out.append('Part of each of these proofs is checked in Lean; the row says '
+            out.append('The core of each of these proofs is checked in Lean; the row says '
                        'which part. The rest is a written proof that a separate session '
                        'read line by line, with programs that test the statement and the '
                        'steps of the proof on small cases, where that is possible.')
