@@ -5,10 +5,17 @@
 > correct in the mathematics. The few changes to the author's wording are listed at the
 > end, under "Changes made for this page"; the section before it, "Statements taken from
 > the literature", was added in review. It is a written proof with finite certificates
-> checked by integer and rational arithmetic: nothing in it is checked by a proof
-> assistant, and no mathematician has read it. The certificates are the two data files in
-> [`programs/`](programs/), named where they are used; they are part of the proof.
-> Billington's question, the review and the earlier work are on [the page](README.md).
+> checked by integer and rational arithmetic, and no mathematician has read it. The
+> certificates are the two data files in [`programs/`](programs/), named where they are
+> used; they are part of the proof. Billington's question, the review and the earlier work
+> are on [the page](README.md).
+>
+> **Partly machine-checked since 18 December 2026.** The parts of this text that need no
+> lower bound on the sizes are also proved in Lean: the necessary conditions (1) and (3)
+> for all sizes (sections 1 and 9), the second partial theorem (section 8) and the two
+> constructions of section 9. See [`Statement.lean`](Statement.lean) and
+> [how it was checked](README.md#how-it-was-checked). **The theorem below, for large parts
+> (sections 2 to 7), is not in Lean**; for it this text is the proof.
 
 **Theorem.** Let $k\ge4$, $L=2k+1$ and $2\cdot10^9 k^8\le r\le s\le t$
 be integers. Then the edges of $K_{r,s,t}$ partition into simple cycles
@@ -554,7 +561,8 @@ has been refereed and relied on for a century.
 The splitting lemma of section 1 is proved there in full. The link in that section points
 to the proof of the 5-cycle theorem in this repository, where a version of the lemma is
 stated, proved and checked in Lean; the form used here differs (words of any odd length,
-groups of any weight), and its proof is the one written in section 1.
+groups of any weight), and its proof is the one written in section 1. (Since
+18 December 2026 that form is also proved in Lean in this folder, `Split.lean`.)
 
 Nothing else is taken from the literature, and none of the earlier results listed on
 [the page](README.md#is-it-new) is used.

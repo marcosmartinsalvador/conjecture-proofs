@@ -1,6 +1,6 @@
 # Odd cycles of length 9 and more in complete tripartite graphs: the exact conditions when the parts are large
 
-**Proved on paper, not machine-checked. A partial result.** The complete tripartite graph
+**A partial result, partly machine-checked.** The complete tripartite graph
 $`K_{r,s,t}`$ has three groups of r, s and t points, and an edge between every two points
 of different groups. A survey of 2004 by E. J. Billington asks when its edges can be divided
 among cycles of a given odd length. Lengths 5 and 7 are settled on two other pages of this
@@ -10,19 +10,21 @@ necessary and sufficient **whenever the smallest part is large enough** (r ≥ 2
 and for parts of any size that share a suitable divisor (at length 9: all multiples of 4).
 It does not settle any single length completely: the bound is astronomically large, and
 most small sizes stay open. The proof was found by OpenAI's GPT-6.3 Astra, then reviewed
-with Claude. No proof assistant has checked it: it is a written proof, read line by line
-by a session that did not write it, and tested by the programs in
-[`programs/`](programs/) and [`checkers/`](checkers/).
+with Claude. **Since 18 December 2026 the parts that need no lower bound on the sizes are
+checked in Lean:** the necessary conditions, the theorem for parts with a common divisor
+and two families on the boundary. The main theorem, for large parts, is not: it is a
+written proof, read line by line by a session that did not write it, and tested by the
+programs in [`programs/`](programs/) and [`checkers/`](checkers/).
 
-**Read:** [written proof](PROOF.md) · [idea of the proof](#idea-of-the-proof) · [how it was checked](#how-it-was-checked) · [is it new?](#is-it-new)
+**Read:** [written proof](PROOF.md) · [idea of the proof](#idea-of-the-proof) · [how it was checked](#how-it-was-checked) · [is it new?](#is-it-new) · [Lean statement](Statement.lean)
 
 | | |
 |---|---|
 | Kind | Partial result on a question asked for every odd length greater than 3 |
 | Outcome | Proved: for odd L = 2k + 1 ≥ 9 and r ≤ s ≤ t with r ≥ 2·10⁹·k⁸, $`K_{r,s,t}`$ splits into L-cycles if and only if r, s, t have the same parity, L divides rs + rt + st, and t(r + s) ≤ 2k·rs. Also proved for all sizes with a suitable common divisor. Smaller sizes in general stay open |
 | Source | [E. J. Billington, "Multipartite graph decomposition: cycles and closed trails", *Le Matematiche* 59 (2004), 53–72](https://lematematiche.dmi.unict.it/index.php/lematematiche/article/view/162), section 2.4 |
-| Machine check | **None yet.** The argument is elementary and its data are small, so nothing here is out of Lean's reach, but it has not been formalised. See [how it was checked](#how-it-was-checked) |
-| Review | The proof was found by GPT-6.3 Astra and reviewed with Claude, in a session that read it line by line on 2026-12-12 and found no hole; its finite data and its constructions were tested by a program written from the text alone |
+| Machine check | **Part of it** (18 December 2026). Lean accepts `result : Claim`, where `Claim` ([`Statement.lean`](Statement.lean)) says: the three conditions and the extra condition for small parts are necessary, for all sizes; Theorem 2 (a common divisor); and the two families on the boundary. **Theorem 1, for large parts, is not in Lean.** See [how it was checked](#how-it-was-checked) |
+| Review | The proof was found by GPT-6.3 Astra and reviewed with Claude, in a session that read it line by line on 2026-12-12 and found no hole; its finite data and its constructions were tested by a program written from the text alone. The Lean statement was compared with the written proof by a Claude session that did not write it (2026-12-18) |
 | New? | Fairly sure. See [is it new?](#is-it-new) |
 
 ## Overview
@@ -68,7 +70,9 @@ A Claude session that had written none of it then read the proof line by line, r
 inequalities by hand, reran the author's programs, wrote its own checking program from the
 text ([`checkers/`](checkers/)) and searched again for earlier work. The review found
 nothing to correct in the mathematics. This page was written with Claude; `PROOF.md` is
-the author's text, with the few changes listed at its end.
+the author's text, with the few changes listed at its end. The Lean proof of the parts
+without a size bound was written with Claude on 18 December 2026, and a Claude session that
+wrote none of it checked its statement.
 
 ## The statement as printed
 
@@ -92,7 +96,8 @@ the three conditions of the overview.
 
 **Theorem 1 (large parts).** If r ≥ 2·10⁹·k⁸, then $`K_{r,s,t}`$ has a decomposition into
 L-cycles if and only if (1) holds. Equality t(r + s) = 2k·rs is allowed, also when the
-three sizes are different.
+three sizes are different. *In Lean: the "only if", for all sizes. Written proof only: the
+"if".*
 
 **Theorem 2 (a common divisor, any size).** Let m ≥ ⌊(k − 1)/2⌋ and g = 4m. If g divides
 r, s and t, L·g² divides rs + rt + st, and t(r + s) ≤ 2k·rs, then $`K_{r,s,t}`$ has a
@@ -103,15 +108,17 @@ decomposition into L-cycles. When m is a power of two the divisibility condition
 - at lengths 11 and 13, every triple of multiples of 8 that satisfies (1);
 - at every odd length, the same holds for multiples of a suitable power of two.
 
+*In Lean.*
+
 **Small parts.** For small sizes (1) is not enough. Write N = (rs + rt + st)/L for the
 number of cycles. Then s + t ≤ 2N is also necessary: a point of the smallest group lies on
 (s + t)/2 cycles, and that cannot exceed the number of cycles. For example $`K_{2,2,8}`$ at
 length 9 satisfies (1) but would need four cycles through a point of degree ten. For large
-parts this extra condition holds automatically.
+parts this extra condition holds automatically. *In Lean.*
 
 **Two families on the boundary.** Direct constructions, for every odd L ≥ 9:
 $`K_{r,(2k-1)r,(2k-1)r}`$ for every r ≥ 1, and $`K_{r,r,kr}`$ whenever (1) and the extra
-condition hold.
+condition hold. *In Lean.*
 
 **A computation, not a theorem.** A search program found, and a separate routine
 verified, a decomposition for every triple that satisfies (1) and the extra condition
@@ -163,11 +170,125 @@ tables) are in two small files, [`programs/seeds.json`](programs/seeds.json) and
 
 ## How it was checked
 
-There is no machine check. Lean could reach this proof: a version of the splitting lemma
-it starts from is already checked in Lean on the 5-cycle and 7-cycle pages, and the rest
-is finite data and elementary counting, though a long piece of it. It has not been
-formalised; the written proof is published first, and a Lean proof of part or all of it
-may follow. What was done instead, on 12 December 2026:
+**The proof as a whole is not machine-checked.** The "if" of Theorem 1, for large parts, is
+a written proof only: it is the long part of the argument (sections 2 to 7 of the proof),
+and its Lean version would be a second, larger stage that has not been done. Everything
+else on this page that is a theorem is checked in Lean: the necessary conditions for all
+sizes, Theorem 2 and the two families on the boundary. The search for small triples is a
+computation, not a theorem, and is not in Lean.
+
+### Machine check of the Lean part
+
+The checker in [`tools/check_lean.sh`](../../tools/check_lean.sh), run in this repository
+on 18 December 2026 (`tools/check_lean.sh tripartite_odd --require-sandbox`, about twelve minutes),
+printed:
+
+```
+ACCEPTED  slug=tripartite_odd  result : Claim  (Claim as defined in conjectures/tripartite_odd/Statement.lean)
+          axioms: Classical.choice Quot.sound propext   kernel replay: slug files   sandbox: on
+          statement sha256: 616eb6e94ccdc98b   proof sha256: 15fc6886eb2b71dd   files:Statement Necessary Walks Lap Lift Matching SplitDefs SplitCore Split Assemble BlockCheck BlockData Blocks Profiles Common Cover Boundary1 Boundary2a Boundary2b Boundary2 Proof
+          lean: v4.36.0 (611c117bfaf7)   mathlib: fc4f59e577fe   checker: b28f6f42387a1525
+          not checked here: that Claim says what the paper says. That is REVIEW.md.
+```
+
+The same block, with the same fingerprints, was printed twice in the repository where the
+work was done, once by the session that wrote the Lean proof and once by the session that
+checked its statement; the Lean files here are copies of the files there, unchanged.
+(`REVIEW.md` in the last line is the review file of that repository; what it found is
+summarised here.) This output says that Lean's kernel accepts `result : Claim` with the
+three standard axioms only. Whether `Claim` says what the proof on paper says is a
+judgement made by reading [`Statement.lean`](Statement.lean); see the check of the
+statement below and [how results are checked](../../docs/verification.md).
+
+**The statement** ([`Statement.lean`](Statement.lean), without its comments):
+
+```lean
+abbrev V (r s t : ℕ) : Type := Fin r ⊕ Fin s ⊕ Fin t
+
+def part {r s t : ℕ} : V r s t → Fin 3
+  | Sum.inl _ => 0
+  | Sum.inr (Sum.inl _) => 1
+  | Sum.inr (Sum.inr _) => 2
+
+def HasCycleDecomposition (L r s t : ℕ) [NeZero L] : Prop :=
+  ∃ (n : ℕ) (c : Fin n → Fin L → V r s t),
+    (∀ k, Function.Injective (c k)) ∧
+    (∀ k i, part (c k i) ≠ part (c k (i + 1))) ∧
+    ∀ u v : V r s t, part u ≠ part v →
+      ∃! p : Fin n × Fin L, s(c p.1 p.2, c p.1 (p.2 + 1)) = s(u, v)
+
+def Claim : Prop :=
+  (∀ k r s t : ℕ, 4 ≤ k → 0 < r → r ≤ s → s ≤ t →
+    TripartiteOdd.HasCycleDecomposition (2 * k + 1) r s t →
+      r % 2 = s % 2 ∧ s % 2 = t % 2 ∧ (2 * k + 1) ∣ r * s + r * t + s * t ∧
+      t * (r + s) ≤ 2 * k * r * s ∧ (2 * k + 1) * (s + t) ≤ 2 * (r * s + r * t + s * t)) ∧
+  (∀ k m r s t : ℕ, 4 ≤ k → (k - 1) / 2 ≤ m → 0 < r → r ≤ s → s ≤ t →
+    4 * m ∣ r → 4 * m ∣ s → 4 * m ∣ t →
+    (2 * k + 1) * (4 * m) ^ 2 ∣ r * s + r * t + s * t → t * (r + s) ≤ 2 * k * r * s →
+      TripartiteOdd.HasCycleDecomposition (2 * k + 1) r s t) ∧
+  (∀ k r : ℕ, 4 ≤ k → 0 < r →
+    TripartiteOdd.HasCycleDecomposition (2 * k + 1) r ((2 * k - 1) * r) ((2 * k - 1) * r)) ∧
+  (∀ k r : ℕ, 4 ≤ k → 0 < r → (k % 2 = 0 → r % 2 = 0) → k + 1 ≤ 2 * r →
+    TripartiteOdd.HasCycleDecomposition (2 * k + 1) r r (k * r))
+```
+
+`HasCycleDecomposition L r s t` says that there are n sequences `c k` of L points, each of
+them a cycle of $`K_{r,s,t}`$ (the L points are different, and two consecutive points, the
+last and the first included, lie in different groups), such that every edge, that is
+every pair of points in different groups, is a side of exactly one cycle at exactly one
+place. It is the definition of the [7-cycle page](../tripartite_c7/#what-is-proved) with
+the length 7 replaced by L. `Claim` has four parts, each for every k ≥ 4, so every odd
+length L = 2k + 1 ≥ 9:
+
+1. a decomposition forces (1) and the extra condition s + t ≤ 2N, here multiplied by L,
+   which is the same condition once L divides rs + rt + st;
+2. Theorem 2, with g = 4m and m ≥ ⌊(k − 1)/2⌋;
+3. the family $`K_{r,(2k-1)r,(2k-1)r}`$;
+4. the family $`K_{r,r,kr}`$, under the two conditions that (1) and the extra condition
+   come to for these sizes: k odd or r even, and k + 1 ≤ 2r.
+
+**Check of the statement.** A Claude session that wrote none of the Lean files compared
+`Statement.lean` with sections 1, 8 and 9 of [`PROOF.md`](PROOF.md) and with the 7-cycle
+page's definition on 18 December 2026. To test the reading, it proved in Lean, from
+`Statement.lean` alone, that `HasCycleDecomposition 7` is the 7-cycle definition word for
+word; that the multiplied form of the extra condition is the condition itself; that the
+hypotheses of part 4 are exactly (1) and the extra condition for the sizes r, r, kr, and
+that both families lie on the boundary t(r + s) = 2k·rs; that `Claim` gives "at length 9,
+every triple of multiples of 4 that satisfies (1)"; and that it rules out
+$`K_{2,2,8}`$ at length 9. That file imports only Mathlib, declares no axiom and leaves no
+step unproved.
+
+**How the Lean proof is organised.** It follows sections 1, 3, 5, 8 and 9 of
+[`PROOF.md`](PROOF.md). Twenty-one files, 5,575 lines, of which 1,952 are generated tables:
+
+| File | What it does |
+|---|---|
+| [`Statement.lean`](Statement.lean) | the definition and `Claim` |
+| [`Necessary.lean`](Necessary.lean) | the necessary conditions: every point lies on half its degree many cycles, every cycle has a side between the two smaller groups, a point of the smallest group lies on (s + t)/2 different cycles (sections 1 and 9) |
+| [`Matching.lean`](Matching.lean), [`SplitDefs.lean`](SplitDefs.lean), [`SplitCore.lean`](SplitCore.lean), [`Split.lean`](Split.lean) | the splitting lemma of section 1: the Lean proof of the 7-cycle page with the length as a parameter, then for closed words on weighted groups |
+| [`Walks.lean`](Walks.lean), [`Lap.lean`](Lap.lean) | closed walks, side counts and turning; inserting a lap of the assigned square into all sixteen walks of a table keeps it a table (section 3, as section 8 uses it) |
+| [`BlockCheck.lean`](BlockCheck.lean), [`BlockData.lean`](BlockData.lean), [`Blocks.lean`](Blocks.lean) | the second finite lemma of section 8: a table of sixteen walks for every positive profile of sum 9 or 11 (73 of them), each checked by Lean's kernel |
+| [`Lift.lean`](Lift.lean) | clones numbered by earlier visits make a walk simple; translating on m clones covers every pair of labels equally (section 5, as section 8 uses it) |
+| [`Profiles.lean`](Profiles.lean) | writing the three edge counts as sums of profiles, and reducing each profile to sum 9 or 11 (section 8) |
+| [`Assemble.lean`](Assemble.lean), [`Common.lean`](Common.lean) | Theorem 2, put together |
+| [`Cover.lean`](Cover.lean) | a family with the right number of L-cycles that uses every edge uses each exactly once |
+| [`Boundary1.lean`](Boundary1.lean), [`Boundary2a.lean`](Boundary2a.lean), [`Boundary2b.lean`](Boundary2b.lean), [`Boundary2.lean`](Boundary2.lean) | the two families of section 9, written as explicit formulas (odd and even k for the second) |
+| [`Proof.lean`](Proof.lean) | the four parts together: `theorem result : Claim` |
+
+`BlockData.lean` holds a table for each of the 73 positive profiles of sum 9 or 11, not
+only the 38 that section 8 lists: the program
+[`programs/lean_blocks.py`](programs/lean_blocks.py) takes the table of the profile in
+decreasing order from [`programs/blocks.json`](programs/blocks.json) and renames the
+groups, which removes the permutation step of section 8. Nothing rests on that program:
+the kernel checks each of the 73 tables from scratch. Run in `programs/`, it writes
+`BlockData.lean` there, byte for byte the file in this folder.
+
+### Review of the proof on paper
+
+The "if" of Theorem 1 has no machine check. Lean could reach it: the splitting lemma is now in Lean
+here, and the rest is finite data and elementary counting, though a long piece of it
+(sections 2 to 7 of the proof); it would be a second, larger stage of the Lean version.
+What was done for the whole proof on 12 December 2026, before any of it was in Lean:
 
 - **Reading.** A Claude session that had not written the proof read every section line by
   line and redid each computation by hand, in particular every inequality of the final
@@ -194,8 +315,8 @@ may follow. What was done instead, on 12 December 2026:
 
 **Limits.**
 
-- This is a written proof of about 550 lines, by one AI model, reviewed with another. No
-  proof assistant has checked it and no mathematician has read it.
+- Theorem 1 rests on a written proof of about 550 lines, by one AI model, reviewed with
+  another. No proof assistant has checked that part and no mathematician has read it.
 - The last step of Theorem 1 holds only when r is about 10⁹·k⁸ or more. No program can run
   an example of that size. That step is a chain of inequalities, checked by hand; the
   programs check everything around it on smaller examples, where the construction is
@@ -218,7 +339,9 @@ machine-found proofs and the registries listed in
 `google-deepmind/formal-papers`; MathOverflow and Mathematics Stack Exchange. From 09:25
 to 09:32 UTC, for this page: arXiv again (twelve queries on odd cycles, long cycles and
 multipartite hosts, newest first), OpenAlex (five queries, since 2019) and three web
-searches.
+searches. Searched again on 18 December 2026, for the Lean update: arXiv (five queries,
+newest first), OpenAlex (works since 1 October 2026), zbMATH (2025 and 2026) and GitHub;
+nothing new.
 
 **Earlier work of others, credited here.**
 
@@ -244,7 +367,7 @@ the [7-cycle page](../tripartite_c7/#is-it-new)).
 **Reasons for doubt.** The area is active: several papers on thresholds for cycle
 decompositions appeared in 2026, three of them in October, and their methods might be
 pushed to the boundary for complete tripartite graphs. Nothing of the kind had been posted
-on the day of the search. The bound of Theorem 1 is crude, so a later theorem with a
+on the days of the searches (12 and 18 December 2026). The bound of Theorem 1 is crude, so a later theorem with a
 better bound would not be surprising.
 
 **Not searched, or not readable:** Alspach and Gavlas (2001) and other papers behind the
@@ -260,6 +383,8 @@ arXiv papers not yet listed on the day of the search. More on what "new" means h
 | File | What it is |
 |---|---|
 | [`PROOF.md`](PROOF.md) | The written proof: GPT-6.3 Astra's text, with the few changes made for this page listed at its end, and a section on what it takes from the literature |
+| [`Statement.lean`](Statement.lean), [`Proof.lean`](Proof.lean) and nineteen other `.lean` files | The Lean statement and proof of the parts without a size bound; the files are listed under [how it was checked](#machine-check-of-the-lean-part) |
+| [`programs/lean_blocks.py`](programs/lean_blocks.py) | The program that wrote `BlockData.lean` from `blocks.json` (not needed: Lean checks the tables) |
 | [`programs/seeds.json`](programs/seeds.json), [`programs/blocks.json`](programs/blocks.json) | The finite data the proof uses: sign patterns, tables of walks, the basis of 31 walks, the 38 profile tables. Part of the proof |
 | [`programs/verify.py`](programs/verify.py), [`programs/blocks.py`](programs/blocks.py) | The author's checks of the two finite lemmas (sections 2 and 8) |
 | [`programs/boundary.py`](programs/boundary.py) | The author's check of the two boundary families of section 9, lengths 9 to 33 |
@@ -270,7 +395,8 @@ arXiv papers not yet listed on the day of the search. More on what "new" means h
 | [`checkers/output/`](checkers/output/) | Saved output of both |
 | `result.json` | The data behind this result's row on the front page |
 
-The files in `programs/` are the author's, unchanged. A comment in `test.py` mentions a
+The files in `programs/` are the author's, unchanged, except `lean_blocks.py`, which was
+written with Claude for the Lean proof. A comment in `test.py` mentions a
 program of the 5-cycle work that is not in this repository; nothing depends on it.
 
-There is no `Statement.lean` and no `Proof.lean`: nothing here is checked in Lean.
+The Lean files are byte for byte the files that were checked. Theorem 1 is not in them.
