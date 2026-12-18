@@ -158,11 +158,12 @@ These were proved and machine-checked here, but someone else had them first. The
   [the result on tight Hamilton cycles](conjectures/tight_triples_lift/), of
   [the formula for the thickness of complete bipartite graphs](conjectures/bipartite_thickness/) and of
   [the Oberwolfach problem with three tables](conjectures/oberwolfach_three/), and their Lean
-  formalisations, were produced by OpenAI's GPT-6.3 Astra, then reviewed with Claude; and the proofs
-  of [the two problems on Heffter array sets](conjectures/heffter_arrays/), of
-  [White's conjecture](conjectures/white_genus/) and of
+  formalisations, were produced by OpenAI's GPT-6.3 Astra, then reviewed with Claude; the proof
+  of [the two problems on Heffter array sets](conjectures/heffter_arrays/) was found by
+  OpenAI's GPT-6.3 Astra, then reviewed with Claude, and later formalised in Lean with
+  Claude; and the proofs of [White's conjecture](conjectures/white_genus/) and of
   [the result on odd cycles of length 9 and more](conjectures/tripartite_odd/) were found
-  by OpenAI's GPT-6.3 Astra, then reviewed with Claude (all three are proved on paper only).
+  by OpenAI's GPT-6.3 Astra, then reviewed with Claude (both are proved on paper only).
 - **How a result is accepted.** Each attempt to prove or disprove a conjecture is written
   in Lean; a separate agent then compares the Lean statement with the original source
   and searches for any previous solution. A fixed checker script, which the agents
@@ -196,12 +197,11 @@ Marcos Martín Salvador
    with the source, hypotheses and all, and searches for an earlier solution.
 
 **If Lean cannot reach a result.** One result here is in that position at present, and
-two more are proved on paper for now. [White's conjecture on the genus of complete tripartite graphs](conjectures/white_genus/)
+one more is proved on paper for now. [White's conjecture on the genus of complete tripartite graphs](conjectures/white_genus/)
 is proved on paper only: Mathlib has no theory of graphs drawn on surfaces.
-[The two problems on Heffter array sets](conjectures/heffter_arrays/) are also proved on
-paper only, for a different reason: Lean could reach them, but the written proof was
-published first, and a Lean proof may follow. The same holds for
-[the result on odd cycles of length 9 and more](conjectures/tripartite_odd/). Such a result
+[The result on odd cycles of length 9 and more](conjectures/tripartite_odd/) is also proved
+on paper only, for a different reason: Lean could reach it, but the written proof was
+published first, and a Lean proof may follow. Such a result
 is listed in a table of its own kind, never among the machine-checked results, and
 its page says exactly which part is checked in Lean and which is proved on paper. The
 rules are in [docs/adding-a-result.md](docs/adding-a-result.md#a-result-proved-on-paper-only).
