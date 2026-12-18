@@ -3,6 +3,26 @@
 What was added, corrected or reclassified, newest first. Nothing is removed from this
 file.
 
+## 2026-12-18
+
+- **Partly checked in Lean: [White's conjecture on the genus of complete tripartite
+  graphs](conjectures/white_genus/)** (a full resolution, proved on paper). Added on
+  12 December 2026 as a result proved on paper only. Two parts of it are now also checked
+  in Lean, with no hypotheses (statement sha256 `959de26de35676c7`, proof sha256
+  `0d65c185dbd961f8`, 32 files): the lower bound, for every l ≥ m ≥ n ≥ 1, and the
+  upper bound whenever m and n are both odd, so the whole case of two odd smaller parts.
+  Lean has no surfaces, so the Lean statement describes each drawing by a rotation system
+  (the order of the edges around every vertex) and reads the genus off Euler's formula;
+  that this gives the genus is a classical theorem, not checked in Lean. The case n = 1
+  is done in Lean by other constructions than the written proof's. Every case with m or n
+  even, most of the conjecture, is still proved on paper only. The Lean proof was written
+  with Claude; a Claude session that wrote none of it compared `Statement.lean` with the
+  conjecture, using test files of its own, and ran the checker again. Label `written` →
+  `lean-partial`: the row moves from the table of results proved on paper only to the
+  table "Partly machine-checked", and that table's wording now says "part of" each proof
+  instead of "the core of" it. Kind (full resolution), place and grade ("partly
+  anticipated") unchanged; a short search for new work on 18 December 2026 found nothing.
+
 ## 2026-12-13
 
 - **Added: [the Oberwolfach problem with three tables](conjectures/oberwolfach_three/)**,
