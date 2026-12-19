@@ -3,6 +3,24 @@
 What was added, corrected or reclassified, newest first. Nothing is removed from this
 file.
 
+## 2026-12-18
+
+- **Now checked in Lean: [integer Heffter array sets of widths three and
+  five](conjectures/heffter_arrays/)** (Morini and Pellegrini's Problems 1 and 2). Added on
+  12 December 2026 as a result proved on paper only; the whole theorem is now checked in
+  Lean, with no hypotheses (statement sha256 `4eef5c1194b1e8b1`, proof sha256
+  `6d4705d0c97d0236`, 13 files). The Lean proof follows the written proof: the sixteen base
+  records and seven patterns are Lean tables whose certificates the kernel checks, and the
+  rest (the label count, the cutting of the lines, the choice of base, stacking) is proved
+  in general. It was written with Claude; a Claude session that wrote none of it compared
+  `Statement.lean` with the definition and the two problems in the source and ran the
+  checker again. Label `written` → `lean`; the row moves from the table of results proved on
+  paper to the full resolutions, sixth there, after the Tree Product result (ranks of the
+  results below it shifted by one). The remark on Archdeacon's conjecture is unchanged and
+  still not claimed; it is not in Lean. Grade unchanged ("partly anticipated"): the search
+  for earlier work was repeated on 18 December 2026 and found nothing earlier than the
+  manuscript already credited. The front page now says two results are proved on paper only.
+
 ## 2026-12-13
 
 - **Added: [the Oberwolfach problem with three tables](conjectures/oberwolfach_three/)**,
@@ -262,9 +280,9 @@ file.
   the 1990 papers of Guy and Nowakowski could not be read in full, and if they contain a
   correct proof of this case the result is known. The case t = 4 is in T. Poranen's thesis
   (2004) and is credited. Searched for earlier work on 6 December 2026 (00:12 to 00:32 UTC):
-  nothing found beyond t = 4. It is one of four results here that are not checked in Lean
+  nothing found beyond t = 4. It is one of three results here that are not checked in Lean
   in full: it has the table "Partly machine-checked" on the front page to itself,
-  and the status note there says so. In the order of significance it stands sixteenth, after the
+  and the status note there says so. In the order of significance it stands seventeenth, after the
   Kourovka result, and every result after it moved one place down.
 - **Ultra-Euclidean pages: standard terms, and an acknowledgement.** Both pages now use
   the words *support* and *order* of a Laurent polynomial, as suggested by Neil Epstein,
