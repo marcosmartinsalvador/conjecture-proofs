@@ -1,0 +1,16 @@
+{
+  "slug": "queue_treewidth",
+  "title": "Queue-number against treewidth: graphs of treewidth k that need k + ⌈(k + 1)/16⌉ queues",
+  "kind": "partial",
+  "outcome": "Proved: for every k ≥ 2 there is a finite graph of treewidth at most k with queue-number at least k + ⌈(k + 1)/16⌉, about 17k/16; whether queue-number is bounded by a polynomial in treewidth stays open",
+  "summary": "For every k ≥ 2 there is a finite graph of treewidth at most k whose queue-number is at least k + ⌈(k + 1)/16⌉, about 17k/16. The published lower bound is k + 1 (Wiechert, 2017) and the upper bound is 2^k − 1, so the open problem, whether queue-number is bounded by a polynomial in treewidth, stays open: the new bound is still linear. Written proof, not machine-checked as a whole, with two reviews. The proof was found by OpenAI's GPT-6.3 Astra, then reviewed with Claude.",
+  "source": "V. Dujmović, P. Morin, D. R. Wood, \"Layout of graphs with bounded tree-width\", SIAM J. Comput. 34 (2005), 553–579, Open Problem 4.",
+  "url": "https://arxiv.org/abs/cs/0406024",
+  "label": "lean-partial",
+  "machine_checked": false,
+  "lean_part": "three steps of the argument, each on its own (the score step of the game, the matching behind inequality (3), and the arithmetic that turns inequalities (2) and (4) into n ≤ 16d); the theorem on graphs is written in Lean but not proved there.",
+  "checked": "2026-12-19",
+  "rank": 17,
+  "new": "partly anticipated",
+  "doubt": "Partly anticipated: for k ≤ 15 the bound is Wiechert's k + 1, and a public, unrefereed, AI-assisted repository of 27 November 2026 (GitHub `123dd114514/queue-number-treewidth`) claims k + 2 for every k ≥ 3, which is better up to k = 15 and equal up to k = 31; the bound here is larger from k = 32 on. The description of layers at the start of the proof comes from notes of that repository, credited on the page. That repository's claim has not been checked here."
+}

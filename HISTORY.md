@@ -3,6 +3,32 @@
 What was added, corrected or reclassified, newest first. Nothing is removed from this
 file.
 
+## 2026-12-19
+
+- **Added: [queue-number against treewidth](conjectures/queue_treewidth/)**, a partial
+  result on Open Problem 4 of Dujmović, Morin and Wood (2005): is the queue-number of a
+  graph bounded by a polynomial in its treewidth? For every k ≥ 2 there is a finite graph
+  of treewidth at most k with queue-number at least k + ⌈(k + 1)/16⌉, about 17k/16. The
+  published lower bound is k + 1 (Wiechert, 2017) and the upper bound 2^k − 1; the new
+  bound is still linear, so the problem stays open. **Proved on paper; three steps of the
+  argument are checked in Lean** (the score step of the game, the matching behind
+  inequality (3), and the arithmetic that gives n ≤ 16d; statement sha256
+  `2399baf3bde84683`, proof sha256 `965db0b304b47588`, 5 files). The theorem on graphs is
+  written in Lean but not proved there, so the result is listed in a new table, "Partly
+  machine-checked", and not among the results checked in Lean. The proof was found by
+  OpenAI's GPT-6.3 Astra, then reviewed with Claude: two reviews of the written proof, on
+  18 and 19 December 2026, the second without sight of the first; neither found a hole.
+  Graded "partly anticipated": for k ≤ 15 the bound is Wiechert's, and a public,
+  unrefereed, AI-assisted repository of 27 November 2026
+  (`123dd114514/queue-number-treewidth`) claims k + 2 for every k ≥ 3, which is better up
+  to k = 15 and equal up to k = 31; the bound here is larger from k = 32 on. The
+  description of layers at the start of the proof comes from notes of that repository,
+  which also has small cases of four later steps; both are credited. The search for
+  earlier work was made on 18 December and repeated on 19 December 2026. Ranked 17th
+  (ranks of the results below it shifted by one). The front page's sentence on partly
+  machine-checked results now says "part of it is checked in Lean" where it said "its core
+  is checked in Lean", which would not be true of this result.
+
 ## 2026-12-18
 
 - **Now checked in Lean: [integer Heffter array sets of widths three and

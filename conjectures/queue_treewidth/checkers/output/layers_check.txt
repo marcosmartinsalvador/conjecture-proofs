@@ -1,0 +1,7 @@
+roles 1: 2 interleavings, 1 homogeneous increasing families, all as claimed
+roles 2: 6 interleavings, 2 homogeneous increasing families, all as claimed
+roles 3: 20 interleavings, 4 homogeneous increasing families, all as claimed
+roles 4: 70 interleavings, 8 homogeneous increasing families, all as claimed
+roles 5: 252 interleavings, 16 homogeneous increasing families, all as claimed
+roles 6: 924 interleavings, 32 homogeneous increasing families, all as claimed
+roles 7: 3432 interleavings, 64 homogeneous increasing families, all as claimed
