@@ -1,0 +1,8 @@
+layers: roles 1 homogeneous orders checked 1
+layers: roles 2 homogeneous orders checked 2
+layers: roles 3 homogeneous orders checked 4
+layers: roles 4 homogeneous orders checked 8
+chain rule: 3000 random layered graphs passed
+capacity and score: passed
+return matching: passed
+arithmetic: profiles excluded 46889

@@ -1,0 +1,13 @@
+test_bags passed
+exact (2, 0, 1, 1) 1 (1, 0)
+exact (2, 1, 2, 2) 1 (6, 5, 4, 3, 2, 1, 0)
+exact (2, 2, 1, 1) 1 (4, 5, 3, 2, 1, 0)
+exact (3, 2, 1, 1) 1 (4, 5, 3, 2, 1, 0)
+exact (3, 3, 1, 1) 2 (14, 17, 13, 11, 10, 9, 15, 16, 12, 8, 7, 4, 5, 6, 3, 2, 18, 1, 0)
+exact (4, 3, 1, 1) 2 (14, 17, 13, 11, 10, 9, 15, 16, 12, 8, 7, 4, 5, 6, 3, 2, 18, 1, 0)
+test_search passed
+test_chain passed
+test_return passed
+test_replacement passed
+profiles excluded 89681
+test_profiles passed

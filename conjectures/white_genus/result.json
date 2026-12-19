@@ -10,7 +10,7 @@
   "machine_checked": false,
   "lean_part": "the lower bound for all l ≥ m ≥ n ≥ 1, and an embedding of exactly that genus whenever n is odd, except when n = 1, m is even, m ≥ 4 and l ≡ 2 (mod 4), with embeddings described by rotation systems; the cases with n even and those exceptions are proved on paper only.",
   "checked": "2026-12-18",
-  "rank": 4,
+  "rank": 5,
   "new": "partly anticipated",
   "doubt": "Partly anticipated: every case with m + n even and l ≥ m + n and several families were in print, and Ellingham, Stephens and Zha announced many classes in 2003 and 2004 without ever publishing a proof. Six texts on these graphs (1969 to 2004) could not be read. The proof is long and splits into many cases; the cases with n even are checked on paper only."
 }

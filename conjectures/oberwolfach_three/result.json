@@ -9,7 +9,7 @@
   "label": "lean",
   "machine_checked": true,
   "checked": "2026-12-13",
-  "rank": 3,
+  "rank": 4,
   "new": "partly anticipated",
   "doubt": "Partly anticipated: solutions were known for every n up to 100 by computer (Meszka 2024 and earlier work), for every sufficiently large n by existence proofs that give no bound (Glock, Joos, Kim, Kühn and Osthus 2021), and for several families (all sizes even, two equal tables, one very long table). Traetta's two-table paper of 2013 and a few other texts could not be read."
 }

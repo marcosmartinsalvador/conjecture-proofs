@@ -1,0 +1,117 @@
+import conjectures.queue_power.Statement
+import Mathlib.Logic.Function.Iterate
+
+/-!
+Review file, not part of the proof (written by the reviewing session, 19 December 2026).
+
+It checks by machine the one step of the statement check that is not immediate: that a
+`QueuePower.Decomp E k` really is a tree decomposition of width at most `k`.
+
+* `reaches_root`: from every node, following parents ends at the root. So the nodes with
+  the pairs (i, parent i) form a tree.
+* `row_connected`, `col_connected`: for every vertex there is a home node t such that from
+  every node whose bag holds the vertex, following parents ends at t, and every bag on
+  the way holds the vertex. So the bags holding a vertex form a connected part of the tree.
+
+The other two conditions of a tree decomposition are fields of the structure as they
+stand: `cover` (every edge lies in a bag) and `bound` (every bag has at most k + 1
+vertices).
+-/
+
+namespace QueuePower.ReviewTest
+
+variable {R C : Type} {E : R → C → Prop} {k : ℕ}
+
+theorem reaches_root (D : Decomp E k) (i : D.Node) : ∃ n, D.parent^[n] i = D.root := by
+  induction h : D.depth i using Nat.strong_induction_on generalizing i with
+  | _ d ih =>
+    by_cases hi : i = D.root
+    · exact ⟨0, hi⟩
+    · obtain ⟨n, hn⟩ := ih (D.depth (D.parent i)) (h ▸ D.down i hi) (D.parent i) rfl
+      exact ⟨n + 1, by rw [Function.iterate_succ_apply]; exact hn⟩
+
+theorem row_connected (D : Decomp E k) (x : R) :
+    ∃ t, x ∈ D.rows t ∧ ∀ i, x ∈ D.rows i →
+      ∃ n, D.parent^[n] i = t ∧ ∀ j, j ≤ n → x ∈ D.rows (D.parent^[j] i) := by
+  obtain ⟨t, ht, H⟩ := D.rowTree x
+  refine ⟨t, ht, ?_⟩
+  intro i
+  induction h : D.depth i using Nat.strong_induction_on generalizing i with
+  | _ d ih =>
+    intro hx
+    by_cases hi : i = t
+    · refine ⟨0, hi, fun j hj => ?_⟩
+      obtain rfl : j = 0 := Nat.le_zero.mp hj
+      exact hx
+    · obtain ⟨hr, hp⟩ := H i hx hi
+      obtain ⟨n, hn, hall⟩ :=
+        ih (D.depth (D.parent i)) (h ▸ D.down i hr) (D.parent i) rfl hp
+      refine ⟨n + 1, by rw [Function.iterate_succ_apply]; exact hn, ?_⟩
+      intro j hj
+      cases j with
+      | zero => exact hx
+      | succ j =>
+        rw [Function.iterate_succ_apply]
+        exact hall j (Nat.le_of_succ_le_succ hj)
+
+theorem col_connected (D : Decomp E k) (y : C) :
+    ∃ t, y ∈ D.cols t ∧ ∀ i, y ∈ D.cols i →
+      ∃ n, D.parent^[n] i = t ∧ ∀ j, j ≤ n → y ∈ D.cols (D.parent^[j] i) := by
+  obtain ⟨t, ht, H⟩ := D.colTree y
+  refine ⟨t, ht, ?_⟩
+  intro i
+  induction h : D.depth i using Nat.strong_induction_on generalizing i with
+  | _ d ih =>
+    intro hy
+    by_cases hi : i = t
+    · refine ⟨0, hi, fun j hj => ?_⟩
+      obtain rfl : j = 0 := Nat.le_zero.mp hj
+      exact hy
+    · obtain ⟨hr, hp⟩ := H i hy hi
+      obtain ⟨n, hn, hall⟩ :=
+        ih (D.depth (D.parent i)) (h ▸ D.down i hr) (D.parent i) rfl hp
+      refine ⟨n + 1, by rw [Function.iterate_succ_apply]; exact hn, ?_⟩
+      intro j hj
+      cases j with
+      | zero => exact hy
+      | succ j =>
+        rw [Function.iterate_succ_apply]
+        exact hall j (Nat.le_of_succ_le_succ hj)
+
+/-- A queue layout in the textbook wording: a linear order of the vertices (`pos`), a
+queue for every edge (`queue`, fewer than `q` of them), and no two edges of one queue
+nested, where an edge with ends at positions a < b and an edge with ends at positions
+c < d are nested when a < c and d < b. -/
+def Textbook (E : R → C → Prop) (q : ℕ) : Prop :=
+  ∃ (pos : R ⊕ C → ℕ) (queue : R → C → Fin q), Function.Injective pos ∧
+    ∀ x y u v, E x y → E u v → queue x y = queue u v →
+      ∀ a b c d : ℕ,
+        (a = pos (.inl x) ∧ b = pos (.inr y) ∨ a = pos (.inr y) ∧ b = pos (.inl x)) →
+        (c = pos (.inl u) ∧ d = pos (.inr v) ∨ c = pos (.inr v) ∧ d = pos (.inl u)) →
+        a < b → c < d → ¬ (a < c ∧ d < b)
+
+/-- Every textbook queue layout is a `Layout`, so a lower bound for all `Layout`s is a
+lower bound for the queue-number. -/
+theorem layout_of_textbook {q : ℕ} (h : Textbook E q) : Layout E q := by
+  obtain ⟨pos, queue, inj, nest⟩ := h
+  refine ⟨pos, fun x y => (queue x y).val, inj, fun x y _ => (queue x y).isLt, ?_⟩
+  intro x y u v exy euv same hn
+  have same' : queue x y = queue u v := Fin.ext same
+  have nxy : pos (.inl x) ≠ pos (.inr y) := fun e => by cases inj e
+  have nuv : pos (.inl u) ≠ pos (.inr v) := fun e => by cases inj e
+  rcases lt_or_gt_of_ne nxy with hxy | hxy <;> rcases lt_or_gt_of_ne nuv with huv | huv
+  · exact nest x y u v exy euv same' _ _ _ _ (.inl ⟨rfl, rfl⟩) (.inl ⟨rfl, rfl⟩) hxy huv
+      (by omega)
+  · exact nest x y u v exy euv same' _ _ _ _ (.inl ⟨rfl, rfl⟩) (.inr ⟨rfl, rfl⟩) hxy huv
+      (by omega)
+  · exact nest x y u v exy euv same' _ _ _ _ (.inr ⟨rfl, rfl⟩) (.inl ⟨rfl, rfl⟩) hxy huv
+      (by omega)
+  · exact nest x y u v exy euv same' _ _ _ _ (.inr ⟨rfl, rfl⟩) (.inr ⟨rfl, rfl⟩) hxy huv
+      (by omega)
+
+end QueuePower.ReviewTest
+
+#print axioms QueuePower.ReviewTest.reaches_root
+#print axioms QueuePower.ReviewTest.row_connected
+#print axioms QueuePower.ReviewTest.col_connected
+#print axioms QueuePower.ReviewTest.layout_of_textbook
