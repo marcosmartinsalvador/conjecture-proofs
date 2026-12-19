@@ -1,25 +1,27 @@
 # Integer Heffter array sets of widths three and five: Morini and Pellegrini's Problems 1 and 2
 
-**Proved on paper, not machine-checked.** An integer Heffter array set IHS(m, k; c) is a
+**Proved, and machine-checked.** An integer Heffter array set IHS(m, k; c) is a
 list of c full m × k arrays whose rows and columns all add up to zero and whose entries use
 each of the numbers 1, 2, …, mkc exactly once, up to sign. In a preprint of 2025, F. Morini
 and M. A. Pellegrini showed that two problems about such sets, one for k = 3 and one for
 k = 5, were all that was left of the integer part of a conjecture of Archdeacon from 2015. This
 page solves both problems: the sets exist **for every admissible size, for k = 3 and for
-k = 5**. Some cases were found earlier by others (see [is it new?](#is-it-new)). The proof was
-found by OpenAI's GPT-6.3 Astra, then reviewed with Claude. No proof assistant has checked
-it: it is a written proof, read line by line by a session that did not write it, and tested
-by the programs in [`scripts/`](scripts/).
+k = 5**. Lean accepts a theorem whose statement is this result, with no hypotheses, so the
+whole proof is checked by machine (18 December 2026). Some cases were found earlier by others
+(see [is it new?](#is-it-new)). The proof was found by OpenAI's GPT-6.3 Astra, then reviewed
+with Claude; the Lean formalisation was written with Claude. The one thing Lean cannot check
+is that the 31-line statement says what the two problems say; it was compared with the source
+by an AI session that did not write it.
 
-**Read:** [written proof](PROOF.md) · [idea of the proof](#idea-of-the-proof) · [how it was checked](#how-it-was-checked) · [is it new?](#is-it-new)
+**Read:** [written proof](PROOF.md) · [idea of the proof](#idea-of-the-proof) · [machine check](#machine-check) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean) · [is it new?](#is-it-new)
 
 | | |
 |---|---|
 | Kind | Full resolution of Problems 1 and 2 as printed |
 | Outcome | Proved: for c ≥ 1 and odd m with mkc ≡ 0, 3 (mod 4), an IHS(m, k; c) exists for k = 3, m ≥ 5 and for k = 5, m ≥ 7 |
 | Source | [F. Morini and M. A. Pellegrini, "An update on the existence of integer Heffter arrays", arXiv:2510.08302v1](https://arxiv.org/abs/2510.08302) (October 2025), Problems 1 and 2, page 3 |
-| Machine check | **None yet.** Nothing in the construction is out of Lean's reach; see [how it was checked](#how-it-was-checked) |
-| Review | The proof was found by GPT-6.3 Astra and reviewed with Claude, in a session that read it line by line on 2026-12-12 and found no hole; its finite checks and the sets it builds were tested by two programs written from the text alone |
+| Machine check | **Checked in Lean: the whole theorem, with no hypotheses** (18 December 2026). See [machine check](#machine-check) |
+| Review | The Lean statement was compared with the printed problems by a Claude session that did not write it (2026-12-18). Before the Lean version existed, the proof was found by GPT-6.3 Astra and reviewed with Claude, in a session that read it line by line on 2026-12-12 and found no hole; its finite checks and the sets it builds were tested by two programs written from the text alone |
 | New? | Partly anticipated. See [is it new?](#is-it-new) |
 
 ## Overview
@@ -68,7 +70,10 @@ and this page claims accordingly. [`PROOF.md`](PROOF.md), the programs in
 [`scripts/`](scripts/) and this page were then written from scratch with Claude. So the
 mathematics, including the sixteen base records and seven patterns of the appendices of
 `PROOF.md`, is GPT-6.3 Astra's; the written proof as it stands here, the layout of the data,
-the programs and this page were made with Claude.
+the programs and this page were made with Claude. In December 2026 the theorem was
+formalised in Lean with Claude, following `PROOF.md` and using Astra's base records and
+patterns as data; a Claude session that wrote none of the Lean files then compared the Lean
+statement with the two problems.
 
 ## The statement as printed
 
@@ -99,6 +104,27 @@ integers, such that the absolute values of all mnc entries are 1, 2, …, mnc, e
 mkc ≡ 0 or 3 (mod 4). Then an IHS(m, k; c) exists for k = 3 and every m ≥ 5, and for k = 5
 and every m ≥ 7.
 
+In Lean ([`Statement.lean`](Statement.lean)) the theorem is `Claim`:
+
+```lean
+def IsIHS (m k c : ℕ) (A : Fin c → Fin m → Fin k → ℤ) : Prop :=
+  (∀ b i, ∑ j, A b i j = 0) ∧
+  (∀ b j, ∑ i, A b i j = 0) ∧
+  ∀ n : ℕ, 1 ≤ n → n ≤ m * k * c →
+    ∃! p : Fin c × Fin m × Fin k, (A p.1 p.2.1 p.2.2).natAbs = n
+
+def Claim : Prop :=
+  ∀ m k c : ℕ, 1 ≤ c → Odd m → ((m * k * c) % 4 = 0 ∨ (m * k * c) % 4 = 3) →
+    ((k = 3 ∧ 5 ≤ m) ∨ (k = 5 ∧ 7 ≤ m)) →
+    ∃ A : Fin c → Fin m → Fin k → ℤ, IsIHS m k c A
+```
+
+`A b i j` is the entry in row i and column j of the b-th array. Every row and every column of
+every array adds up to 0, and each of 1, …, mkc is the absolute value of exactly one entry.
+Since there are exactly mkc entries, that last condition says that the absolute values of
+the entries are 1, …, mkc, each once (so no entry is 0): the definition below, in the
+meaning explained in the first reading choice.
+
 Reading choices:
 
 - **The support.** Both papers that define IHS (Pellegrini–Traetta, Definition 1.7;
@@ -127,9 +153,10 @@ follows from the theorem and from
   (a preprint, not refereed)**.
 
 The short reduction is written out in [`PROOF.md`](PROOF.md), section 10, and labelled there
-as conditional. The reviewers checked the two lemmas and the theorem taken from the preprint
-(see [how it was checked](#how-it-was-checked)), but a check by the reviewers is not a refereed
-publication, so this page does not claim the integer clause. Conjecture 6.3 has two further
+as conditional; it is not in Lean. The reviewers checked the two lemmas and the theorem taken
+from the preprint (see [review of the proof on paper](#review-of-the-proof-on-paper)), but a
+check by the reviewers is not a refereed publication, so this page does not claim the integer
+clause. Conjecture 6.3 has two further
 clauses (Heffter arrays modulo 2nk + 1, and shiftable arrays); nothing is said about them here.
 
 ## Idea of the proof
@@ -164,12 +191,65 @@ the right numbers of runs of two and of h gives exactly the blocks needed.
 Everything that is checked by computation is a finite check on integers (positions, weights
 and coefficients), so it holds for all parameters at once.
 
-## How it was checked
+## Machine check
 
-**There is no machine check yet.** Nothing in the construction is out of Lean's reach: it is
-finite data together with interval arithmetic, and a Lean proof may follow. The proof is
-published first in written form. A proof on paper can read well and still have a hole in it,
-so here is what was done instead.
+**The whole theorem is checked in Lean, with no hypotheses.** The checker in
+[`tools/check_lean.sh`](../../tools/check_lean.sh), run in this repository on
+18 December 2026 (`tools/check_lean.sh heffter_arrays --require-sandbox`, about three minutes),
+printed:
+
+```
+ACCEPTED  slug=heffter_arrays  result : Claim  (Claim as defined in conjectures/heffter_arrays/Statement.lean)
+          axioms: Classical.choice Quot.sound propext   kernel replay: slug files   sandbox: on
+          statement sha256: 4eef5c1194b1e8b1   proof sha256: 6d4705d0c97d0236   files:Statement Defs Sound Regions Account PatData Base35 Base3 Base5 Cases Stack Bridge Proof
+          lean: v4.36.0 (611c117bfaf7)   mathlib: fc4f59e577fe   checker: b28f6f42387a1525
+          not checked here: that Claim says what the paper says. That is REVIEW.md.
+```
+
+The same block, with the same fingerprints, was printed twice in the repository where the
+work was done, once by the session that wrote the Lean proof and once by the session that
+checked its statement; the Lean files here are copies of the files there, unchanged.
+(`REVIEW.md` in the last line is the review file of that repository; what it found is
+summarised here.) This output says that Lean's kernel accepts `result : Claim` with the three
+standard axioms only, and `Claim` has no hypotheses: nothing is assumed beyond Lean and
+Mathlib. Whether `Claim` says what the problems say is a judgement made by reading
+[`Statement.lean`](Statement.lean) against the source; see [what is proved](#what-is-proved),
+the check of the statement below, and [how results are checked](../../docs/verification.md).
+
+**Check of the statement.** A Claude session that wrote none of the Lean files compared
+`Statement.lean` with the definition (Definition 1.4) and the two problems in the TeX source
+of arXiv:2510.08302v1 on 18 December 2026. `A` is c arrays with m rows and k columns; the
+first two conditions are the row and column sums; the third is the condition on the entries,
+in the meaning explained in [what is proved](#what-is-proved). The hypotheses of `Claim` are
+those of the theorem on this page, which contains both problems. To test the reading, that
+session proved in Lean, from `Statement.lean` alone, that the third condition holds exactly
+when the absolute values of the mkc entries are 1, …, mkc, each once; that the definition
+forces mkc ≡ 0, 3 (mod 4), the necessary condition the paper states; and that `Claim` gives
+Problems 1 and 2 written with the paper's own hypotheses (m ≥ 3, gcd(m, 3) = 1,
+mc ≡ 0, 1 (mod 4); m ≥ 5, gcd(m, 5) = 1, mc ≡ 0, 3 (mod 4)). The file imports only Mathlib,
+declares no axiom and leaves no step unproved.
+
+**How the Lean proof is organised.** It follows sections 3 to 7 of [`PROOF.md`](PROOF.md).
+The sixteen base records and seven patterns are Lean tables of signed indices
+([`Base35.lean`](Base35.lean), [`Base3.lean`](Base3.lean), [`Base5.lean`](Base5.lean),
+[`PatData.lean`](PatData.lean); written from Astra's data files [`bases.json`](bases.json)
+and [`patterns.json`](patterns.json) by [`lean_data.py`](lean_data.py), which only renumbers
+the indices of six patterns). For each table the kernel checks a finite certificate: its line
+sums vanish at five values of the parameters. Line sums are affine in the parameters, so they
+vanish for all values ([`Sound.lean`](Sound.lean)). Everything else is proved in general:
+the labels of a base and of the two lines of triples are exactly 1, …, mkc
+([`Account.lean`](Account.lean)), the lines are cut into pieces of two, h or ten steps
+([`Regions.lean`](Regions.lean)), the base and the lengths of the lines are chosen for every
+case ([`Cases.lean`](Cases.lean)), blocks of height four are stacked under the tall ones
+([`Stack.lean`](Stack.lean)), and lists of rows become the arrays of the statement
+([`Bridge.lean`](Bridge.lean)). [`Proof.lean`](Proof.lean) treats m = 5, m = 7 + 4p and
+m = 9 + 4p. Definitions are in [`Defs.lean`](Defs.lean). Thirteen files, 1,584 lines.
+
+### Review of the proof on paper
+
+Before the Lean version existed, the proof on paper was reviewed in the usual way, and this
+page was first published on that review (12 December 2026). Lean has since checked the whole
+theorem, so what follows is now a second line of evidence.
 
 1. **A review of the original proof.** A Claude session that had not written the proof read
    GPT-6.3 Astra's text line by line, trying to break it, and re-derived every step by hand,
@@ -211,12 +291,10 @@ so here is what was done instead.
    in that range that come from the theorem
    ([`scripts/output/reduction.txt`](scripts/output/reduction.txt)).
 
-**What this does not give.** The programs test finitely many cases; the theorem for all sizes
-rests on the written proof, whose finite part (the data) is checked symbolically. The proof
-was found, reviewed and written out again by AI models; no mathematician has read it. The
-consequence for Archdeacon's conjecture rests in addition on two results of a preprint that
-has not been refereed (Morini and Pellegrini, arXiv:2510.08302), checked only by the reviewers
-of this page.
+**What is not machine-checked.** The consequence for Archdeacon's conjecture is not in Lean:
+it rests on the theorem, on published results and on two results of a preprint that has not
+been refereed (Morini and Pellegrini, arXiv:2510.08302), checked only by the reviewers of
+this page.
 
 To run the programs (Python 3, no packages needed):
 
@@ -237,7 +315,10 @@ papers read in full); zbMATH Open, with the works citing the main papers and eve
 title in the relevant subject classes; OpenAlex, Semantic Scholar and Crossref, with the works
 citing the four main papers; GitHub code, issues and repositories; the public collections of
 machine-found proofs and the registries listed in [docs/prior-art.md](../../docs/prior-art.md);
-MathOverflow and Mathematics Stack Exchange; and a general web search.
+MathOverflow and Mathematics Stack Exchange; and a general web search. It was repeated on
+18 December 2026, when the Lean proof was added (zbMATH Open, OpenAlex, arXiv, GitHub
+repositories, and the repository of the manuscript credited below, unchanged since
+18 October 2026): nothing earlier was found.
 
 **Found first by others.**
 
@@ -269,6 +350,11 @@ not reach.
 
 | File | What it is |
 |---|---|
+| [`Statement.lean`](Statement.lean) | The theorem in Lean: `IsIHS` and `Claim` |
+| [`Proof.lean`](Proof.lean) | `theorem result : Claim`, from the files below |
+| [`Defs.lean`](Defs.lean), [`Sound.lean`](Sound.lean), [`Regions.lean`](Regions.lean), [`Account.lean`](Account.lean), [`Cases.lean`](Cases.lean), [`Stack.lean`](Stack.lean), [`Bridge.lean`](Bridge.lean) | The Lean proof: definitions, soundness of the certificates, the lines, the label count, the choice of base, stacking, and the passage to `IsIHS` |
+| [`PatData.lean`](PatData.lean), [`Base35.lean`](Base35.lean), [`Base3.lean`](Base3.lean), [`Base5.lean`](Base5.lean) | The seven patterns and sixteen base records as Lean tables, each with a certificate checked by the kernel |
+| [`bases.json`](bases.json), [`patterns.json`](patterns.json), [`lean_data.py`](lean_data.py) | Astra's data files, and the program that writes the four Lean data files from them |
 | [`PROOF.md`](PROOF.md) | The written proof, complete, with the data in its appendices and the literature used in its section 9 |
 | [`scripts/data.json`](scripts/data.json) | The sixteen base records and seven patterns, found by GPT-6.3 Astra, with every entry written as an affine expression |
 | [`scripts/check.py`](scripts/check.py) | Checks the printed tables against the data, the lemmas of `PROOF.md`, and the sets built over a range of sizes |
@@ -277,5 +363,3 @@ not reach.
 | [`scripts/output/`](scripts/output/) | The saved output of the runs quoted above |
 | [`scripts/README.md`](scripts/README.md) | What each program does and how to run it |
 | `result.json` | The data behind this result's row on the front page |
-
-There is no `Statement.lean` and no `Proof.lean`: nothing here is checked in Lean yet.
