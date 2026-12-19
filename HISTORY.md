@@ -3,6 +3,30 @@
 What was added, corrected or reclassified, newest first. Nothing is removed from this
 file.
 
+## 2026-12-19
+
+- **Partly checked in Lean: [White's conjecture on the genus of complete tripartite
+  graphs](conjectures/white_genus/)** (a full resolution, proved on paper). Added on
+  12 December 2026 as a result proved on paper only. A large part of it is now also checked
+  in Lean, with no hypotheses (statement sha256 `8de1aaec7c55b92f`, proof sha256
+  `f25362f79841091f`, 55 files): the lower bound, for every l ≥ m ≥ n ≥ 1, and the upper
+  bound whenever the smallest part n is odd, except for n = 1 with m even, m ≥ 4 and
+  l ≡ 2 (mod 4). Lean has no surfaces, so the Lean statement describes each drawing by a
+  rotation system (the order of the edges around every vertex) and reads the genus off
+  Euler's formula; that this gives the genus is a classical theorem, not checked in Lean.
+  Some cases are done in Lean by other constructions than the written proof's (n = 1, and
+  parts of its sections 7 and 8), and the Lean files prove the part of Ringel's formula they
+  use instead of citing it. Every case with n even, and that family, is still proved on
+  paper only. The Lean proof was written with Claude in two stages (18 and 19 December);
+  after each, a Claude session that wrote none of it compared `Statement.lean` with the
+  conjecture, using test files of its own, and ran the checker again. Label `written` →
+  `lean-partial`: the row moves from the table of results proved on paper only to the
+  table "Partly machine-checked", and that table's wording now says "part of" each proof
+  instead of "the core of" it. Kind (full resolution), place and grade ("partly
+  anticipated") unchanged; a short search for new work on 18 December 2026 found nothing.
+  No result here is proved on paper only any more, so that table is gone from the front
+  page.
+
 ## 2026-12-18
 
 - **Now checked in Lean: [odd cycles of length 9 and more in complete tripartite
