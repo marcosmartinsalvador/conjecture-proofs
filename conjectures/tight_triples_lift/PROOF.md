@@ -1,13 +1,12 @@
 # Two steps for tight Hamilton decompositions of triples: from m to 2m and from t to 7t
 
-**Status.** This file proves two statements on paper. They are **not machine-checked**.
-What Lean checks in this folder is a different, finite statement: a decomposition exists
-for every admissible order from 5 to 64 ([`Statement.lean`](Statement.lean)). The two
-steps here carry that to infinitely many larger orders. They are not in Lean because a
-formal proof would have to handle cyclic orders of arbitrary length, their windows across
-the end, and the passage between several ways of indexing them; that is a separate
-project. The program [`scripts/check_steps.py`](scripts/check_steps.py) builds both
-constructions as written here and tests them on orders up to 539.
+**Machine-checked since 18 December 2026.** Both theorems and the corollary of this text
+are also proved in Lean: see [`Statement.lean`](Statement.lean), [`Proof.lean`](Proof.lean)
+and the [machine check](README.md#machine-check) on the result's page. The Lean proof
+follows sections 2 to 4 of this text, with the same constructions and the same table, and
+starts, as section 1 does, from the decompositions up to 64 points, which Lean checked
+first (12 December 2026). The program [`scripts/check_steps.py`](scripts/check_steps.py)
+builds both constructions as written here and tests them on orders up to 539.
 
 The proof was found by OpenAI's GPT-6.3 Astra. This text was written afresh during the
 review with Claude, which read the original argument line by line; the layout and the
