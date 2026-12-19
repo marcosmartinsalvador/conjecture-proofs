@@ -25,11 +25,11 @@ proved on paper only, and one is proved on paper with a part of it checked in Le
   up to 100, every sufficiently large n and several families were known before.
 - **[White's conjecture on the genus of complete tripartite graphs](conjectures/white_genus/).**
   A conjecture of 1969 on drawing complete tripartite graphs on surfaces is proved for
-  all sizes: proved on paper, not machine-checked as a whole. Since 18 December 2026 a
-  part of it is also checked in Lean: the lower bound for all sizes, and the whole case
-  where the two smaller parts are odd. The rest, every case with an even part among the
-  two smaller ones, is not. The proof is long, and part of the statement was known or
-  announced before.
+  all sizes: proved on paper, not machine-checked as a whole. Since 18 and 19 December
+  2026 a large part of it is also checked in Lean: the lower bound for all sizes, and every
+  case where the smallest part is odd, except one family with a single vertex in it. The
+  cases where the smallest part is even are not. The proof is long, and part of the
+  statement was known or announced before.
 - **[The Mahmoodian–Mirzakhani conjecture](conjectures/tripartite_c5/).**
   A conjecture of 1995 on splitting complete tripartite graphs into 5-cycles, listed as
   open in a survey of 2004 and in papers up to 2026, is proved.
@@ -86,7 +86,7 @@ Part of each of these proofs is checked in Lean; the row says which part. The re
 
 | Result | Kind and outcome | Source | Reviewed |
 |---|---|---|---|
-| [White's conjecture on the genus of complete tripartite graphs](conjectures/white_genus/)<br>For all integers l ≥ m ≥ n ≥ 1, the orientable genus of the complete tripartite graph K_{l,m,n} is ⌈(l − 2)(m + n − 2)/4⌉, as White conjectured in 1969. A good part of the cases was already in print, and the specialists announced many more in 2003 and 2004 without publishing proofs; a proof of the whole conjecture was found nowhere. It is a long proof on paper, in many cases, and no mathematician has read it. The proof was found by OpenAI's GPT-6.3 Astra, then reviewed with Claude.<br>⚠ Partly anticipated: every case with m + n even and l ≥ m + n and several families were in print, and Ellingham, Stephens and Zha announced many classes in 2003 and 2004 without ever publishing a proof. Six texts on these graphs (1969 to 2004) could not be read. The proof is long, splits into many cases, and most of it is checked on paper only.<br>Checked in Lean: only the lower bound for all l ≥ m ≥ n ≥ 1, and the whole case where m and n are both odd (an embedding of exactly that genus), with embeddings described by rotation systems; every case with m or n even is proved on paper only. | Full resolution. Proved | [A. T. White (1969, as printed by V. Kurauskas)](https://arxiv.org/abs/1612.07888) | 2026-12-18 |
+| [White's conjecture on the genus of complete tripartite graphs](conjectures/white_genus/)<br>For all integers l ≥ m ≥ n ≥ 1, the orientable genus of the complete tripartite graph K_{l,m,n} is ⌈(l − 2)(m + n − 2)/4⌉, as White conjectured in 1969. A good part of the cases was already in print, and the specialists announced many more in 2003 and 2004 without publishing proofs; a proof of the whole conjecture was found nowhere. It is a long proof on paper, in many cases, and no mathematician has read it. The proof was found by OpenAI's GPT-6.3 Astra, then reviewed with Claude.<br>⚠ Partly anticipated: every case with m + n even and l ≥ m + n and several families were in print, and Ellingham, Stephens and Zha announced many classes in 2003 and 2004 without ever publishing a proof. Six texts on these graphs (1969 to 2004) could not be read. The proof is long and splits into many cases; the cases with n even are checked on paper only.<br>Checked in Lean: only the lower bound for all l ≥ m ≥ n ≥ 1, and an embedding of exactly that genus whenever n is odd, except when n = 1, m is even, m ≥ 4 and l ≡ 2 (mod 4), with embeddings described by rotation systems; the cases with n even and those exceptions are proved on paper only. | Full resolution. Proved | [A. T. White (1969, as printed by V. Kurauskas)](https://arxiv.org/abs/1612.07888) | 2026-12-18 |
 
 ### Proved on paper, not machine-checked
 
@@ -209,9 +209,10 @@ Marcos Martín Salvador
 **If Lean cannot reach a result.** One result here is in that position at present, and
 two more are proved on paper for now. [White's conjecture on the genus of complete tripartite graphs](conjectures/white_genus/)
 is proved on paper: Mathlib has no theory of graphs drawn on surfaces. Since 18 December
-2026 a part of it is checked in Lean all the same, with each drawing described by a
+2026 a large part of it is checked in Lean all the same, with each drawing described by a
 rotation system (the order of the edges around every vertex) instead of a surface: the
-lower bound for all sizes, and the whole case where the two smaller parts are odd.
+lower bound for all sizes, and every case where the smallest part is odd, except one
+family with a single vertex in it.
 [The two problems on Heffter array sets](conjectures/heffter_arrays/) are also proved on
 paper only, for a different reason: Lean could reach them, but the written proof was
 published first, and a Lean proof may follow. The same holds for

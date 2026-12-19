@@ -9,9 +9,10 @@ The proof was found by OpenAI's GPT-6.3 Astra, then reviewed with Claude. **The 
 whole is not machine-checked:** it is a written proof of about 1,200 lines, in many cases,
 read line by line by a session that did not write it, and tested by the programs in
 [`generator/`](generator/) and [`checkers/`](checkers/). No mathematician has read it.
-**Since 18 December 2026 two parts are also checked in Lean:** the lower bound, for all
-sizes, and the whole case where the two smaller parts are odd. The cases where m or n is
-even, most of the proof, are checked on paper only.
+**Since 18 and 19 December 2026 a large part is also checked in Lean:** the lower bound,
+for all sizes, and the drawing of genus exactly W whenever the smallest part n is odd,
+except for one family with a single vertex in the smallest part (n = 1, m even, m ≥ 4,
+l ≡ 2 mod 4). The cases where n is even, and that family, are checked on paper only.
 
 **Read:** [written proof](PROOF.md) · [idea of the proof](#idea-of-the-proof) · [how it was checked](#how-it-was-checked) · [is it new?](#is-it-new) · [Lean statement](Statement.lean)
 
@@ -20,8 +21,8 @@ even, most of the proof, are checked on paper only.
 | Kind | Full resolution: the conjecture as printed |
 | Outcome | Proved: for all integers l ≥ m ≥ n ≥ 1, the orientable genus of $`K_{l,m,n}`$ is ⌈(l − 2)(m + n − 2)/4⌉ |
 | Source | A. T. White, Ph.D. thesis (Michigan State University, 1969); printed as Conjecture 1 in M. N. Ellingham, C. Stephens and X. Zha, "The nonorientable genus of complete tripartite graphs", J. Combin. Theory Ser. B 96 (2006), and as display (1) in [V. Kurauskas, "On the genus of the complete tripartite graph K_{n,n,1}", arXiv:1612.07888](https://arxiv.org/abs/1612.07888) |
-| Machine check | **Part of it** (18 December 2026). Lean accepts `result : Claim`, where `Claim` ([`Statement.lean`](Statement.lean)) says: for all l ≥ m ≥ n ≥ 1, every drawing of $`K_{l,m,n}`$ on an orientable surface (given as a rotation system) has genus at least ⌈(l − 2)(m + n − 2)/4⌉; and when m and n are both odd, some drawing has exactly that genus. **The cases where m or n is even are not in Lean.** See [how it was checked](#how-it-was-checked) |
-| Review | The proof was found by GPT-6.3 Astra and reviewed with Claude, in a session that read all of it line by line on 11 and 12 December 2026 and found no hole; the constructions were rebuilt from the text by separate programs, and the resulting embeddings were verified by two programs that share no code with the construction. The Lean statement was compared with the conjecture by a Claude session that did not write it (2026-12-18) |
+| Machine check | **Part of it** (18 and 19 December 2026). Lean accepts `result : Claim`, where `Claim` ([`Statement.lean`](Statement.lean)) says: for all l ≥ m ≥ n ≥ 1, every drawing of $`K_{l,m,n}`$ on an orientable surface (given as a rotation system) has genus at least ⌈(l − 2)(m + n − 2)/4⌉; and when n is odd, some drawing has exactly that genus, except when n = 1, m is even, m ≥ 4 and l ≡ 2 (mod 4). **The cases where n is even, and those exceptions, are not in Lean.** See [how it was checked](#how-it-was-checked) |
+| Review | The proof was found by GPT-6.3 Astra and reviewed with Claude, in a session that read all of it line by line on 11 and 12 December 2026 and found no hole; the constructions were rebuilt from the text by separate programs, and the resulting embeddings were verified by two programs that share no code with the construction. The Lean statement was compared with the conjecture by a Claude session that did not write it (2026-12-18, and again for the wider statement on 2026-12-19) |
 | New? | The conjecture as a whole: no proof found anywhere. Part by part: partly anticipated. See [is it new?](#is-it-new) |
 
 ## Overview
@@ -55,9 +56,10 @@ W(l,m,n).
 
 **What a reader should weigh.** This is a proof on paper. It is long, it splits into
 many cases with tables, and it was found by one AI model and reviewed by another. Only
-part of it is checked by a proof assistant, the lower bound and the case of two odd
-smaller parts ([how it was checked](#how-it-was-checked)); the cases where m or n is even
-are proved on paper only, and no mathematician has read the proof. The programs on
+part of it is checked by a proof assistant: the lower bound, and every case with an odd
+smallest part except one family with n = 1 ([how it was checked](#how-it-was-checked)); the
+cases where n is even, and that family, are proved on paper only, and no mathematician has
+read the proof. The programs on
 this page test the constructions on thousands of sizes; that they work for every size is
 the written argument. A good part of the statement was known or announced before
 ([is it new?](#is-it-new)).
@@ -74,8 +76,8 @@ is Astra's text with the corrections of that review, which are listed at its end
 programs in [`generator/`](generator/) are Astra's, unchanged. The two checkers in
 [`checkers/`](checkers/), this page, and the separate write-up of one case in
 [`both_odd/`](both_odd/) were made with Claude. The Lean proof of the lower bound and of the
-case of two odd smaller parts was written with Claude on 18 December 2026, and a Claude
-session that wrote none of it checked its statement.
+cases with an odd smallest part was written with Claude on 18 and 19 December 2026, in two
+stages; after each, a Claude session that wrote none of it checked its statement.
 
 This page first appeared on 12 December 2026 for the case of two odd smaller parts only.
 That first version, a self-contained proof of that case written from scratch with its
@@ -132,10 +134,11 @@ Reading choices:
   surface of genus exactly W(l,m,n), for every l ≥ m ≥ n ≥ 1. (The Lean proof of the lower
   bound does not use Ringel's theorem; it counts faces directly.)
 
-**In Lean** (since 18 December 2026): the lower bound, for all sizes, and the drawing of
-genus W(l,m,n) whenever m and n are both odd, so the whole of that case. **Not in Lean:**
-the drawings when m or n is even (sections 7 to 12 of the proof). See
-[how it was checked](#how-it-was-checked).
+**In Lean** (since 18 and 19 December 2026): the lower bound, for all sizes, and the
+drawing of genus W(l,m,n) whenever n is odd, except when n = 1, m is even, m ≥ 4 and
+l ≡ 2 (mod 4). **Not in Lean:** the drawings when n is even (sections 9 to 12 of the
+proof), and that family with n = 1, where the proof on paper uses Kurauskas's theorem and
+the start at the end of its section 7. See [how it was checked](#how-it-was-checked).
 
 **What the proof takes from the literature.** Four statements, listed with their sources
 at the end of `PROOF.md`: the correspondence between rotation systems and drawings;
@@ -207,24 +210,25 @@ defect allowed at the smaller l is repaired at the larger.
 
 ## How it was checked
 
-**The proof as a whole is not machine-checked.** The cases where m or n is even
-(sections 7 to 12 of the proof, most of it) are a written proof only: their Lean version
-would be a much larger piece of work, and it has not been done. Two parts are checked in
-Lean (18 December 2026): the lower bound, for all sizes, and the whole case where the two
-smaller parts m and n are both odd (sections 2 to 5 of the proof, and n = 1 by other
-constructions than section 6). For the rest, what was
-done is the review described [below](#review-of-the-proof-on-paper).
+**The proof as a whole is not machine-checked.** The cases where the smallest part n is
+even (sections 9 to 12 of the proof) and one family with n = 1 (m even, m ≥ 4,
+l ≡ 2 (mod 4)) are a written proof only: their Lean version has not been done. The rest is
+checked in Lean, in two stages: on 18 December 2026 the lower bound, for all sizes, and the
+case where m and n are both odd (sections 2 to 5 of the proof, and n = 1 by other
+constructions than section 6); on 19 December 2026 the case where m is even and n is odd
+(sections 7 and 8, partly by other constructions), outside that family. For the rest, what
+was done is the review described [below](#review-of-the-proof-on-paper).
 
 ### Machine check of the Lean part
 
 The checker in [`tools/check_lean.sh`](../../tools/check_lean.sh), run in this repository
-on 18 December 2026 (`tools/check_lean.sh white_genus --require-sandbox`, about
-12 minutes), printed:
+on 19 December 2026 (`tools/check_lean.sh white_genus --require-sandbox`, about
+14 minutes), printed:
 
 ```
 ACCEPTED  slug=white_genus  result : Claim  (Claim as defined in conjectures/white_genus/Statement.lean)
           axioms: Classical.choice Quot.sound propext   kernel replay: slug files   sandbox: on
-          statement sha256: 959de26de35676c7   proof sha256: 0d65c185dbd961f8   files:Statement Orbits Lower Tight Diag Trans Extend AddRow Even SysAdd N1 Swap BaseList C2Base C2F4 C2F0 C2Small N1b TransPre OddKData OddKCyc Split OddKCert Repair OddK TransVar GapData GapCyc GapCert Seeds Gap Proof
+          statement sha256: 8de1aaec7c55b92f   proof sha256: f25362f79841091f   files:Statement Orbits Lower Tight Diag Trans Extend AddRow Even SysAdd N1 Swap BaseList C2Base C2F4 C2F0 C2Small N1b TransPre OddKData OddKCyc Split OddKCert Repair OddK TransVar GapData GapCyc GapCert Seeds Gap BothOdd OrbSwap DSum RingelSeeds Ringel N1Even TransSplit NatTrans HalfOne HalfThree Sec7 Repair2 NatSplit QuadPair QuadThree QuadOne QuadTop Sec8 DiagLocal SplitC DiagHex Repair3 Sec8Low Proof
           lean: v4.36.0 (611c117bfaf7)   mathlib: fc4f59e577fe   checker: b28f6f42387a1525
           not checked here: that Claim says what the paper says. That is REVIEW.md.
 ```
@@ -267,7 +271,8 @@ def W (l m n : ℕ) : ℕ := ((l - 2) * (m + n - 2) + 3) / 4
 def Claim : Prop :=
   (∀ l m n : ℕ, 1 ≤ n → n ≤ m → m ≤ l → ∀ R : WhiteGenus.Rot l m n,
     (l + m + n) + R.faces + 2 * WhiteGenus.W l m n ≤ (l * m + l * n + m * n) + 2) ∧
-  (∀ l m n : ℕ, 1 ≤ n → n ≤ m → m ≤ l → m % 2 = 1 → n % 2 = 1 →
+  (∀ l m n : ℕ, 1 ≤ n → n ≤ m → m ≤ l → n % 2 = 1 →
+    ¬ (n = 1 ∧ m % 2 = 0 ∧ 4 ≤ m ∧ l % 4 = 2) →
     ∃ R : WhiteGenus.Rot l m n,
       (l + m + n) + R.faces + 2 * WhiteGenus.W l m n = (l * m + l * n + m * n) + 2)
 ```
@@ -287,9 +292,13 @@ E = lm + ln + mn edges; `Claim` writes it as V + F + 2g = E + 2. `W l m n` is Wh
 
 1. for all l ≥ m ≥ n ≥ 1, every rotation system has genus at least W(l, m, n): the lower
    bound;
-2. when m and n are both odd, some rotation system has genus exactly W(l, m, n).
+2. when n is odd, some rotation system has genus exactly W(l, m, n), except when n = 1, m
+   is even, m ≥ 4 and l ≡ 2 (mod 4). The statement says nothing about those exceptions;
+   it does not say they fail.
 
-Together they say that the genus of $`K_{l,m,n}`$ is W(l, m, n) whenever m and n are odd.
+Together they say that the genus of $`K_{l,m,n}`$ is W(l, m, n) whenever n is odd, outside
+those exceptions. (On 18 December the second part asked for m and n both odd; that case
+is part of the new one.)
 That rotation systems describe every drawing of a connected graph on an orientable
 surface, and that a drawing of least genus can be taken to be of this kind, is the
 textbook theorem (Heffter, Edmonds, Youngs) that the proof on paper also uses; it is not
@@ -303,14 +312,20 @@ l ≥ m ≥ n ≥ 1; that in every `Rot` the map `rot v` permutes the neighbours
 `Rot` is a rotation system and nothing else; that face tracing is a permutation of the darts
 and that the sets `Rot.faces` counts are exactly its cycles; and that `Claim` gives the
 known small cases: a triangle ($`K_{1,1,1}`$) has a drawing with 2 faces and none with more,
-$`K_{l,1,1}`$ is planar, and $`K_{3,3,3}`$ has genus 1 (18 faces at best). That file
-imports only Mathlib, declares no axiom and leaves no step unproved.
+$`K_{l,1,1}`$ is planar, and $`K_{3,3,3}`$ has genus 1 (18 faces at best). When the
+statement was widened on 19 December 2026, the same session checked the new second part:
+it proved that the exception clause leaves out exactly n = 1, m even, m ≥ 4,
+l ≡ 2 (mod 4), and nothing else; that the second part of 18 December is a special case of
+the new one; and that `Claim` now gives both bounds for $`K_{4,4,3}`$, $`K_{3,2,1}`$ and
+$`K_{4,4,1}`$. That file imports only Mathlib, declares no axiom and leaves no step
+unproved.
 
-**How the Lean proof is organised.** Thirty-two files, 12,091 lines. Almost everything is
-proved for all sizes by ordinary reasoning; the Lean kernel does three finite computations:
+**How the Lean proof is organised.** Fifty-five files, 19,755 lines. Almost everything is
+proved for all sizes by ordinary reasoning; the Lean kernel does a few finite computations:
 the six starting drawings of section 5 of the proof (it checks that each list is a rotation
-system and traces all its faces), four explicit lists for n = 1, and the small tables of
-digits of section 3.
+system and traces all its faces), four explicit lists for n = 1, the small tables of digits
+of section 3, seven small drawings of complete bipartite graphs, and the drawings of
+$`K_{6,6,5}`$ and $`K_{2,2,1}`$.
 
 | File | What it does |
 |---|---|
@@ -323,6 +338,14 @@ digits of section 3.
 | [`OddKData.lean`](OddKData.lean), [`OddKCyc.lean`](OddKCyc.lean), [`OddKCert.lean`](OddKCert.lean), [`Split.lean`](Split.lean), [`Repair.lean`](Repair.lean), [`OddK.lean`](OddK.lean) | section 2 when (m − n)/2 is odd and at least 3, with the repair of section 4 |
 | [`GapData.lean`](GapData.lean), [`GapCyc.lean`](GapCyc.lean), [`GapCert.lean`](GapCert.lean), [`Seeds.lean`](Seeds.lean), [`Gap.lean`](Gap.lean) | m = n + 2: section 3, the six starting drawings of section 5 for m = 5, 7, 9, and section 4 |
 | [`SysAdd.lean`](SysAdd.lean), [`N1.lean`](N1.lean), [`BaseList.lean`](BaseList.lean), [`C2Base.lean`](C2Base.lean), [`C2F4.lean`](C2F4.lean), [`C2F0.lean`](C2F0.lean), [`C2Small.lean`](C2Small.lean), [`Swap.lean`](Swap.lean), [`N1b.lean`](N1b.lean) | n = 1, by constructions other than section 6 of the proof (see below) |
+| [`BothOdd.lean`](BothOdd.lean) | the case m, n odd, joined (the first stage) |
+| [`OrbSwap.lean`](OrbSwap.lean), [`DSum.lean`](DSum.lean) | the diamond sum: two drawings glued at a vertex, with the count of faces |
+| [`RingelSeeds.lean`](RingelSeeds.lean), [`Ringel.lean`](Ringel.lean) | Ringel's formula for $`K_{p,s}`$ (p, s ≥ 3) as an upper bound, by diamond sums from seven small drawings that the kernel traces; adding rows at Ringel's cost |
+| [`NatTrans.lean`](NatTrans.lean), [`TransSplit.lean`](TransSplit.lean), [`NatSplit.lean`](NatSplit.lean) | translated systems given by formulas, and those with one split mark (section 8, "A split at a mark") |
+| [`HalfThree.lean`](HalfThree.lean), [`HalfOne.lean`](HalfOne.lean), [`Sec7.lean`](Sec7.lean) | section 7: m ≡ 2 (mod 4) with odd n ≥ 3, every l ≥ m, with the drawing of $`K_{6,6,5}`$ |
+| [`QuadPair.lean`](QuadPair.lean), [`QuadThree.lean`](QuadThree.lean), [`QuadOne.lean`](QuadOne.lean), [`QuadTop.lean`](QuadTop.lean), [`Repair2.lean`](Repair2.lean), [`Sec8.lean`](Sec8.lean) | section 8: 4 ∣ m with odd n ≥ 3, the split lists and the repair with two more rows, every l ≥ m + 2 |
+| [`DiagLocal.lean`](DiagLocal.lean), [`SplitC.lean`](SplitC.lean), [`DiagHex.lean`](DiagHex.lean), [`Repair3.lean`](Repair3.lean), [`Sec8Low.lean`](Sec8Low.lean) | section 8 for l = m and l = m + 1: joining the two cycles at a split mark (one hexagonal face), and the repair with one more row |
+| [`N1Even.lean`](N1Even.lean) | n = 1 with m even: m = 2 (the planar $`K_{2,2,1}`$), and m ≥ 4 with l ≢ 2 (mod 4), from the first stage by diamond sums |
 | [`Proof.lean`](Proof.lean) | the two parts together: `theorem result : Claim` |
 
 Where the Lean proof differs from the text:
@@ -345,11 +368,24 @@ Where the Lean proof differs from the text:
   and four single lists; [`lean_programs/base_lists.py`](lean_programs/base_lists.py)
   re-checks them). The case n = 1 was in print before (see [is it new?](#is-it-new)), and
   nothing new is claimed for these constructions.
+- **Ringel's formula.** The text cites Ringel's theorem on the genus of $`K_{p,s}`$; the
+  Lean files prove the upper bound they need, from seven small drawings. The lower bound
+  of Ringel's theorem is not needed.
+- **Sections 7 and 8** use partly different lists: for m ≡ 2 (mod 4), and for 4 ∣ m with
+  n ≡ 1 (mod 4), lists with three steps that are their own partners, chosen so that no
+  partner switch and no exchange of marks is needed. They were found and tested on small
+  sizes with Claude. The repairs of section 8 are written as formulas, following the text's
+  tables and Astra's program.
+- **n = 1 with m even.** The text takes these from Kurauskas's theorem and from the start
+  at the end of its section 7. The Lean files do not: they reach m = 2 and, for m ≥ 4,
+  every l ≢ 2 (mod 4), from the first stage by diamond sums. The family l ≡ 2 (mod 4)
+  needs a starting drawing with no rounding loss that the Lean files do not have, which is
+  why it is left out of `Claim`.
 
 ### Review of the proof on paper
 
-Everything above that is not in Lean, that is every case where m or n is even, rests
-on the written proof and this review, done on 11 and 12 December 2026, before any of it was
+Everything above that is not in Lean, that is every case where n is even and the family
+with n = 1 named above, rests on the written proof and this review, done on 11 and 12 December 2026, before any of it was
 in Lean. It covered the whole proof:
 
 1. **A review of every part.** A Claude session that had not written the proof read
@@ -391,7 +427,7 @@ in Lean. It covered the whole proof:
    self-contained proof in [`both_odd/`](both_odd/), written from scratch after the
    review, with its own construction program and tests (3,966,799 checks, none failed).
 
-**What this does not give.** For the cases where m or n is even, the programs test
+**What this does not give.** For the cases not in Lean, the programs test
 finitely many sizes; the statement for all sizes rests on the written proof, including its
 passage from finitely many checked patterns to every m. Sizes with l far above m + n come from the diamond sum and were
 tested only in samples. The proof was found and reviewed by AI models, the review by
@@ -513,6 +549,6 @@ page.
 | [`checkers/check_py.py`](checkers/check_py.py), [`checkers/check_c.c`](checkers/check_c.c) | Two independent verifiers of an embedding: the graph is exactly $`K_{l,m,n}`$, faces traced, genus computed. They share no code with each other or with the generator |
 | [`checkers/run_checks.py`](checkers/run_checks.py) | Runs both verifiers on the generator's output over a range of sizes; [`checkers/output/`](checkers/output/) holds two saved runs |
 | [`both_odd/`](both_odd/) | The first version of this page's proof: the case of two odd smaller parts, written out from scratch, with its own programs |
-| [`Statement.lean`](Statement.lean), [`Proof.lean`](Proof.lean) and thirty other `.lean` files | The Lean statement and proof of the lower bound and of the case of two odd smaller parts; the files are listed under [how it was checked](#machine-check-of-the-lean-part) |
+| [`Statement.lean`](Statement.lean), [`Proof.lean`](Proof.lean) and fifty-three other `.lean` files | The Lean statement and proof of the lower bound and of the cases with an odd smallest part (outside one family with n = 1); the files are listed under [how it was checked](#machine-check-of-the-lean-part) |
 | [`lean_programs/base_lists.py`](lean_programs/base_lists.py), [`lean_programs/gap_model.py`](lean_programs/gap_model.py) | Programs written with Claude for the Lean proof: the first re-checks the lists used for n = 1, the second compares the Lean form of section 3 with the text's construction. Nothing in the Lean proof rests on them |
 | `result.json` | The data behind this result's row on the front page |

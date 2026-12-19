@@ -8,9 +8,9 @@
   "url": "https://arxiv.org/abs/1612.07888",
   "label": "lean-partial",
   "machine_checked": false,
-  "lean_part": "the lower bound for all l ≥ m ≥ n ≥ 1, and the whole case where m and n are both odd (an embedding of exactly that genus), with embeddings described by rotation systems; every case with m or n even is proved on paper only.",
+  "lean_part": "the lower bound for all l ≥ m ≥ n ≥ 1, and an embedding of exactly that genus whenever n is odd, except when n = 1, m is even, m ≥ 4 and l ≡ 2 (mod 4), with embeddings described by rotation systems; the cases with n even and those exceptions are proved on paper only.",
   "checked": "2026-12-18",
   "rank": 4,
   "new": "partly anticipated",
-  "doubt": "Partly anticipated: every case with m + n even and l ≥ m + n and several families were in print, and Ellingham, Stephens and Zha announced many classes in 2003 and 2004 without ever publishing a proof. Six texts on these graphs (1969 to 2004) could not be read. The proof is long, splits into many cases, and most of it is checked on paper only."
+  "doubt": "Partly anticipated: every case with m + n even and l ≥ m + n and several families were in print, and Ellingham, Stephens and Zha announced many classes in 2003 and 2004 without ever publishing a proof. Six texts on these graphs (1969 to 2004) could not be read. The proof is long and splits into many cases; the cases with n even are checked on paper only."
 }

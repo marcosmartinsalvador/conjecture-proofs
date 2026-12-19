@@ -55,14 +55,17 @@ An embedding in an orientable surface is given by a rotation system `R`; it has
 given by Euler's formula `V - E + F = 2 - 2g`, that is, `V + F + 2g = E + 2`.
 
 1. Lower bound, for all `l ≥ m ≥ n ≥ 1`: every rotation system has genus at least `W`.
-2. Upper bound when the two smaller parts `m` and `n` are odd: some rotation system has genus
-   exactly `W`.
+2. Upper bound when the smallest part `n` is odd, with one family of exceptions: some
+   rotation system has genus exactly `W`. The exceptions, not stated here, are `n = 1` with
+   `m` even, `m ≥ 4` and `l ≡ 2 (mod 4)`.
 
-Together: for `l ≥ m ≥ n ≥ 1` with `m` and `n` odd, the genus of `K_{l,m,n}` is `W`. This is
-one part of the conjecture; the upper bound for an even `m` or `n` is not stated here. -/
+Together: for `l ≥ m ≥ n ≥ 1` with `n` odd, outside the exceptions, the genus of `K_{l,m,n}`
+is `W`. This is one part of the conjecture; the upper bound for an even `n`, and for the
+exceptions, is not stated here. -/
 def Claim : Prop :=
   (∀ l m n : ℕ, 1 ≤ n → n ≤ m → m ≤ l → ∀ R : WhiteGenus.Rot l m n,
     (l + m + n) + R.faces + 2 * WhiteGenus.W l m n ≤ (l * m + l * n + m * n) + 2) ∧
-  (∀ l m n : ℕ, 1 ≤ n → n ≤ m → m ≤ l → m % 2 = 1 → n % 2 = 1 →
+  (∀ l m n : ℕ, 1 ≤ n → n ≤ m → m ≤ l → n % 2 = 1 →
+    ¬ (n = 1 ∧ m % 2 = 0 ∧ 4 ≤ m ∧ l % 4 = 2) →
     ∃ R : WhiteGenus.Rot l m n,
       (l + m + n) + R.faces + 2 * WhiteGenus.W l m n = (l * m + l * n + m * n) + 2)

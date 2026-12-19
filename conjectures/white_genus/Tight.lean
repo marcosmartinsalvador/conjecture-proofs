@@ -165,6 +165,23 @@ theorem faces_tight1 (hn : 1 ≤ n) (hm : 1 ≤ m) (hl : 1 ≤ l) (R : Rot l m n
       exact mem_orb_self _ _
     exact ⟨hA e he0, hBC e he0⟩), sum_wt]
 
+/-- As `faces_tight1`, with any weight `2 + k` for the exceptional face. -/
+theorem faces_tight_exc (hn : 1 ≤ n) (hm : 1 ≤ m) (hl : 1 ≤ l) (R : Rot l m n)
+    (d₀ : Dart l m n) (k : ℕ) (h0 : ∑ e ∈ orb R.next d₀, wt e = 2 + k)
+    (hA : ∀ d : Dart l m n, d ∉ orb R.next d₀ → part d.1.1 = 0 →
+      R.next^[3] d = d ∨ R.next^[4] d = d)
+    (hBC : ∀ d : Dart l m n, d ∉ orb R.next d₀ → part d.1.1 ≠ 0 → part d.1.2 ≠ 0 →
+      R.next^[3] d = d) :
+    2 * R.faces + k = l * (m + n) + 2 * (m * n) := by
+  rw [faces_eq, norb_weight_exc (next_inj R) wt 2 k d₀ h0 (fun x hx => by
+    refine tight_orb_wt hn hm hl R x (fun e he => ?_)
+    have he0 : e ∉ orb R.next d₀ := by
+      intro h
+      apply hx
+      rw [← orb_eq_of_mem (next_inj R) h, orb_eq_of_mem (next_inj R) he]
+      exact mem_orb_self _ _
+    exact ⟨hA e he0, hBC e he0⟩), sum_wt]
+
 theorem isMin_of_tight1 (hn : 1 ≤ n) (hnm : n ≤ m) (hml : m ≤ l) (R : Rot l m n)
     (h4 : ((l - 2) * (m + n - 2)) % 4 = 2)
     (hF : 2 * R.faces + 2 = l * (m + n) + 2 * (m * n)) : IsMin R :=
