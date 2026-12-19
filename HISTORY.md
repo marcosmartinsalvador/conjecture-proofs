@@ -5,6 +5,24 @@ file.
 
 ## 2026-12-18
 
+- **Now checked in Lean: [odd cycles of length 9 and more in complete tripartite
+  graphs](conjectures/tripartite_odd/)** (a partial result on the question in Billington's
+  survey of 2004). Added on 12 December 2026 as a result proved on paper only. Every
+  theorem of it is now checked in Lean, with no hypotheses (statement sha256
+  `fabb3d2a5570c14b`, proof sha256 `05e85c859673c37c`, 41 files): the main theorem for
+  large parts, in both directions; the theorem for parts with a common divisor; the
+  necessary conditions for all sizes, including the extra condition for small parts; and
+  the two families on the boundary. All finite data of the proof (the tables of walks, the
+  basis of 31 walks and the inverse of its matrix, the link forests, the 73 profile
+  tables) are checked by Lean's kernel. Only the computer search for small triples is
+  outside Lean. The Lean proof was written with Claude, in two stages the same day; after
+  each, a Claude session that wrote none of it compared `Statement.lean` with the written
+  proof and ran the checker again. Label `written` → `lean`; the row moves from the table
+  of results proved on paper to the table of partial results. Kind (partial), place and
+  grade ("fairly sure") unchanged: the search for earlier work was repeated on
+  18 December 2026 and found nothing new. The front page now says one result is proved
+  on paper only.
+
 - **Now checked in Lean: [integer Heffter array sets of widths three and
   five](conjectures/heffter_arrays/)** (Morini and Pellegrini's Problems 1 and 2). Added on
   12 December 2026 as a result proved on paper only; the whole theorem is now checked in
