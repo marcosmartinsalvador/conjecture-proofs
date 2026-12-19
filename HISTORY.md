@@ -5,6 +5,23 @@ file.
 
 ## 2026-12-19
 
+- **Added: [queue-number against treewidth, about k²/log k queues](conjectures/queue_power/)**,
+  a second partial result on Open Problem 4 of Dujmović, Morin and Wood (2005), added
+  together with the entry below. For every k ≥ 56 there is a finite bipartite graph of
+  treewidth at most k with queue-number at least k²/(120⌈log₂ k⌉), and for every k ≥ 2³²
+  one with queue-number at least k^(3/2). It is the first lower bound that grows faster
+  than a multiple of k; the published one is k + 1 (Wiechert, 2017). The problem stays
+  open: the upper bound is still 2^k − 1. The bound exceeds k + 1 only from k = 1321 on,
+  and the bound of the entry below is at least as large up to k = 1402. **The whole
+  statement is checked in Lean** (statement sha256 `f1789add46f2cba8`, proof sha256
+  `63918156375ad09e`, 6 files). The proof and its Lean formalisation were produced by
+  OpenAI's GPT-6.3 Astra, then reviewed with Claude: the Lean statement was compared with
+  the problem and with the textbook definitions, the checker was run again, and the
+  written proof was read once. Graded "fairly sure": nothing that grows faster than k was
+  found in the searches of 19 December 2026; the proof credits notes of the public
+  repository `123dd114514/queue-number-treewidth` as related to its starting point.
+  Ranked 6th, first of the partial results (ranks of the results below it shifted by
+  one).
 - **Added: [queue-number against treewidth](conjectures/queue_treewidth/)**, a partial
   result on Open Problem 4 of Dujmović, Morin and Wood (2005): is the queue-number of a
   graph bounded by a polynomial in its treewidth? For every k ≥ 2 there is a finite graph
@@ -24,7 +41,7 @@ file.
   to k = 15 and equal up to k = 31; the bound here is larger from k = 32 on. The
   description of layers at the start of the proof comes from notes of that repository,
   which also has small cases of four later steps; both are credited. The search for
-  earlier work was made on 18 December and repeated on 19 December 2026. Ranked 17th
+  earlier work was made on 18 December and repeated on 19 December 2026. Ranked 18th
   (ranks of the results below it shifted by one). The front page's sentence on partly
   machine-checked results now says "part of it is checked in Lean" where it said "its core
   is checked in Lean", which would not be true of this result.

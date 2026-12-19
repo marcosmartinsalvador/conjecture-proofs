@@ -68,7 +68,10 @@ the worst case, and for large k nobody knows whether the truth is nearer to k or
 
 **What is not proved.** The question itself. A lower bound of 17k/16 is still linear, so
 it says nothing on whether Q(k) is polynomial in k; a bound that grows faster than every
-multiple of k is not reached either. The method cannot be pushed much further as it
+multiple of k is not reached either. (A second page,
+[about k²/log k queues](../queue_power/), reaches one by a different method, checked in
+Lean. It is weak for small k: the bound on this page is at least as large for every k up
+to 1402.) The method cannot be pushed much further as it
 stands: its two main inequalities, taken alone, cannot give more than about 11k/10 (see
 [the end of the idea of the proof](#idea-of-the-proof)).
 
@@ -232,6 +235,8 @@ review found a sharper example: four groups of size 2s and two of size s, with d
 n = 10s. So these two inequalities alone cannot give more than about k + (k + 1)/10, and
 the truth for them lies between the proved n/16 and n/10. A bound that grows faster than
 every multiple of k would need a new idea, for instance several fillings in succession.
+Such a bound, of order k²/log k, is proved on [the second page](../queue_power/) with
+other graphs and another argument.
 
 ## How it was checked
 
