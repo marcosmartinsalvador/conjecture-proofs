@@ -25,6 +25,24 @@ file.
   instead of "the core of" it. Kind (full resolution), place and grade ("partly
   anticipated") unchanged; a short search for new work on 18 December 2026 found nothing.
 
+## 2026-12-18
+
+- **Now checked in Lean: [integer Heffter array sets of widths three and
+  five](conjectures/heffter_arrays/)** (Morini and Pellegrini's Problems 1 and 2). Added on
+  12 December 2026 as a result proved on paper only; the whole theorem is now checked in
+  Lean, with no hypotheses (statement sha256 `4eef5c1194b1e8b1`, proof sha256
+  `6d4705d0c97d0236`, 13 files). The Lean proof follows the written proof: the sixteen base
+  records and seven patterns are Lean tables whose certificates the kernel checks, and the
+  rest (the label count, the cutting of the lines, the choice of base, stacking) is proved
+  in general. It was written with Claude; a Claude session that wrote none of it compared
+  `Statement.lean` with the definition and the two problems in the source and ran the
+  checker again. Label `written` → `lean`; the row moves from the table of results proved on
+  paper to the full resolutions, sixth there, after the Tree Product result (ranks of the
+  results below it shifted by one). The remark on Archdeacon's conjecture is unchanged and
+  still not claimed; it is not in Lean. Grade unchanged ("partly anticipated"): the search
+  for earlier work was repeated on 18 December 2026 and found nothing earlier than the
+  manuscript already credited. The front page now says two results are proved on paper only.
+
 ## 2026-12-13
 
 - **Added: [the Oberwolfach problem with three tables](conjectures/oberwolfach_three/)**,
