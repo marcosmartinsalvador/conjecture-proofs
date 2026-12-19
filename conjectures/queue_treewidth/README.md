@@ -8,7 +8,8 @@ apart: a graph of treewidth k needs at most 2^k − 1 queues, and the best publi
 bound is k + 1 (both due to Wiechert, 2017). This page proves a better lower bound: **for
 every k ≥ 2 there is a graph of treewidth at most k that needs at least k + ⌈(k + 1)/16⌉
 queues**, which is about 17k/16. It does not answer the question: the new bound is still
-linear in k. For k ≤ 15 it is the published bound, and up to k = 31 it does not exceed a
+linear in k. (That no polynomial bound holds is proved on [a third page](../queue_quadratic/), by a
+later proof.) For k ≤ 15 it is the published bound, and up to k = 31 it does not exceed a
 public, unrefereed claim of November 2026 (k + 2); see [is it new?](#is-it-new). The proof
 was found by OpenAI's GPT-6.3 Astra, then reviewed with Claude. **The proof as a whole is
 not machine-checked:** it is a written proof of about 400 lines, read line by line by two
@@ -19,8 +20,8 @@ steps are checked in Lean. No mathematician has read it.
 
 | | |
 |---|---|
-| Kind | Partial result on an open problem. The problem stays open |
-| Outcome | Proved: for every k ≥ 2 there is a finite graph of treewidth at most k with queue-number at least k + ⌈(k + 1)/16⌉. Whether queue-number is bounded by a polynomial in treewidth stays open |
+| Kind | Partial result on an open problem. The problem itself is answered on [a third page](../queue_quadratic/) |
+| Outcome | Proved: for every k ≥ 2 there is a finite graph of treewidth at most k with queue-number at least k + ⌈(k + 1)/16⌉. This bound does not decide whether queue-number is bounded by a polynomial in treewidth; a separate result here answers that (no) |
 | Source | [V. Dujmović, P. Morin, D. R. Wood, "Layout of graphs with bounded tree-width", SIAM J. Comput. 34 (2005), 553–579](https://arxiv.org/abs/cs/0406024), Open Problem 4. Restated as open problem 7 of Dujmović, Joret, Micek, Morin, Ueckerdt and Wood, "Planar graphs have bounded queue-number", J. ACM 67 (2020) |
 | Machine check | **Three steps only; the proof as a whole is not machine-checked.** Lean 4.36.0 with Mathlib accepts `result : Claim`, where `Claim` ([`Statement.lean`](Statement.lean)) is three steps of the argument, each on its own: the score step of the game, the matching behind inequality (3), and the arithmetic that turns inequalities (2) and (4) into n ≤ 16d. The statement about graphs is written in the same file (`GraphGoal`) and is **not** proved in Lean. See [how it was checked](#how-it-was-checked) |
 | Review | Two reviews of the written proof, by AI sessions that did not write it (18 and 19 December 2026). Each read it line by line twice and rebuilt every step; the second was made without sight of the first. Neither found a hole. Both wrote their own programs for the steps that can be tested |
@@ -71,7 +72,8 @@ it says nothing on whether Q(k) is polynomial in k; a bound that grows faster th
 multiple of k is not reached either. (A second page,
 [about k²/log k queues](../queue_power/), reaches one by a different method, checked in
 Lean. It is weak for small k: the bound on this page is at least as large for every k up
-to 1402.) The method cannot be pushed much further as it
+to 1402. A third page, [no polynomial bound](../queue_quadratic/), answers the question
+itself; its bound is larger than the one here only for k above about 1.5·10¹⁰.) The method cannot be pushed much further as it
 stands: its two main inequalities, taken alone, cannot give more than about 11k/10 (see
 [the end of the idea of the proof](#idea-of-the-proof)).
 
@@ -115,7 +117,7 @@ as "Queue number of k-trees", with estimated difficulty "hard".
 
 A full answer would be a polynomial upper bound on Q(k), or graphs showing that no
 polynomial bound holds. This page gives neither. It improves the lower bound, so it is a
-partial result.
+partial result. (Graphs of the second kind are on [the third page](../queue_quadratic/).)
 
 ## What is proved
 

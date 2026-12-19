@@ -8,7 +8,8 @@ treewidth k needs at most 2^k − 1 queues, and the best published lower bound i
 (both due to Wiechert, 2017). This page proves a lower bound that grows faster than every
 multiple of k: **for every k ≥ 56 there is a graph of treewidth at most k that needs at
 least k²/(120⌈log₂ k⌉) queues, and for every k ≥ 2³² one that needs at least k^(3/2)
-queues.** It does not answer the question: a polynomial upper bound is still possible. The
+queues.** It does not answer the question: this bound would still allow a polynomial upper
+bound. (That there is none is proved on [a third page](../queue_quadratic/), by a later proof.) The
 bound is weak for small k and exceeds the published k + 1 only from k = 1321 on. The proof
 and its Lean formalisation were produced by OpenAI's GPT-6.3 Astra, then reviewed with
 Claude. The whole statement is checked in Lean, with no hypotheses.
@@ -17,8 +18,8 @@ Claude. The whole statement is checked in Lean, with no hypotheses.
 
 | | |
 |---|---|
-| Kind | Partial result on an open problem. The problem stays open |
-| Outcome | Proved: for every k ≥ 56 there is a finite bipartite graph of treewidth at most k with queue-number at least k²/(120⌈log₂ k⌉), and for every k ≥ 2³² one with queue-number at least k^(3/2). Whether queue-number is bounded by a polynomial in treewidth stays open |
+| Kind | Partial result on an open problem. The problem itself is answered on [a third page](../queue_quadratic/) |
+| Outcome | Proved: for every k ≥ 56 there is a finite bipartite graph of treewidth at most k with queue-number at least k²/(120⌈log₂ k⌉), and for every k ≥ 2³² one with queue-number at least k^(3/2). This bound does not decide whether queue-number is bounded by a polynomial in treewidth; a separate result here answers that (no) |
 | Source | [V. Dujmović, P. Morin, D. R. Wood, "Layout of graphs with bounded tree-width", SIAM J. Comput. 34 (2005), 553–579](https://arxiv.org/abs/cs/0406024), Open Problem 4. Restated as open problem 7 of Dujmović, Joret, Micek, Morin, Ueckerdt and Wood, "Planar graphs have bounded queue-number", J. ACM 67 (2020) |
 | Machine check | **The whole statement.** Lean 4.36.0 with Mathlib accepts `result : Claim`, where `Claim` ([`Statement.lean`](Statement.lean)) is the two bounds above, for graphs given with a tree decomposition and for every queue layout. No hypotheses. See [machine check](#machine-check) |
 | Review | By an AI session that did not write the proof (19 December 2026): the Lean statement compared with the problem and with the textbook definitions, the checker run again, the written proof read once in full, the search for earlier work |
@@ -29,7 +30,10 @@ Claude. The whole statement is checked in Lean, with no hypotheses.
 This is the second page here on the same open problem. The first,
 [queue-number against treewidth: k + ⌈(k + 1)/16⌉ queues](../queue_treewidth/), proves a
 bound that is only linear in k but at least as large as this one for every k up to 1402.
-It is a proof on paper with three steps checked in Lean, by a different method.
+It is a proof on paper with three steps checked in Lean, by a different method. A third
+page, [queue-number is not bounded by a polynomial in treewidth](../queue_quadratic/),
+answers the problem by a later proof; its bound is larger than the one here only for k
+above about 3.5·10¹¹.
 
 ## Overview
 
@@ -75,8 +79,9 @@ Q(k) grows like k, like a power of k, or like 2^k.
 
 **What is not proved.**
 
-- The question itself. Whether Q(k) is bounded by a polynomial in k stays open: the upper
-  bound is still 2^k − 1, and this page only moves the lower bound.
+- The question itself. This page only moves the lower bound, and a bound of order
+  k²/log k would still allow a polynomial upper bound. That there is none is proved on
+  [the third page](../queue_quadratic/).
 - A quadratic bound. The bound here falls short of k² by the factor log k, and the graphs
   used cannot do better than that: their queue-number is at most about four times the
   bound proved (see [the end of the idea of the proof](#idea-of-the-proof)).
@@ -125,7 +130,7 @@ as "Queue number of k-trees", with estimated difficulty "hard".
 
 A full answer would be a polynomial upper bound on Q(k), or graphs showing that no
 polynomial bound holds. This page gives neither. It improves the lower bound, so it is a
-partial result.
+partial result. (Graphs of the second kind are on [the third page](../queue_quadratic/).)
 
 ## What is proved
 

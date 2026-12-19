@@ -2,12 +2,12 @@
   "slug": "queue_power",
   "title": "Queue-number against treewidth: graphs of treewidth k that need about k²/log k queues",
   "kind": "partial",
-  "outcome": "Proved: for every k ≥ 56 there is a finite graph of treewidth at most k with queue-number at least k²/(120⌈log₂ k⌉), and for every k ≥ 2³² one with queue-number at least k^(3/2); whether queue-number is bounded by a polynomial in treewidth stays open",
-  "summary": "For every k ≥ 56 there is a finite bipartite graph of treewidth at most k whose queue-number is at least k²/(120⌈log₂ k⌉), and for every k ≥ 2³² one whose queue-number is at least k^(3/2). The published lower bound is k + 1 (Wiechert, 2017) and the upper bound is 2^k − 1; this is the first lower bound that grows faster than a multiple of k, and it exceeds k + 1 from k = 1321 on. The open problem, whether queue-number is bounded by a polynomial in treewidth, stays open. The whole statement is checked in Lean. The proof and its Lean formalisation were produced by OpenAI's GPT-6.3 Astra, then reviewed with Claude, and the Lean check was re-run independently.",
+  "outcome": "Proved: for every k ≥ 56 there is a finite graph of treewidth at most k with queue-number at least k²/(120⌈log₂ k⌉), and for every k ≥ 2³² one with queue-number at least k^(3/2); this bound does not decide whether queue-number is bounded by a polynomial in treewidth (a separate result here answers that: no)",
+  "summary": "For every k ≥ 56 there is a finite bipartite graph of treewidth at most k whose queue-number is at least k²/(120⌈log₂ k⌉), and for every k ≥ 2³² one whose queue-number is at least k^(3/2). The published lower bound is k + 1 (Wiechert, 2017) and the upper bound is 2^k − 1; this is the first lower bound that grows faster than a multiple of k, and it exceeds k + 1 from k = 1321 on. This bound does not decide the open problem, whether queue-number is bounded by a polynomial in treewidth; a separate result here answers it (no). The whole statement is checked in Lean. The proof and its Lean formalisation were produced by OpenAI's GPT-6.3 Astra, then reviewed with Claude, and the Lean check was re-run independently.",
   "source": "V. Dujmović, P. Morin, D. R. Wood, \"Layout of graphs with bounded tree-width\", SIAM J. Comput. 34 (2005), 553–579, Open Problem 4.",
   "url": "https://arxiv.org/abs/cs/0406024",
   "label": "lean",
   "checked": "2026-12-19",
-  "rank": 6,
+  "rank": 7,
   "new": "fairly sure"
 }
