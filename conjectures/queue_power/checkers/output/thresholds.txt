@@ -1,0 +1,17 @@
+1. some m satisfies the four conditions exactly for k >= 56 (checked for k < 2000; m = ceil(log2 k) works for every k from 56 to 1000000)
+2. bound(k) > k + 1 for every k from 1321 to 1000000; it fails at k = 1320; smaller k where it holds: none
+2. bound(k) > k + 2 for every k from 1322 to 1000000; it fails at k = 1321; smaller k where it holds: none
+2. bound(k) > k + ceil((k+1)/16) for every k from 1403 to 1000000; it fails at k = 1402; smaller k where it holds: none
+   k = 56: m = 6, bound = 5, k + 1 = 57, k + ceil((k+1)/16) = 60
+   k = 100: m = 7, bound = 12, k + 1 = 101, k + ceil((k+1)/16) = 107
+   k = 1000: m = 10, bound = 834, k + 1 = 1001, k + ceil((k+1)/16) = 1063
+   k = 1320: m = 11, bound = 1320, k + 1 = 1321, k + ceil((k+1)/16) = 1403
+   k = 1321: m = 11, bound = 1323, k + 1 = 1322, k + ceil((k+1)/16) = 1404
+   k = 1403: m = 11, bound = 1492, k + 1 = 1404, k + ceil((k+1)/16) = 1491
+   k = 2048: m = 11, bound = 3178, k + 1 = 2049, k + ceil((k+1)/16) = 2177
+   k = 4096: m = 12, bound = 11651, k + 1 = 4097, k + ceil((k+1)/16) = 4353
+   k = 10000: m = 14, bound = 59524, k + 1 = 10001, k + ceil((k+1)/16) = 10626
+   k = 100000: m = 17, bound = 4901961, k + 1 = 100001, k + ceil((k+1)/16) = 106251
+   k = 1000000: m = 20, bound = 416666667, k + 1 = 1000001, k + ceil((k+1)/16) = 1062501
+   k = 4294967296: m = 32, bound = 4803839602528530, k + 1 = 4294967297, k + ceil((k+1)/16) = 4563402753
+3. (120 m)^2 <= 2^(m-1) for 32 <= m < 2000 (it holds from m = 24 on, so the threshold 2^32 of the statement is not the least possible); for k >= 2^32, with m = ceil(log2 k): (120 m)^2 <= 2^(m-1) < k, and k^2 <= 120 m q gives k^3 <= q^2

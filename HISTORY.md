@@ -5,6 +5,64 @@ file.
 
 ## 2026-12-19
 
+- **Added: [queue-number is not bounded by a polynomial in treewidth](conjectures/queue_quadratic/)**,
+  a full answer to Open Problem 4 of Dujmović, Morin and Wood (2005): is the queue-number
+  of a graph bounded by a polynomial in its treewidth? The answer is no. For every D ≥ 1
+  there is a finite bipartite graph of treewidth at most 256·D⁵ with queue-number at least
+  2^(D−2), so for every C and d there are graphs of treewidth k that need more than C·k^d
+  queues, for every large enough k. The published bounds were k + 1 and 2^k − 1 (Wiechert,
+  2017); how fast the queue-number really grows between the new bound and 2^k − 1 stays
+  open. The bound is weak for small k: it exceeds k + 1 for no k below about 1.5·10¹⁰.
+  **The whole statement is checked in Lean** (statement sha256 `c806db24ca4d1161`, proof
+  sha256 `e59570611b86d679`, 8 files). The proof and its Lean formalisation were produced
+  by OpenAI's GPT-6.3 Astra, then reviewed with Claude: the Lean statement was compared
+  with the problem and with the textbook definitions and tested in Lean from several
+  sides, the checker was run again, and the written proof was read once. Graded "fairly
+  sure": nothing that grows faster than k was found in the searches of 19 December 2026;
+  the author's notes credit notes of the public repository
+  `123dd114514/queue-number-treewidth` as related to the starting point. Ranked 2nd
+  (ranks of the results below it shifted by one). It was added together with the two
+  entries below, which are partial results on the same problem by earlier proofs; each of
+  the three bounds is the largest in some range of k.
+- **Added: [queue-number against treewidth, about k²/log k queues](conjectures/queue_power/)**,
+  a second partial result on Open Problem 4 of Dujmović, Morin and Wood (2005), added
+  together with the entry below. For every k ≥ 56 there is a finite bipartite graph of
+  treewidth at most k with queue-number at least k²/(120⌈log₂ k⌉), and for every k ≥ 2³²
+  one with queue-number at least k^(3/2). It is the first lower bound that grows faster
+  than a multiple of k; the published one is k + 1 (Wiechert, 2017). This bound does not
+  answer the problem (the entry above does). The bound exceeds k + 1 only from k = 1321 on,
+  and the bound of the entry below is at least as large up to k = 1402. **The whole
+  statement is checked in Lean** (statement sha256 `f1789add46f2cba8`, proof sha256
+  `63918156375ad09e`, 6 files). The proof and its Lean formalisation were produced by
+  OpenAI's GPT-6.3 Astra, then reviewed with Claude: the Lean statement was compared with
+  the problem and with the textbook definitions, the checker was run again, and the
+  written proof was read once. Graded "fairly sure": nothing that grows faster than k was
+  found in the searches of 19 December 2026; the proof credits notes of the public
+  repository `123dd114514/queue-number-treewidth` as related to its starting point.
+  Ranked 7th, first of the partial results (ranks of the results below it shifted by
+  one).
+- **Added: [queue-number against treewidth](conjectures/queue_treewidth/)**, a partial
+  result on Open Problem 4 of Dujmović, Morin and Wood (2005): is the queue-number of a
+  graph bounded by a polynomial in its treewidth? For every k ≥ 2 there is a finite graph
+  of treewidth at most k with queue-number at least k + ⌈(k + 1)/16⌉, about 17k/16. The
+  published lower bound is k + 1 (Wiechert, 2017) and the upper bound 2^k − 1; the new
+  bound is still linear, so it does not answer the problem (the first entry of this day
+  does). **Proved on paper; three steps of the
+  argument are checked in Lean** (the score step of the game, the matching behind
+  inequality (3), and the arithmetic that gives n ≤ 16d; statement sha256
+  `2399baf3bde84683`, proof sha256 `965db0b304b47588`, 5 files). The theorem on graphs is
+  written in Lean but not proved there, so the result is listed in the table "Partly
+  machine-checked", and not among the results checked in Lean. The proof was found by
+  OpenAI's GPT-6.3 Astra, then reviewed with Claude: two reviews of the written proof, on
+  18 and 19 December 2026, the second without sight of the first; neither found a hole.
+  Graded "partly anticipated": for k ≤ 15 the bound is Wiechert's, and a public,
+  unrefereed, AI-assisted repository of 27 November 2026
+  (`123dd114514/queue-number-treewidth`) claims k + 2 for every k ≥ 3, which is better up
+  to k = 15 and equal up to k = 31; the bound here is larger from k = 32 on. The
+  description of layers at the start of the proof comes from notes of that repository,
+  which also has small cases of four later steps; both are credited. The search for
+  earlier work was made on 18 December and repeated on 19 December 2026. Ranked 19th
+  (ranks of the results below it shifted by one).
 - **Partly checked in Lean: [White's conjecture on the genus of complete tripartite
   graphs](conjectures/white_genus/)** (a full resolution, proved on paper). Added on
   12 December 2026 as a result proved on paper only. A large part of it is now also checked
@@ -338,9 +396,9 @@ file.
   the 1990 papers of Guy and Nowakowski could not be read in full, and if they contain a
   correct proof of this case the result is known. The case t = 4 is in T. Poranen's thesis
   (2004) and is credited. Searched for earlier work on 6 December 2026 (00:12 to 00:32 UTC):
-  nothing found beyond t = 4. It is one of two results here that are not checked in Lean
-  in full: both are in the table "Partly machine-checked" on the front page,
-  and the status note there says so. In the order of significance it stands seventeenth, after the
+  nothing found beyond t = 4. It is one of three results here that are not checked in Lean
+  in full: all three are in the table "Partly machine-checked" on the front page,
+  and the status note there says so. In the order of significance it stands nineteenth, after the
   Kourovka result, and every result after it moved one place down.
 - **Ultra-Euclidean pages: standard terms, and an acknowledgement.** Both pages now use
   the words *support* and *order* of a Laurent polynomial, as suggested by Neil Epstein,

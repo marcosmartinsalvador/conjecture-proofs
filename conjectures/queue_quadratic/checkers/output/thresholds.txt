@@ -1,0 +1,42 @@
+D, first treewidth k = 256*D^5, queues needed (at least)
+  D =   1   k =              256   queues >= 1
+  D =   2   k =            8,192   queues >= 1
+  D =   3   k =           62,208   queues >= 2
+  D =   4   k =          262,144   queues >= 4
+  D =   5   k =          800,000   queues >= 8
+  D =   8   k =        8,388,608   queues >= 64
+  D =  10   k =       25,600,000   queues >= 256
+  D =  16   k =      268,435,456   queues >= 16,384
+  D =  20   k =      819,200,000   queues >= 262,144
+  D =  32   k =    8,589,934,592   queues >= 1,073,741,824
+  D =  36   k =   15,479,341,056   queues >= 17,179,869,184
+  D =  40   k =   26,214,400,000   queues >= 274,877,906,944
+  D =  64   k =  274,877,906,944   queues >= 4,611,686,018,427,387,904
+  D =  66   k =  320,597,139,456   queues >= 18,446,744,073,709,551,616
+  D =  82   k =  949,093,998,592   queues >= 1,208,925,819,614,629,174,706,176
+  D = 100   k = 2,560,000,000,000   queues >= 316,912,650,057,057,350,374,175,801,344
+
+larger than the published k + 1:
+  first at D = 36 (k = 15,479,341,056: 17,179,869,184 against 15,479,341,057)
+  for every k >= 17,752,052,992 (D = 37 and all larger D, checked up to D = 4000)
+larger than k + ceil((k+1)/16):
+  first at D = 36 (k = 15,479,341,056: 17,179,869,184 against 16,446,799,873)
+  for every k >= 17,752,052,992 (D = 37 and all larger D, checked up to D = 4000)
+larger than k^2/(120 ceil(log2 k)):
+  first at D = 67 (k = 345,632,027,392: 36,893,488,147,419,103,232 against 25,525,961,187,842,785,967)
+  for every k >= 345,632,027,392 (D = 67 and all larger D, checked up to D = 4000)
+larger than k^2:
+  first at D = 82 (k = 949,093,998,592: 1,208,925,819,614,629,174,706,176 against 900,779,418,163,351,297,982,464)
+  for every k >= 949,093,998,592 (D = 82 and all larger D, checked up to D = 4000)
+larger than k^3:
+  first at D = 132 (k = 10,259,108,462,592: 1,361,129,467,683,753,853,853,498,429,727,072,845,824 against 1,079,764,050,454,683,105,737,034,901,360,830,578,688)
+  for every k >= 10,259,108,462,592 (D = 132 and all larger D, checked up to D = 4000)
+
+the written proof's remark holds: more than k^2 queues for every k >= 256*82^5 = 949,093,998,592 (checked for D up to 4000;
+  beyond that 2^D doubles at each step while (256*(D+1)^5)^2 grows by a factor below 2)
+
+best of the three bounds of this repository:
+  k from 32 to 1401: k + ceil((k+1)/16); equal to the k^2/log k bound at k = 1402
+  k from 1403 to 345,632,027,391: the k^2/log k bound, except on the steps listed next
+    (there is no such step)
+  k >= 345,632,027,392: the new bound

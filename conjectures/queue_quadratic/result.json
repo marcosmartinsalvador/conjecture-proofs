@@ -1,0 +1,13 @@
+{
+  "slug": "queue_quadratic",
+  "title": "Queue-number is not bounded by a polynomial in treewidth",
+  "kind": "full",
+  "outcome": "The answer is no: for every D ≥ 1 there is a finite graph of treewidth at most 256·D⁵ with queue-number at least 2^(D−2), so no polynomial in the treewidth bounds the queue-number",
+  "summary": "Dujmović, Morin and Wood asked in 2005 whether the queue-number of a graph is bounded by a polynomial in its treewidth. It is not: for every D ≥ 1 there is a finite bipartite graph of treewidth at most 256·D⁵ whose queue-number is at least 2^(D−2), so for every C and d there are graphs of treewidth k that need more than C·k^d queues, for every large enough k. The published bounds were k + 1 and 2^k − 1 (Wiechert, 2017); how fast the queue-number really grows between the new bound and 2^k − 1 stays open, and the new bound exceeds k + 1 only for treewidth above about 1.5·10¹⁰. The whole statement is checked in Lean. The proof and its Lean formalisation were produced by OpenAI's GPT-6.3 Astra, then reviewed with Claude, and the Lean check was re-run independently.",
+  "source": "V. Dujmović, P. Morin, D. R. Wood, \"Layout of graphs with bounded tree-width\", SIAM J. Comput. 34 (2005), 553–579, Open Problem 4.",
+  "url": "https://arxiv.org/abs/cs/0406024",
+  "label": "lean",
+  "checked": "2026-12-19",
+  "rank": 2,
+  "new": "fairly sure"
+}

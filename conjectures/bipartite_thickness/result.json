@@ -9,7 +9,7 @@
   "label": "lean",
   "machine_checked": true,
   "checked": "2026-12-12",
-  "rank": 2,
+  "rank": 3,
   "new": "partly anticipated",
   "doubt": "Partly anticipated: Beineke, Harary and Moon settled most sizes in 1964, Hu and Chen the open sizes with n = m + 4 (2018) and n = m + 8 (2024), and Poranen and Mäkinen reported computer-found layers for the open sizes with m < 30 (2005). The 1964 paper and three later texts could not be read in full."
 }

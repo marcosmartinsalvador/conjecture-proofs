@@ -1,0 +1,13 @@
+vertices 6 edges 3 bag width 1 exact queue-number 1
+vertices 10 edges 7 bag width 2 exact queue-number 1
+vertices 426 edges 419 bag width 3 exact queue-number skipped
+vertices 4250 edges 4755 bag width 4 exact queue-number skipped
+vertices 9 edges 8 bag width 4 exact queue-number 1
+vertices 4661 edges 12250 bag width 4 exact queue-number skipped
+stack cuts with all pair witnesses 30 max live rows 4
+bracketed incidences 9864 without selector at that column 4164
+vertices 10801 edges 16384 bag width 6 exact queue-number skipped
+vertices 179647 edges 279936 bag width 6 exact queue-number skipped
+bracketed incidences 145251 without selector at that column 98595
+vertices 48137 edges 130752 bag width 7 exact queue-number skipped
+stack cuts with all pair witnesses 1406 max live rows 7
