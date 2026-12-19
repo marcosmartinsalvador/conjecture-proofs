@@ -1,8 +1,11 @@
 # Integer Heffter array sets of widths three and five: a written proof
 
-**No machine check yet.** Nothing in this construction is beyond the reach of Lean (it is
-finite data together with interval arithmetic), and a Lean proof may follow; the proof is
-published first in written form, tested by the programs in [`scripts/`](scripts/).
+**Machine-checked since 18 December 2026.** The theorem of this text (Theorem 1) is also
+proved in Lean, with no hypotheses: see [`Statement.lean`](Statement.lean),
+[`Proof.lean`](Proof.lean) and the [machine check](README.md#machine-check) on the result's
+page. The Lean proof follows sections 3 to 7 of this text and uses the same base records and
+patterns. The remark of section 10 on Archdeacon's conjecture is not in Lean. The programs in
+[`scripts/`](scripts/) test the construction as it is written here.
 
 **Where the argument comes from.** The proof was found by OpenAI's GPT-6.3 Astra, then
 reviewed with Claude. This text was written afterwards, from scratch; the construction and
