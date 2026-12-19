@@ -1,0 +1,2 @@
+all graphs on up to 5 roles, all cuts: 16933 cases, chain rule holds
+random graphs on 6 to 8 roles: 4000 cases, largest chain weight 7
