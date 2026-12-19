@@ -4,10 +4,18 @@
 > with the corrections of the review made with Claude. Every change to the author's
 > wording is listed at the end, under "Changes made for this page"; the last three
 > sections (Appendix A, "Statements taken from the literature", "Notes added in review")
-> were added in review. It is a written proof: nothing in it is checked by a proof
-> assistant, and no mathematician has read it. The finite data it uses (tables, starting
+> were added in review. It is a written proof, not machine-checked as a whole (a large part
+> is, since 18 December 2026: see the next paragraph), and no mathematician has read it. The finite data it uses (tables, starting
 > maps, 28 small embeddings) are in the program files in [`generator/`](generator/),
 > named where they are used; those files are part of the proof.
+>
+> **Partly machine-checked since 18 December 2026.** A large part of this text is also
+> proved in Lean: the lower bound, for all sizes, and the upper bound whenever $n$ is odd
+> (sections 2 to 5, 7 and 8, partly by other constructions), except for $n=1$ with $m$ even,
+> $m\ge4$ and $l\equiv2\pmod 4$. See [`Statement.lean`](Statement.lean) and
+> [how it was checked](README.md#how-it-was-checked). **The cases with $n$ even (sections 9
+> to 12) and those exceptions are not in Lean**; for them this text is the proof. The paragraph below on why there is no Lean check is the author's and
+> describes the state before that.
 
 **Theorem (White's conjecture).** For all integers $l\ge m\ge n\ge1$,
 $$\gamma(K_{l,m,n})=W(l,m,n)=\left\lceil (l-2)(m+n-2)/4\right\rceil.$$
