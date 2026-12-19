@@ -27,6 +27,22 @@ file.
 
 ## 2026-12-18
 
+- **Now wholly checked in Lean: [tight Hamilton cycles for triples, every admissible
+  number of points up to 64, and two steps to larger
+  ones](conjectures/tight_triples_lift/)** (a partial result on the Bailey–Stevens
+  conjecture for triples). Added on 12 December 2026 with the orders from 5 to 64 checked
+  in Lean and the two steps (from m points to 2m, and for odd t from t to 7t) proved on
+  paper only. The two steps and the family of orders they give are now checked in Lean
+  too (statement sha256 `3d2f28f1bfb6137e`, proof sha256 `9992b8418193c0b8`, 24 files).
+  The Lean proof follows the written proof, with the same constructions and the same table
+  of patterns; it was written with Claude, and a Claude session that wrote none of it
+  compared the new `Statement.lean` with the written statements and ran the checker again.
+  The statement now says more: `Claim` is the two steps and their consequence, which
+  contains the orders up to 64 checked before. Label `lean; the two steps … are proved on
+  paper` → `lean`. Kind (partial), place and grade ("fairly sure") unchanged: the search
+  for earlier work was repeated on 18 December 2026 and found nothing new. The conjecture
+  stays open, first at 65.
+
 - **Now checked in Lean: [integer Heffter array sets of widths three and
   five](conjectures/heffter_arrays/)** (Morini and Pellegrini's Problems 1 and 2). Added on
   12 December 2026 as a result proved on paper only; the whole theorem is now checked in
