@@ -3,8 +3,42 @@
 What was added, corrected or reclassified, newest first. Nothing is removed from this
 file.
 
+## 2026-12-20
+
+- **Added: [graphs with no octahedron, n²/36 edges and only small independent sets](conjectures/erdos_579_density/)**,
+  a partial result on Erdős problem 579, and a follow-up to someone else's answer. The
+  problem asks whether a graph on n vertices with no octahedron K_{2,2,2} and at least δn²
+  edges must have an independent set of linear size, for every δ > 0. The answer is no,
+  and that answer is not from here: it was first proved, with a Lean proof and
+  δ = 3/2048, by a solver named "Jordan" on conjectures.io (accepted there on 3 October
+  2026, and since rebuilt by three other groups). Proved here, by a different
+  construction: for every ε > 0 there are arbitrarily large graphs with no octahedron, at
+  least n²/36 edges and no independent set of more than εn vertices. So the largest such
+  density is at least 1/36 instead of 3/2048, about 19 times more; it is at most 1/8
+  (Erdős, Hajnal, Sós and Szemerédi, 1983), and its exact value stays open. **The whole
+  statement is checked in Lean** (statement sha256 `b37334257aa5865b`, proof sha256
+  `49b1c14786e07f38`, 9 files). The construction and its Lean proof were produced by
+  OpenAI's GPT-6.3 Astra, then reviewed with Claude: the bound was stated as a claim of
+  its own and proved from the author's lemma, the Lean statement was compared with the
+  sentence above and with Mathlib's definitions and tested in Lean, and the checker was
+  run again. Graded "fairly sure" for the number 1/36: nothing above 3/2048 was found in
+  the searches of 20 December 2026; the negative answer itself is graded as someone
+  else's. Ranked 25th, next to the other follow-up to someone else's disproof (ranks of
+  the results below it shifted by one). The front page now names thirteen results with
+  proofs by OpenAI's GPT-6.3 Astra, and [docs/prior-art.md](docs/prior-art.md) says
+  fifteen of forty results.
+
 ## 2026-12-19
 
+- **Corrected: counts and credits on the front page**, which had not followed the three
+  results on queue-number and treewidth added the same day. Two results, not one, are
+  proved on paper with a part checked in Lean
+  ([White's conjecture](conjectures/white_genus/) and
+  [the first bound on queue-number against treewidth](conjectures/queue_treewidth/));
+  twelve results, not nine, have proofs by OpenAI's GPT-6.3 Astra, and the three new ones
+  are now named there; and [docs/prior-art.md](docs/prior-art.md) says fifteen of
+  thirty-nine results, not of thirty-six. The answer to the treewidth question was added
+  to the highlights. No result, statement or grade changed.
 - **Added: [queue-number is not bounded by a polynomial in treewidth](conjectures/queue_quadratic/)**,
   a full answer to Open Problem 4 of Dujmović, Morin and Wood (2005): is the queue-number
   of a graph bounded by a polynomial in its treewidth? The answer is no. For every D ≥ 1

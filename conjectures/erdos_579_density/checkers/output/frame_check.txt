@@ -1,0 +1,4 @@
+detector agrees with the literal definition on 300 random 9-vertex graphs
+400 random instances with the rule: no octahedron (average 99 cross edges)
+control, rule switched off: octahedron in 274 of 400 instances
+OK

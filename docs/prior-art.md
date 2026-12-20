@@ -68,7 +68,7 @@ described on their page.
 
 ## What the searches changed
 
-Fifteen of the thirty-six results here turned out to have been done before, or were
+Fifteen of the forty results here turned out to have been done before, or were
 published by someone else before this repository was public, mostly in public
 collections of machine-found proofs and in preprints on Zenodo rather than in papers.
 Two of those were found only in the search of 2 December 2026, which was the first to
