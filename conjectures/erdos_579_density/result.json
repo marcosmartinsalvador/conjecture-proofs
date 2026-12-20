@@ -1,0 +1,13 @@
+{
+  "slug": "erdos_579_density",
+  "title": "Graphs with no octahedron, n²/36 edges and only small independent sets (a follow-up to someone else's answer to Erdős problem 579)",
+  "kind": "partial",
+  "outcome": "Lower bound proved: for every ε > 0 there are arbitrarily large graphs with no octahedron, at least n²/36 edges and no independent set of more than εn vertices; the negative answer to the problem is someone else's, and the exact density (between 1/36 and 1/8) stays open",
+  "summary": "Erdős problem 579 (does a graph with no octahedron K_{2,2,2} and at least δn² edges always have an independent set of linear size?) was answered in the negative by others: a Lean proof by a solver named \"Jordan\" on conjectures.io, accepted on 3 October 2026, with δ = 3/2048; that is not from here. Proved here, and checked in Lean in full: the same holds with δ = 1/36, by a different and much shorter construction. For every ε > 0 and every N there is a graph on some n ≥ N vertices with no octahedron, at least n²/36 edges and no independent set of more than εn vertices. The upper limit 1/8 is due to Erdős, Hajnal, Sós and Szemerédi (1983); the exact density is not known. The construction and its Lean proof were produced by OpenAI's GPT-6.3 Astra, then reviewed with Claude, and the Lean check was re-run independently.",
+  "source": "Erdős problem 579; P. Erdős, A. Hajnal, V. T. Sós, E. Szemerédi, \"More results on Ramsey–Turán type problems\", Combinatorica 3 (1983), 69–81.",
+  "url": "https://www.erdosproblems.com/579",
+  "label": "lean",
+  "checked": "2026-12-20",
+  "rank": 25,
+  "new": "the number 1/36: fairly sure; the negative answer to the problem is someone else's"
+}

@@ -1,0 +1,177 @@
+import conjectures.erdos_579_density.Proof
+import Mathlib.Combinatorics.SimpleGraph.DegreeSum
+import Mathlib.Tactic
+
+/-!
+Statement checks for `conjectures/erdos_579_density`, written by the reviewing session
+(20 December 2026). Kept as `.lean.txt` because the checker refuses Lean files in
+subfolders of a result. To compile: `lake build conjectures.erdos_579_density.Proof`, copy
+this file to a scratch folder outside `conjectures/` as `Checks.lean`, then run
+`lake env lean <path>/Checks.lean` from the repository root.
+
+Main test: `claim_iff_bare` shows that `Claim` is equivalent to a statement that uses no
+library graph notion except the adjacency relation `G.Adj` of a simple graph on `Fin n`
+(symmetric, irreflexive): no six vertices a,a',b,b',c,c' (a≠a', b≠b', c≠c') with the twelve
+octahedron edges; at least n²/18 ordered adjacent pairs; every edgeless finite set of
+vertices has at most εn elements.
+-/
+
+namespace Oct.Review2
+open SimpleGraph Finset Classical
+
+/-- The pattern graph has six vertices, and two of them are adjacent iff they lie in
+different classes. -/
+theorem oct_card : Fintype.card (Σ _ : Fin 3, Fin 2) = 6 := by simp
+theorem oct_adj (x y : Σ _ : Fin 3, Fin 2) : octahedron.Adj x y ↔ x.1 ≠ y.1 := Iff.rfl
+
+/-- The pattern has exactly 12 edges. -/
+theorem oct_edges : octahedron.edgeFinset.card = 12 := by decide
+
+/-- The octahedron in the claim is literally the graph of the public Erdős 579 file:
+`completeMultipartiteGraph (fun _ : Fin 3 => Fin 2)` on `Σ _ : Fin 3, Fin 2`. -/
+example : (octahedron : SimpleGraph (Σ _ : Fin 3, Fin 2)) =
+    completeMultipartiteGraph (fun _ : Fin 3 => Fin 2) := rfl
+
+/-- `Free` direction: the octahedron is the pattern, `G` the host; it is not free in itself. -/
+example : ¬ octahedron.Free octahedron := fun h => h IsContained.rfl
+
+/-- Not vacuous in the dense direction: the complete graph on six or more vertices is not
+octahedron-free. -/
+theorem top_not_free (n : ℕ) (hn : 6 ≤ n) : ¬ octahedron.Free (⊤ : SimpleGraph (Fin n)) := by
+  intro h
+  apply h
+  let e : (Σ _ : Fin 3, Fin 2) ↪ Fin n :=
+    ((Fintype.equivFin _).toEmbedding).trans (Fin.castLEEmb (by rw [oct_card]; exact hn))
+  exact ⟨⟨⟨e, fun {x y} hxy => by
+    simp only [top_adj]; exact fun h' => (octahedron.ne_of_adj hxy) (e.injective h')⟩, e.injective⟩⟩
+
+/-- Octahedron-free in bare terms (subgraph, not induced: edges inside a pair are allowed). -/
+theorem free_iff_six {V : Type} (G : SimpleGraph V) :
+    octahedron.Free G ↔ ¬ ∃ a a' b b' c c' : V, a ≠ a' ∧ b ≠ b' ∧ c ≠ c' ∧
+      G.Adj a b ∧ G.Adj a b' ∧ G.Adj a' b ∧ G.Adj a' b' ∧
+      G.Adj a c ∧ G.Adj a c' ∧ G.Adj a' c ∧ G.Adj a' c' ∧
+      G.Adj b c ∧ G.Adj b c' ∧ G.Adj b' c ∧ G.Adj b' c' := by
+  constructor
+  · rintro h ⟨a, a', b, b', c, c', haa, hbb, hcc, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12⟩
+    let f : (Σ _ : Fin 3, Fin 2) → V := fun x => ![![a, a'], ![b, b'], ![c, c']] x.1 x.2
+    have adj : ∀ x y : Σ _ : Fin 3, Fin 2, x.1 ≠ y.1 → G.Adj (f x) (f y) := by
+      rintro ⟨i, p⟩ ⟨j, q⟩ ne
+      fin_cases i <;> fin_cases j <;> fin_cases p <;> fin_cases q <;>
+        first
+          | exact absurd rfl ne
+          | assumption
+          | (apply SimpleGraph.Adj.symm; assumption)
+    have inj : Function.Injective f := by
+      rintro ⟨i, p⟩ ⟨j, q⟩ e
+      by_cases ne : i = j
+      · subst ne
+        fin_cases i <;> fin_cases p <;> fin_cases q <;>
+          first
+            | rfl
+            | exact absurd e haa
+            | exact absurd e.symm haa
+            | exact absurd e hbb
+            | exact absurd e.symm hbb
+            | exact absurd e hcc
+            | exact absurd e.symm hcc
+      · exact absurd e (adj ⟨i, p⟩ ⟨j, q⟩ ne).ne
+    exact h ⟨⟨⟨f, fun {x y} hxy => adj x y hxy⟩, inj⟩⟩
+  · rintro h ⟨f⟩
+    have adj : ∀ (i j : Fin 3) (p q : Fin 2), i ≠ j → G.Adj (f ⟨i, p⟩) (f ⟨j, q⟩) :=
+      fun i j p q ne => f.toHom.map_rel' (show octahedron.Adj ⟨i, p⟩ ⟨j, q⟩ from ne)
+    have ne : ∀ i : Fin 3, f ⟨i, 0⟩ ≠ f ⟨i, 1⟩ := by
+      intro i e
+      have := f.injective e
+      simp at this
+    exact h ⟨f ⟨0, 0⟩, f ⟨0, 1⟩, f ⟨1, 0⟩, f ⟨1, 1⟩, f ⟨2, 0⟩, f ⟨2, 1⟩, ne 0, ne 1, ne 2,
+      adj _ _ _ _ (by decide), adj _ _ _ _ (by decide), adj _ _ _ _ (by decide),
+      adj _ _ _ _ (by decide), adj _ _ _ _ (by decide), adj _ _ _ _ (by decide),
+      adj _ _ _ _ (by decide), adj _ _ _ _ (by decide), adj _ _ _ _ (by decide),
+      adj _ _ _ _ (by decide), adj _ _ _ _ (by decide), adj _ _ _ _ (by decide)⟩
+
+/-- `edgeFinset.card` counts unordered edges once: twice it is the number of ordered
+adjacent pairs. -/
+theorem twice_edges {V : Type} [Fintype V] (G : SimpleGraph V) :
+    2 * G.edgeFinset.card = (univ.filter (fun p : V × V => G.Adj p.1 p.2)).card := by
+  rw [← G.sum_degrees_eq_twice_card_edges, card_filter, Fintype.sum_prod_type]
+  refine sum_congr rfl (fun v _ => ?_)
+  rw [← card_neighborFinset_eq_degree, neighborFinset_eq_filter, card_filter]
+
+/-- A sanity value: the complete graph on 4 vertices has 6 edges. -/
+example : (⊤ : SimpleGraph (Fin 4)).edgeFinset.card = 6 := by decide
+
+/-- `indepNum` is the largest independent set: `indepNum ≤ k` iff every edgeless finite set
+has at most `k` elements. -/
+theorem indepNum_le_iff {V : Type} [Fintype V] (G : SimpleGraph V) (k : ℕ) :
+    G.indepNum ≤ k ↔ ∀ s : Finset V, (∀ x ∈ s, ∀ y ∈ s, ¬ G.Adj x y) → s.card ≤ k := by
+  constructor
+  · intro hk s hs
+    have ind : G.IsIndepSet (s : Set V) := fun x hx y hy _ => hs x hx y hy
+    exact ind.card_le_indepNum.trans hk
+  · intro h
+    obtain ⟨s, hs⟩ := G.exists_isNIndepSet_indepNum
+    rw [← hs.card_eq]
+    exact h s (fun x hx y hy e => hs.isIndepSet hx hy e.ne e)
+
+/-- The real-valued version used in the claim. -/
+theorem indepNum_le_real {V : Type} [Fintype V] (G : SimpleGraph V) (r : ℝ) :
+    (G.indepNum : ℝ) ≤ r ↔
+      ∀ s : Finset V, (∀ x ∈ s, ∀ y ∈ s, ¬ G.Adj x y) → (s.card : ℝ) ≤ r := by
+  constructor
+  · intro h s hs
+    have ind : G.IsIndepSet (s : Set V) := fun x hx y hy _ => hs x hx y hy
+    exact (by exact_mod_cast ind.card_le_indepNum : (s.card : ℝ) ≤ G.indepNum).trans h
+  · intro h
+    obtain ⟨s, hs⟩ := G.exists_isNIndepSet_indepNum
+    rw [← hs.card_eq]
+    exact h s (fun x hx y hy e => hs.isIndepSet hx hy e.ne e)
+
+/-- The division by 36 is real division: n²/36 ≤ edges iff n² ≤ 18 · (ordered pairs). -/
+theorem dens_iff {n : ℕ} (G : SimpleGraph (Fin n)) :
+    (n : ℝ) ^ 2 / 36 ≤ (G.edgeFinset.card : ℝ) ↔
+      (n : ℝ) ^ 2 / 18 ≤ ((univ.filter (fun p : Fin n × Fin n => G.Adj p.1 p.2)).card : ℝ) := by
+  rw [← twice_edges G]
+  push_cast
+  constructor <;> intro h <;> linarith
+
+/-- The claim in bare terms. The only graph notion left is the adjacency relation `G.Adj`
+of a simple graph (symmetric and irreflexive). -/
+def Bare : Prop :=
+  ∀ ε : ℝ, 0 < ε → ∀ N : ℕ, ∃ n : ℕ, N ≤ n ∧ ∃ G : SimpleGraph (Fin n),
+    (¬ ∃ a a' b b' c c' : Fin n, a ≠ a' ∧ b ≠ b' ∧ c ≠ c' ∧
+      G.Adj a b ∧ G.Adj a b' ∧ G.Adj a' b ∧ G.Adj a' b' ∧
+      G.Adj a c ∧ G.Adj a c' ∧ G.Adj a' c ∧ G.Adj a' c' ∧
+      G.Adj b c ∧ G.Adj b c' ∧ G.Adj b' c ∧ G.Adj b' c') ∧
+    (n : ℝ) ^ 2 / 18 ≤ ((univ.filter (fun p : Fin n × Fin n => G.Adj p.1 p.2)).card : ℝ) ∧
+    ∀ s : Finset (Fin n), (∀ x ∈ s, ∀ y ∈ s, ¬ G.Adj x y) → (s.card : ℝ) ≤ ε * n
+
+theorem claim_iff_bare : Claim ↔ Bare := by
+  unfold Claim Bare
+  refine forall_congr' fun ε => forall_congr' fun _ => forall_congr' fun N =>
+    exists_congr fun n => and_congr Iff.rfl (exists_congr fun G => ?_)
+  rw [free_iff_six, dens_iff, indepNum_le_real]
+
+/-- Sanity: the density condition is not met by the empty graph on n ≥ 1 vertices, so
+the edgeless graph cannot satisfy the claim. -/
+example (n : ℕ) (hn : 1 ≤ n) :
+    ¬ ((n : ℝ) ^ 2 / 36 ≤ ((⊥ : SimpleGraph (Fin n)).edgeFinset.card : ℝ)) := by
+  simp only [edgeFinset_bot, card_empty, Nat.cast_zero, not_le]
+  have : (1 : ℝ) ≤ n := by exact_mod_cast hn
+  positivity
+
+/-- The proved claim, and the corollary, are the expected statements. -/
+example : Claim := result
+example : Claim → ¬ Question := claim_gives_answer
+
+/-- `Oct.Question` is word for word the public `erdos_579` statement (restated here). -/
+example : Question ↔ ∀ δ : ℝ, 0 < δ → ∃ c : ℝ, 0 < c ∧ ∀ᶠ n : ℕ in Filter.atTop,
+      ∀ G : SimpleGraph (Fin n), octahedron.Free G →
+        δ * (n : ℝ) ^ 2 ≤ G.edgeFinset.card →
+          c * n ≤ (G.indepNum : ℝ) := Iff.rfl
+
+end Oct.Review2
+
+#print axioms Oct.Review2.claim_iff_bare
+#print axioms Oct.Review2.top_not_free
+#print axioms result
+#print axioms claim_gives_answer
