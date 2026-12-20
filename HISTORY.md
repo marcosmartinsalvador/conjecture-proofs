@@ -24,7 +24,9 @@ file.
   run again. Graded "fairly sure" for the number 1/36: nothing above 3/2048 was found in
   the searches of 20 December 2026; the negative answer itself is graded as someone
   else's. Ranked 25th, next to the other follow-up to someone else's disproof (ranks of
-  the results below it shifted by one).
+  the results below it shifted by one). The front page now names thirteen results with
+  proofs by OpenAI's GPT-6.3 Astra, and [docs/prior-art.md](docs/prior-art.md) says
+  fifteen of forty results.
 
 ## 2026-12-19
 

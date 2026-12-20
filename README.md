@@ -162,7 +162,7 @@ These were proved and machine-checked here, but someone else had them first. The
   the work, mostly Lean proofs, was done by Claude Opus 5.5 under its direction, and the
   written proofs behind
   [the result on Schwartz's colourings](conjectures/schwartz_eisenstein_isoperimetric/)
-  were found by Claude Opus 5.5. Twelve results are different: the proofs of
+  were found by Claude Opus 5.5. Thirteen results are different: the proofs of
   [the result on queue-number and stack-number](conjectures/queue_by_stack/) and of
   [the Mahmoodian–Mirzakhani conjecture](conjectures/tripartite_c5/) were found by
   OpenAI's GPT-6.3 Astra, then reviewed and formalised in Lean with Claude; the proof of
@@ -183,7 +183,10 @@ These were proved and machine-checked here, but someone else had them first. The
   of it is also checked in Lean, formalised with Claude); and the proof of
   [the first bound on queue-number against treewidth](conjectures/queue_treewidth/), with the
   Lean files for three of its steps, was written by OpenAI's GPT-6.3 Astra, then reviewed
-  with Claude (it is proved on paper).
+  with Claude (it is proved on paper). The thirteenth is
+  [the bound on Erdős problem 579](conjectures/erdos_579_density/): its construction and
+  the Lean proof of it were produced by OpenAI's GPT-6.3 Astra, and the bound was then
+  stated as a claim of its own and reviewed with Claude.
 - **How a result is accepted.** Each attempt to prove or disprove a conjecture is written
   in Lean; a separate agent then compares the Lean statement with the original source
   and searches for any previous solution. A fixed checker script, which the agents
