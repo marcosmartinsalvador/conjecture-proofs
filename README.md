@@ -3,8 +3,8 @@
 Proofs and disproofs of conjectures taken from recent mathematics papers and from
 problem lists. Every result here was found with AI agents, checked by the Lean 4 proof
 assistant against Mathlib, and then reviewed for whether the Lean statement says what
-the source says. One result is an exception, listed in a table of its own: it is
-proved on paper, with a part of it checked in Lean.
+the source says. Two results are exceptions, listed in a table of their own: they are
+proved on paper, with a part of each checked in Lean.
 
 **Highlights**
 
@@ -12,6 +12,11 @@ proved on paper, with a part of it checked in Lean.
   A question of 1992 on laying out graphs with stacks and queues, restated as open up to
   2025, is answered in the negative. The whole proof is checked in Lean, including three
   classical theorems about the Hilbert transform that Lean's library did not have.
+- **[Queue-number is not bounded by a polynomial in treewidth](conjectures/queue_quadratic/).**
+  A question of 2005, whether the number of queues a graph needs is bounded by a
+  polynomial in its treewidth, is answered in the negative. The whole statement is
+  checked in Lean. The new bound passes the published one only for treewidth above about
+  1.5·10¹⁰, and how fast the queue-number really grows stays open.
 - **[The thickness of complete bipartite graphs](conjectures/bipartite_thickness/).**
   A formula of 1964 for the number of planar layers a complete bipartite graph needs, left
   open since then for a family of odd sizes, is proved for all sizes. The whole proof is
@@ -45,10 +50,10 @@ All the results are in the [tables below](#results). The repository is updated a
 results are checked and reviewed; [HISTORY.md](HISTORY.md) records every addition,
 correction and reclassification.
 
-> **Status of this work.** Every proof here but one is checked by the Lean proof
+> **Status of this work.** Every proof here but two is checked by the Lean proof
 > assistant, so each of those is a correct proof of the statement written in Lean. The
-> other one is proved on paper and has a table of its own; a part of it is checked in
-> Lean. Two things Lean cannot settle: whether each Lean statement says exactly
+> other two are proved on paper and have a table of their own; a part of each is checked
+> in Lean. Two things Lean cannot settle: whether each Lean statement says exactly
 > what the original authors meant, and whether nobody solved these before. Both were
 > checked carefully, and each page says how. None of this has been through peer review
 > yet. If you find a mistake or know of earlier work, please open an issue and I will
@@ -157,7 +162,7 @@ These were proved and machine-checked here, but someone else had them first. The
   the work, mostly Lean proofs, was done by Claude Opus 5.5 under its direction, and the
   written proofs behind
   [the result on Schwartz's colourings](conjectures/schwartz_eisenstein_isoperimetric/)
-  were found by Claude Opus 5.5. Nine results are different: the proofs of
+  were found by Claude Opus 5.5. Twelve results are different: the proofs of
   [the result on queue-number and stack-number](conjectures/queue_by_stack/) and of
   [the Mahmoodian–Mirzakhani conjecture](conjectures/tripartite_c5/) were found by
   OpenAI's GPT-6.3 Astra, then reviewed and formalised in Lean with Claude; the proof of
@@ -165,15 +170,20 @@ These were proved and machine-checked here, but someone else had them first. The
   of its orders up to 64 were produced by OpenAI's GPT-6.3 Astra, then reviewed with
   Claude, and its two steps to larger orders were formalised in Lean with Claude; the
   proofs of [the 7-cycle classification](conjectures/tripartite_c7/), of
-  [the formula for the thickness of complete bipartite graphs](conjectures/bipartite_thickness/) and of
-  [the Oberwolfach problem with three tables](conjectures/oberwolfach_three/), and their Lean
+  [the formula for the thickness of complete bipartite graphs](conjectures/bipartite_thickness/), of
+  [the Oberwolfach problem with three tables](conjectures/oberwolfach_three/) and of two results
+  on queue-number and treewidth ([the answer to the question](conjectures/queue_quadratic/) and
+  [the bound of order k²/log k](conjectures/queue_power/)), and their Lean
   formalisations, were produced by OpenAI's GPT-6.3 Astra, then reviewed with Claude; the proofs
   of [the two problems on Heffter array sets](conjectures/heffter_arrays/) and of
   [the result on odd cycles of length 9 and more](conjectures/tripartite_odd/) were found by
   OpenAI's GPT-6.3 Astra, then reviewed with Claude, and later formalised in Lean with
-  Claude; and the proof of [White's conjecture](conjectures/white_genus/) was found
+  Claude; the proof of [White's conjecture](conjectures/white_genus/) was found
   by OpenAI's GPT-6.3 Astra, then reviewed with Claude (it is proved on paper; a part
-  of it is also checked in Lean, formalised with Claude).
+  of it is also checked in Lean, formalised with Claude); and the proof of
+  [the first bound on queue-number against treewidth](conjectures/queue_treewidth/), with the
+  Lean files for three of its steps, was written by OpenAI's GPT-6.3 Astra, then reviewed
+  with Claude (it is proved on paper).
 - **How a result is accepted.** Each attempt to prove or disprove a conjecture is written
   in Lean; a separate agent then compares the Lean statement with the original source
   and searches for any previous solution. A fixed checker script, which the agents
@@ -212,7 +222,10 @@ is proved on paper: Mathlib has no theory of graphs drawn on surfaces. Since 18 
 2026 a large part of it is checked in Lean all the same, with each drawing described by a
 rotation system (the order of the edges around every vertex) instead of a surface: the
 lower bound for all sizes, and every case where the smallest part is odd, except one
-family with a single vertex in it. Such a result
+family with a single vertex in it.
+[The first bound on queue-number against treewidth](conjectures/queue_treewidth/) is proved
+on paper for a different reason: only three steps of its proof were written in Lean, and
+two later results here, checked in Lean as a whole, go further. Such a result
 is listed in a table of its own kind, never among the machine-checked results, and
 its page says exactly which part is checked in Lean and which is proved on paper. The
 rules are in [docs/adding-a-result.md](docs/adding-a-result.md#a-result-proved-on-paper-only).

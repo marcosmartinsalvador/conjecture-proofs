@@ -28,6 +28,15 @@ file.
 
 ## 2026-12-19
 
+- **Corrected: counts and credits on the front page**, which had not followed the three
+  results on queue-number and treewidth added the same day. Two results, not one, are
+  proved on paper with a part checked in Lean
+  ([White's conjecture](conjectures/white_genus/) and
+  [the first bound on queue-number against treewidth](conjectures/queue_treewidth/));
+  twelve results, not nine, have proofs by OpenAI's GPT-6.3 Astra, and the three new ones
+  are now named there; and [docs/prior-art.md](docs/prior-art.md) says fifteen of
+  thirty-nine results, not of thirty-six. The answer to the treewidth question was added
+  to the highlights. No result, statement or grade changed.
 - **Added: [queue-number is not bounded by a polynomial in treewidth](conjectures/queue_quadratic/)**,
   a full answer to Open Problem 4 of Dujmović, Morin and Wood (2005): is the queue-number
   of a graph bounded by a polynomial in its treewidth? The answer is no. For every D ≥ 1
