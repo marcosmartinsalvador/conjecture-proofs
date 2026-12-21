@@ -10,7 +10,7 @@
   "machine_checked": false,
   "lean_part": "three steps of the argument, each on its own (the score step of the game, the matching behind inequality (3), and the arithmetic that turns inequalities (2) and (4) into n ≤ 16d); the theorem on graphs is written in Lean but not proved there.",
   "checked": "2026-12-19",
-  "rank": 19,
+  "rank": 20,
   "new": "partly anticipated",
   "doubt": "Partly anticipated: for k ≤ 15 the bound is Wiechert's k + 1, and a public, unrefereed, AI-assisted repository of 27 November 2026 (GitHub `123dd114514/queue-number-treewidth`) claims k + 2 for every k ≥ 3, which is better up to k = 15 and equal up to k = 31; the bound here is larger from k = 32 on. The description of layers at the start of the proof comes from notes of that repository, credited on the page. That repository's claim has not been checked here."
 }

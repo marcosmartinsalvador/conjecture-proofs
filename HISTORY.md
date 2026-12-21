@@ -5,6 +5,17 @@ file.
 
 ## 2026-12-22
 
+- **Added: [queue-number against treewidth, at least 2 to the power of a cube root](conjectures/queue_delay/)**,
+  a partial result on what is left of Open Problem 4 of Dujmović, Morin and Wood (2005):
+  how fast the largest queue-number of a graph of treewidth k grows. Proved: for every
+  D ≥ 1 there is a finite bipartite graph of treewidth at most 32·D³ that needs at least
+  2^(D−2) queues; [the page of 19 December](conjectures/queue_quadratic/) had 256·D⁵. The
+  upper bound is 2^k − 1 (Wiechert, 2017), and whether the growth is of the form c^k stays
+  open. **The whole statement is checked in Lean, with no hypotheses.** The proof and its
+  Lean formalisation were produced by OpenAI's GPT-6.3 Astra, then reviewed with Claude;
+  the proof in words was written with Claude from the Lean files. "New": fairly sure. It
+  is listed seventh, the first of the partial results; ranks of the results below it shift
+  by one. The three earlier pages on the same quantity now point to it.
 - **Reclassified: [graphs with no octahedron and n²/36 edges](conjectures/erdos_579_density/)
   is a known result.** Tanmay Patil published a Lean proof for every density below 1/16, made
   with OpenAI Codex, on 20 December 2026 at 16:38 UTC

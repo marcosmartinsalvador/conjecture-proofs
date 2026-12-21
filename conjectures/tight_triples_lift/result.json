@@ -9,7 +9,7 @@
   "label": "lean",
   "machine_checked": true,
   "checked": "2026-12-18",
-  "rank": 23,
+  "rank": 24,
   "new": "fairly sure",
   "doubt": "A theorem for all large orders was announced in November 2026 (Piga, Lang and Sanhueza-Matamala) without a bound or a paper; and doubling extends a 2024 theorem of Saengchampa and Uiyyasathian (for t ≡ 4, 8 mod 12) whose proof could not be read."
 }

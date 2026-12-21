@@ -1,0 +1,13 @@
+{
+  "slug": "queue_delay",
+  "title": "Queue-number against treewidth: at least 2 to the power of a cube root",
+  "kind": "partial",
+  "outcome": "Proved: for every D ≥ 1 there is a finite graph of treewidth at most 32·D³ with queue-number at least 2^(D−2), so the largest queue-number at treewidth k grows at least like 2 to the power of a cube root of k; whether it grows like c^k stays open",
+  "summary": "For every D ≥ 1 there is a finite bipartite graph of treewidth at most 32·D³ whose queue-number is at least 2^(D−2). The best bound before, also from here, had 256·D⁵ in place of 32·D³ and answered the question of Dujmović, Morin and Wood (2005) whether a polynomial bound holds (it does not). The upper bound is 2^k − 1 (Wiechert, 2017), and how fast the queue-number really grows stays open. The new bound exceeds the published k + 1 for every k from 296,352 on. The whole statement is checked in Lean. The proof and its Lean formalisation were produced by OpenAI's GPT-6.3 Astra, then reviewed with Claude, and the Lean check was re-run independently.",
+  "source": "V. Dujmović, P. Morin, D. R. Wood, \"Layout of graphs with bounded tree-width\", SIAM J. Comput. 34 (2005), 553–579, Open Problem 4.",
+  "url": "https://arxiv.org/abs/cs/0406024",
+  "label": "lean",
+  "checked": "2026-12-22",
+  "rank": 7,
+  "new": "fairly sure"
+}
