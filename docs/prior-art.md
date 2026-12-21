@@ -68,14 +68,16 @@ described on their page.
 
 ## What the searches changed
 
-Fifteen of the forty results here turned out to have been done before, or were
+Sixteen of the forty results here turned out to have been done before, or were
 published by someone else before this repository was public, mostly in public
 collections of machine-found proofs and in preprints on Zenodo rather than in papers.
 Two of those were found only in the search of 2 December 2026, which was the first to
 use a citation index, and one more in the wider search of 4 December 2026. The fifteenth, the
 [cycle formula](../conjectures/cycle_consistency_probability/), was not found by any search:
 it became known in December 2026 that the corrected formula had been proved earlier, in
-October 2026, a month before the proof here. Those are
+October 2026, a month before the proof here. The sixteenth, the
+[bound on Erdős problem 579](../conjectures/erdos_579_density/), was published by someone else
+three hours before the page here, and the search made that evening missed it. Those are
 the "known results" on the front page. See
 [HISTORY.md](../HISTORY.md) for the record.
 

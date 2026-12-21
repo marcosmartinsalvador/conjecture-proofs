@@ -1,30 +1,33 @@
-# Graphs with no octahedron, n²/36 edges and only small independent sets (a follow-up to someone else's answer to Erdős problem 579)
+# Graphs with no octahedron, n²/36 edges and only small independent sets (Erdős problem 579)
 
-**Checked in Lean. A partial result, and a follow-up: the answer to the problem itself is
-someone else's.** Erdős problem 579 asks whether a graph on n vertices with no octahedron
-K_{2,2,2} and at least δn² edges must have an independent set of size at least cn, for
-every δ > 0. Erdős, Hajnal, Sós and Szemerédi proved this in 1983 for δ > 1/8. In general
-the answer is no. That was first proved, with a Lean proof and δ = 3/2048, by a solver
-named "Jordan" on conjectures.io (accepted there on 3 October 2026). This page does not
-claim that answer. It proves a larger number, by a different construction: **for every
-ε > 0 there are arbitrarily large graphs with no octahedron, at least n²/36 edges and no
-independent set of more than εn vertices.** So the largest δ for which such graphs exist
-is at least 1/36 (about 0.028) instead of 3/2048 (about 0.0015). It is at most 1/8, and
-its exact value is not known. The construction and its Lean proof were produced by
-OpenAI's GPT-6.3 Astra, then reviewed with Claude. The whole statement is checked in
-Lean, with no hypotheses.
+**Checked in Lean. A known result:** someone else published a stronger theorem first, three
+hours before this page. Erdős problem 579 asks whether a graph on n vertices with no
+octahedron K_{2,2,2} and at least δn² edges must have an independent set of size at least cn,
+for every δ > 0. Erdős, Hajnal, Sós and Szemerédi proved this in 1983 for δ > 1/8. In general
+the answer is no. That was first proved, with a Lean proof and δ = 3/2048, by a solver named
+"Jordan" on conjectures.io (accepted there on 3 October 2026). **On 20 December 2026, at 16:38
+UTC, Tanmay Patil published a Lean proof for every δ < 1/16** ([the record](https://github.com/TanmayPatil-1/math-research-records/tree/b9f583c3ba90285ac3721f2c5a0bfaa626dab18d/records/erdos-579-octahedron),
+made with OpenAI Codex). This page, public since 19:48 UTC the same day, has δ = 1/36: for
+every ε > 0 there are arbitrarily large graphs with no octahedron, at least n²/36 edges and
+no independent set of more than εn vertices. That theorem contains this one. The proof here is
+correct and was found independently, but it is not a first. It was produced by OpenAI's GPT-6.3
+Astra, then reviewed with Claude; the whole statement is checked in Lean, with no hypotheses.
+
+> **Corrected on 22 December 2026.** Until then this page graded the number 1/36 "fairly sure"
+> to be new. The search made on the evening of 20 December did not find Tanmay Patil's
+> record, which was three hours old. See [who had what first](#is-it-new).
 
 **Read:** [idea of the proof](#idea-of-the-proof) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean) · [machine check](#machine-check) · [who had what first](#is-it-new)
 
 | | |
 |---|---|
-| Kind | Partial result, and a follow-up to someone else's answer. The problem was answered (no) by "Jordan" in October 2026; this page only improves the density, and the exact density stays open |
+| Kind | Known result. The problem was answered (no) by "Jordan" in October 2026, and a larger density than the one here was published by Tanmay Patil three hours before this page. The exact density stays open |
 | Outcome | Proved: for every ε > 0 and every N there is a graph on some n ≥ N vertices with no octahedron, at least n²/36 edges and no independent set of more than εn vertices. The negative answer to the problem is not from here |
 | Source | [Erdős problem 579](https://www.erdosproblems.com/579); P. Erdős, A. Hajnal, V. T. Sós, E. Szemerédi, "More results on Ramsey–Turán type problems", Combinatorica 3 (1983), 69–81 |
 | Machine check | **The whole statement.** Lean 4.36.0 with Mathlib accepts `result : Claim`, where `Claim` ([`Statement.lean`](Statement.lean)) is the sentence above, in Mathlib's own words for graphs. No hypotheses. See [machine check](#machine-check) |
 | Review | By an AI session that wrote none of the files (20 December 2026): the Lean statement compared with the sentence above and with Mathlib's definitions, the checker run again, the reused files compared with the author's, the search for earlier work |
-| Earlier work (not from here) | **The negative answer to the problem:** "Jordan", [conjectures.io result e4934265](https://conjectures.io/results/e4934265-aa96-4bf5-a3c0-d01153dfcfaa), a Lean proof with δ = 3/2048, accepted on 3 October 2026 and rebuilt independently by three other groups. **The upper limit 1/8:** Erdős, Hajnal, Sós and Szemerédi (1983). See [who had what first](#is-it-new) |
-| New? | The number 1/36: fairly sure. The negative answer: no, it is someone else's. See [who had what first](#is-it-new) |
+| Earlier work (not from here) | **The negative answer to the problem:** "Jordan", [conjectures.io result e4934265](https://conjectures.io/results/e4934265-aa96-4bf5-a3c0-d01153dfcfaa), a Lean proof with δ = 3/2048, accepted on 3 October 2026 and rebuilt independently by three other groups. **Every density below 1/16, which contains 1/36:** Tanmay Patil, [a Lean proof](https://github.com/TanmayPatil-1/math-research-records/tree/b9f583c3ba90285ac3721f2c5a0bfaa626dab18d/records/erdos-579-octahedron) of 20 December 2026, 16:38 UTC. **The upper limit 1/8:** Erdős, Hajnal, Sós and Szemerédi (1983). See [who had what first](#is-it-new) |
+| New? | No. The number 1/36 is contained in Tanmay Patil's theorem, and the negative answer is "Jordan"'s. See [who had what first](#is-it-new) |
 | Who did the work | The construction and every Lean proof of it were written by OpenAI's GPT-6.3 Astra. The statement of the bound as a claim of its own ([`Statement.lean`](Statement.lean) and the last 53 lines of [`Proof.lean`](Proof.lean)), the review, the files in [`checkers/`](checkers/) and this page were made with Claude (AI models of Anthropic) |
 
 ## Overview
@@ -56,16 +59,17 @@ which, for every ε > 0, there are arbitrarily large graphs with no octahedron, 
 |---|---|---|
 | upper limit | at most 1/8 = 0.125 | Erdős, Hajnal, Sós and Szemerédi, 1983 |
 | first lower bound | at least 3/2048 ≈ 0.0015 | "Jordan", Lean proof, October 2026 |
-| **this page** | **at least 1/36 ≈ 0.028** | Lean proof, December 2026 |
+| best known here | at least 1/16 ≈ 0.063 | Tanmay Patil, Lean proof, 20 December 2026 |
+| this page | at least 1/36 ≈ 0.028 | Lean proof, 20 December 2026, later the same day |
 
-So this page multiplies the lower bound by about 19, and the gap to the upper limit goes
-from a factor of about 85 to a factor of 4.5.
+So the bound of this page was already improved when it was published. With Tanmay Patil's
+bound the gap to the upper limit is a factor of 2.
 
 **What is not proved.**
 
 - The answer to the problem. That θ > 0 is "Jordan"'s result. The claim here implies it
   (this step is in Lean too, as `claim_gives_answer`), but it came eleven weeks later.
-- The exact value of θ. It lies between 1/36 and 1/8.
+- The exact value of θ. It lies between 1/16 (Tanmay Patil) and 1/8.
 - That 1/36 is the best this construction can do. The Lean proof fixes one choice of a
   parameter (label sets that are a third of their ground set); other choices have not
   been checked.
@@ -76,9 +80,9 @@ from a factor of about 85 to a factor of 4.5.
 wrote its Lean proof on 20 December 2026, as an answer to the problem, which the problem's
 own page still lists as open with a note that a formalisation "claims to construct a
 counterexample". The review that followed the same day found what is behind that note:
-"Jordan"'s proof of October. So the answer was already known, and what is left of the new
-proof is its number, 1/36, which was inside one of its lemmas (`construct`) and not in its
-final statement. A Claude session stated that number as a claim of its own and proved it
+"Jordan"'s proof of October. So the answer was already known, and what was left of the new
+proof was its number, 1/36 (which, as became known on 22 December, was not new either). It
+was inside one of its lemmas (`construct`) and not in its final statement. A Claude session stated that number as a claim of its own and proved it
 from the author's lemma (about fifty lines of Lean). A second Claude session, which had
 written none of the files, then compared the new statement with the sentence it should
 say, ran the checker again and checked that the author's files are otherwise unchanged.
@@ -103,8 +107,8 @@ Here ≫_δ n means: at least cn, for a constant c > 0 that depends only on δ. 
 answer is a proof for every δ > 0, or one δ > 0 with graphs that have no octahedron, at
 least δn² edges and independent sets smaller than every fixed fraction of n. The second
 is what "Jordan" gave, with δ = 3/2048. This page gives it again with δ = 1/36. Since the
-answer was known, that is a partial result on the question that is left: what is the
-largest such δ?
+answer was known, it was presented at first as a partial result on the question that is
+left (what is the largest such δ?); a better one was already public.
 
 ## What is proved
 
@@ -287,10 +291,22 @@ large to build. Its output is in [`checkers/output/`](checkers/output/).
 
 ## Is it new?
 
-**The number 1/36: fairly sure. The negative answer to the problem: no, it is someone
-else's.**
+**No.** Both the negative answer to the problem and a density above 1/36 were published by
+others first.
 
-**What was already there.**
+**The density.** Tanmay Patil,
+[`TanmayPatil-1/math-research-records`](https://github.com/TanmayPatil-1/math-research-records/tree/b9f583c3ba90285ac3721f2c5a0bfaa626dab18d/records/erdos-579-octahedron), folder `records/erdos-579-octahedron`, commit
+b9f583c of 20 December 2026, 16:38 UTC: for every d < 1/16, every c > 0 and every N there is a
+graph on n ≥ N vertices with no octahedron, at least dn² edges and no independent set of cn
+vertices or more. The Lean file was made with OpenAI Codex under Tanmay Patil's direction; it was
+announced a minute later as
+[issue 84 of plasma-ai/erdos](https://github.com/plasma-ai/erdos/issues/84). An hour later a
+second record followed that reaches 1/16 itself. The Lean file was read for this page, not
+compiled. The Lean proof here was finished at 18:06 UTC and this page became public at 19:48
+UTC, so the other proof came first; the two were found independently. This became known here on 22
+December 2026, and the result was moved to the known results.
+
+**What was already there before December.**
 
 - *The negative answer.* A Lean proof by a solver named "Jordan", submitted to
   conjectures.io
@@ -312,7 +328,8 @@ else's.**
   ([arXiv:1109.4428](https://arxiv.org/abs/1109.4428)) and by Liu, Reiher, Sharifzadeh and
   Staden ([arXiv:2103.10423](https://arxiv.org/abs/2103.10423)).
 
-**What was searched for the number** (20 December 2026, evening): any density above
+**What was searched for the number before this page was released** (20 December 2026,
+evening): any density above
 3/2048, any remark that the constant of the first construction can be raised, any claimed
 exact value, and any upper limit below 1/8.
 
@@ -332,15 +349,11 @@ exact value, and any upper limit below 1/8.
   to 20 December 2026, OpenAlex, zbMATH Open, Zenodo, MathOverflow and Mathematics Stack
   Exchange.
 
-Nothing was found that gives a density above 3/2048, an exact value, or an upper limit
-below 1/8. The only recent texts on the problem besides the records above are three notes
+Nothing was found that evening that gives a density above 3/2048, an exact value, or an
+upper limit below 1/8. The search missed Tanmay Patil's record, then three hours old: it read
+the files of plasma-ai/erdos, not its issues. The only recent texts on the problem besides the records above are three notes
 on Zenodo (1 and 3 December 2026) that prove the statement under extra conditions and say
 the problem itself is open.
-
-**Why only "fairly sure".** The first answer has been public for eleven weeks, several
-groups post AI-found results on the Erdős problems every day, and raising the constant is
-the natural next step for any of them. The search was made on one evening and should be
-repeated before anyone relies on the number being the best known.
 
 **Not searched, or could not be opened:** conjectures.io itself and the web archives; the
 comments of one issue of the grandchallenge project; Google Scholar and MathSciNet; X and

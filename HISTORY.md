@@ -3,6 +3,18 @@
 What was added, corrected or reclassified, newest first. Nothing is removed from this
 file.
 
+## 2026-12-22
+
+- **Reclassified: [graphs with no octahedron and n²/36 edges](conjectures/erdos_579_density/)
+  is a known result.** Tanmay Patil published a Lean proof for every density below 1/16, made
+  with OpenAI Codex, on 20 December 2026 at 16:38 UTC
+  (`TanmayPatil-1/math-research-records`, commit b9f583c). That contains the bound n²/36, which
+  was added here three hours later as a partial result graded "fairly sure". The search made
+  before the release did not find that record; it was found on 22 December. The proof here is
+  correct, checked in Lean and independent, but it is not a first. The page, the table and
+  the counts now say so; no Lean file changed. It moved from rank 25 to the end of the
+  known results (ranks of the results below it shifted by one).
+
 ## 2026-12-20
 
 - **Added: [graphs with no octahedron, n²/36 edges and only small independent sets](conjectures/erdos_579_density/)**,
