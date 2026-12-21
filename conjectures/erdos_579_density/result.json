@@ -1,13 +1,14 @@
 {
   "slug": "erdos_579_density",
-  "title": "Graphs with no octahedron, n²/36 edges and only small independent sets (a follow-up to someone else's answer to Erdős problem 579)",
-  "kind": "partial",
-  "outcome": "Lower bound proved: for every ε > 0 there are arbitrarily large graphs with no octahedron, at least n²/36 edges and no independent set of more than εn vertices; the negative answer to the problem is someone else's, and the exact density (between 1/36 and 1/8) stays open",
-  "summary": "Erdős problem 579 (does a graph with no octahedron K_{2,2,2} and at least δn² edges always have an independent set of linear size?) was answered in the negative by others: a Lean proof by a solver named \"Jordan\" on conjectures.io, accepted on 3 October 2026, with δ = 3/2048; that is not from here. Proved here, and checked in Lean in full: the same holds with δ = 1/36, by a different and much shorter construction. For every ε > 0 and every N there is a graph on some n ≥ N vertices with no octahedron, at least n²/36 edges and no independent set of more than εn vertices. The upper limit 1/8 is due to Erdős, Hajnal, Sós and Szemerédi (1983); the exact density is not known. The construction and its Lean proof were produced by OpenAI's GPT-6.3 Astra, then reviewed with Claude, and the Lean check was re-run independently.",
+  "title": "Graphs with no octahedron, n²/36 edges and only small independent sets (Erdős problem 579)",
+  "kind": "known",
+  "outcome": "Proved: such graphs exist, arbitrarily large, for every bound εn on the independent sets",
+  "summary": "For every ε > 0 there are arbitrarily large graphs with no octahedron K_{2,2,2}, at least n²/36 edges and no independent set of more than εn vertices. This implies the negative answer to Erdős problem 579, which was already known.",
   "source": "Erdős problem 579; P. Erdős, A. Hajnal, V. T. Sós, E. Szemerédi, \"More results on Ramsey–Turán type problems\", Combinatorica 3 (1983), 69–81.",
   "url": "https://www.erdosproblems.com/579",
   "label": "lean",
   "checked": "2026-12-20",
-  "rank": 25,
-  "new": "the number 1/36: fairly sure; the negative answer to the problem is someone else's"
+  "rank": 40,
+  "new": "no",
+  "first_by": "Tanmay Patil (`TanmayPatil-1/math-research-records`, commit b9f583c, 20 December 2026, 16:38 UTC, made with OpenAI Codex): a Lean proof for every density below 1/16, which contains 1/36. That was three hours before this page was public; the search of that evening did not find it. Found on 22 December 2026; that Lean file was read here, not compiled. The negative answer to the problem itself was first proved by \"Jordan\" on conjectures.io (3 October 2026, density 3/2048)."
 }
