@@ -1,0 +1,16 @@
+{
+  "slug": "path_balanced_bst",
+  "title": "Path-balanced search trees cost O(log n) per look-up",
+  "kind": "full",
+  "outcome": "Proved: O(log n) amortized",
+  "summary": "If after every look-up in a binary search tree the search path is rebuilt into a complete balanced tree, then m look-ups in any starting tree with n keys cost O((m + n) log n) in total. The best bound before was larger by a factor 2^(log* n) (log* n)².",
+  "asked": "Sleator; Dorfman, Kaplan, Kozma, Pettie and Zwick 2018",
+  "source": "D. Dorfman, H. Kaplan, L. Kozma, S. Pettie and U. Zwick, \"Improved bounds for multipass pairing heaps and path-balanced binary search trees\", ESA 2018, arXiv:1806.08692.",
+  "url": "https://arxiv.org/abs/1806.08692",
+  "found_by": "Claude",
+  "lean_by": "Claude",
+  "label": "lean",
+  "checked": "2026-12-22",
+  "rank": 2.5,
+  "new": "fairly sure"
+}

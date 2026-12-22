@@ -5,6 +5,11 @@ file.
 
 ## 2026-12-22
 
+- **New result: [path-balanced search trees cost O(log n) per look-up](conjectures/path_balanced_bst/)**. If after
+  every look-up in a binary search tree the search path is rebuilt into a complete balanced tree
+  (Sleator's path-balance heuristic), then m look-ups in any starting tree with n keys cost
+  O((m + n) log n) in total. The best bound before was larger by a factor 2^(log\* n)·(log\* n)². Checked
+  in Lean from start to finish (statement sha256 `ae72f36ca674b330`, proof sha256 `b188a34ee805c3b1`, 8 files).
 - **New result: [on-line chain partitioning is polynomial](conjectures/online_chains/)**, the
   answer (yes) to a question of H. A. Kierstead of 1981. For every w one on-line algorithm
   partitions every finite order of width at most w into at most 17340·w²⁴ chains; the best bound
