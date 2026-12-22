@@ -110,12 +110,10 @@ with every definition and theorem it uses, those of Mathlib included, allows onl
 three axioms, and confirms that the statement of `result` is `Claim`. A mistake in Lean's
 kernel or in the compiled Mathlib would have to be repeated in nanoda to go unnoticed.
 
-**What it gave.** On 22 December 2026 nanoda 0.4.17 accepted every proof it was given: 34 of
-the 41 results here. For each it re-checked between about 4,500 and 34,000 definitions and
-theorems, in most cases within a few seconds; the three-table proof, which holds large finite
-computations, took six and a half minutes. The seven proofs with the longest computations had
-not been through it when this was written: longer odd cycles, queue-number and stack-number,
-5-cycles, 7-cycles, tight Hamilton cycles, White's genus and tilted R-polynomials.
+**What it gave.** On 22 December 2026 nanoda 0.4.17 accepted the `result` of all 41 pages. For
+each it re-checked between about 4,500 and 54,000 definitions and theorems, in most cases within
+a few seconds; the three-table proof, which holds large finite computations, took six and a half
+minutes. For the two results that are only partly in Lean, this covers the part that is.
 
 On GitHub it runs whenever a proof is added or changed, after the main checker.
 
