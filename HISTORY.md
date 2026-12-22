@@ -5,6 +5,11 @@ file.
 
 ## 2026-12-22
 
+- **New result: [every tree can be drawn in linear area](conjectures/tree_drawing_area/)**, the answer (yes)
+  to a question that Di Battista and Frati (2014) and Chan (2018) call open. There is a constant C such
+  that every tree with n vertices can be drawn on an integer grid of area at most C·n, with straight edges
+  and no crossings; the best bound before was n·2^{O(√(log log n · log log log n))}. Checked in Lean from
+  start to finish (statement sha256 `03b1dec66d99f330`, proof sha256 `d3c22bd12bb729ae`, 20 files).
 - **Added: [the Oberwolfach problem with four tables](conjectures/oberwolfach_many/)**, a full
   resolution of the four-table case. For every four table sizes of at least 3 there is a
   seating plan in which every two people sit next to each other exactly once (for an even
