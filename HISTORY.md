@@ -5,6 +5,11 @@ file.
 
 ## 2026-12-22
 
+- **Queue-number against treewidth now has one row on the front page, not four.** The row of
+  [the full answer](conjectures/queue_quadratic/) links to the three pages with other bounds:
+  [the cube root](conjectures/queue_delay/), [k²/log k](conjectures/queue_power/) and
+  [the first bound](conjectures/queue_treewidth/), which is proved on paper with three steps in
+  Lean. All four pages stay as they were, and so do their statements, proofs and grades.
 - **[White's conjecture on the genus of complete tripartite graphs](conjectures/white_genus/):
   now checked in Lean in full, and reclassified as a known result.**
   - *In Lean.* `Claim` is now the whole conjecture, for all l ≥ m ≥ n ≥ 1 and with no

@@ -54,6 +54,10 @@ start with a letter and contain only letters, digits and underscores.
   reason for doubt; a known result has `first_by` instead.
 - If the result settles conjectures of two papers, the second goes in an optional
   `"more_sources"` list of `{"asked": ..., "source": ..., "url": ...}`.
+- One question has one row. A partial result on a question that another result here answers
+  better keeps its page, and has `"row_of": "<that folder>"` and `"row_text"`, a few words on
+  what it adds, in place of a row. The front page then links to it from that row. If it is
+  proved on paper, `row_text` says so.
 
 ## A result proved on paper only
 

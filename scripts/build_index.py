@@ -23,6 +23,10 @@ Lean rests on paper.
 
 "doubt" is optional: one short sentence, shown under a result with a mark, when there is a
 stated reason to doubt that it was first. The full account is on the result's page.
+
+"row_of" and "row_text" are optional and go together. They are for a partial result on a
+question that another result here answers better: it gets no row of its own, and the row of
+the result named in "row_of" links to its page with the words in "row_text".
 """
 import hashlib
 import json
@@ -44,7 +48,7 @@ FIELDS = ('slug', 'title', 'kind', 'outcome', 'summary', 'asked', 'source', 'url
           'found_by', 'lean_by', 'label', 'checked', 'rank', 'new')
 # the longest text the front page takes, in characters
 LIMITS = {'title': 80, 'outcome': 50, 'summary': 330, 'asked': 70, 'doubt': 230,
-          'lean_part': 200, 'first_by': 260}
+          'lean_part': 200, 'first_by': 260, 'row_text': 160}
 # the last time every result listed as new was searched again for earlier work
 LAST_NEW_SEARCH = '22 December 2026'
 DOUBT_MARK = '⚠'
@@ -70,6 +74,11 @@ def load():
     ranks = [r.get('rank') for r in results]
     for x in sorted({x for x in ranks if ranks.count(x) > 1}, key=str):
         problems.append(f'two results have the rank {x}')
+    own_row = {r.get('slug') for r in results if 'row_of' not in r and r.get('kind') != 'known'}
+    for r in results:
+        if 'row_of' in r and r['row_of'] not in own_row:
+            problems.append(f'{r.get("slug")}: "row_of" must name a result, not a known one, '
+                            'that has a row of its own')
     return results, problems
 
 
@@ -77,7 +86,7 @@ def check_result(r, slug, d):
     bad = [f'result.json has no "{f}"' for f in FIELDS if f not in r]
     if r.get('machine_checked', True) not in (True, False):
         bad.append('"machine_checked" must be true or false')
-    for f in ('lean_part', 'doubt', 'first_by'):
+    for f in ('lean_part', 'doubt', 'first_by', 'row_of', 'row_text'):
         if f in r and (not isinstance(r[f], str) or not r[f].strip()):
             bad.append(f'"{f}" must be a non-empty sentence')
     needed = (REQUIRED_LEAN_PART if lean_part(r) else
@@ -93,6 +102,12 @@ def check_result(r, slug, d):
         bad.append('a known result needs "first_by"')
     if r.get('kind') == 'known' and 'doubt' in r:
         bad.append('a known result has "first_by", not "doubt"')
+    if ('row_of' in r) != ('row_text' in r):
+        bad.append('"row_of" and "row_text" go together')
+    if 'row_of' in r and r.get('kind') != 'partial':
+        bad.append('only a partial result can stand in the row of another')
+    if 'row_of' in r and on_paper(r) and 'on paper' not in r.get('row_text', ''):
+        bad.append('"row_text" must say that the result is proved on paper')
     want = 'lean-partial' if lean_part(r) else 'written' if on_paper(r) else 'lean'
     if r.get('label') in LABELS and r['label'] != want:
         bad.append(f'the label should be "{want}" ("machine_checked" and "lean_part" say so)')
@@ -187,12 +202,15 @@ def title_link(r):
     return f"[**{cell(r['title'])}**](conjectures/{r['slug']}/)"
 
 
-def result_cell(r):
+def result_cell(r, others=()):
     out = f"{title_link(r)}<br>**{cell(r['outcome'])}.** {cell(r['summary'])}"
     if lean_part(r):
         out += f'<br>*Checked in Lean:* {cell(lean_part(r))}. The rest is proved on paper.'
     if r.get('doubt'):
         out += f"<br>{DOUBT_MARK} {cell(r['doubt'])}"
+    if others:
+        out += '<br>*Other pages on this question:* ' + '; '.join(
+            f"[{cell(o['row_text'])}](conjectures/{o['slug']}/)" for o in others) + '.'
     return out
 
 
@@ -209,11 +227,12 @@ def by_cell(r):
     return f"{cell(r['found_by'])}; Lean: {cell(r['lean_by'])}"
 
 
-def table(rows, numbered=False):
+def table(rows, results, numbered=False):
     n = '# | ' if numbered else ''
     out = [f'| {n}Result | Asked by | Proof by |', '|---' * (4 if numbered else 3) + '|']
-    for i, r in enumerate(rows, 1):
-        out.append(f"| {f'{i} | ' if numbered else ''}{result_cell(r)} | "
+    for i, r in enumerate((r for r in rows if 'row_of' not in r), 1):
+        others = [o for o in results if o.get('row_of') == r['slug']]
+        out.append(f"| {f'{i} | ' if numbered else ''}{result_cell(r, others)} | "
                    f"{asked_cell(r)} | {by_cell(r)} |")
     return out
 
@@ -237,6 +256,13 @@ def tables(results):
     if written:
         line += f'; {len(written)} more, proved on paper only'
     line += f'; and {plural(len(known), "result", "results")} that someone else had first.'
+    inside = [r for r in results if 'row_of' in r]
+    if inside:
+        n = dict(enumerate('One Two Three Four Five Six Seven Eight Nine'.split(), 1)).get(
+            len(inside), str(len(inside)))
+        line += (f' {n} of the partial results {"has" if len(inside) == 1 else "have"} no '
+                 'separate row: the row of a better result on the same question links to '
+                 f'{"it" if len(inside) == 1 else "them"}.')
     out = [BEGIN, '', line + ' Each table is in rough order of significance.', '',
            f'{DOUBT_MARK} marks a result of which others had a part, or whose search for '
            'earlier work has a known gap. For the rest nothing earlier was found. The results '
@@ -244,20 +270,20 @@ def tables(results):
            '([how, and what that can miss](docs/prior-art.md)).', '',
            '### Full resolutions', '',
            'Each of these settles a conjecture, a listed problem or a stated question. '
-           'Where a larger problem stays open, the row says so.', ''] + table(full, True)
-    if partly:
+           'Where a larger problem stays open, the row says so.', ''] + table(full, results, True)
+    if [r for r in partly if 'row_of' not in r]:
         out += ['', '### Partly machine-checked', '',
                 'Proved on paper, with a part checked in Lean. A written proof can read well '
                 'and still have a hole in it, so these are less certain than the others.',
-                ''] + table(partly)
-    if written:
+                ''] + table(partly, results)
+    if [r for r in written if 'row_of' not in r]:
         out += ['', '### Proved on paper, not machine-checked', '',
                 'No proof assistant has checked these. A written proof can read well and still '
                 'have a hole in it, so these are less certain than the others.',
-                ''] + table(written)
+                ''] + table(written, results)
     out += ['', '### Partial results', '',
             'Each of these settles part of a question.', ''] + (
-                table(part) if part else ['None yet.'])
+                table(part, results) if part else ['None yet.'])
     out += ['', '### Known results', '',
             'Proved and checked in Lean here, but someone else had them first. They are not '
             'claimed as new.', '']

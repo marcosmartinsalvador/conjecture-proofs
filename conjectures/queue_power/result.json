@@ -12,5 +12,7 @@
   "label": "lean",
   "checked": "2026-12-19",
   "rank": 8,
-  "new": "fairly sure"
+  "new": "fairly sure",
+  "row_of": "queue_quadratic",
+  "row_text": "at least k²/(120⌈log₂ k⌉) queues, the best bound here for k from 1403 to about 950,000"
 }
