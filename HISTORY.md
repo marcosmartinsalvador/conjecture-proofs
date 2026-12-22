@@ -5,6 +5,45 @@ file.
 
 ## 2026-12-22
 
+- **The front page and nine result pages rewritten for a reader who comes here first.** No
+  Lean file, statement, proof or grade changed.
+  - Each row of the front page now says what is proved in one or two sentences, who asked,
+    and which model found the proof. The longer accounts that stood there are on the
+    results' own pages. The nine pages (thickness, Heffter arrays, three tables,
+    queue-number and stack-number, tight cycles, 5-cycles, 7-cycles, longer odd cycles,
+    Tree Product) now open with the theorem.
+  - Corrected: the summary tables of [the cycle formula](conjectures/cycle_consistency_probability/)
+    and of [Ku's Conjecture 5.4](conjectures/ku_kinarow_conj54/) still said "Full
+    resolution" though both are known results; a link on the page of
+    [flag layered families](conjectures/flag_layered_blowup/) led nowhere; the front page
+    said that every result had been searched again on 2 and 5 December, which was not true
+    of those added later, and that nearly all come from papers of 2025 and 2026, which is
+    no longer so.
+  - The automatic check of the front page now also compares each page with its data,
+    checks the fingerprints a page quotes and every link inside the repository, and
+    refuses rows that are too long. It would have caught the first two mistakes.
+- **Every result listed as new was searched for again**, with a program that asks the
+  literature, GitHub, Zenodo and the registries of machine-found results the same questions
+  for each. Two pages changed because of it:
+  - **Reclassified: [a quasigroup of order 18](conjectures/cgmn_recursive_mds_q18/) is a
+    known result.** Alejandro Lizardi published tables of orders 14 and 18, with a program
+    that checks them, on 19 June 2026 (`alejlizardi/Periapsis_papers`, commit cd417e4), and
+    two more constructions were public before the page here. The searches of 4 and
+    5 December missed all three. The page here called the case "the last open case", which
+    was wrong. The proof is correct, checked in Lean and independent, but it is not a first.
+  - **[Kourovka problem 20.52](conjectures/kourovka_20_52_class_deficiency/) has been
+    answered in full by others**, and the answer is no: m = 2¹⁴ is impossible (announced by
+    H. Jiao on 28 November 2026, proved in Lean by two people on 15 December). The page
+    and the front page now say so. The partial result here, the family of groups for odd
+    powers of 2, stands as it was, with the same grade.
+- **Corrected: the row and page of [Procesi's embedding problem](conjectures/procesi_embedding_charp/)**
+  said that the algebras are over F_p. They are over F_p[θ]/(θ²), as the Lean statement and
+  the rest of the page always said. It was the one mismatch found when all 41 Lean
+  statements were read next to the front page.
+- **A second proof checker.** [`scripts/second_checker.sh`](scripts/second_checker.sh) hands
+  a proof to nanoda, a checker written by other people that shares no code with Lean's own.
+  It now runs on GitHub whenever a proof changes. What it gave for the proofs here is in
+  [docs/verification.md](docs/verification.md#a-second-checker-not-leans-own).
 - **Added: [queue-number against treewidth, at least 2 to the power of a cube root](conjectures/queue_delay/)**,
   a partial result on what is left of Open Problem 4 of Dujmović, Morin and Wood (2005):
   how fast the largest queue-number of a graph of treewidth k grows. Proved: for every
@@ -13,9 +52,8 @@ file.
   upper bound is 2^k − 1 (Wiechert, 2017), and whether the growth is of the form c^k stays
   open. **The whole statement is checked in Lean, with no hypotheses.** The proof and its
   Lean formalisation were produced by OpenAI's GPT-6.3 Astra, then reviewed with Claude;
-  the proof in words was written with Claude from the Lean files. "New": fairly sure. It
-  is listed seventh, the first of the partial results; ranks of the results below it shift
-  by one. The three earlier pages on the same quantity now point to it.
+  the proof in words was written with Claude from the Lean files. "New": fairly sure. The
+  three earlier pages on the same quantity now point to it.
 - **Reclassified: [graphs with no octahedron and n²/36 edges](conjectures/erdos_579_density/)
   is a known result.** Tanmay Patil published a Lean proof for every density below 1/16, made
   with OpenAI Codex, on 20 December 2026 at 16:38 UTC

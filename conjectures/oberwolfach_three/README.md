@@ -1,18 +1,16 @@
 # The Oberwolfach problem with three tables: a seating plan exists for every size except 3, 3, 5
 
-**Proved, and machine-checked.** The Oberwolfach problem (G. Ringel, 1967) asks whether n
-people can dine at round tables of given sizes, night after night, so that in the end every
-two of them have sat next to each other exactly once. For two tables the answer has been
-known in full since 2013. This page settles three tables: **for tables of sizes a, b and c
-(each at least 3) such a seating plan exists, for every a, b and c, with the single
-exception 3, 3, 5**, where none exists. Lean accepts a theorem whose statement is this
-sentence, with no hypotheses, so the whole proof is checked by machine (13 December 2026).
-Many cases were known before: every n up to 100 by computer, every sufficiently large n
-without a construction or a bound, and several infinite families (see
-[is it new?](#is-it-new)). The proof and its Lean formalisation were produced by OpenAI's
-GPT-6.3 Astra, then checked and reviewed with Claude. The one thing Lean cannot check is
-that the 51-line statement says what the problem says; it was compared with the source by
-an AI session that did not write it.
+**Theorem.** Let a, b, c ≥ 3 and n = a + b + c. The complete graph on n vertices (minus a
+perfect matching when n is even) splits into copies of the union of three disjoint cycles
+of lengths a, b and c, except when the lengths are 3, 3, 5, where it does not.
+
+**The whole proof is checked in Lean, both directions.** This is the case of three tables of
+the Oberwolfach problem (G. Ringel, 1967): can n people dine at round tables of given sizes,
+night after night, so that every two of them sit next to each other exactly once? Two tables
+were settled in 2013. For three tables many cases were known before: every n up to 100 by
+computer, every sufficiently large n without a bound, and several infinite families (see
+[is it new?](#is-it-new)). Four or more tables stay open. The proof and its Lean version
+were produced by OpenAI's GPT-6.3 Astra, then checked and reviewed with Claude.
 
 **Read:** [what is proved](#what-is-proved) · [idea of the proof](#idea-of-the-proof) · [machine check](#machine-check) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean) · [the construction in words](PROOF.md) · [is it new?](#is-it-new)
 

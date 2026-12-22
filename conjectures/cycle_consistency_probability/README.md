@@ -8,7 +8,7 @@
 
 | | |
 |---|---|
-| Kind | Full resolution |
+| Kind | Known result |
 | Outcome | Disproved as printed; corrected formula proved |
 | Source | [P. Horak, I. Semaev, "Inconsistency Probability of Sparse Equations over F2", arXiv:2603.24890v1 (26 March 2026), the conjecture of the last subsection](https://arxiv.org/abs/2603.24890) |
 | Machine check | Lean 4.36.0 with Mathlib v4.36.0; accepted on 2026-11-26 |

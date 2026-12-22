@@ -1,14 +1,17 @@
 {
   "slug": "cycle_consistency_probability",
-  "title": "Random equations on a cycle: the printed formula is wrong, the corrected one is proved",
+  "title": "Random equations on a cycle",
   "kind": "known",
   "outcome": "Disproved as printed; corrected formula proved",
-  "summary": "The printed formula for the consistency probability of a cycle is false; the corrected formula is proved.",
+  "summary": "The printed formula for the chance that a random system of equations on a cycle is consistent is false; the corrected one is proved.",
+  "asked": "Horak, Semaev 2026",
   "source": "P. Horak, I. Semaev, \"Inconsistency Probability of Sparse Equations over F2\", arXiv:2603.24890v1 (26 March 2026), the conjecture of the last subsection.",
   "url": "https://arxiv.org/abs/2603.24890",
+  "found_by": "Claude",
+  "lean_by": "Claude",
   "label": "lean",
   "checked": "2026-11-26",
   "rank": 14,
   "new": "no",
-  "first_by": "The corrected formula had already been proved earlier, in October 2026, about a month before the proof here (26 November 2026), and the printed formula was a misprint. This became known here in December 2026. No public note of that earlier proof was found on 13 December 2026; it will be cited here once it is public. The proof here is a later, independent one, checked in Lean."
+  "first_by": "The corrected formula was proved earlier by someone else, in October 2026; the printed one was a misprint. No public note of that proof was found; it will be cited here once there is one."
 }

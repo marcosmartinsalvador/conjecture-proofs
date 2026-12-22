@@ -1,18 +1,14 @@
 # The thickness of complete bipartite graphs: the formula of Beineke, Harary and Moon holds for every size
 
-**Proved, and machine-checked.** The thickness of a graph is the smallest number of planar
-graphs into which its edges can be split. In 1964 L. W. Beineke, F. Harary and J. W. Moon
-found the thickness of the complete bipartite graph $`K_{m,n}`$ for most sizes: it is
-⌈mn / (2(m + n − 2))⌉. They left open a thin family of sizes with m and n both odd, and
-whether the formula holds there too has been asked ever since. This page proves it: **the
-formula holds for every m and n**. Lean accepts a theorem whose statement is this formula,
-with no hypotheses, so the whole proof is checked by machine (12 December 2026): that this
-many planar layers are enough, and that fewer are not. Two families of the open sizes and
-eleven small ones had been settled before by others (see [is it new?](#is-it-new)). The
-proof and its Lean formalisation were produced by OpenAI's GPT-6.3 Astra, then reviewed
-with Claude. The one thing Lean cannot check is that the 42-line statement says what the
-conjecture says; it was compared with the sources by an AI session that did not write it.
-No mathematician has read the proof.
+**Theorem.** For all positive integers m, n with m + n ≥ 3, the edges of the complete
+bipartite graph $`K_{m,n}`$ can be split into ⌈mn / (2(m + n − 2))⌉ planar graphs, and into
+no fewer. In other words, this number is the *thickness* of $`K_{m,n}`$.
+
+**The whole proof is checked in Lean.** L. W. Beineke, F. Harary and J. W. Moon found the
+formula in 1964 and proved it for all sizes but a thin family with m and n both odd.
+Whether it holds there too has been asked ever since. Two families of the open sizes and
+eleven small ones were settled by others before (see [is it new?](#is-it-new)). The proof
+and its Lean version were produced by OpenAI's GPT-6.3 Astra and reviewed with Claude.
 
 **Read:** [written proof](PROOF.md) · [idea of the proof](#idea-of-the-proof) · [machine check](#machine-check) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean) · [is it new?](#is-it-new)
 

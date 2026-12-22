@@ -40,7 +40,7 @@ The Lean statements were compared with the proof on paper by AI sessions other t
 - Not statements of the result, but steps of the proof on paper: two explicit counts (the sizes of the graph in Proposition 2 and the exact numbers of points and layers in the first sentence of Theorem 3 of [`PROOF.md`](PROOF.md)). The Lean proofs use constructions of their own, and the rates that these counts lead to are checked.
 - The disproof of the conjecture and the upper bound 2m − 5 are other people's work, and they are not checked here.
 
-**What is not proved.** The exact maximum. For triples it lies between 2m − O(m^{3/4}) and 2m − 5; for larger r the known lower and upper bounds are far apart. And nothing is said under a stronger reading of the word "flag" ([below](#what-is-proved-here)).
+**What is not proved.** The exact maximum. For triples it lies between 2m − O(m^{3/4}) and 2m − 5; for larger r the known lower and upper bounds are far apart. And nothing is said under a stronger reading of the word "flag" ([below](#what-is-proved)).
 
 ## The statement as printed
 

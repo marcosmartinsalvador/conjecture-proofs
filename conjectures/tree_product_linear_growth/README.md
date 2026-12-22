@@ -1,11 +1,12 @@
 # The Tree Product Conjecture fails for linear growth (the case d = 1)
 
-**Disproved, and machine-checked.** Conjecture 14 of Campbell, Distel, Gollin, Harvey,
-Hendrey, Hickingbotham, Mohar and Wood is false. Lean accepts a theorem whose statement
-is the negation of the conjecture, so the whole proof is checked by machine (since
-4 December 2026). A written proof is kept here as the argument a person can read. The
-one thing Lean cannot check is that the 70-line statement says what the paper says; it
-was compared with the paper line by line.
+**Theorem.** For every g and h there is a finite connected graph, with at most 45r vertices in
+every ball of radius r, that is not a subgraph of T ⊠ K_g for any tree T with at most h·r
+vertices in every ball of radius r. So Conjecture 14 of Campbell, Distel, Gollin, Harvey,
+Hendrey, Hickingbotham, Mohar and Wood (2022) is false.
+
+**The whole disproof is checked in Lean** (since 4 December 2026). The
+[written proof](PROOF.md) is the argument a person can read. Both were made with Claude.
 
 **Read:** [written proof](PROOF.md) · [idea of the proof](#idea-of-the-proof) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean)
 
