@@ -5,6 +5,12 @@ file.
 
 ## 2026-12-22
 
+- **New partial result: [the Oberwolfach problem for any number of tables](conjectures/oberwolfach_full/)**. A seating plan
+  in which every two people sit next to each other exactly once (for an even number of people: everyone but one fixed
+  partner) exists whenever the tables have 44 seats on average, and whenever every table has at least 23. The proof and its Lean
+  formalisation were produced by OpenAI's GPT-6.3 Astra, then checked and reviewed with Claude. Checked in Lean from start
+  to finish (statement sha256 `6c829ae4a563f0f4`, proof sha256 `154d4d8c916ebccd`, 95 files). "New": partly anticipated. The
+  problem stays open for lists with many small tables.
 - **New result: [symmetric chains in L(m,n) for every m and all large n](conjectures/stanley_lmn_scd/)**,
   part of a question of R. P. Stanley of 1980. For every fixed m ≥ 5 and all sufficiently large n, the
   partitions that fit in an m × n box can be split into symmetric chains; before, this was known for

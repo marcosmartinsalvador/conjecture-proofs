@@ -1,0 +1,131 @@
+/-
+Review checks of `Statement.lean`, written by the reviewing session (not by the author),
+22 December 2026. They use nothing but the statement file. None of this is part of the
+result. Kept as `.lean.txt` because the checker allows no Lean files in subfolders.
+To compile: copy it to a file ending in `.lean` outside the repository, compile a copy of
+`Statement.lean` to `<lib>/conjectures/oberwolfach_full/Statement.olean` with `lean -o`, put
+`<lib>` and the pinned Mathlib on `LEAN_PATH`, and run `lean` on the copy.
+-/
+import conjectures.oberwolfach_full.Statement
+import Mathlib.Tactic.IntervalCases
+
+namespace Ober.Sanity
+open Ober
+
+/-- The claim, unfolded. -/
+example : Claim ↔
+    (∀ sizes : List ℕ, sizes ≠ [] → (∀ d ∈ sizes, 3 ≤ d) →
+      44 * sizes.length ≤ sizes.sum → OP sizes) ∧
+    (∀ sizes : List ℕ, sizes ≠ [] → (∀ d ∈ sizes, 23 ≤ d) → OP sizes) := Iff.rfl
+
+/-- A round table of three gives its three sides, each in both directions. -/
+example : circle [0, 1, 2] = [(0, 1), (1, 0), (1, 2), (2, 1), (2, 0), (0, 2)] := rfl
+
+/-- A round table of five gives five sides, the closing side included. -/
+example : circle [0, 1, 2, 3, 4]
+    = [(0, 1), (1, 0), (1, 2), (2, 1), (2, 3), (3, 2), (3, 4), (4, 3), (4, 0), (0, 4)] := rfl
+
+/-- For odd order the only admissible map is the identity (nobody is left out). -/
+example (n : ℕ) (p : ℕ → ℕ) (h : Matching n p) (hn : n % 2 = 1) : ∀ x < n, p x = x :=
+  fun x hx => (h x hx).2.2.mpr hn
+
+/-- For even order the map pairs every diner with a different diner, and pairs back. -/
+example (n : ℕ) (p : ℕ → ℕ) (h : Matching n p) (hn : n % 2 = 0) :
+    ∀ x < n, p x < n ∧ p x ≠ x ∧ p (p x) = x :=
+  fun x hx => ⟨(h x hx).1, fun e => by have := (h x hx).2.2.mp e; omega, (h x hx).2.1⟩
+
+/-- At a table of three every two different diners are neighbours. -/
+theorem all_adjacent {a b c x y : ℕ} (hx : x ∈ [a, b, c]) (hy : y ∈ [a, b, c]) (h : x ≠ y) :
+    (x, y) ∈ circle [a, b, c] := by
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx hy
+  rcases hx with rfl | rfl | rfl <;> rcases hy with rfl | rfl | rfl <;>
+    simp_all [circle, path]
+
+/-- Two tables of three have no plan. This is one of the four known exceptions, so `OP` is
+not too weak. Of the three diners at a table on night two, two shared a table on night one. -/
+theorem not_op_3_3 : ¬ OP [3, 3] := by
+  rintro ⟨days, p, hl, hs, -, hn, -⟩
+  obtain ⟨s, t, rfl⟩ := List.length_eq_two.mp hl
+  have shape : ∀ u ∈ [s, t], ∃ a b c d e f, u = [[a, b, c], [d, e, f]] ∧
+      [a, b, c, d, e, f].Perm (List.range 6) := by
+    intro u hu
+    obtain ⟨h1, h2⟩ := hs u hu
+    obtain ⟨k, u', rfl, hk, h1⟩ := List.map_eq_cons_iff.mp h1
+    obtain ⟨l, u', rfl, hl, h1⟩ := List.map_eq_cons_iff.mp h1
+    obtain rfl := List.map_eq_nil_iff.mp h1
+    obtain ⟨a, b, c, rfl⟩ := List.length_eq_three.mp hk
+    obtain ⟨d, e, f, rfl⟩ := List.length_eq_three.mp hl
+    exact ⟨a, b, c, d, e, f, rfl, h2⟩
+  obtain ⟨a, b, c, d, e, f, rfl, h1⟩ := shape s (by simp)
+  obtain ⟨x, y, z, u, v, w, rfl, h2⟩ := shape t (by simp)
+  have n2 := h2.nodup_iff.mpr List.nodup_range
+  have m : ∀ q ∈ [x, y, z, u, v, w], q ∈ [a, b, c] ∨ q ∈ [d, e, f] := fun q hq => by
+    have := h1.mem_iff.mpr (h2.mem_iff.mp hq)
+    simpa [or_assoc] using this
+  -- two diners at the first table of night two did not share a table on night one
+  have key : ∀ q ∈ [x, y, z], ∀ r ∈ [x, y, z], q ≠ r →
+      ¬ (q ∈ [a, b, c] ∧ r ∈ [a, b, c]) ∧ ¬ (q ∈ [d, e, f] ∧ r ∈ [d, e, f]) := by
+    intro q hq r hr hqr
+    have late : (q, r) ∈ sides [[x, y, z], [u, v, w]] :=
+      List.mem_flatMap.mpr ⟨_, by simp, all_adjacent hq hr hqr⟩
+    have apart : (q, r) ∉ sides [[a, b, c], [d, e, f]] := fun early => by
+      rw [List.flatMap_cons, List.flatMap_cons, List.flatMap_nil, List.append_nil] at hn
+      exact (List.nodup_append.mp hn).2.2 _ early _ late rfl
+    exact ⟨fun h => apart (List.mem_flatMap.mpr ⟨_, by simp, all_adjacent h.1 h.2 hqr⟩),
+      fun h => apart (List.mem_flatMap.mpr ⟨_, by simp, all_adjacent h.1 h.2 hqr⟩)⟩
+  have hxy : x ≠ y := by rintro rfl; simp at n2
+  have hxz : x ≠ z := by rintro rfl; simp at n2
+  have hyz : y ≠ z := by rintro rfl; simp at n2
+  have k1 := key x (by simp) y (by simp) hxy
+  have k2 := key x (by simp) z (by simp) hxz
+  have k3 := key y (by simp) z (by simp) hyz
+  have mx := m x (by simp)
+  have my := m y (by simp)
+  have mz := m z (by simp)
+  rcases mx with mx | mx <;> rcases my with my | my <;> rcases mz with mz | mz
+  exacts [k1.1 ⟨mx, my⟩, k1.1 ⟨mx, my⟩, k2.1 ⟨mx, mz⟩, k3.2 ⟨my, mz⟩,
+    k3.1 ⟨my, mz⟩, k2.2 ⟨mx, mz⟩, k1.2 ⟨mx, my⟩, k1.2 ⟨mx, my⟩]
+
+set_option maxRecDepth 20000 in
+/-- Thirteen diners at tables of 3, 3, 3 and 4 (odd order, six nights). -/
+theorem op_3_3_3_4 : OP [3, 3, 3, 4] := by
+  refine ⟨[[[5,12,8],[7,11,9],[0,1,6],[3,2,4,10]],
+           [[3,12,6],[8,9,10],[1,2,7],[4,0,5,11]],
+           [[4,12,7],[6,10,11],[2,0,8],[5,1,3,9]],
+           [[3,11,0],[9,2,6],[1,10,12],[4,5,7,8]],
+           [[4,9,1],[10,0,7],[2,11,12],[5,3,8,6]],
+           [[5,10,2],[11,1,8],[0,9,12],[3,4,6,7]]], id, ?_⟩
+  refine ⟨by decide, by unfold Seating; decide, by unfold Matching; decide, by decide, ?_⟩
+  intro x hx y hy
+  simp only [List.sum_cons, List.sum_nil] at hx hy
+  interval_cases x <;> interval_cases y <;> decide
+
+set_option maxRecDepth 20000 in
+/-- Fourteen diners at tables of 3, 3, 4 and 4 (even order: everyone misses one other). -/
+theorem op_3_3_4_4 : OP [3, 3, 4, 4] := by
+  refine ⟨[[[3,9,13],[5,8,12],[0,4,11,1],[2,7,6,10]],
+           [[4,10,13],[0,9,12],[1,5,6,2],[3,8,7,11]],
+           [[5,11,13],[1,10,12],[2,0,7,3],[4,9,8,6]],
+           [[0,6,13],[2,11,12],[3,1,8,4],[5,10,9,7]],
+           [[1,7,13],[3,6,12],[4,2,9,5],[0,11,10,8]],
+           [[2,8,13],[4,7,12],[5,3,10,0],[1,6,11,9]]],
+          fun x => [3,4,5,0,1,2,9,10,11,6,7,8,13,12].getD x x, ?_⟩
+  refine ⟨by decide, by unfold Seating; decide, by unfold Matching; decide, by decide, ?_⟩
+  intro x hx y hy
+  simp only [List.sum_cons, List.sum_nil] at hx hy
+  interval_cases x <;> interval_cases y <;> decide
+
+/-- A night whose tables are in the wrong order of sizes is refused: the statement fixes
+the order of the tables, which loses nothing. -/
+example : ¬ Seating [3, 3, 3, 4] [[3,2,4,10],[5,12,8],[7,11,9],[0,1,6]] := by
+  unfold Seating; decide
+
+/-- A diner seated twice (so another is missing) is refused. -/
+example : ¬ Seating [3, 3, 3, 4] [[5,12,8],[7,11,9],[0,1,6],[3,2,4,4]] := by
+  unfold Seating; decide
+
+end Ober.Sanity
+
+#print axioms Ober.Sanity.not_op_3_3
+#print axioms Ober.Sanity.op_3_3_3_4
+#print axioms Ober.Sanity.op_3_3_4_4

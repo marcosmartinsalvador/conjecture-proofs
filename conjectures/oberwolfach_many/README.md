@@ -9,15 +9,16 @@ the Oberwolfach problem (G. Ringel, 1967): can n people dine at round tables of 
 night after night, so that every two of them sit next to each other exactly once? Two tables
 were settled in 2013, and three on [an earlier page here](../oberwolfach_three/). For four
 tables many cases were known before: every n up to 100 by computer, every sufficiently large
-n without a bound, and several infinite families (see [is it new?](#is-it-new)). Five or more
-tables stay open. The proof and its Lean version were produced by OpenAI's GPT-6.3 Astra,
-then checked and reviewed with Claude.
+n without a bound, and several infinite families (see [is it new?](#is-it-new)). For five
+or more tables [two large classes](../oberwolfach_full/) are settled and the rest is open. The
+proof and its Lean version were produced by OpenAI's GPT-6.3 Astra, then checked and reviewed
+with Claude.
 
 **Read:** [what is proved](#what-is-proved) · [idea of the proof](#idea-of-the-proof) · [machine check](#machine-check) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean) · [the construction in words](PROOF.md) · [is it new?](#is-it-new)
 
 | | |
 |---|---|
-| Kind | Full resolution of the four-table case. The Oberwolfach problem for five or more tables is not settled here |
+| Kind | Full resolution of the four-table case. For five or more tables, [a later page](../oberwolfach_full/) settles two large classes; the rest is open |
 | Outcome | Proved: for all integers 3 ≤ a ≤ b ≤ c ≤ d and n = a + b + c + d, the complete graph $`K_n`$ (n odd), or $`K_n`$ minus a perfect matching (n even), splits into 2-factors that each consist of four cycles of lengths a, b, c, d, except when all four are 3, where no such splitting exists |
 | Source | The Oberwolfach problem of G. Ringel (1967), extended to even n by C. Huang, A. Kotzig and A. Rosa (1979), as stated by T. Traetta, "A constructive solution to the Oberwolfach problem with a large cycle", Discrete Math. 347 (2024), [arXiv:2306.12713](https://arxiv.org/abs/2306.12713), page 1; here the case of four cycles |
 | Machine check | **Checked in Lean: the whole statement, both directions, with no hypotheses** (22 December 2026). See [machine check](#machine-check) |
@@ -281,6 +282,5 @@ whole problem (for odd n) in `google-deepmind/formal-conjectures` is still marke
 - [`checkers/`](checkers/): the tests written for the review, with saved output.
 - `result.json`: the data behind this result's row on the front page.
 
-The folder is called `oberwolfach_many` because the work aims at any number of tables. The
-author's notes and programs on five or more tables are not published here: they were not
-reviewed and are not checked in Lean.
+The folder is called `oberwolfach_many` because the work aims at any number of tables. What is
+proved for five or more tables is on [a page of its own](../oberwolfach_full/).

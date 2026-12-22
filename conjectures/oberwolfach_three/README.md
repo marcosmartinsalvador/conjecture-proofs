@@ -9,15 +9,15 @@ the Oberwolfach problem (G. Ringel, 1967): can n people dine at round tables of 
 night after night, so that every two of them sit next to each other exactly once? Two tables
 were settled in 2013. For three tables many cases were known before: every n up to 100 by
 computer, every sufficiently large n without a bound, and several infinite families (see
-[is it new?](#is-it-new)). [Four tables](../oberwolfach_many/) are settled too; five or more
-stay open. The proof and its Lean version
+[is it new?](#is-it-new)). [Four tables](../oberwolfach_many/) are settled too, and [two large
+classes](../oberwolfach_full/) of five or more; the rest is open. The proof and its Lean version
 were produced by OpenAI's GPT-6.3 Astra, then checked and reviewed with Claude.
 
 **Read:** [what is proved](#what-is-proved) · [idea of the proof](#idea-of-the-proof) · [machine check](#machine-check) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean) · [the construction in words](PROOF.md) · [is it new?](#is-it-new)
 
 | | |
 |---|---|
-| Kind | Full resolution of the three-table case. Four tables are settled on [a later page](../oberwolfach_many/); the Oberwolfach problem for five or more is open |
+| Kind | Full resolution of the three-table case. Four tables are settled on [a later page](../oberwolfach_many/); for five or more, [two large classes](../oberwolfach_full/) are settled and the rest is open |
 | Outcome | Proved: for all integers 3 ≤ a ≤ b ≤ c and n = a + b + c, the complete graph $`K_n`$ (n odd), or $`K_n`$ minus a perfect matching (n even), splits into 2-factors that each consist of three cycles of lengths a, b, c, except when (a, b, c) = (3, 3, 5), where no such splitting exists |
 | Source | The Oberwolfach problem of G. Ringel (1967), extended to even n by C. Huang, A. Kotzig and A. Rosa (1979), as stated by T. Traetta, "A constructive solution to the Oberwolfach problem with a large cycle", Discrete Math. 347 (2024), [arXiv:2306.12713](https://arxiv.org/abs/2306.12713), page 1; here the case of three cycles |
 | Machine check | **Checked in Lean: the whole statement, both directions, with no hypotheses** (13 December 2026). See [machine check](#machine-check) |

@@ -1,0 +1,18 @@
+{
+  "slug": "oberwolfach_full",
+  "title": "The Oberwolfach problem for any number of large tables",
+  "kind": "partial",
+  "outcome": "Settled for two large classes",
+  "summary": "Take any number of cycles of lengths at least 3, with n vertices in all. If the average length is at least 44, or every length is at least 23, then the complete graph on n vertices (minus a perfect matching if n is even) splits into copies of their disjoint union. Lists with many small cycles stay open.",
+  "asked": "Ringel 1967, as stated by Traetta 2024",
+  "source": "T. Traetta, \"A constructive solution to the Oberwolfach problem with a large cycle\", Discrete Math. 347 (2024), arXiv:2306.12713, page 1: the Oberwolfach problem of G. Ringel (1967), extended to even orders by C. Huang, A. Kotzig and A. Rosa (1979); here for lists of cycles of average length at least 44 or minimum length at least 23.",
+  "url": "https://arxiv.org/abs/2306.12713",
+  "found_by": "Astra",
+  "lean_by": "Astra",
+  "label": "lean",
+  "machine_checked": true,
+  "checked": "2026-12-22",
+  "rank": 6.5,
+  "new": "partly anticipated",
+  "doubt": "Known before: every n up to 100, every large enough n (without a bound), and several families."
+}
