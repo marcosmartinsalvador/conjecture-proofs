@@ -1,0 +1,17 @@
+{
+  "slug": "dudeney_round_table",
+  "title": "Dudeney's round table problem",
+  "kind": "full",
+  "outcome": "Proved for every number of people",
+  "summary": "For every n ≥ 3, n people can be seated at a round table on (n−1)(n−2)/2 days so that every person sits between every two others on exactly one day. In other words, K_n has a set of Hamilton cycles in which every path with two edges occurs exactly once.",
+  "asked": "Dudeney 1905",
+  "source": "H. E. Dudeney, Daily Mail, October 1905; Amusements in Mathematics (1917), no. 273. Called unsettled for odd n by M. Kobayashi, B. McKay, N. Mutoh and G. Nakamura, J. Combin. Math. Combin. Comput. 75 (2010) 167–174.",
+  "url": "https://www.gutenberg.org/ebooks/16713",
+  "found_by": "Claude",
+  "lean_by": "Claude",
+  "label": "lean",
+  "checked": "2026-12-22",
+  "rank": 0.8,
+  "new": "partly anticipated",
+  "doubt": "Even n is a theorem of Kobayashi, Kiyasu-Zen'iti and Nakamura (1993). New is odd n, where only special numbers were known."
+}
