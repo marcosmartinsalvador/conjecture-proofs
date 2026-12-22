@@ -1,6 +1,7 @@
 name: lean
 
-# Runs the checker. A full run replays every proof and takes about half an hour, so on
+# Runs the checker. A full run replays every proof and takes about half an hour (without
+# oberwolfach_many, see the second job), so on
 # a push or pull request only the results whose Lean files changed are checked. A
 # change to the checker, the pinned versions or the setup re-checks everything, and
 # so does a manual run (Actions tab, "Run workflow").
@@ -55,7 +56,7 @@ jobs:
             push)         range="$BEFORE..$SHA" ;;
             *)            range="all" ;;
           esac
-          scripts/changed_results.sh "$range" > /tmp/folders.txt
+          scripts/changed_results.sh "$range" | { grep -vx oberwolfach_many || true; } > /tmp/folders.txt
           echo "Results to check:"; cat /tmp/folders.txt
           echo "count=$(wc -l < /tmp/folders.txt | tr -d ' ')" >> "$GITHUB_OUTPUT"
       - name: Install Lean and Mathlib
@@ -79,3 +80,41 @@ jobs:
       - name: Check again with a checker that is not Lean's own
         if: steps.pick.outputs.count != '0'
         run: xargs scripts/second_checker.sh < /tmp/folders.txt
+
+  # The four-table proof is about 678,000 lines, nearly all data. The checker needs about
+  # seven hours for it, more than GitHub allows a job, so it is run by hand and its output is
+  # on the result's page. Here Lean compiles the whole proof, four files at a time, and says
+  # which axioms `result` rests on. The second checker is not run on it either.
+  four-tables:
+    name: The four-table proof compiles, with the three standard axioms
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Has it changed?
+        id: pick
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+          SHA: ${{ github.sha }}
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          case "$EVENT" in
+            pull_request) range="origin/$BASE_REF...HEAD" ;;
+            push)         range="$BEFORE..$SHA" ;;
+            *)            range="all" ;;
+          esac
+          echo "count=$(scripts/changed_results.sh "$range" | grep -cx oberwolfach_many || true)" >> "$GITHUB_OUTPUT"
+      - name: Install Lean and Mathlib
+        if: steps.pick.outputs.count != '0'
+        run: ./setup.sh
+      - name: Compile the proof
+        if: steps.pick.outputs.count != '0'
+        run: |
+          export PATH="$HOME/.elan/bin:$PATH"
+          lake build conjectures.oberwolfach_many.Proof
+          printf '%s\n' 'import conjectures.oberwolfach_many.Proof' 'example : Claim := result' '#print axioms result' > /tmp/axioms.lean
+          lake env lean /tmp/axioms.lean | tee /tmp/axioms.txt
+          grep -qxF "'result' depends on axioms: [propext, Classical.choice, Quot.sound]" /tmp/axioms.txt

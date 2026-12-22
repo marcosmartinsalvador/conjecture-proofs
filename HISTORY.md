@@ -5,6 +5,16 @@ file.
 
 ## 2026-12-22
 
+- **Added: [the Oberwolfach problem with four tables](conjectures/oberwolfach_many/)**, a full
+  resolution of the four-table case. For every four table sizes of at least 3 there is a
+  seating plan in which every two people sit next to each other exactly once (for an even
+  number of people: everyone but one fixed partner), except for the sizes 3, 3, 3, 3, where
+  there is none. **The whole theorem is checked in Lean, both directions, with no
+  hypotheses.** The proof and its Lean formalisation were produced by OpenAI's GPT-6.3 Astra,
+  then checked and reviewed with Claude. "New": partly anticipated (every n up to 100, every
+  sufficiently large n and several families were known). Five or more tables stay open. The
+  checker needs about seven hours for this one proof, more than GitHub allows, so it was run by
+  hand; on GitHub the proof is only compiled, and the second checker is not run on it.
 - **Queue-number against treewidth now has one row on the front page, not four.** The row of
   [the full answer](conjectures/queue_quadratic/) links to the three pages with other bounds:
   [the cube root](conjectures/queue_delay/), [k²/log k](conjectures/queue_power/) and

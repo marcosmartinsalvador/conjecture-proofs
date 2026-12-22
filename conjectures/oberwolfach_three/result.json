@@ -3,7 +3,7 @@
   "title": "The Oberwolfach problem with three tables",
   "kind": "full",
   "outcome": "Settled",
-  "summary": "For all a, b, c ≥ 3 the complete graph on a + b + c vertices (minus a perfect matching if that number is even) splits into copies of three disjoint cycles of lengths a, b, c, except for 3, 3, 5. Four or more tables stay open.",
+  "summary": "For all a, b, c ≥ 3 the complete graph on a + b + c vertices (minus a perfect matching if that number is even) splits into copies of three disjoint cycles of lengths a, b, c, except for 3, 3, 5. Four tables: the row above.",
   "asked": "Ringel 1967, as stated by Traetta 2024",
   "source": "T. Traetta, \"A constructive solution to the Oberwolfach problem with a large cycle\", Discrete Math. 347 (2024), arXiv:2306.12713, page 1: the Oberwolfach problem of G. Ringel (1967), extended to even orders by C. Huang, A. Kotzig and A. Rosa (1979); here the case of three cycles, of which the paper says \"no complete solution is known as soon as F has 3 or more cycles\".",
   "url": "https://arxiv.org/abs/2306.12713",
