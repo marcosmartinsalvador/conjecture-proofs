@@ -1,0 +1,16 @@
+{
+  "slug": "stanley_lmn_scd",
+  "title": "Symmetric chains in L(m,n) for every m and all large n",
+  "kind": "partial",
+  "outcome": "Proved for every m, once n is large",
+  "summary": "For every fixed m ≥ 5 and all sufficiently large n, the partitions that fit in an m × n box, ordered by inclusion, can be split into symmetric chains. It was known for m ≤ 6 and every n. There is no bound for how large n must be, so the question for all m and n stays open.",
+  "asked": "Stanley 1980",
+  "source": "R. P. Stanley, \"Weyl groups, the hard Lefschetz theorem, and the Sperner property\", SIAM J. Algebraic Discrete Methods 1 (1980), 168–184, section 7.",
+  "url": "https://doi.org/10.1137/0601021",
+  "found_by": "Claude",
+  "lean_by": "Claude",
+  "label": "lean",
+  "checked": "2026-12-22",
+  "rank": 4.5,
+  "new": "fairly sure"
+}

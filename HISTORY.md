@@ -5,6 +5,11 @@ file.
 
 ## 2026-12-22
 
+- **New result: [symmetric chains in L(m,n) for every m and all large n](conjectures/stanley_lmn_scd/)**,
+  part of a question of R. P. Stanley of 1980. For every fixed m ≥ 5 and all sufficiently large n, the
+  partitions that fit in an m × n box can be split into symmetric chains; before, this was known for
+  m ≤ 6. There is no bound for how large n must be, so the question for all m and n stays open. Checked
+  in Lean from start to finish (statement sha256 `5d995a0a2346e208`, proof sha256 `fb5af90d66c25241`, 58 files).
 - **New result: [Dudeney's round table problem](conjectures/dudeney_round_table/)** (1905), for every number
   of people. For every n ≥ 3, n people can be seated at a round table on (n − 1)(n − 2)/2 days so that every
   person sits between every two others exactly once. For even n this is a theorem of Kobayashi,
