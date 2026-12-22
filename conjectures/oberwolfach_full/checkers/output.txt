@@ -1,0 +1,28 @@
+Run on 22 December 2026.
+
+$ python3 verify.py
+Checked all 16 residues in both families and 1008 pieces.
+
+$ python3 verify_carriers.py
+Checked 415 two-cycle pieces, 3740 carrier pieces and 31 boundary pieces.
+
+$ python3 verify_windows.py
+Checked 2200 turns, 14331 states and 8 direct schedules.
+
+$ python3 check_exports.py
+All 67 generated Lean files match and are imported by Proof.
+
+$ python3 test_plans.py
+Through 150 by number of tables [(1, 148), (2, 4229), (3, 44038), (4, 28120), (5, 9952), (6, 227)]
+Checked 176 more, up to 34 tables.
+
+$ python3 -I checkers/independent_check.py . 40
+150 correct plans accepted by both tests; 900 damaged ones judged the same by both
+schedules checked, by kind of list: [369, 372, 386, 386, 347, 370, 371]
+orders 23 to 2378, 790 different, residues modulo 16: 16, most tables 51
+wrong: []
+
+$ lean checkers/statement_sanity.lean (against the compiled Statement.lean)
+'Ober.Sanity.not_op_3_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ober.Sanity.op_3_3_3_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ober.Sanity.op_3_3_4_4' depends on axioms: [propext, Classical.choice, Quot.sound]
