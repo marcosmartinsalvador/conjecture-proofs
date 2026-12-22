@@ -1,24 +1,26 @@
 # A recursively differentiable quasigroup of order 18
 
-**Partial result, checked in Lean: the last open case of the Couselo–González–Markov–Nechaev conjecture.** There is a full recursive [4, 2, 3]₁₈ code, that is, a quasigroup of order 18 whose recursive derivative is again a quasigroup. Only this case, q = 18, is proved here. Every other case of the conjecture was settled earlier by other people (one of them in a note that is not refereed), so with those results the conjecture holds for every q ∉ {2, 6}. What rests on others, and what could not be read, is set out in the [overview](#overview).
+**Checked in Lean. A known result:** someone else published it first, five and a half months before this page. There is a full recursive [4, 2, 3]₁₈ code, that is, a quasigroup of order 18 whose recursive derivative is again a quasigroup. It is one case, q = 18, of a conjecture of Couselo, González, Markov and Nechaev (1998). **On 19 June 2026 Alejandro Lizardi published explicit tables for q = 14 and q = 18, the last two open cases** ([the preprint, its tables and a checking program](https://github.com/alejlizardi/Periapsis_papers/tree/cd417e430281f86c603ad2ea478c1afc5a1ecea7/quasigroup-core-14-18); not refereed). The proof here is correct and was found independently, but it is not a first.
 
-**Read:** [idea of the proof](#idea-of-the-proof) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean)
+> **Corrected on 22 December 2026.** Until then this page called the case q = 18 new ("fairly sure, with one small gap") and the last open case. The search made before it was published, on 4 and 5 December, did not find Lizardi's preprint, or a second construction that was public by 22 August 2026. See [who had what first](#is-it-new).
+
+**Read:** [idea of the proof](#idea-of-the-proof) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean) · [who had what first](#is-it-new)
 
 | | |
 |---|---|
-| Kind | Partial result: the case q = 18 of the conjecture, which was the last open case |
-| Outcome | Case q = 18 proved; with the earlier cases cited below, the conjecture holds for every q ∉ {2, 6} |
+| Kind | Known result: the case q = 18 of the conjecture, published by Alejandro Lizardi on 19 June 2026 |
+| Outcome | Case q = 18 proved |
 | Source | [E. Couselo, S. González, V. T. Markov, A. A. Nechaev, "Recursive MDS-codes and recursive differentiable quasigroups", Discrete Math. Appl. 8(3) (1998) 217–245](https://doi.org/10.1515/dma.1998.8.3.217); conjecture as stated by [P. I. Klimov, arXiv:2604.01105v2 (16 June 2026)](https://arxiv.org/abs/2604.01105) |
-| Earlier cases (not from here) | All q except 2, 6, 14, 18, 26, 42: Couselo, González, Markov, Nechaev (1998). q = 42: Markov, Nechaev, Skazhenik, Tveritinov (2008/09). q = 26: Klimov (2026). q = 14: Nithil R, [Zenodo note](https://doi.org/10.5281/zenodo.21499739) (23 July 2026), not refereed |
+| Earlier work (not from here) | **q = 18 and q = 14:** Alejandro Lizardi, [preprint of 19 June 2026](https://github.com/alejlizardi/Periapsis_papers/tree/cd417e430281f86c603ad2ea478c1afc5a1ecea7/quasigroup-core-14-18), not refereed. **q = 14 again:** Nithil R, [Zenodo note](https://doi.org/10.5281/zenodo.21499739) (23 July 2026), not refereed. **q = 26:** Klimov (2026). **q = 42:** Markov, Nechaev, Skazhenik, Tveritinov (2008/09). **Every other q except 2 and 6:** Couselo, González, Markov, Nechaev (1998) |
 | Machine check | Lean 4.36.0 with Mathlib v4.36.0; accepted on 2026-12-05, and again on 2026-12-10 after a comment was corrected. The Lean statement is the case q = 18 only |
 | How the table was found | A computer search (SAT solver, a few seconds) in a family of tables that the q = 14 note had set up and named as the natural next step for order 18 |
-| New? | Fairly sure, with one small gap: Russian-language literature could not be searched in full. See [is it new?](#is-it-new) |
+| New? | No. See [who had what first](#is-it-new) |
 
 ## Overview
 
 A *full 2-recursive code* of length 4 over an alphabet Ω with q letters is built from one rule f : Ω × Ω → Ω. Its words are (a, b, c, d) where a and b are arbitrary, c = f(a, b) and d = f(b, c): each letter after the second is computed from the two before it, always with the same rule. There are q² words. Such a code is called a [4, 2, 3]_q code when any two of its words differ in at least 3 of the 4 places, which is the best possible for q² words of length 4 (an MDS code).
 
-Couselo, González, Markov and Nechaev showed in 1998 that this happens exactly when f is a quasigroup operation (its table is a Latin square) and so is its *recursive derivative*, the operation a ∗₁ b = b ∗ (a ∗ b). Such an f is called a *recursively differentiable quasigroup*. No [4, 2, 3]_q code of any kind exists for q = 2 or q = 6, because there is no pair of orthogonal Latin squares of those orders. Their conjecture is that a recursive one exists for every other q. They proved it for every q except 14, 18, 26 and 42. The case 42 was settled in 2008/09, 26 by Klimov in 2026 and 14 by a note on Zenodo in July 2026, which says that 18 is the sole remaining case. Papers of 2023 to 2026 by the specialists (Syrbu, 2023; Klimov, 2026) still list 18 as open.
+Couselo, González, Markov and Nechaev showed in 1998 that this happens exactly when f is a quasigroup operation (its table is a Latin square) and so is its *recursive derivative*, the operation a ∗₁ b = b ∗ (a ∗ b). Such an f is called a *recursively differentiable quasigroup*. No [4, 2, 3]_q code of any kind exists for q = 2 or q = 6, because there is no pair of orthogonal Latin squares of those orders. Their conjecture is that a recursive one exists for every other q. They proved it for every q except 14, 18, 26 and 42. The case 42 was settled in 2008/09 and 26 by Klimov in 2026. Alejandro Lizardi settled the last two, 14 and 18, in June 2026.
 
 **What is proved.** An explicit operation f on an 18-element set such that f is a quasigroup, its recursive derivative is a quasigroup, and the full 2-recursive code of length 4 with rule f has minimum distance 3. So the case q = 18 holds. The whole statement is checked in Lean.
 
@@ -27,7 +29,7 @@ Couselo, González, Markov and Nechaev showed in 1998 that this happens exactly 
 - the general case (every q except 2, 6, 14, 18, 26, 42) is the 1998 paper's theorem. **That paper could not be opened from here**; it was seen only through its zbMATH review, which states the theorem. Its proof was not read;
 - q = 42 is the paper of Markov, Nechaev, Skazhenik and Tveritinov, "Pseudogeometries with clusters and an example of a recursive [4,2,3]₄₂-code" (Fundam. Prikl. Mat. 14(4) (2008); J. Math. Sci. 163 (2009) 563–571). **It was seen by title only**, and its construction was not checked here;
 - q = 26 is Klimov's refereed paper; its printed 26 × 26 table was checked again here by a program;
-- q = 14 is a Zenodo note that **is not refereed**. Its example is a finite table, and it was rebuilt from the note's text and checked exhaustively by two separate programs here, so that case is secure whatever its status. The claim that the conjecture now holds for every q ∉ {2, 6} leans on it.
+- q = 14 is Lizardi's, and again Nithil R's; neither text **is refereed**. The second example was rebuilt here from the note's text and checked exhaustively by two separate programs, so that case is secure whatever its status.
 
 Nothing is claimed about higher recursive differentiability: the operation found here is not recursively 2-differentiable, so it says nothing about longer recursive MDS codes over 18 letters.
 
@@ -96,13 +98,20 @@ This says that Lean's kernel accepts `result : Claim`, that the proof rests on n
 
 ## Is it new?
 
-**Fairly sure, with one small gap.** No earlier construction of order 18 was found, and the newest sources call the case open: Klimov's paper (v2, June 2026) ends by naming 14 and 18 as the two remaining cases; the q = 14 note (July 2026, one version) says that order 18 is the sole remaining case and that no suitable operation is given there; P. Syrbu, "On the order of recursive differentiability of finite binary quasigroups", Bul. Acad. Ştiinţe Repub. Mold. Mat. 2023 no. 3, 103–106, says such quasigroups exist of every order except 1, 2, 6 "and possibly 14, 18, 26"; and the "List of problems in loop theory and quasigroup theory" on Wikipedia still lists 14, 18, 26 and 42.
+**No.** Three earlier constructions of order 18 are public:
 
-Searched on 4 and 5 December 2026, the last time on 5 December between 12:10 and 12:16 UTC: zbMATH Open (titles, summaries and authors, and the records citing the 1998 paper), OpenAlex (phrase searches since June 2026, and every work citing Klimov's paper, the q = 14 note, the 1998 paper in English and in Russian, and Izbash and Syrbu's 2004 paper), the arXiv API (phrases, and the authors Klimov, Syrbu, Izbash, Markov and Nechaev), Zenodo, Crossref, GitHub code, issue and repository search, registries of machine-found results, MathOverflow and Mathematics Stack Exchange. Nothing on order 18 was found. Klimov's paper is still at v2, the q = 14 note still has one version, and OpenAlex lists no work citing either. Recent work by the same school (E. Cuzneţov, Acta et Commentationes 20(2), 2025, on prolongations of quasigroups; Kumar, Singh, Gupta and Gupta, Appl. Algebra Engrg. Comm. Comput. 36, 2025, on MDS codes from quasigroups) says nothing about order 18.
+| Date | Who | What |
+|---|---|---|
+| 19 June 2026 | Alejandro Lizardi | ["Recursively differentiable quasigroups of orders 14 and 18"](https://github.com/alejlizardi/Periapsis_papers/tree/cd417e430281f86c603ad2ea478c1afc5a1ecea7/quasigroup-core-14-18), a preprint on GitHub with both tables and a program that checks them, made with the help of Claude. Not refereed |
+| 22 August 2026 | `taggarttufte/algebra-hunt` | [Tables of orders 14 and 18](https://github.com/taggarttufte/algebra-hunt/tree/af17deecbd54023ac5d4950cc6ece112d65fbd97/verify/W20-q14-q18) with the search that found them, dated 27 July 2026 there |
+| 30 November 2026 | João Víctor de Mello | [Tables of orders 14 and 18, with a preprint](https://github.com/joaovictordemelo/math/commit/bad1f087b7c400b5963eb5c56b975d9600c31b25) |
+| 5 December 2026 | this page | The table above, with a Lean proof |
 
-**The gap.** Much of this subject is published in Russian. The Russian sites that hold it (mathnet.ru, eLibrary) do not open from the machines used here, so a Russian-language construction could have been missed. The 1998 paper and the q = 42 paper could not be opened either (above). And the search that found this table is the obvious next step after the q = 14 note, so someone else may have run it or may run it at any time.
+On 22 December 2026 the three tables of order 18 were read by a program here. Each of them is a Latin square and so is its recursive derivative.
 
-What was searched, and what could not be, is in [the prior-art note](../../docs/prior-art.md). No search can show that nobody did this before; if you know of earlier work, please [open an issue](../../README.md#corrections).
+The searches of 4 and 5 December 2026 missed all three. They covered zbMATH Open, OpenAlex, arXiv, Zenodo, Crossref, GitHub, the registries of machine-found results and MathOverflow, and the newest papers still called the case open: Klimov's (v2, June 2026) names 14 and 18 as the two remaining cases, and the q = 14 note (July 2026) calls 18 the sole remaining one. What this page adds to the earlier work is the proof in Lean.
+
+How searches are made here, and what they can miss, is in [the prior-art note](../../docs/prior-art.md).
 
 ## Files
 

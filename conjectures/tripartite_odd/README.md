@@ -1,20 +1,16 @@
 # Odd cycles of length 9 and more in complete tripartite graphs: the exact conditions when the parts are large
 
-**A partial result, machine-checked.** The complete tripartite graph
-$`K_{r,s,t}`$ has three groups of r, s and t points, and an edge between every two points
-of different groups. A survey of 2004 by E. J. Billington asks when its edges can be divided
-among cycles of a given odd length. Lengths 5 and 7 are settled on two other pages of this
-repository ([5-cycles](../tripartite_c5/), [7-cycles](../tripartite_c7/)). This page is about
-every odd length L = 2k + 1 from 9 on. It proves that three simple conditions are
-necessary and sufficient **whenever the smallest part is large enough** (r ≥ 2·10⁹·k⁸),
-and for parts of any size that share a suitable divisor (at length 9: all multiples of 4).
-It does not settle any single length completely: the bound is astronomically large, and
-most small sizes stay open. **Every theorem on this page, the main one included, is checked
-in Lean, with no hypotheses** (18 December 2026); only the computer search for small triples
-is outside Lean. The proof
-was found by OpenAI's GPT-6.3 Astra, then reviewed with Claude; the Lean formalisation was
-written with Claude. The one thing Lean cannot check is that the Lean statement says what
-the written proof says; it was compared with it by an AI session that did not write it.
+**Theorem.** Let L = 2k + 1 ≥ 9 be odd and let r ≤ s ≤ t with r ≥ 2·10⁹·k⁸. The edges of the
+complete tripartite graph $`K_{r,s,t}`$ can be partitioned into L-cycles if and only if r, s,
+t have the same parity, L divides rs + rt + st, and t(r + s) ≤ 2k·rs. The same holds for
+parts of any size that share a suitable divisor (at length 9: all multiples of 4).
+
+**Every theorem on this page is checked in Lean.** (A computer search for small sizes is
+not.) This is a partial answer to a question in E. J. Billington's survey of 2004: no single
+length from 9 on is settled completely, because the bound on r is far beyond any computation
+and most smaller sizes stay open. Lengths [5](../tripartite_c5/) and [7](../tripartite_c7/)
+are settled on other pages. The proof was found by OpenAI's GPT-6.3 Astra; the review and the
+Lean version were made with Claude.
 
 **Read:** [written proof](PROOF.md) · [idea of the proof](#idea-of-the-proof) · [machine check](#machine-check) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean) · [is it new?](#is-it-new)
 

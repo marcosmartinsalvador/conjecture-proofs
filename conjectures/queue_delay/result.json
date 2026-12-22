@@ -1,0 +1,16 @@
+{
+  "slug": "queue_delay",
+  "title": "Queue-number against treewidth: a cube root in the exponent",
+  "kind": "partial",
+  "outcome": "Lower bound",
+  "summary": "For every D ≥ 1 there is a graph of treewidth at most 32·D³ that needs at least 2^(D−2) queues. This improves the bound of the full result above. Whether the number of queues grows like c^k stays open.",
+  "asked": "Dujmović, Morin, Wood 2005",
+  "source": "V. Dujmović, P. Morin, D. R. Wood, \"Layout of graphs with bounded tree-width\", SIAM J. Comput. 34 (2005), 553–579, Open Problem 4.",
+  "url": "https://arxiv.org/abs/cs/0406024",
+  "found_by": "Astra",
+  "lean_by": "Astra",
+  "label": "lean",
+  "checked": "2026-12-22",
+  "rank": 7,
+  "new": "fairly sure"
+}

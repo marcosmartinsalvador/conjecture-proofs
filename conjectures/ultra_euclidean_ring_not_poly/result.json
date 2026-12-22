@@ -1,20 +1,24 @@
 {
   "slug": "ultra_euclidean_ring_not_poly",
-  "title": "Ultra-Euclidean functions: such rings need not be fields or polynomial rings",
+  "title": "Rings with an ultra-Euclidean function need not be fields or K[x]",
   "kind": "full",
   "outcome": "Disproved",
-  "summary": "A ring with an ultra-Euclidean function need not be a field or K[x]. This also answers an open problem of Elliott and Epstein (2025).",
+  "summary": "ℚ[T, T⁻¹] has an ultra-Euclidean function and is neither a field nor a polynomial ring over a field. This also answers an open problem of Elliott and Epstein.",
+  "asked": "Sekhon 2026",
   "source": "S. Sekhon, \"A Necessary and Sufficient Condition for Uniqueness of Euclidean Division\", arXiv:2604.24399v2 (April 2026), section \"Further investigation\".",
   "url": "https://arxiv.org/abs/2604.24399",
+  "found_by": "Claude",
+  "lean_by": "Claude",
+  "label": "lean",
   "more_sources": [
     {
+      "asked": "Elliott, Epstein 2025, Problem 8.6",
       "source": "J. Elliott, N. Epstein, \"Additive subgroups of a module that are saturated with respect to a subset of the ring\", arXiv:2501.11575v4 (August 2025), Problem 8.6; first asked on MathOverflow, question 485986 (January 2025).",
       "url": "https://arxiv.org/abs/2501.11575"
     }
   ],
-  "label": "lean",
   "checked": "2026-11-26",
-  "rank": 15,
+  "rank": 16,
   "new": "fairly sure, with one small gap",
-  "doubt": "Not fully searched: four older papers on Euclidean rings (1962 to 1981) could not be read in full."
+  "doubt": "Not fully searched: four papers on Euclidean rings (1962 to 1981) could not be read in full."
 }

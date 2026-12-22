@@ -1,15 +1,18 @@
 {
   "slug": "oberwolfach_three",
-  "title": "The Oberwolfach problem with three tables: a seating plan exists for every size except 3, 3, 5",
+  "title": "The Oberwolfach problem with three tables",
   "kind": "full",
-  "outcome": "Proved: a solution exists for all three table sizes except 3, 3, 5, where none exists",
-  "summary": "For all integers 3 ≤ a ≤ b ≤ c, the complete graph on n = a + b + c vertices (minus a perfect matching when n is even) splits into copies of the union of three cycles of lengths a, b and c, with the single exception (3, 3, 5), where it does not. This settles the three-table case of the Oberwolfach problem (Ringel, 1967); the problem for four or more tables is not settled here. Every n up to 100, every sufficiently large n (with no bound) and several families were known; a solution for all sizes was found nowhere. The whole proof is checked in Lean, both directions. The proof and its Lean formalisation were produced by OpenAI's GPT-6.3 Astra, then checked and reviewed with Claude.",
+  "outcome": "Settled",
+  "summary": "For all a, b, c ≥ 3 the complete graph on a + b + c vertices (minus a perfect matching if that number is even) splits into copies of three disjoint cycles of lengths a, b, c, except for 3, 3, 5. Four or more tables stay open.",
+  "asked": "Ringel 1967, as stated by Traetta 2024",
   "source": "T. Traetta, \"A constructive solution to the Oberwolfach problem with a large cycle\", Discrete Math. 347 (2024), arXiv:2306.12713, page 1: the Oberwolfach problem of G. Ringel (1967), extended to even orders by C. Huang, A. Kotzig and A. Rosa (1979); here the case of three cycles, of which the paper says \"no complete solution is known as soon as F has 3 or more cycles\".",
   "url": "https://arxiv.org/abs/2306.12713",
+  "found_by": "Astra",
+  "lean_by": "Astra",
   "label": "lean",
   "machine_checked": true,
   "checked": "2026-12-13",
   "rank": 4,
   "new": "partly anticipated",
-  "doubt": "Partly anticipated: solutions were known for every n up to 100 by computer (Meszka 2024 and earlier work), for every sufficiently large n by existence proofs that give no bound (Glock, Joos, Kim, Kühn and Osthus 2021), and for several families (all sizes even, two equal tables, one very long table). Traetta's two-table paper of 2013 and a few other texts could not be read."
+  "doubt": "Known before: every n up to 100, every large enough n (without a bound), and several families."
 }

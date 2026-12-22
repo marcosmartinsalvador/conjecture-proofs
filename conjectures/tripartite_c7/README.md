@@ -1,14 +1,14 @@
 # Complete tripartite graphs split into 7-cycles exactly when four simple conditions hold
 
-**Settled for cycles of length 7, and machine-checked; the question for longer odd
-cycles stays open.** For positive integers r ≤ s ≤ t, the edges of the complete
-tripartite graph $`K_{r,s,t}`$ can be partitioned into 7-cycles if and only if
-r + s + t ≥ 7, the three sizes have the same parity, 7 divides rs + rt + st, and
-t(r + s) ≤ 6rs. Lean accepts a theorem whose statement is this "if and only if", so
-both directions are checked by machine (12 December 2026). The proof and its Lean
-formalisation were produced by OpenAI's GPT-6.3 Astra, the Lean files building on this
-repository's Lean proof of the 5-cycle theorem; it was then reviewed with Claude, and the
-Lean checker was re-run independently.
+**Theorem.** Let r ≤ s ≤ t be positive integers. The edges of the complete tripartite graph
+$`K_{r,s,t}`$ can be partitioned into 7-cycles if and only if r + s + t ≥ 7, the three sizes
+have the same parity, 7 divides rs + rt + st, and t(r + s) ≤ 6rs.
+
+**The whole proof is checked in Lean, both directions.** E. J. Billington's survey of 2004
+asks when such a partition exists for every odd length. Length 5 is
+[settled on another page](../tripartite_c5/); for lengths 9 and more only
+[large parts](../tripartite_odd/) are settled. The proof and its Lean version, which builds on
+the Lean proof for 5-cycles, were produced by OpenAI's GPT-6.3 Astra and reviewed with Claude.
 
 **Read:** [idea of the proof](#idea-of-the-proof) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean)
 

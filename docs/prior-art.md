@@ -17,19 +17,16 @@ are in the table of known results, with credit. Each result's own page gives a g
 
 ## What was searched
 
-Every result was searched before it was released: those released on 27 November 2026
-on 26 or 27 November and again in a final check that evening; later ones on the day
-they were added, as their pages say. **All of them were searched again on
-2 December 2026**, and the public collections of machine-found proofs again, more
-widely, on 4 December 2026. Together, these searches covered:
+Every result was searched before it was released, on the day its page names. The results
+listed as new were searched again on 2, 4 and 5 December 2026 (those released by then) and
+all of them on 22 December 2026. Together, these searches covered:
 
 - **arXiv**: later versions of the source paper, its journal reference if any, and
   searches by the mathematical objects involved and by the authors.
 - **Citation indexes** (from 2 December 2026): every work that cites the source paper,
   through OpenAlex, which also indexes Zenodo records; and, for questions with older
   literature, every work that cites the classic papers on the subject. Also Crossref and
-  zbMATH Open. On 5 December 2026 every result listed as new was searched again in
-  zbMATH Open and OpenAlex, and nothing earlier was found.
+  zbMATH Open.
 - **Preprints outside arXiv**: Zenodo (by title, subject and arXiv number), the full
   aiXiv corpus, `hexagonmath.org`, and notes of research groups that publish
   machine-found results on their own sites (for example IRSI).
@@ -48,9 +45,8 @@ widely, on 4 December 2026. Together, these searches covered:
   source paper).
 - **MathOverflow and Mathematics Stack Exchange**, **Mathlib**, and a general web
   search.
-- **Google Scholar** (on 5 December 2026): for each result listed as new, every work
-  that Scholar lists as citing the source paper. Nothing was found that the pages did
-  not already credit.
+- **Google Scholar** (on 5 December 2026, for the results listed as new on that day): every
+  work that Scholar lists as citing the source paper.
 
 Results on problems from an established list had a further search of their own,
 described on their page.
@@ -68,18 +64,21 @@ described on their page.
 
 ## What the searches changed
 
-Sixteen of the forty results here turned out to have been done before, or were
-published by someone else before this repository was public, mostly in public
-collections of machine-found proofs and in preprints on Zenodo rather than in papers.
-Two of those were found only in the search of 2 December 2026, which was the first to
-use a citation index, and one more in the wider search of 4 December 2026. The fifteenth, the
-[cycle formula](../conjectures/cycle_consistency_probability/), was not found by any search:
-it became known in December 2026 that the corrected formula had been proved earlier, in
-October 2026, a month before the proof here. The sixteenth, the
-[bound on Erdős problem 579](../conjectures/erdos_579_density/), was published by someone else
-three hours before the page here, and the search made that evening missed it. Those are
-the "known results" on the front page. See
-[HISTORY.md](../HISTORY.md) for the record.
+The [known results](../README.md#known-results) are those that someone else had first. Most
+were found before they were published here, usually in a public collection of machine-found
+proofs or a preprint on Zenodo rather than in a paper. Five were published here as new and
+moved later:
+
+| Result | How the earlier work was found | Why it was missed |
+|---|---|---|
+| [Stable consecutive patterns](../conjectures/stable_consecutive_pattern_nonmonotone/) | Search of 2 December 2026 | A Zenodo record, not on arXiv; no citation index had been searched before |
+| [Positively expansive maps](../conjectures/expansive_restriction_torsion/) | Search of 2 December 2026 | The same theorem in a dual form, under other words |
+| [Ku's Conjecture 5.4](../conjectures/ku_kinarow_conj54/) | Search of 4 December 2026 | A GitHub repository made fifteen hours before the proof here |
+| [Cycle formula](../conjectures/cycle_consistency_probability/) | No search: it became known here in December 2026 | The earlier proof (October 2026) was not public |
+| [Erdős problem 579, density 1/36](../conjectures/erdos_579_density/) | Search of 22 December 2026 | Published on GitHub three hours before the page here |
+
+So a result listed as new can still turn out not to be. [HISTORY.md](../HISTORY.md) has the
+record.
 
 If you know of earlier work on anything listed as new, please
 [open an issue](https://github.com/marcosmartinsalvador/conjecture-proofs/issues); the

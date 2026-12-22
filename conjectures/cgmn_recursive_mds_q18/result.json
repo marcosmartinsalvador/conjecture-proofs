@@ -1,14 +1,17 @@
 {
   "slug": "cgmn_recursive_mds_q18",
-  "title": "A recursively differentiable quasigroup of order 18: the last open case of the Couselo–González–Markov–Nechaev conjecture",
-  "kind": "partial",
-  "outcome": "Case q = 18 proved; with earlier results the conjecture holds for every q ∉ {2, 6}",
-  "summary": "There is a full recursive [4, 2, 3]₁₈ code: a quasigroup of order 18 whose recursive derivative a ∗₁ b = b ∗ (a ∗ b) is again a quasigroup. Only q = 18 is proved here. With earlier results of other people for every other q (q = 14 in a note that is not refereed), the conjecture now holds for every q ∉ {2, 6}.",
+  "title": "A recursively differentiable quasigroup of order 18",
+  "kind": "known",
+  "outcome": "Case q = 18 proved",
+  "summary": "There is a full recursive [4, 2, 3]₁₈ code, that is, a quasigroup of order 18 whose recursive derivative is again a quasigroup.",
+  "asked": "Couselo, González, Markov, Nechaev 1998",
   "source": "E. Couselo, S. González, V. T. Markov, A. A. Nechaev, \"Recursive MDS-codes and recursive differentiable quasigroups\", Discrete Math. Appl. 8(3) (1998) 217–245; conjecture as stated by P. I. Klimov, arXiv:2604.01105v2 (June 2026).",
   "url": "https://doi.org/10.1515/dma.1998.8.3.217",
+  "found_by": "Claude",
+  "lean_by": "Claude",
   "label": "lean",
   "checked": "2026-12-05",
-  "rank": 25,
-  "new": "fairly sure, with one small gap",
-  "doubt": "Not fully searched: Russian-language sources could not be opened, nor the 1998 paper (seen through its review) and the 2009 paper on q = 42 (title only)."
+  "rank": 26,
+  "new": "no",
+  "first_by": "Alejandro Lizardi, [preprint](https://github.com/alejlizardi/Periapsis_papers/tree/cd417e430281f86c603ad2ea478c1afc5a1ecea7/quasigroup-core-14-18) of 19 June 2026 with tables of orders 14 and 18 (not refereed; the order-18 table was checked here)."
 }

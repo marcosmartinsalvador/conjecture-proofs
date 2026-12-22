@@ -4,11 +4,14 @@
   "kind": "known",
   "outcome": "Disproved as printed",
   "summary": "The clause \"necessary when p ≤ 3\" fails for (1+q)⁶(1+q³).",
+  "asked": "Connelly, Ito, Martinez, Shevchenko, Yang 2026",
   "source": "B. B. Connelly, E. Ito, T. C. Martinez, O. Shevchenko, K. Yang, \"Unimodality of q-Fibonomial coefficients for small cases\", arXiv:2605.12822v1 (12 May 2026), the conjecture of the last section.",
   "url": "https://arxiv.org/abs/2605.12822",
+  "found_by": "Claude",
+  "lean_by": "Claude",
   "label": "lean",
   "checked": "2026-11-26",
-  "rank": 32,
+  "rank": 33,
   "new": "no",
-  "first_by": "The same counterexample with a Lean proof, in `the-omega-institute/trureturing`, merged 10 September 2026."
+  "first_by": "`the-omega-institute/trureturing`, 10 September 2026 (the same counterexample, in Lean)."
 }

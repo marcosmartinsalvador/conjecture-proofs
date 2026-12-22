@@ -9,7 +9,8 @@ k + 1 (both due to Wiechert, 2017). This page proves that no polynomial bound ho
 **for every D ≥ 1 there is a graph of treewidth at most 256·D⁵ that needs at least
 2^(D−2) queues, so for every C and d there are graphs of treewidth k that need more than
 C·k^d queues, for every large enough k.** How fast the number of queues really grows,
-between 2 to the power of a fifth root of k and 2^k, stays open. The bound is weak for
+between 2 to the power of a fifth root of k and 2^k, stays open (since 22 December 2026
+[a fourth page](../queue_delay/) has a cube root in place of the fifth). The bound is weak for
 small k: it exceeds the published k + 1 for no k below about 1.5·10¹⁰, and for every k
 from about 1.8·10¹⁰ on. The proof and its Lean
 formalisation were produced by OpenAI's GPT-6.3 Astra, then reviewed with Claude. The
@@ -32,7 +33,9 @@ This is the third page here on the same open problem, and the one that answers i
 two earlier pages prove weaker bounds that are larger for the values of k one can write
 down: [k + ⌈(k + 1)/16⌉ queues](../queue_treewidth/) is the best of the three for k from
 32 to 1401, and [about k²/log k queues](../queue_power/) for k from 1403 to about
-3.5·10¹¹. Beyond that the bound of this page is the largest. (The folder is called
+3.5·10¹¹. Beyond that the bound of this page is the largest of the three. A fourth page,
+[at least 2 to the power of a cube root](../queue_delay/), improves the bound here for every k
+(32·D³ in place of 256·D⁵), and passes the published k + 1 from k = 296,352 on. (The folder is called
 `queue_quadratic` because the work began with a weaker aim, a quadratic bound.)
 
 ## Overview
@@ -88,7 +91,8 @@ fifth power.
 
 **What is not proved.**
 
-- How fast Q(k) grows. It lies between 2^(⌊(k/256)^(1/5)⌋ − 2) and 2^k − 1. Whether it is
+- How fast Q(k) grows. It lies between 2^(⌊(k/256)^(1/5)⌋ − 2) (or the larger bound of
+  [the fourth page](../queue_delay/)) and 2^k − 1. Whether it is
   of the form c^k for some c > 1 is open. The graphs used here cannot decide that: the
   graph of the Lean proof has queue-number at most 3·2^D, twelve times the bound proved
   (see [where the method stops](#idea-of-the-proof)).

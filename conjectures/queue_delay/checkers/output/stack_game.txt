@@ -1,0 +1,9 @@
+D = 1, packets of 8: 20 runs, all checks passed; of 2 rows 2 to 2 live at the end; shortest history containing them: 2 (at least 1 proved)
+D = 2, packets of 32: 20 runs, all checks passed; of 4 rows 4 to 4 live at the end; shortest history containing them: 4 (at least 2 proved)
+D = 3, packets of 72: 12 runs, all checks passed; of 8 rows 8 to 8 live at the end; shortest history containing them: 8 (at least 4 proved)
+D = 4, packets of 128: 6 runs, all checks passed; of 16 rows 16 to 16 live at the end; shortest history containing them: 16 (at least 8 proved)
+D = 5, packets of 200: 2 runs, all checks passed; of 32 rows 32 to 32 live at the end; shortest history containing them: 32 (at least 16 proved)
+D = 4, packets of 2: 20 runs, all checks passed; of 16 rows 8 to 12 live at the end; shortest history containing them: 15
+D = 5, packets of 2: 20 runs, all checks passed; of 32 rows 12 to 15 live at the end; shortest history containing them: 31
+D = 6, packets of 1: 10 runs, all checks passed; of 64 rows 11 to 11 live at the end; shortest history containing them: 63
+D = 6, packets of 3: 10 runs, all checks passed; of 64 rows 20 to 25 live at the end; shortest history containing them: 64

@@ -4,11 +4,14 @@
   "kind": "known",
   "outcome": "Proved",
   "summary": "A lower bound on an expression in φ(n), ψ(n) and σ(n), for all n ≥ 2 and k ≥ 1.",
+  "asked": "Dimitrov 2026",
   "source": "S. I. Dimitrov, \"Lower bounds on expressions depending on the functions φ(n), ψ(n) and σ(n), III\", arXiv:2606.12484v1 (June 2026), Conjecture 6.",
   "url": "https://arxiv.org/abs/2606.12484",
+  "found_by": "Claude",
+  "lean_by": "Claude",
   "label": "lean",
   "checked": "2026-11-26",
-  "rank": 36,
+  "rank": 37,
   "new": "no",
-  "first_by": "A public Lean proof in `the-omega-institute/trureturing`, merged 14 November 2026."
+  "first_by": "`the-omega-institute/trureturing`, 14 November 2026 (Lean)."
 }

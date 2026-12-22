@@ -2,13 +2,16 @@
   "slug": "expansive_restriction_torsion",
   "title": "Restricting a positively expansive map keeps it positively expansive",
   "kind": "known",
-  "outcome": "Proved, under one reading of the wording",
+  "outcome": "Proved, under one reading",
   "summary": "On a torsion abelian group, the restriction of a positively expansive endomorphism to an invariant subgroup is positively expansive.",
+  "asked": "Achigar 2026",
   "source": "M. Achigar, \"Algebraic expansivity on abelian groups\", arXiv:2604.24556v1 (27 April 2026), the conjecture closing the paper.",
   "url": "https://arxiv.org/abs/2604.24556",
+  "found_by": "Claude",
+  "lean_by": "Claude",
   "label": "lean",
   "checked": "2026-11-26",
-  "rank": 27,
+  "rank": 28,
   "new": "no",
-  "first_by": "Known in another form. The source paper's Theorem 5.1 says that, by Pontryagin duality, this statement is the same as one about profinite groups: a quotient of a positively expansive profinite group, by a closed subgroup the map sends into itself, is again positively expansive. That is Lemma 3.5(ii) of M. Wibmer, \"Expansive dynamics on profinite groups\", arXiv:2008.00755 (2020), Fund. Math. 256 (2022). Nobody was found to have written the few lines joining the two, but the content was published first. Found in the search of 2 December 2026."
+  "first_by": "M. Wibmer, [arXiv:2008.00755](https://arxiv.org/abs/2008.00755) (2020), Lemma 3.5(ii), in a dual form."
 }

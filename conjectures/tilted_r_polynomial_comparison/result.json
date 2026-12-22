@@ -1,20 +1,24 @@
 {
   "slug": "tilted_r_polynomial_comparison",
-  "title": "Tilted R-polynomials in type A: the two definitions agree, and the path formula holds",
+  "title": "Tilted R-polynomials in type A: two conjectures",
   "kind": "full",
-  "outcome": "Proved (two conjectures), both machine-checked",
-  "summary": "The tilted R-polynomial of Gao, Gao and Gao is given by their conjectured sum over increasing paths, and it equals the tilted R-polynomial of He and Yu. Both are checked in Lean from the definitions of the two papers, using none of their theorems; the comparison with He and Yu since 6 December 2026.",
+  "outcome": "Proved, both",
+  "summary": "The tilted R-polynomial of Gao, Gao and Gao is their conjectured sum over increasing paths, and it equals the tilted R-polynomial of He and Yu.",
+  "asked": "Gao, Gao, Gao 2026",
   "source": "J. Gao, S. Gao, Y. Gao, \"Tilted Richardson Varieties\", arXiv:2602.05326v2 (February 2026), Conjecture 6.23.",
   "url": "https://arxiv.org/abs/2602.05326",
+  "found_by": "Claude",
+  "lean_by": "Claude",
+  "label": "lean",
   "more_sources": [
     {
+      "asked": "He, Yu 2026",
       "source": "X. He, Q. Yu, \"Affine realization of tilted Richardson varieties\", arXiv:2610.14991v1 (10 October 2026), Conjecture 4.15.",
       "url": "https://arxiv.org/abs/2610.14991"
     }
   ],
-  "label": "lean",
   "machine_checked": true,
   "checked": "2026-12-06",
-  "rank": 11,
+  "rank": 12,
   "new": "fairly sure"
 }

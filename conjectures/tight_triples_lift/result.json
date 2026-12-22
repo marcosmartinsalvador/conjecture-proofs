@@ -1,15 +1,18 @@
 {
   "slug": "tight_triples_lift",
-  "title": "Tight Hamilton cycles for triples: every admissible number of points up to 64, and two steps to larger ones",
+  "title": "Tight Hamilton cycles for triples, up to 64 points",
   "kind": "partial",
-  "outcome": "Proved and checked in Lean for finitely many orders and two infinite families: a decomposition exists for every n from 5 to 64 not divisible by 3, and existence passes from m to 2m and, for odd t, from t to 7t; the conjecture stays open, first at n = 65",
-  "summary": "For every n from 5 to 64 that 3 does not divide, the sets of three points among n points can be divided among tight Hamilton cycles (placements of all the points on a circle, each using its n sets of three neighbours in a row), every set used exactly once; in print it was known up to 46, with 43 missing. Two steps extend it: from m points to 2m, and for odd t from t points to 7t. All of this is checked in Lean. The Bailey–Stevens conjecture for triples, that this is possible whenever 3 does not divide n, stays open from 65 on. The proof, and the Lean proof of the orders up to 64, were produced by OpenAI's GPT-6.3 Astra, then reviewed with Claude; the Lean proof of the two steps was written with Claude.",
+  "outcome": "Settled up to n = 64",
+  "summary": "For every n from 5 to 64 not divisible by 3, the triples of n points split into tight Hamilton cycles (in print: up to 46, without 43). Solutions also pass from m points to 2m and, for odd t, from t to 7t. The first open case is n = 65.",
+  "asked": "Bailey, Stevens 2010",
   "source": "R. F. Bailey, B. Stevens, \"Hamiltonian decompositions of complete k-uniform hypergraphs\", Discrete Mathematics 310 (2010), 3088–3095, the conjecture, for k = 3.",
   "url": "https://doi.org/10.1016/j.disc.2009.03.047",
+  "found_by": "Astra",
+  "lean_by": "Astra and Claude",
   "label": "lean",
   "machine_checked": true,
   "checked": "2026-12-18",
-  "rank": 23,
+  "rank": 24,
   "new": "fairly sure",
-  "doubt": "A theorem for all large orders was announced in November 2026 (Piga, Lang and Sanhueza-Matamala) without a bound or a paper; and doubling extends a 2024 theorem of Saengchampa and Uiyyasathian (for t ≡ 4, 8 mod 12) whose proof could not be read."
+  "doubt": "A theorem for all large n was announced in November 2026, without a paper yet; the doubling step extends a theorem of 2024."
 }

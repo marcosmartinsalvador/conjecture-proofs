@@ -23,29 +23,37 @@ start with a letter and contain only letters, digits and underscores.
 ```json
 {
   "slug": "<folder>",
-  "title": "A short title",
+  "title": "A short title that names the object",
   "kind": "full | partial | known",
-  "outcome": "Proved | Disproved | ...",
-  "summary": "One sentence saying what is established.",
+  "outcome": "Proved | Disproved | Answered: no | Lower bound | ...",
+  "summary": "The theorem, in one or two sentences.",
+  "asked": "Surnames and year: who asked, as printed in the last column but one",
   "source": "Authors, \"Title\", arXiv:XXXX.XXXXX (date), Conjecture N.",
   "url": "https://arxiv.org/abs/XXXX.XXXXX",
+  "found_by": "Claude | Astra",
+  "lean_by": "Claude | Astra",
   "label": "lean",
   "checked": "YYYY-MM-DD",
-  "rank": 12,
+  "rank": 6.5,
   "new": "fairly sure | less sure | partly anticipated | no",
   "doubt": "only if there is a stated reason for doubt about being first: one short sentence",
   "first_by": "only for kind \"known\": who had it first, and when"
 }
 ```
 
+- `summary` is the theorem and nothing else: no history, no credits, no remarks on how it
+  was checked. Those belong on the page. `scripts/build_index.py --check` refuses texts
+  that are too long for a row (the limits are at the top of that script).
 - `kind`: `full` settles the statement as its source prints it. `partial` settles part
   of a question that stays open. `known` means someone else had it first.
-- `rank` orders the front page, most significant first. Renumber when a new result
-  belongs above existing ones.
+- `rank` orders the front page, most significant first. To put a result between the ones
+  ranked 6 and 7, give it 6.5. Never renumber the others.
 - `new` is the grade shown on the result's own page ([prior-art.md](prior-art.md)). The
   front page does not show it. It shows `doubt`, when there is one, under the result,
   marked ⚠. Leave `doubt` out when the searches found nothing and there is no stated
   reason for doubt; a known result has `first_by` instead.
+- If the result settles conjectures of two papers, the second goes in an optional
+  `"more_sources"` list of `{"asked": ..., "source": ..., "url": ...}`.
 
 ## A result proved on paper only
 
@@ -65,8 +73,6 @@ Lean version is still in progress, and its page says so. In both cases:
   cases, wherever that is possible, with their outputs.
 - On the page, the section "Machine check" is replaced by "How it was checked". It
   starts by saying that there is no machine check, and why.
-- If the result settles conjectures of two papers, the second goes in an optional
-  `"more_sources"` list of `{"source": ..., "url": ...}`.
 
 Before it is merged, step 1 below is replaced by this: a session that did not write
 the proof has read it line by line trying to break it, has compared each theorem with
@@ -82,10 +88,8 @@ above all apply, with these differences:
   `"lean_part"`: one sentence saying which part of the proof the checker accepts.
 - The folder holds `Statement.lean` and `Proof.lean` for that part, besides
   `PROOF.md`. `Claim` states the part, not the result, and `Statement.lean` says so.
-- The index script lists the result in the table "Partly machine-checked" (the
-  heading that table takes when a result in it has a part in Lean), never among the
-  results checked in Lean, and ends the text of its
-  row with "Checked in Lean: only" followed by `lean_part`.
+- The index script lists the result in the table "Partly machine-checked", never among
+  the results checked in Lean, and its row says which part is checked (`lean_part`).
 - On the page, "How it was checked" starts by saying that the proof as a whole is not
   machine-checked, and why; then it says what the Lean part covers and what it does not,
   and quotes the checker's output unchanged. `PROOF.md` says the same in its header.
@@ -96,9 +100,13 @@ above all apply, with these differences:
 
 Use the same sections as the existing pages, in the same order:
 
-1. Title, a one-line status, a line of links that starts with `**Read:**` (idea of the
-   proof, written proof if there is a `PROOF.md`, Lean statement, Lean proof), and the
-   summary table.
+1. Title. Then the theorem, in a paragraph that starts `**Theorem.**`, complete enough to
+   be read alone. Then one short paragraph: what is checked in Lean, who asked, what was
+   known before, what stays open, and which model found the proof. Together these stay
+   under about 150 words; everything else has a section below. Then a line of links that
+   starts with `**Read:**` (idea of the proof, written proof if there is a `PROOF.md`, Lean
+   statement, Lean proof), and the summary table. Its row "Kind" starts with "Full",
+   "Partial" or "Known", as in `result.json`.
 2. **Overview**: what the question is and what was established, for a reader who
    is not a specialist. For a partial result, say plainly what is not proved.
 3. **The statement as printed**: the reference, and the conjecture quoted exactly.
@@ -115,10 +123,12 @@ Use the same sections as the existing pages, in the same order:
 
 1. `tools/check_lean.sh <folder>` prints `ACCEPTED`, and the page quotes that output.
 2. A review by someone, or some session, that did not write the proof has compared
-   `Statement.lean` with the source and searched for earlier solutions
-   ([prior-art.md](prior-art.md) says where).
+   `Statement.lean` with the source. Earlier solutions are searched for twice
+   ([prior-art.md](prior-art.md) says where): before the work starts, and again on the day
+   the page is published, because other groups publish within hours.
 3. `python3 scripts/build_index.py` has been run, so the front page includes the new
-   row. The automatic check fails if it has not.
+   row. The automatic check fails if it has not, if the page and `result.json` disagree,
+   if a fingerprint on the page is not that of the file, or if a link leads nowhere.
    A second automatic check runs the checker on every result whose Lean files changed
    in the pull request; it must be green before merging.
 4. A line is added to [HISTORY.md](../HISTORY.md).
