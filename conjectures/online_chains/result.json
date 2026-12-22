@@ -1,0 +1,16 @@
+{
+  "slug": "online_chains",
+  "title": "On-line chain partitioning is polynomial",
+  "kind": "full",
+  "outcome": "Answered: yes",
+  "summary": "For every w there is an on-line algorithm that partitions every order of width at most w, shown one point at a time, into at most 17340·w²⁴ chains. The best bound before was w^{O(log log w)}. The right power of w stays open.",
+  "asked": "Kierstead 1981",
+  "source": "H. A. Kierstead, \"An effective version of Dilworth's theorem\", Trans. Amer. Math. Soc. 268 (1981), 63–77, as stated by B. Bosek and T. Krawczyk, arXiv:1810.00270, European J. Combin. 91 (2021).",
+  "url": "https://arxiv.org/abs/1810.00270",
+  "found_by": "Claude",
+  "lean_by": "Claude",
+  "label": "lean",
+  "checked": "2026-12-22",
+  "rank": 0.5,
+  "new": "fairly sure"
+}
