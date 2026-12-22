@@ -1,0 +1,19 @@
+{
+  "slug": "outerthickness_complete_graphs",
+  "title": "Outerthickness of complete graphs",
+  "kind": "partial",
+  "outcome": "Proved for all t outside three kinds",
+  "summary": "For t ≥ 3 the complete graph K_{4t−1} splits into t outerplanar graphs, and into no fewer, unless t − 1 is a prime ≥ 23, twice a prime p with p ≥ 11, or a power of 2 ≥ 32. Those t stay open; the smallest is t = 23.",
+  "asked": "Guy 2002; Okada, Otachi, Volk 2026",
+  "source": "Y. Okada, Y. Otachi, L. Volk, \"On Edge-Disjoint Maximal Outerplanar Graphs\", arXiv:2601.05885v1 (9 January 2026), Introduction; the formula is R. K. Guy and R. J. Nowakowski's (1990), and Guy posed this case as a problem in 2002.",
+  "url": "https://arxiv.org/abs/2601.05885",
+  "found_by": "Claude",
+  "lean_by": "Claude",
+  "label": "lean-partial",
+  "machine_checked": false,
+  "lean_part": "that t graphs are enough, each drawn on a circle without crossings, for every t covered except twelve small ones",
+  "checked": "2026-12-06",
+  "rank": 19.5,
+  "new": "less sure; the single case t = 4 is in Poranen's thesis (2004)",
+  "doubt": "Two papers of 1990 by Guy and Nowakowski could not be read in full. The first states the formula for every t; if its proof covers this case, the result is known. The case t = 4 is Poranen's (2004)."
+}
