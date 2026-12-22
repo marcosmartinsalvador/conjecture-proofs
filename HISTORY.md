@@ -5,6 +5,11 @@ file.
 
 ## 2026-12-22
 
+- **New result: [on-line chain partitioning is polynomial](conjectures/online_chains/)**, the
+  answer (yes) to a question of H. A. Kierstead of 1981. For every w one on-line algorithm
+  partitions every finite order of width at most w into at most 17340·w²⁴ chains; the best bound
+  before was w^{O(log log w)}. Checked in Lean from start to finish (statement sha256
+  `e72fc96325b4fbc5`, proof sha256 `377facd220c4036e`, 17 files).
 - **Queue-number against treewidth now has one row on the front page, not four.** The row of
   [the full answer](conjectures/queue_quadratic/) links to the three pages with other bounds:
   [the cube root](conjectures/queue_delay/), [k²/log k](conjectures/queue_power/) and
