@@ -5,6 +5,12 @@ file.
 
 ## 2026-12-22
 
+- **New result: [triangulated polyhedra fit on a polynomial grid](conjectures/steinitz_polynomial_grid/)**, a
+  conjecture of Pak and Wilson (2017) and the case of triangular faces of Ziegler's Problem 4.16. There is a constant C
+  such that every convex polyhedron with n corners and only triangular faces can be redrawn, with the same faces, with
+  whole-number corners between 0 and n^C. The best bound before was n^{O(log n)}, by I. Pak (hexagon:2612.05654, 21 December
+  2026), and the proof builds on that paper. For polyhedra with larger faces the question stays open. Checked in Lean from
+  start to finish (statement sha256 `4c34addc303f569f`, proof sha256 `4691fe357499debc`, 22 files).
 - **New partial result: [the Oberwolfach problem for any number of tables](conjectures/oberwolfach_full/)**. A seating plan
   in which every two people sit next to each other exactly once (for an even number of people: everyone but one fixed
   partner) exists whenever the tables have 44 seats on average, and whenever every table has at least 23. The proof and its Lean
