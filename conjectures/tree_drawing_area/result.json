@@ -1,0 +1,16 @@
+{
+  "slug": "tree_drawing_area",
+  "title": "Every tree can be drawn in linear area",
+  "kind": "full",
+  "outcome": "Answered: yes",
+  "summary": "There is a constant C such that every tree with n vertices can be drawn with its vertices on the points of an integer grid of area at most C·n, with straight edges and no crossings. The best bound before was n·2^{O(√(log log n · log log log n))}.",
+  "asked": "Di Battista and Frati 2014; Chan 2018",
+  "source": "T. M. Chan, \"Tree Drawings Revisited\", SoCG 2018, arXiv:1803.07185, section 1; G. Di Battista and F. Frati, \"A survey on small-area planar graph drawing\", arXiv:1410.1006, Open problem 5.",
+  "url": "https://arxiv.org/abs/1803.07185",
+  "found_by": "Claude",
+  "lean_by": "Claude",
+  "label": "lean",
+  "checked": "2026-12-22",
+  "rank": 0.7,
+  "new": "fairly sure"
+}
