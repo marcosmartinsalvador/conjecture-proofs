@@ -115,7 +115,11 @@ each it re-checked between about 4,500 and 54,000 definitions and theorems, in m
 a few seconds; the three-table proof, which holds large finite computations, took six and a half
 minutes. For the result that is only partly in Lean, this covers the part that is.
 
-On GitHub it runs whenever a proof is added or changed, after the main checker.
+On GitHub it runs whenever a proof is added or changed, after the main checker. The exception is
+[the four-table proof](../conjectures/oberwolfach_many/), added later: it holds about
+678,000 lines, nearly all of them data, and the main checker alone needs about seven hours for it.
+That is more than GitHub allows, so the main checker was run by hand, its output is on the
+result's page, and GitHub only compiles the proof. nanoda has not been run on it.
 
 ## A note on comments in the Lean files
 
@@ -135,5 +139,5 @@ tools/check_lean.sh <folder>
 
 `./setup.sh` installs `elan`, the Lean toolchain (about 3 GB) and Mathlib with its
 prebuilt cache (about 7 GB). On a 4-core machine it takes a few minutes; a check then
-takes about half a minute. If you already have Lean, `lake exe cache get && lake build`
-builds every result without the checker.
+takes about half a minute, except for the four-table proof, which takes about seven hours. If you
+already have Lean, `lake exe cache get && lake build` builds every result without the checker.

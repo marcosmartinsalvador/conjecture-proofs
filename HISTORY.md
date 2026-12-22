@@ -5,6 +5,16 @@ file.
 
 ## 2026-12-22
 
+- **Added: [the Oberwolfach problem with four tables](conjectures/oberwolfach_many/)**, a full
+  resolution of the four-table case. For every four table sizes of at least 3 there is a
+  seating plan in which every two people sit next to each other exactly once (for an even
+  number of people: everyone but one fixed partner), except for the sizes 3, 3, 3, 3, where
+  there is none. **The whole theorem is checked in Lean, both directions, with no
+  hypotheses.** The proof and its Lean formalisation were produced by OpenAI's GPT-6.3 Astra,
+  then checked and reviewed with Claude. "New": partly anticipated (every n up to 100, every
+  sufficiently large n and several families were known). Five or more tables stay open. The
+  checker needs about seven hours for this one proof, more than GitHub allows, so it was run by
+  hand; on GitHub the proof is only compiled, and the second checker is not run on it.
 - **New result: [path-balanced search trees cost O(log n) per look-up](conjectures/path_balanced_bst/)**. If after
   every look-up in a binary search tree the search path is rebuilt into a complete balanced tree
   (Sleator's path-balance heuristic), then m look-ups in any starting tree with n keys cost

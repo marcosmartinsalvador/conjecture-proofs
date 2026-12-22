@@ -1,0 +1,10 @@
+four tables, orders 101 to 200: 2,300,436 quadruples of sizes
+  covered by bipartite: 147,858
+  covered by ABHMS27: 132,242
+  covered by ABHMS28: 40,485
+  covered by ABHMS26: 17,295
+  covered by singleflip22: 522
+  covered by uniform: 25
+covered by none of these: 1,964,535 (85.4 per cent)
+the first of them: [(3, 3, 3, 92), (3, 3, 4, 91), (3, 3, 6, 89), (3, 3, 3, 93), (3, 3, 4, 92), (3, 3, 5, 91), (3, 3, 6, 90), (3, 3, 7, 89)]
+orders at which everything is covered: [106, 122]

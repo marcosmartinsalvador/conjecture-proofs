@@ -1,0 +1,18 @@
+{
+  "slug": "oberwolfach_many",
+  "title": "The Oberwolfach problem with four tables",
+  "kind": "full",
+  "outcome": "Settled",
+  "summary": "For all a, b, c, d ≥ 3 the complete graph on a + b + c + d vertices (minus a perfect matching if that number is even) splits into copies of four disjoint cycles of lengths a, b, c, d, except for 3, 3, 3, 3. Five or more tables stay open.",
+  "asked": "Ringel 1967, as stated by Traetta 2024",
+  "source": "T. Traetta, \"A constructive solution to the Oberwolfach problem with a large cycle\", Discrete Math. 347 (2024), arXiv:2306.12713, page 1: the Oberwolfach problem of G. Ringel (1967), extended to even orders by C. Huang, A. Kotzig and A. Rosa (1979); here the case of four cycles.",
+  "url": "https://arxiv.org/abs/2306.12713",
+  "found_by": "Astra",
+  "lean_by": "Astra",
+  "label": "lean",
+  "machine_checked": true,
+  "checked": "2026-12-22",
+  "rank": 3.5,
+  "new": "partly anticipated",
+  "doubt": "Known before: every n up to 100, every large enough n (without a bound), and several families."
+}

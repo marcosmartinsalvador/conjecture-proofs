@@ -1,0 +1,1 @@
+every quadruple except (3,3,3,3) with 101 <= n <= 108: 51537 schedules, all correct
