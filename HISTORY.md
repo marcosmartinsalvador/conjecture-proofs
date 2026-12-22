@@ -11,6 +11,16 @@ file.
   formalisation were produced by OpenAI's GPT-6.3 Astra, then checked and reviewed with Claude. Checked in Lean from start
   to finish (statement sha256 `6c829ae4a563f0f4`, proof sha256 `154d4d8c916ebccd`, 95 files). "New": partly anticipated. The
   problem stays open for lists with many small tables.
+- **New result: [symmetric chains in L(m,n) for every m and all large n](conjectures/stanley_lmn_scd/)**,
+  part of a question of R. P. Stanley of 1980. For every fixed m ≥ 5 and all sufficiently large n, the
+  partitions that fit in an m × n box can be split into symmetric chains; before, this was known for
+  m ≤ 6. There is no bound for how large n must be, so the question for all m and n stays open. Checked
+  in Lean from start to finish (statement sha256 `5d995a0a2346e208`, proof sha256 `fb5af90d66c25241`, 58 files).
+- **New result: [Dudeney's round table problem](conjectures/dudeney_round_table/)** (1905), for every number
+  of people. For every n ≥ 3, n people can be seated at a round table on (n − 1)(n − 2)/2 days so that every
+  person sits between every two others exactly once. For even n this is a theorem of Kobayashi,
+  Kiyasu-Zen'iti and Nakamura (1993); for odd n only special numbers were known. Checked in Lean from start
+  to finish (statement sha256 `b3501184a7141b04`, proof sha256 `afd80c96c812a036`, 43 files).
 - **New result: [every tree can be drawn in linear area](conjectures/tree_drawing_area/)**, the answer (yes)
   to a question that Di Battista and Frati (2014) and Chan (2018) call open. There is a constant C such
   that every tree with n vertices can be drawn on an integer grid of area at most C·n, with straight edges

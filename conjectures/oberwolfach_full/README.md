@@ -226,13 +226,13 @@ different sizes included, for every n.
 
 **What was searched** (22 December 2026, twice, the second time after the proof was complete). arXiv, OpenAlex, zbMATH Open and
 Zenodo; the titles of 151 papers that cite the 19 closest ones; GitHub (code, repositories, commits, issues and pull requests); talks
-announced up to December 2026; the web; the public collections and registries of machine-found proofs listed in
+announced up to December 2026; Google Scholar and the web; the public collections and registries of machine-found proofs listed in
 [docs/prior-art.md](../../docs/prior-art.md). Nothing has either condition. The existence proof for large n of Kang, Methuku and
 Oviedo has a Lean version too; like the paper, it gives no value for "large". The statement of the whole problem (for odd n) in
 `google-deepmind/formal-conjectures` is still marked open.
 
-**What could not be read.** The older texts named on [the three-table page](../oberwolfach_three/#is-it-new), Google Scholar,
-MathSciNet and Semantic Scholar.
+**What could not be read.** The older texts named on [the three-table page](../oberwolfach_three/#is-it-new), MathSciNet and
+Semantic Scholar.
 
 ## Files
 
