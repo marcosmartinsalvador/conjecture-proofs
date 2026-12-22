@@ -34,7 +34,7 @@ directions, so a good drawing depends on which grid points can be seen from a gi
 |---|---|---|---|
 | 1976 | n·log n | all | Shiloach's thesis, the earliest reference that Chan gives |
 | 1993 | n | degree at most n^(1−ε), edges may bend | Garg, Goodrich and Tamassia |
-| 2004 | n | degree at most n^(1/2−ε) | Garg and Rusu |
+| 2003 | n | degree at most n^(1/2−ε) | Garg and Rusu |
 | 2018 | n·2^{O(√(log log n · log log log n))} | all | Chan |
 | here | n | all | |
 
@@ -129,6 +129,7 @@ The same fingerprints were printed in the repository where the work was done, an
 - the works that cite Chan's paper (OpenAlex and Semantic Scholar), by title, with a search in the full text of six of them. None treats the area of all trees without extra conditions;
 - arXiv, zbMATH Open, OpenAlex and Zenodo by the words of the question, and the latest arXiv papers of ten authors in the field, among them Chan, Di Battista, Frati, Patrignani and Biedl;
 - the titles of the conference Graph Drawing 2026, and those of Graph Drawing 2024 and 2025 and SoCG 2026 by words;
+- Google Scholar, by hand, which gave one more paper to check (see below);
 - GitHub (code, commits, issues, pull requests and repositories), the public collections and registries of machine-found proofs listed in
   [the prior-art note](../../docs/prior-art.md), and general web searches.
 
@@ -139,12 +140,14 @@ The same fingerprints were printed in the repository where the work was done, an
 | Statement | Who | When |
 |---|---|---|
 | Area O(n log n) for all trees | Y. Shiloach, thesis, page 94, as reported by Chan; for binary trees P. Crescenzi, G. Di Battista and A. Piperno | 1976, 1992 |
-| Area O(n) for trees whose degrees are not too large | A. Garg, M. T. Goodrich and R. Tamassia; A. Garg and A. Rusu | 1993, 2004 |
+| Area O(n) for trees whose degrees are not too large | A. Garg, M. T. Goodrich and R. Tamassia; A. Garg and A. Rusu | 1993, 2003 |
 | **Drawing the subtrees of one vertex in distorted grids inside narrow sectors, and improving the method for one vertex and the method for all trees by turns**, with area n·2^{O(√(log log n · log log log n))} | T. M. Chan, [arXiv:1803.07185](https://arxiv.org/abs/1803.07185) | 2018 |
 
 What was not found before is how to do this without losing a constant factor in each round: the cutting of cones that loses almost no area (section 2 of [`PROOF.md`](PROOF.md)), the order in which subtrees of all sizes are placed (sections 3 and 4), and the single induction with an allowance that depends on the size.
 
-**Not searched, or not readable:** Google Scholar, MathSciNet and DBLP, which do not open from the machines used here, and the text of Shiloach's thesis and of the papers of Garg and Rusu, whose bounds are taken from Chan's paper. If you know of earlier work, please
+**Not searched, or not readable:** MathSciNet and DBLP, which do not open from the machines used here; the text of Shiloach's thesis and of the papers of Garg and Rusu, whose bounds are taken from Chan's paper; and
+A. Rusu, A. Rusu and Y. Desai, "A Planar Straight-line Grid Drawing Algorithm for General Trees with User-Selected Positioning of Leaves Close to the Root" ([IV 2025, pages 121–126](https://doi.org/10.1109/IV68685.2025.00032)), of which
+only the abstract could be read. The abstract names no bound on the area. The linear bound for general trees that A. Rusu lists in his chapter "Tree Drawing Algorithms" of the *Handbook of Graph Drawing and Visualization* (2013, Table 5.3) is for degree at most n^(1/2−ε). If you know of earlier work, please
 [open an issue](../../README.md#corrections).
 
 ## Files
