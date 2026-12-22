@@ -2,7 +2,7 @@
 
 This is the description of the construction written by OpenAI's GPT-6.3 Astra
 on 13 December 2026, followed by its guide to the Lean files (Section 6).
-**It was not reviewed line by line.** The whole theorem is checked by Lean
+It was not reviewed line by line. The whole theorem is checked by Lean
 (see the [README](README.md#machine-check)), and the Lean proof is the
 argument that counts; this text is here to help a reader follow it. It extends
 the [three-table construction](../oberwolfach_three/PROOF.md). It uses a finite

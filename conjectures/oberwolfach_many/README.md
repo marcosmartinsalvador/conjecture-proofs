@@ -111,7 +111,7 @@ diners; the number of nights is written into the statement, though the rest impl
 ## Idea of the proof
 
 This outline follows GPT-6.3 Astra's description of the construction, [`PROOF.md`](PROOF.md).
-That text was not reviewed line by line; the argument that is checked is the Lean proof.
+The argument that is checked is the Lean proof.
 
 **What is kept from three tables.** One night is designed and then rotated: the diners sit in
 two rows of m = ⌊(n − 1)/2⌋, with one or two left over, and shifting both rows gives the other
@@ -261,9 +261,7 @@ and a Lean proof for one table, and says that the rest is open. The statement of
 whole problem (for odd n) in `google-deepmind/formal-conjectures` is still marked open.
 
 **What could not be read.** The older texts named on
-[the three-table page](../oberwolfach_three/#is-it-new), Google Scholar and MathSciNet. If one
-of them holds more four-table cases than later papers say, the list of what is new shrinks;
-the theorem does not change.
+[the three-table page](../oberwolfach_three/#is-it-new), Google Scholar and MathSciNet.
 
 ## Files
 
@@ -274,7 +272,7 @@ the theorem does not change.
   says what each holds. Most are data: `Orders*` (small sizes), `AllSeeds*` (growth rules),
   `FarPart*`, `MiddlePart*` and `NearPart*` (the certificates that every size is reached).
 - [`PROOF.md`](PROOF.md): the construction in words, by GPT-6.3 Astra, with its guide to the
-  Lean files; not reviewed line by line.
+  Lean files.
 - Programs and data (GPT-6.3 Astra's, unchanged): `four.py` (prints a plan), `finite.py` with
   `starters.txt` (small sizes), `pieces.jsonl`, `frames.txt` and `rules.txt` (strip pieces, end
   graphs, growth rules), `verify.py`, `cover.py`, `exception_four.py`, `test_four.py`,
