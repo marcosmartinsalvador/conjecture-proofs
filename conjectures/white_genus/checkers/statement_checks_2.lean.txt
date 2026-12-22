@@ -1,0 +1,119 @@
+import conjectures.white_genus.Statement
+import Mathlib.Tactic
+import Mathlib.GroupTheory.Perm.Cycle.Basic
+import Mathlib.Algebra.Order.Floor.Ring
+
+/-!
+Checks S8 of `conjectures/white_genus/Statement.lean` (statement `5cb850ac51595db2`), written on
+22 December 2026 by the session that checked the third stage; it wrote none of the proof files.
+They add what S1 to S7 (`statement_checks.lean.txt`) leave to words.
+
+* S8a: every rotation system is a `Rot`. Given, for each vertex `v`, any permutation of the
+  neighbours of `v` that is one single cycle, some `Rot` has exactly these rotations.
+* S8b: `Rot.faces` depends only on the rotations, not on the unused values of `rot`.
+* S8c: `Claim` gives the conjecture in one line, with the ceiling taken in `ℚ` and Euler's
+  formula in `ℤ`: for all `l ≥ m ≥ n ≥ 1` the number `⌈(l − 2)(m + n − 2)/4⌉` is the least genus
+  of a rotation system of `K_{l,m,n}`.
+-/
+
+open WhiteGenus
+
+variable {l m n : ℕ}
+
+/-- S8a. Every choice of one cyclic order of the neighbours at every vertex is a `Rot`. -/
+theorem S8a_every_rotation_system
+    (σ : ∀ v : V l m n, Equiv.Perm {u : V l m n // part u ≠ part v})
+    (hσ : ∀ v x y, (σ v).SameCycle x y) :
+    ∃ R : Rot l m n, ∀ v (u : {u : V l m n // part u ≠ part v}), R.rot v u.1 = (σ v u).1 := by
+  classical
+  let r : V l m n → V l m n → V l m n :=
+    fun v u => if h : part u ≠ part v then (σ v ⟨u, h⟩).1 else u
+  have hr : ∀ v (u : {u : V l m n // part u ≠ part v}), r v u.1 = (σ v u).1 := by
+    intro v u
+    simp only [r]
+    rw [dite_eq_left u.2]
+  have hit : ∀ v (u : {u : V l m n // part u ≠ part v}) (i : ℕ),
+      (r v)^[i] u.1 = ((σ v ^ i) u).1 := by
+    intro v u i
+    induction i with
+    | zero => rfl
+    | succ i ih => rw [Function.iterate_succ_apply', ih, hr, pow_succ', Equiv.Perm.mul_apply]
+  refine ⟨⟨r, ?_, ?_⟩, hr⟩
+  · intro v u hu
+    rw [hr v ⟨u, hu⟩]
+    exact (σ v ⟨u, hu⟩).2
+  · intro v u w hu hw
+    obtain ⟨i, -, hi⟩ := (hσ v ⟨u, hu⟩ ⟨w, hw⟩).exists_pow_eq'
+    exact ⟨i, by rw [hit v ⟨u, hu⟩ i, hi]⟩
+
+/-- S8b. Two `Rot`s with the same rotations have the same number of faces. -/
+theorem S8b_faces_congr (R S : Rot l m n)
+    (h : ∀ v u, part u ≠ part v → R.rot v u = S.rot v u) : R.faces = S.faces := by
+  have hnext : R.next = S.next := by
+    funext d
+    apply Subtype.ext
+    simp only [Rot.next]
+    rw [h d.1.2 d.1.1 d.2]
+  unfold Rot.faces
+  rw [hnext]
+
+/-- White's value as printed, `⌈(l − 2)(m + n − 2)/4⌉`, computed in `ℚ`. -/
+def white (l m n : ℕ) : ℤ := ⌈(((l : ℚ) - 2) * ((m : ℚ) + n - 2)) / 4⌉
+
+theorem W_eq_white (l m n : ℕ) (hn : 1 ≤ n) (hnm : n ≤ m) (hml : m ≤ l) :
+    (W l m n : ℤ) = white l m n := by
+  symm
+  unfold white W
+  rcases Nat.lt_or_ge l 2 with hl | hl
+  · obtain rfl : l = 1 := by omega
+    obtain rfl : m = 1 := by omega
+    obtain rfl : n = 1 := by omega
+    norm_num
+  · obtain ⟨a, rfl⟩ : ∃ a, l = a + 2 := ⟨l - 2, by omega⟩
+    obtain ⟨b, hb⟩ : ∃ b, m + n = b + 2 := ⟨m + n - 2, by omega⟩
+    have h1 : a + 2 - 2 = a := by omega
+    have h2 : m + n - 2 = b := by omega
+    have hq : (m : ℚ) + n - 2 = b := by
+      have : ((m + n : ℕ) : ℚ) = ((b + 2 : ℕ) : ℚ) := by rw [hb]
+      push_cast at this; linarith
+    have hq2 : ((a + 2 : ℕ) : ℚ) - 2 = a := by push_cast; ring
+    rw [h1, h2, hq, hq2, Int.ceil_eq_iff]
+    have hx : (a : ℚ) * b = ((a * b : ℕ) : ℚ) := by push_cast; ring
+    rw [hx]
+    generalize a * b = x
+    have e1 : 4 * ((x + 3) / 4) ≤ x + 3 := Nat.mul_div_le _ _
+    have e2 : x ≤ 4 * ((x + 3) / 4) := by omega
+    generalize (x + 3) / 4 = q at e1 e2 ⊢
+    have e1' : (4 : ℚ) * (q : ℚ) ≤ x + 3 := by exact_mod_cast e1
+    have e2' : (x : ℚ) ≤ 4 * (q : ℚ) := by exact_mod_cast e2
+    rw [Int.cast_natCast]
+    constructor
+    · rw [lt_div_iff₀ (by norm_num)]
+      linarith
+    · rw [div_le_iff₀ (by norm_num)]
+      linarith
+
+/-- `K_{l,m,n}` has a rotation system of genus `g`: Euler's formula `V − E + F = 2 − 2g` in
+`ℤ`, with nothing truncated. -/
+def HasGenus (l m n : ℕ) (g : ℤ) : Prop :=
+  ∃ R : Rot l m n, ((l : ℤ) + m + n) - ((l : ℤ) * m + l * n + m * n) + R.faces = 2 - 2 * g
+
+/-- S8c. `Claim` gives the conjecture: the least genus of a rotation system of `K_{l,m,n}` is
+`⌈(l − 2)(m + n − 2)/4⌉`, for all `l ≥ m ≥ n ≥ 1`. -/
+theorem S8c_white (hC : Claim) (l m n : ℕ) (h1 : 1 ≤ n) (h2 : n ≤ m) (h3 : m ≤ l) :
+    IsLeast {g : ℤ | HasGenus l m n g} (white l m n) := by
+  rw [← W_eq_white l m n h1 h2 h3]
+  constructor
+  · obtain ⟨R, hR⟩ := hC.2 l m n h1 h2 h3
+    refine ⟨R, ?_⟩
+    zify at hR
+    linarith
+  · rintro g ⟨R, hR⟩
+    have := hC.1 l m n h1 h2 h3 R
+    zify at this
+    linarith
+
+#print axioms S8a_every_rotation_system
+#print axioms S8b_faces_congr
+#print axioms W_eq_white
+#print axioms S8c_white

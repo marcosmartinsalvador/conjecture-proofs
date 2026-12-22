@@ -5,6 +5,19 @@ file.
 
 ## 2026-12-22
 
+- **[White's conjecture on the genus of complete tripartite graphs](conjectures/white_genus/):
+  now checked in Lean in full, and reclassified as a known result.**
+  - *In Lean.* `Claim` is now the whole conjecture, for all l ≥ m ≥ n ≥ 1 and with no
+    exceptions (statement sha256 `5cb850ac51595db2`, proof sha256 `ec910e0e7c493ec9`, 83 files).
+    Before, the drawings for even n and one family with n = 1 were proved on paper only. The new
+    part was written with Claude, and its statement was checked by a session that wrote none of
+    it. For odd m and even n it uses other constructions than the written proof.
+  - *Not the first.* M. N. Ellingham, D. C. Stephens and X. Zha announced a proof of the whole
+    conjecture in 2017 and 2018 (mentioned by V. Kurauskas and U. Šiurienė, arXiv:1801.03860).
+    No published proof was found. The page said that a proof of the whole was found nowhere and
+    that some classes had never been announced; both were wrong. The grade changes from "partly
+    anticipated" to "no", and the credit now stands at the top of the page.
+
 - **The front page and nine result pages rewritten for a reader who comes here first.** No
   Lean file, statement, proof or grade changed.
   - Each row of the front page now says what is proved in one or two sentences, who asked,

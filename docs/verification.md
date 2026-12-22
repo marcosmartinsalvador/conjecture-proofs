@@ -113,7 +113,7 @@ kernel or in the compiled Mathlib would have to be repeated in nanoda to go unno
 **What it gave.** On 22 December 2026 nanoda 0.4.17 accepted the `result` of all 41 pages. For
 each it re-checked between about 4,500 and 54,000 definitions and theorems, in most cases within
 a few seconds; the three-table proof, which holds large finite computations, took six and a half
-minutes. For the two results that are only partly in Lean, this covers the part that is.
+minutes. For the result that is only partly in Lean, this covers the part that is.
 
 On GitHub it runs whenever a proof is added or changed, after the main checker.
 

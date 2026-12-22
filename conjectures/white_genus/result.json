@@ -1,7 +1,7 @@
 {
   "slug": "white_genus",
   "title": "White's conjecture on the genus of complete tripartite graphs",
-  "kind": "full",
+  "kind": "known",
   "outcome": "Proved",
   "summary": "For all l ≥ m ≥ n ≥ 1 the orientable genus of K_{l,m,n} is ⌈(l − 2)(m + n − 2)/4⌉.",
   "asked": "White 1969, as printed by Kurauskas 2016",
@@ -9,11 +9,9 @@
   "url": "https://arxiv.org/abs/1612.07888",
   "found_by": "Astra",
   "lean_by": "Claude",
-  "label": "lean-partial",
-  "machine_checked": false,
-  "lean_part": "the lower bound for all sizes, and drawings of that genus when n is odd, except when n = 1, m ≥ 4 is even and l ≡ 2 (mod 4)",
-  "checked": "2026-12-18",
+  "label": "lean",
+  "checked": "2026-12-22",
   "rank": 5,
-  "new": "partly anticipated",
-  "doubt": "Many cases were in print, and specialists announced more in 2003 and 2004 without publishing proofs."
+  "new": "no",
+  "first_by": "M. N. Ellingham, D. C. Stephens and X. Zha announced a proof in 2017 and 2018 ([cited here](https://arxiv.org/abs/1801.03860)). We found no published proof of theirs."
 }
