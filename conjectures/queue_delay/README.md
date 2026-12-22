@@ -273,9 +273,8 @@ the three earlier pages:
   queues.
 - isitsolved.com, the Palomar registry, Hexagon, Zenodo, and two web searches: nothing.
 
-**Reasons for doubt.** At least one other AI-assisted project works on this quantity and may
-have more than it has posted. **Not searched, or not readable:** Google Scholar and
-MathSciNet; theses and talks; anything not yet public. More on what "new" means here is in
+**Not searched, or not readable:** Google Scholar and MathSciNet; theses and talks; anything
+not yet public. More on what "new" means here is in
 [the prior-art note](../../docs/prior-art.md). If you know of earlier work, please
 [open an issue](../../README.md#corrections).
 

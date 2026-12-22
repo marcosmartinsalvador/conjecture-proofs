@@ -645,13 +645,6 @@ both papers. Not read: the files on one author's homepage (access refused, as on
 The Lean proof of Theorem B was added to this page later the same day; no new search was
 made for it, so the search above, of the same afternoon, is the latest.
 
-Reasons for doubt:
-
-- The method is a standard one. The authors, or any specialist, could have a proof
-  written and not yet posted.
-- Several groups now work through the conjectures of recent papers with AI and post
-  what they find within days. The newer of the two conjectures was seven weeks old.
-
 Not searched: MathSciNet. zbMATH Open was searched on 5 and 6 December 2026, and the
 works that Google Scholar lists as citing the source paper were read on 5 December
 2026 (see [HISTORY.md](../../HISTORY.md)).

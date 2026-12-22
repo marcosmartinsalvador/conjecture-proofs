@@ -331,10 +331,6 @@ proving existence from a fixed finite list of tables and whole-number combinatio
 an analogue for Latin squares (Kemp and Lefevre, arXiv:2505.07252) and was not found
 for cycle decompositions.
 
-**Reasons for doubt.** The problem is thirty years old and had drawn new attention in
-2026: a paper in August, a public draft on GitHub in November. A specialist or
-another group could hold a proof that is not yet public.
-
 **Not searched, or not readable:** arXiv papers submitted on 11 December 2026 itself,
 which were not listed yet; the 1995 chapter beyond its first two pages; the
 full texts of the papers of 1996, 2000, 2002 and 2011 (read through reviews and through

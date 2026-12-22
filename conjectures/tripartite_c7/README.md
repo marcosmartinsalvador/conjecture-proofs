@@ -273,10 +273,6 @@ hypotheses, but it has 63 edges, so it would need nine cycles; every cycle of od
 must pass through the single vertex of the small part, and nine cycles would use 18 edges
 at a vertex that has only 14. It is not an earlier proof of the result here.
 
-**Reasons for doubt.** None specific. The 5-cycle case drew new attention in 2026, and
-methods like the one here could be pushed to length 7 by others; nothing of the kind had
-been posted on the day of the search.
-
 **Not searched, or not readable:** Alspach and Gavlas (2001) and other papers behind
 the ScienceDirect paywall; the chapter "Cycle decompositions" by Bryant and Rodger in the
 *Handbook of Combinatorial Designs* (2007) and Horsley's survey in *Surveys in
