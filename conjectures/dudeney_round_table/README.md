@@ -203,6 +203,7 @@ which are known here through the survey; Japanese journals beyond their titles. 
 ## Files
 
 - [`Statement.lean`](Statement.lean): the statement. [`Proof.lean`](Proof.lean) and the other `.lean` files: the proof.
+  Small programs wrote `Odd01.lean` to `Odd13.lean`, `Two01.lean`, `Two02.lean` and the lists; they are not included, since nothing rests on them.
 - [`PROOF.md`](PROOF.md): the proof for a reader.
 - [`plan.py`](plan.py): prints the plan for any number of people and checks it. It reads the orders and lists from the Lean files.
 - [`result.json`](result.json): the data for the front page.
