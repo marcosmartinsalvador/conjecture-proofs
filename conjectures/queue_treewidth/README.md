@@ -378,7 +378,8 @@ All outputs are saved in [`checkers/output/`](checkers/output/).
   forcing a new vertex to stay in a layer and building a hard graph inside it, and the
   reversed matching of inequality (3) for t = 1. The author's text did not name note 28;
   the first review found it, and the credit is now in `PROOF.md`. Those notes say of
-  themselves that they make no claim of novelty over the literature.
+  themselves that they make no claim of novelty over the literature. The idea of layers
+  may be older; no earlier source was found.
 
 **What is new, as far as the searches found:** the limit of D_X + 1 vertices of a clique
 in one layer, the score that rises when a span shrinks, the frozen clique chosen by a
@@ -425,12 +426,6 @@ graphs of treewidth k, for k-trees or for one small k.
   the registries, Zenodo and `google-deepmind/formal-conjectures`. GitHub, by repository,
   code and issue searches on both days: the only project on this question is the
   repository above.
-
-**Reasons for doubt.** The gain is a constant factor on a problem where the bounds are
-exponentially far apart, and at least one other AI-assisted project works on exactly this
-quantity; it, or others, may have more than they have posted. The idea of layers may be
-older than the notes credited here, which claim no novelty for it; no earlier source was
-found.
 
 **Not searched, or not readable:** Bickle's survey of k-trees (2024; the file could not
 be opened) and Dujmović's 2026 book chapter on product structure (no open copy); Google

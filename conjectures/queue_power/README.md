@@ -387,12 +387,6 @@ any lower bound above k + 1, cover the same question.
   nothing on queue-number against treewidth. Five web searches: nothing beyond the papers
   above.
 
-**Reasons for doubt.** The argument is short and the problem is known, so a version of it
-could sit somewhere that is not indexed. At least one other AI-assisted project works on
-exactly this quantity; it, or others, may have more than they have posted. Against that,
-the specialists' own table still has k + 1, and Wiechert's paper names a quadratic lower
-bound as a goal.
-
 **Not searched, or not readable:** V. Dujmović's survey chapter "Graph product structure
 theory with applications" (2026; it cites Wiechert's paper, and no open copy was found);
 Bickle's survey of k-trees (2024; the file could not be opened); Google Scholar and

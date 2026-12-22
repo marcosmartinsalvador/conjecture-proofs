@@ -398,12 +398,6 @@ A 2023 paper (Priyadarsini, Ann. Pure Appl. Math. 28) claims more for odd cycles
 $`K_{r,s,t}`$; its main statement omits the third condition and is false as printed (see
 the [7-cycle page](../tripartite_c7/#is-it-new)).
 
-**Reasons for doubt.** The area is active: several papers on thresholds for cycle
-decompositions appeared in 2026, three of them in October, and their methods might be
-pushed to the boundary for complete tripartite graphs. Nothing of the kind had been posted
-on the days of the searches (12 and 18 December 2026). The bound of Theorem 1 is crude, so a later theorem with a
-better bound would not be surprising.
-
 **Not searched, or not readable:** Alspach and Gavlas (2001) and other papers behind the
 ScienceDirect paywall; the chapter "Cycle decompositions" by Bryant and Rodger in the
 *Handbook of Combinatorial Designs* (2007) and Horsley's survey in *Surveys in

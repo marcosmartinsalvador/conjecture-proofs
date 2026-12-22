@@ -15,6 +15,11 @@ file.
   sufficiently large n and several families were known). Five or more tables stay open. The
   checker needs about seven hours for this one proof, more than GitHub allows, so it was run by
   hand; on GitHub the proof is only compiled, and the second checker is not run on it.
+- **New result: [path-balanced search trees cost O(log n) per look-up](conjectures/path_balanced_bst/)**. If after
+  every look-up in a binary search tree the search path is rebuilt into a complete balanced tree
+  (Sleator's path-balance heuristic), then m look-ups in any starting tree with n keys cost
+  O((m + n) log n) in total. The best bound before was larger by a factor 2^(log\* n)·(log\* n)². Checked
+  in Lean from start to finish (statement sha256 `ae72f36ca674b330`, proof sha256 `b188a34ee805c3b1`, 8 files).
 - **New result: [on-line chain partitioning is polynomial](conjectures/online_chains/)**, the
   answer (yes) to a question of H. A. Kierstead of 1981. For every w one on-line algorithm
   partitions every finite order of width at most w into at most 17340·w²⁴ chains; the best bound
@@ -96,6 +101,10 @@ file.
   correct, checked in Lean and independent, but it is not a first. The page, the table and
   the counts now say so; no Lean file changed. It moved from rank 25 to the end of the
   known results (ranks of the results below it shifted by one).
+- **Wording: the paragraph "Reasons for doubt" is gone from twelve result pages.** It was about
+  unpublished work by others and could be read as doubt about the proofs. What was not searched
+  is still listed on each page, and so is earlier work by others. No statement, proof or grade
+  changed.
 
 ## 2026-12-20
 

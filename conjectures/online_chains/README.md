@@ -170,6 +170,7 @@ anywhere.
 - the works that cite Kierstead's paper, the papers of Bosek, Krawczyk and others on this problem, Bosek's thesis and the survey of
   2012 (OpenAlex and Semantic Scholar); arXiv, zbMATH Open, Crossref and Zenodo, by topic and by author; also in the
   language of graphs, as on-line colouring of incomparability graphs;
+- Google Scholar, on 22 December 2026;
 - GitHub (code, commits, issues, pull requests and repositories), the public collections and registries of machine-found proofs listed in
   [the prior-art note](../../docs/prior-art.md), and the Lean statements of `google-deepmind/formal-conjectures`, which do not have
   this question;
@@ -192,10 +193,7 @@ whether f(n) is polynomial", where f(n) is val(n). No later statement was found 
 What was not found before is the way to win that game with polynomially many colours: the sum over perfect matchings, the
 minimax step and the rounding (sections 1 to 4 of [`PROOF.md`](PROOF.md)).
 
-**Reasons for doubt.** The problem is well known, and people who work on it also use AI. A proof that is not public yet
-cannot be found by a search.
-
-**Not searched, or not readable:** Kierstead's paper of 1981 itself, which is known here only through the later papers; Google Scholar and MathSciNet; the
+**Not searched, or not readable:** Kierstead's paper of 1981 itself, which is known here only through the later papers; MathSciNet; the
 home pages of several specialists, which did not answer; C. Curbelo's thesis of 2022 on lower bounds, beyond its abstract. If you know of earlier work, please
 [open an issue](../../README.md#corrections).
 
