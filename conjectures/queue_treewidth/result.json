@@ -15,5 +15,7 @@
   "checked": "2026-12-19",
   "rank": 20,
   "new": "partly anticipated",
-  "doubt": "Up to k = 31 it does not exceed an unrefereed public claim of November 2026 (k + 2)."
+  "doubt": "Up to k = 31 it does not exceed an unrefereed public claim of November 2026 (k + 2).",
+  "row_of": "queue_quadratic",
+  "row_text": "at least k + ⌈(k + 1)/16⌉ queues, the best bound here for k from 32 to about 1400 (proved on paper, with three steps checked in Lean)"
 }
