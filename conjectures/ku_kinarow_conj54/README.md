@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Kind | Full resolution |
+| Kind | Known result |
 | Outcome | Disproved |
 | Source | [K.-H. Ku, "Monochromatic k in a row", arXiv:2606.12880v1 (June 2026), Conjecture 5.4](https://arxiv.org/abs/2606.12880) |
 | Machine check | Lean 4.36.0 with Mathlib v4.36.0; accepted on 2026-11-26 |

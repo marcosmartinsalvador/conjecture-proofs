@@ -1,0 +1,15 @@
+larger than k + 1: first at D = 20, k = 256,000 (262,144 against 256,001); for every k >= 296,352 (D = 21; checked to D = 4000)
+    in between: D = 20, k from 256,000 to 262,142
+larger than k + ceil((k+1)/16): first at D = 21, k = 296,352 (524,288 against 314,875); for every k >= 296,352 (D = 21; checked to D = 4000)
+larger than k^2/(120 ceil(log2 k)): first at D = 31, k = 953,312 (536,870,912 against 378,668,238); for every k >= 953,312 (D = 31; checked to D = 4000)
+larger than k^2: first at D = 45, k = 2,916,000 (8,796,093,022,208 against 8,503,056,000,000); for every k >= 3,114,752 (D = 46; checked to D = 4000)
+    in between: D = 45, k from 2,916,000 to 2,965,820
+larger than k^3: first at D = 73, k = 12,448,544 (2,361,183,241,434,822,606,848 against 1,929,104,153,256,522,973,184); for every k >= 12,448,544 (D = 73; checked to D = 4000)
+never below the bound of queue_quadratic: 32 D^3 <= 256 D^5 for every D >= 1
+  D = 21: k = 296,352, at least 524,288 queues; queue_quadratic at the same k: 4
+  D = 22: k = 340,736, at least 1,048,576 queues; queue_quadratic at the same k: 4
+  D = 30: k = 864,000, at least 268,435,456 queues; queue_quadratic at the same k: 8
+  D = 35: k = 1,372,000, at least 8,589,934,592 queues; queue_quadratic at the same k: 8
+  D = 40: k = 2,048,000, at least 274,877,906,944 queues; queue_quadratic at the same k: 16
+  D = 50: k = 4,000,000, at least 281,474,976,710,656 queues; queue_quadratic at the same k: 16
+  D = 64: k = 8,388,608, at least 4,611,686,018,427,387,904 queues; queue_quadratic at the same k: 64

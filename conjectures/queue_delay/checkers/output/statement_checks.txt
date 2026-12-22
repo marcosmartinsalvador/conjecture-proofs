@@ -1,0 +1,16 @@
+How this was run (22 December 2026, Lean 4.36.0 with the Mathlib of this repository):
+
+  cp conjectures/queue_delay/checkers/statement_checks.lean.txt /tmp/StatementChecks.lean
+  lake build conjectures.queue_delay.Statement
+  lake env lean /tmp/StatementChecks.lean
+
+No error and no warning from the file. Its last seven lines print the axioms each theorem
+depends on:
+
+'Delay.ReviewTest.reaches_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.ReviewTest.row_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.ReviewTest.col_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.ReviewTest.layout_of_textbook' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.ReviewTest.layout_mono' does not depend on any axioms
+'Delay.ReviewTest.at_treewidth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Delay.ReviewTest.gives_quadratic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

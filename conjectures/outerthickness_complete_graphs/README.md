@@ -1,15 +1,16 @@
 # Outerthickness of complete graphs: K_{4t−1} is the union of t outerplanar graphs, for every t except three kinds
 
-**Partial result; the upper bounds are checked in Lean, with a stated doubt about being
-first.** The complete graph K_{4t−1} is the union of t outerplanar graphs, so its
-outerthickness is t, for every t ≥ 3 unless t − 1 is a prime ≥ 23, twice a prime p with
-p ≥ 11, or a power of 2 ≥ 32. Those t stay open: there are infinitely many of them, and the
-smallest is t = 23 (K_91). The constructions are checked in Lean for every t covered except
-twelve small values; the lower bound, the step from the drawings in Lean to outerplanar
-graphs, and the twelve small values are proved on paper and tested by a script. **Doubt:**
-that this case was open rests on a 2026 paper and on a problem posed in 2002; the 1990
-papers that first treated it could not be read in full, and if they contain a correct
-proof of this case, the result is known. See [is it new?](#is-it-new)
+**Theorem.** Let t ≥ 3, and suppose that t − 1 is not a prime ≥ 23, not twice a prime p with
+p ≥ 11, and not a power of 2 ≥ 32. Then the complete graph K_{4t−1} is the union of t
+outerplanar graphs and of no fewer: its outerthickness is t.
+
+**Only part of this is checked in Lean:** that t graphs are enough, each drawn on a circle
+without crossings, for every t covered except twelve small ones. The rest is proved on paper.
+The formula is Guy and Nowakowski's (1990), and Guy posed this case as a problem in 2002. The
+excluded t stay open: infinitely many, the first t = 23 (K_91). The case t = 4 is Poranen's
+(2004). **Doubt about being first:** the 1990 papers could not be read in full; if they
+prove this case, the result is known ([is it new?](#is-it-new)). The proof was found, and
+its Lean part written, by Claude.
 
 **Read:** [written proof](PROOF.md) · [idea of the proof](#idea-of-the-proof) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean)
 
@@ -305,7 +306,8 @@ pages with the argument for general n (299 and after) could not be read, so it i
 here whether that argument covers n ≡ 3 (mod 4); arXiv:2601.05885 says that the second
 paper states that this case remains open. At least five later texts, among them the annotated
 bibliography of Mäkinen and Poranen on thickness and outerthickness and Poranen's thesis,
-quote the full formula as proved, citing the first paper. The first
+quote the full formula as proved, citing the first paper, and the review of that paper in
+zbMATH Open (by J. Mitchem) lists the formula among the results proved in it. The first
 paragraph of the first paper also says that some of its results were obtained independently
 by L. S. Mel'nikov and presented at the 6th Hungarian Combinatorics Colloquium in Eger in
 1981; no paper of his on outerthickness was found, and which results he had is unknown.
@@ -319,8 +321,11 @@ Graphs*, PhD thesis, University of Tampere, 2004
 and 8.11. No other decomposition of a K_{4t−1} into t outerplanar graphs, t ≥ 3, was found,
 apart from θ_o(K_7) = 3 for t = 2.
 
-**What was searched.** The last search was made on 6 December 2026, 00:12 to 00:32 UTC,
-for any proof of θ_o(K_{4t−1}) = t for all t, for an infinite family of t, or for a single
+**What was searched.** The last search was made on 22 December 2026, with a program that asks
+arXiv, OpenAlex, zbMATH Open, Zenodo, GitHub (code, issues, commits, repositories), the
+Palomar registry and ten other collections of machine-found results. All of them answered,
+and nothing was found beyond t = 4. The fullest search was made on 6 December 2026, 00:12 to
+00:32 UTC, for any proof of θ_o(K_{4t−1}) = t for all t, for an infinite family of t, or for a single
 t ≥ 3: arXiv (ten queries; arXiv:2601.05885 is still at version 1); OpenAlex, including the
 works that cite the source (none), the works that cite the first 1990 paper (24) and every
 work found for "outerthickness" (45); zbMATH Open (21 records, and the works citing both

@@ -1,17 +1,15 @@
 # Integer Heffter array sets of widths three and five: Morini and Pellegrini's Problems 1 and 2
 
-**Proved, and machine-checked.** An integer Heffter array set IHS(m, k; c) is a
+**Theorem.** For every c ≥ 1 and every odd m with mkc ≡ 0 or 3 (mod 4), there is an integer
+Heffter array set IHS(m, k; c) when k = 3 and m ≥ 5, and when k = 5 and m ≥ 7. That is a
 list of c full m × k arrays whose rows and columns all add up to zero and whose entries use
-each of the numbers 1, 2, …, mkc exactly once, up to sign. In a preprint of 2025, F. Morini
-and M. A. Pellegrini showed that two problems about such sets, one for k = 3 and one for
-k = 5, were all that was left of the integer part of a conjecture of Archdeacon from 2015. This
-page solves both problems: the sets exist **for every admissible size, for k = 3 and for
-k = 5**. Lean accepts a theorem whose statement is this result, with no hypotheses, so the
-whole proof is checked by machine (18 December 2026). Some cases were found earlier by others
-(see [is it new?](#is-it-new)). The proof was found by OpenAI's GPT-6.3 Astra, then reviewed
-with Claude; the Lean formalisation was written with Claude. The one thing Lean cannot check
-is that the 31-line statement says what the two problems say; it was compared with the source
-by an AI session that did not write it.
+each of the numbers 1, 2, …, mkc exactly once, up to sign.
+
+**The whole proof is checked in Lean.** These are the two problems that F. Morini and M. A.
+Pellegrini (2025) showed to be all that was left of the integer part of a conjecture of
+Archdeacon from 2015. Some cases were found earlier by others (see
+[is it new?](#is-it-new)). The proof was found by OpenAI's GPT-6.3 Astra; the review and
+the Lean version were made with Claude.
 
 **Read:** [written proof](PROOF.md) · [idea of the proof](#idea-of-the-proof) · [machine check](#machine-check) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean) · [is it new?](#is-it-new)
 

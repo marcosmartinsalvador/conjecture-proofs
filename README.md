@@ -1,183 +1,125 @@
 # Conjecture proofs
 
-Proofs and disproofs of conjectures taken from recent mathematics papers and from
-problem lists. Every result here was found with AI agents, checked by the Lean 4 proof
-assistant against Mathlib, and then reviewed for whether the Lean statement says what
-the source says. Three results are exceptions, listed in a table of their own: they are
-proved on paper, with a part of each checked in Lean.
+Answers to open problems in mathematics, most of them in graph theory and combinatorics.
+They were found with AI and are checked by the Lean 4 proof assistant against Mathlib.
 
-**Highlights**
+**Where to start.** [Queue-number and stack-number](conjectures/queue_by_stack/) answers a
+question of 1992 about drawing graphs on a line.
+[The thickness of complete bipartite graphs](conjectures/bipartite_thickness/) proves for
+every size a formula found in 1964 for most sizes.
+[The Oberwolfach problem with three tables](conjectures/oberwolfach_three/) settles the first
+open number of tables in a seating problem of 1967. The Kourovka Notebook, the standing list
+of open problems in group theory, cites the partial answer here to
+[its problem 20.52](conjectures/kourovka_20_52_class_deficiency/), which others have since
+answered in full.
 
-- **[Queue-number is not bounded by stack-number](conjectures/queue_by_stack/).**
-  A question of 1992 on laying out graphs with stacks and queues, restated as open up to
-  2025, is answered in the negative. The whole proof is checked in Lean, including three
-  classical theorems about the Hilbert transform that Lean's library did not have.
-- **[The thickness of complete bipartite graphs](conjectures/bipartite_thickness/).**
-  A formula of 1964 for the number of planar layers a complete bipartite graph needs, left
-  open since then for a family of odd sizes, is proved for all sizes. The whole proof is
-  checked in Lean, including Euler's bound for graphs drawn in the plane, which Lean's
-  library did not have. Most sizes were settled in 1964 and some of the rest by others
-  later.
-- **[The Oberwolfach problem with three tables](conjectures/oberwolfach_three/).**
-  A seating problem of 1967: can n people dine at round tables of given sizes, night after
-  night, so that every two sit next to each other exactly once? For three tables the
-  answer is yes for all sizes except 3, 3, 5. The whole proof is checked in Lean. Every n
-  up to 100, every sufficiently large n and several families were known before.
-- **[White's conjecture on the genus of complete tripartite graphs](conjectures/white_genus/).**
-  A conjecture of 1969 on drawing complete tripartite graphs on surfaces is proved for
-  all sizes: proved on paper, not machine-checked as a whole. Since 18 and 19 December
-  2026 a large part of it is also checked in Lean: the lower bound for all sizes, and every
-  case where the smallest part is odd, except one family with a single vertex in it. The
-  cases where the smallest part is even are not. The proof is long, and part of the
-  statement was known or announced before.
-- **[The Mahmoodian–Mirzakhani conjecture](conjectures/tripartite_c5/).**
-  A conjecture of 1995 on splitting complete tripartite graphs into 5-cycles, listed as
-  open in a survey of 2004 and in papers up to 2026, is proved.
-- **[The Tree Product Conjecture fails for linear growth](conjectures/tree_product_linear_growth/).**
-  A conjecture of 2022, which two papers of 2026 restated as open, is disproved.
-- **[Kourovka problem 20.52, the odd half](conjectures/kourovka_20_52_class_deficiency/).**
-  A partial result on a problem from the Kourovka Notebook, an established list of open
-  problems in group theory, which the Notebook now cites.
-- **[A recursively differentiable quasigroup of order 18](conjectures/cgmn_recursive_mds_q18/).**
-  The last open case of a 1998 conjecture on recursive MDS codes.
-
-All the results are in the [tables below](#results). The repository is updated as new
-results are checked and reviewed; [HISTORY.md](HISTORY.md) records every addition,
-correction and reclassification.
-
-> **Status of this work.** Every proof here but three is checked by the Lean proof
-> assistant, so each of those is a correct proof of the statement written in Lean. The
-> other three are proved on paper and have a table of their own; a part of each is checked
-> in Lean. Two things Lean cannot settle: whether each Lean statement says exactly
-> what the original authors meant, and whether nobody solved these before. Both were
-> checked carefully, and each page says how. None of this has been through peer review
-> yet. If you find a mistake or know of earlier work, please open an issue and I will
-> correct the record.
+> **What is certain here, and what is not**
+>
+> - **The proofs.** Lean has checked every proof from start to finish, except two:
+>   [a first bound on queue-number](conjectures/queue_treewidth/), proved on paper with
+>   three steps in Lean, and
+>   [the outerthickness of complete graphs](conjectures/outerthickness_complete_graphs/),
+>   where Lean checks the constructions and the rest is on paper. If Lean accepts a proof,
+>   the statement written in Lean is true.
+> - **The statements.** That each Lean statement says what its source says was checked by AI
+>   sessions that read the two side by side. The Lean statements are short, and each page
+>   prints the source's own words, so you can compare them yourself.
+> - **Being first.** "New" means that searches found nothing earlier. Searches miss things:
+>   seven results published here as new, or as new in part, turned out to have been proved or
+>   announced before, and were moved to the [known results](#known-results).
+> - **Peer review.** None of this has been through it yet.
+>
+> If you find a mistake or know of earlier work, please
+> [open an issue](https://github.com/marcosmartinsalvador/conjecture-proofs/issues) and I
+> will correct the record.
 
 ## Results
 
 <!-- BEGIN RESULTS (generated by scripts/build_index.py; edit result.json, not this table) -->
 
-**13 full resolutions, 9 partial results, 15 known results.** All of these are checked in Lean. **3 more results are partly machine-checked**, in a table of their own: part of each is checked in Lean and the rest is proved on paper. Each table is in rough order of significance.
+**13 full resolutions and 9 partial results**, checked in Lean from start to finish; 2 more, partly checked in Lean; and 18 results that someone else had first. Three of the partial results have no separate row: the row of a better result on the same question links to them. Each table is in rough order of significance.
 
-**Is each one a first?** Every result here was searched for earlier work before it was released, all of them again on 2 December 2026, and the ones listed as new once more on 5 December 2026 ([what was searched](docs/prior-art.md)). For the full resolutions and partial results, nothing earlier was found, except where a row carries a ⚠ note. Results that someone else had first are in the last table, with credit.
+⚠ marks a result of which others had a part, or whose search for earlier work has a known gap. For the rest nothing earlier was found. The results listed as new were last searched on 22 December 2026 ([how, and what that can miss](docs/prior-art.md)).
 
 ### Full resolutions
 
-Each of these settles a conjecture as its source states it.
+Each of these settles a conjecture, a listed problem or a stated question. Where a larger problem stays open, the row says so.
 
-| # | Result | Outcome | Source | Checked |
-|---|---|---|---|---|
-| 1 | [Queue-number is not bounded by stack-number: graphs on three stacks that need arbitrarily many queues](conjectures/queue_by_stack/)<br>For every q there is a finite graph that has a layout on three stacks and no layout on q queues, so queue-number is not bounded by any function of stack-number. This answers in the negative a question that goes back to Heath, Leighton and Rosenberg (1992) and that Dujmović and Wood stated as an open problem in 2005. The whole proof is checked in Lean, including the three classical theorems about the Hilbert transform that it uses. The proof was found by OpenAI's GPT-6.3 Astra, then reviewed and formalised in Lean with Claude. | Answered in the negative: for every q there is a finite graph with a 3-stack layout and no q-queue layout | [V. Dujmović, D. R. Wood](https://doi.org/10.46298/dmtcs.346) | 2026-12-12 |
-| 2 | [Queue-number is not bounded by a polynomial in treewidth](conjectures/queue_quadratic/)<br>Dujmović, Morin and Wood asked in 2005 whether the queue-number of a graph is bounded by a polynomial in its treewidth. It is not: for every D ≥ 1 there is a finite bipartite graph of treewidth at most 256·D⁵ whose queue-number is at least 2^(D−2), so for every C and d there are graphs of treewidth k that need more than C·k^d queues, for every large enough k. The published bounds were k + 1 and 2^k − 1 (Wiechert, 2017); how fast the queue-number really grows between the new bound and 2^k − 1 stays open, and the new bound exceeds k + 1 only for treewidth above about 1.5·10¹⁰. The whole statement is checked in Lean. The proof and its Lean formalisation were produced by OpenAI's GPT-6.3 Astra, then reviewed with Claude, and the Lean check was re-run independently. | The answer is no: for every D ≥ 1 there is a finite graph of treewidth at most 256·D⁵ with queue-number at least 2^(D−2), so no polynomial in the treewidth bounds the queue-number | [V. Dujmović, P. Morin, D. R. Wood](https://arxiv.org/abs/cs/0406024) | 2026-12-19 |
-| 3 | [The thickness of complete bipartite graphs: the formula of Beineke, Harary and Moon holds for every size](conjectures/bipartite_thickness/)<br>For all positive integers m, n with m + n ≥ 3, the thickness of the complete bipartite graph K_{m,n} is ⌈mn/(2(m + n − 2))⌉. Beineke, Harary and Moon proved this in 1964 for all sizes but a family with m and n both odd, and the general statement has been asked for since; two families of the open sizes and a few small ones were settled later by others, and a proof for every size was found nowhere. The whole proof is checked in Lean, for layers drawn in the plane with continuous curves, including Euler's bound for such drawings. The proof and its Lean formalisation were produced by OpenAI's GPT-6.3 Astra, then reviewed with Claude.<br>⚠ Partly anticipated: Beineke, Harary and Moon settled most sizes in 1964, Hu and Chen the open sizes with n = m + 4 (2018) and n = m + 8 (2024), and Poranen and Mäkinen reported computer-found layers for the open sizes with m < 30 (2005). The 1964 paper and three later texts could not be read in full. | Proved | [L. W. Beineke, F. Harary, J. W. Moon](https://doi.org/10.1017/S0305004100037385) | 2026-12-12 |
-| 4 | [The Oberwolfach problem with three tables: a seating plan exists for every size except 3, 3, 5](conjectures/oberwolfach_three/)<br>For all integers 3 ≤ a ≤ b ≤ c, the complete graph on n = a + b + c vertices (minus a perfect matching when n is even) splits into copies of the union of three cycles of lengths a, b and c, with the single exception (3, 3, 5), where it does not. This settles the three-table case of the Oberwolfach problem (Ringel, 1967); the problem for four or more tables is not settled here. Every n up to 100, every sufficiently large n (with no bound) and several families were known; a solution for all sizes was found nowhere. The whole proof is checked in Lean, both directions. The proof and its Lean formalisation were produced by OpenAI's GPT-6.3 Astra, then checked and reviewed with Claude.<br>⚠ Partly anticipated: solutions were known for every n up to 100 by computer (Meszka 2024 and earlier work), for every sufficiently large n by existence proofs that give no bound (Glock, Joos, Kim, Kühn and Osthus 2021), and for several families (all sizes even, two equal tables, one very long table). Traetta's two-table paper of 2013 and a few other texts could not be read. | Proved: a solution exists for all three table sizes except 3, 3, 5, where none exists | [T. Traetta](https://arxiv.org/abs/2306.12713) | 2026-12-13 |
-| 5 | [The Mahmoodian–Mirzakhani conjecture: complete tripartite graphs split into 5-cycles whenever the three necessary conditions hold](conjectures/tripartite_c5/)<br>For positive integers r ≤ s ≤ t that are all even or all odd, with 5 dividing rs + rt + st and t ≤ 4rs/(r + s), the edges of the complete tripartite graph K_{r,s,t} can be partitioned into 5-cycles. Mahmoodian and Mirzakhani proved in 1995 that these conditions are necessary and conjectured that they are sufficient. The whole proof is checked in Lean. The proof was found by OpenAI's GPT-6.3 Astra, then reviewed and formalised in Lean with Claude. | Proved | [E. S. Mahmoodian, M. Mirzakhani](https://doi.org/10.1007/978-1-4613-3554-2_15) | 2026-12-11 |
-| 6 | [The Tree Product Conjecture fails for linear growth (the case d = 1)](conjectures/tree_product_linear_growth/)<br>For every g and h there is a finite connected graph, with every ball of radius r holding at most 45r vertices, that is not a subgraph of T ⊠ K_g for any tree T whose balls of radius r hold at most h·r vertices; so Conjecture 14 is false. The whole disproof is checked in Lean since 4 December 2026; the graphs are also planar, of treewidth 2 and maximum degree 3 (written proof only). | Disproved | [R. Campbell, M. Distel, J. P. Gollin, D. J. Harvey, K. Hendrey, R. Hickingbotham, B. Mohar, D. R. Wood](https://arxiv.org/abs/2210.13720) | 2026-12-04 |
-| 7 | [Integer Heffter array sets of widths three and five (Morini and Pellegrini's Problems 1 and 2)](conjectures/heffter_arrays/)<br>For every c ≥ 1 and every odd m with mkc ≡ 0, 3 (mod 4) there are c full m × k arrays with all row and column sums zero whose entries are ±1, …, ±mkc, each absolute value once, when k = 3 and m ≥ 5 and when k = 5 and m ≥ 7; this answers Problems 1 and 2 of Morini and Pellegrini. Together with published results and one unrefereed preprint it gives the integer clause of Archdeacon's Conjecture 6.3 (not claimed here). The whole theorem is checked in Lean. The proof was found by OpenAI's GPT-6.3 Astra, then reviewed with Claude; the Lean formalisation was written with Claude.<br>⚠ Partly anticipated: Yong Zhang and Guangzhou Chen's manuscript of October 2026 (GitHub) already constructs the width-three sets with three and four arrays, and its README lists c = 5, c = 7 and width five as unfinished work; the case of one array is the known tight case. | Proved: for c ≥ 1 and odd m with mkc ≡ 0, 3 (mod 4), an IHS(m, k; c) exists for k = 3, m ≥ 5 and for k = 5, m ≥ 7 | [F. Morini, M. A. Pellegrini](https://arxiv.org/abs/2510.08302) | 2026-12-18 |
-| 8 | [Tilted R-polynomials in type A: the two definitions agree, and the path formula holds](conjectures/tilted_r_polynomial_comparison/)<br>The tilted R-polynomial of Gao, Gao and Gao is given by their conjectured sum over increasing paths, and it equals the tilted R-polynomial of He and Yu. Both are checked in Lean from the definitions of the two papers, using none of their theorems; the comparison with He and Yu since 6 December 2026. | Proved (two conjectures), both machine-checked | [J. Gao, S. Gao, Y. Gao](https://arxiv.org/abs/2602.05326)<br>[X. He, Q. Yu](https://arxiv.org/abs/2610.14991) | 2026-12-06 |
-| 9 | [Only 24 and 40 are Δ-primitive among numbers with two prime factors](conjectures/delta_primitive_two_primes/)<br>Among the numbers pˣqʸ, only 24 and 40 are Δ-primitive. | Proved | [V. N. Schvöllner](https://arxiv.org/abs/2605.25264) | 2026-11-26 |
-| 10 | [Ultra-Euclidean functions: the refinement conjecture is false](conjectures/ultra_euclidean_refinement_false/)<br>The refinement of an ultra-Euclidean function need not be ultra-Euclidean.<br>⚠ Not fully searched: four older papers on Euclidean rings (1962 to 1981) could not be read in full. | Disproved | [S. Sekhon](https://arxiv.org/abs/2604.24399) | 2026-11-26 |
-| 11 | [Ultra-Euclidean functions: such rings need not be fields or polynomial rings](conjectures/ultra_euclidean_ring_not_poly/)<br>A ring with an ultra-Euclidean function need not be a field or K[x]. This also answers an open problem of Elliott and Epstein (2025).<br>⚠ Not fully searched: four older papers on Euclidean rings (1962 to 1981) could not be read in full. | Disproved | [S. Sekhon](https://arxiv.org/abs/2604.24399)<br>[J. Elliott, N. Epstein](https://arxiv.org/abs/2501.11575) | 2026-11-26 |
-| 12 | [Dimitrov's Conjecture 2](conjectures/dimitrov3_conj2/)<br>A lower bound on an expression in φ(n), ψ(n) and σ(n), for all n ≥ 2 and k ≥ 1. | Proved | [S. I. Dimitrov](https://arxiv.org/abs/2606.12484) | 2026-11-26 |
-| 13 | [Dimitrov's Conjecture 9](conjectures/dimitrov3_conj9/)<br>A lower bound on an expression in φ(n), ψ(n) and σ(n), for all n ≥ 2 and k ≥ 1. | Proved | [S. I. Dimitrov](https://arxiv.org/abs/2606.12484) | 2026-11-26 |
+| # | Result | Asked by | Proof by |
+|---|---|---|---|
+| 1 | [**Queue-number is not bounded by stack-number**](conjectures/queue_by_stack/)<br>**Answered: no.** For every q there is a finite graph that has a layout on 3 stacks but none on q queues. | [Heath, Leighton, Rosenberg 1992; Dujmović, Wood 2005](https://doi.org/10.46298/dmtcs.346) | Astra; Lean: Claude |
+| 2 | [**Queue-number is not bounded by a polynomial in treewidth**](conjectures/queue_quadratic/)<br>**Answered: no.** For every D ≥ 1 there is a graph of treewidth at most 256·D⁵ that needs at least 2^(D−2) queues. How fast the number of queues really grows, between this and 2^k − 1, stays open.<br>*Other pages on this question:* [a better bound, 32·D³ in place of 256·D⁵](conjectures/queue_delay/); [at least k²/(120⌈log₂ k⌉) queues, the best bound here for k from 1403 to about 950,000](conjectures/queue_power/); [at least k + ⌈(k + 1)/16⌉ queues, the best bound here for k from 32 to about 1400 (proved on paper, with three steps checked in Lean)](conjectures/queue_treewidth/). | [Dujmović, Morin, Wood 2005](https://arxiv.org/abs/cs/0406024) | Astra |
+| 3 | [**The thickness of complete bipartite graphs**](conjectures/bipartite_thickness/)<br>**Proved.** For all m, n with m + n ≥ 3, the edges of K_{m,n} split into ⌈mn/(2(m + n − 2))⌉ planar graphs, and into no fewer.<br>⚠ Most sizes were settled in 1964 by Beineke, Harary and Moon; two families and some small sizes later by others. | [Beineke, Harary, Moon 1964](https://doi.org/10.1017/S0305004100037385) | Astra |
+| 4 | [**The Oberwolfach problem with three tables**](conjectures/oberwolfach_three/)<br>**Settled.** For all a, b, c ≥ 3 the complete graph on a + b + c vertices (minus a perfect matching if that number is even) splits into copies of three disjoint cycles of lengths a, b, c, except for 3, 3, 5. Four or more tables stay open.<br>⚠ Known before: every n up to 100, every large enough n (without a bound), and several families. | [Ringel 1967, as stated by Traetta 2024](https://arxiv.org/abs/2306.12713) | Astra |
+| 5 | [**The Mahmoodian–Mirzakhani conjecture on 5-cycles**](conjectures/tripartite_c5/)<br>**Proved.** For r ≤ s ≤ t, K_{r,s,t} splits into 5-cycles whenever r, s, t have the same parity, 5 divides rs + rt + st, and t ≤ 4rs/(r + s). These conditions were known to be necessary. | [Mahmoodian, Mirzakhani 1995](https://doi.org/10.1007/978-1-4613-3554-2_15) | Astra; Lean: Claude |
+| 6 | [**The Tree Product Conjecture fails for linear growth**](conjectures/tree_product_linear_growth/)<br>**Disproved.** For every g and h there is a finite connected graph with at most 45r vertices in every ball of radius r that is not a subgraph of T ⊠ K_g for any tree T with at most h·r vertices in every ball of radius r. | [Campbell and others 2022, Conjecture 14](https://arxiv.org/abs/2210.13720) | Claude |
+| 7 | [**Integer Heffter array sets of widths three and five**](conjectures/heffter_arrays/)<br>**Proved.** The sets IHS(m, k; c) exist for every c ≥ 1 and every odd m with mkc ≡ 0, 3 (mod 4), for k = 3, m ≥ 5 and for k = 5, m ≥ 7. This answers Problems 1 and 2 of the source.<br>⚠ Zhang and Chen (manuscript, October 2026) already have width three with three and four arrays; one array was known. | [Morini, Pellegrini 2025](https://arxiv.org/abs/2510.08302) | Astra; Lean: Claude |
+| 8 | [**Tilted R-polynomials in type A: two conjectures**](conjectures/tilted_r_polynomial_comparison/)<br>**Proved, both.** The tilted R-polynomial of Gao, Gao and Gao is their conjectured sum over increasing paths, and it equals the tilted R-polynomial of He and Yu. | [Gao, Gao, Gao 2026](https://arxiv.org/abs/2602.05326)<br>[He, Yu 2026](https://arxiv.org/abs/2610.14991) | Claude |
+| 9 | [**Only 24 and 40 are Δ-primitive among numbers with two prime factors**](conjectures/delta_primitive_two_primes/)<br>**Proved.** Of all numbers pˣqʸ with p and q different primes, only 24 and 40 are Δ-primitive (a condition on differences of divisors, from the study of split graphs). | [Schvöllner 2025](https://arxiv.org/abs/2605.25264) | Claude |
+| 10 | [**The refinement conjecture for ultra-Euclidean functions**](conjectures/ultra_euclidean_refinement_false/)<br>**Disproved.** The refinement of an ultra-Euclidean function need not be ultra-Euclidean: a function on ℚ[T, T⁻¹] is a counterexample.<br>⚠ Not fully searched: four papers on Euclidean rings (1962 to 1981) could not be read in full. | [Sekhon 2026](https://arxiv.org/abs/2604.24399) | Claude |
+| 11 | [**Rings with an ultra-Euclidean function need not be fields or K[x]**](conjectures/ultra_euclidean_ring_not_poly/)<br>**Disproved.** ℚ[T, T⁻¹] has an ultra-Euclidean function and is neither a field nor a polynomial ring over a field. This also answers an open problem of Elliott and Epstein.<br>⚠ Not fully searched: four papers on Euclidean rings (1962 to 1981) could not be read in full. | [Sekhon 2026](https://arxiv.org/abs/2604.24399)<br>[Elliott, Epstein 2025, Problem 8.6](https://arxiv.org/abs/2501.11575) | Claude |
+| 12 | [**Dimitrov's Conjecture 2**](conjectures/dimitrov3_conj2/)<br>**Proved.** A lower bound on an expression in φ(n), ψ(n) and σ(n), for all n ≥ 2 and k ≥ 1. | [Dimitrov 2026](https://arxiv.org/abs/2606.12484) | Claude |
+| 13 | [**Dimitrov's Conjecture 9**](conjectures/dimitrov3_conj9/)<br>**Proved.** A lower bound on an expression in φ(n), ψ(n) and σ(n), for all n ≥ 2 and k ≥ 1. | [Dimitrov 2026](https://arxiv.org/abs/2606.12484) | Claude |
 
 ### Partly machine-checked
 
-Part of each of these proofs is checked in Lean; the row says which part. The rest is a written proof that a separate session read line by line, with programs that test the statement and the steps of the proof on small cases, where that is possible.
+Proved on paper, with a part checked in Lean. A written proof can read well and still have a hole in it, so these are less certain than the others.
 
-| Result | Kind and outcome | Source | Reviewed |
-|---|---|---|---|
-| [White's conjecture on the genus of complete tripartite graphs](conjectures/white_genus/)<br>For all integers l ≥ m ≥ n ≥ 1, the orientable genus of the complete tripartite graph K_{l,m,n} is ⌈(l − 2)(m + n − 2)/4⌉, as White conjectured in 1969. A good part of the cases was already in print, and the specialists announced many more in 2003 and 2004 without publishing proofs; a proof of the whole conjecture was found nowhere. It is a long proof on paper, in many cases, and no mathematician has read it. The proof was found by OpenAI's GPT-6.3 Astra, then reviewed with Claude.<br>⚠ Partly anticipated: every case with m + n even and l ≥ m + n and several families were in print, and Ellingham, Stephens and Zha announced many classes in 2003 and 2004 without ever publishing a proof. Six texts on these graphs (1969 to 2004) could not be read. The proof is long and splits into many cases; the cases with n even are checked on paper only.<br>Checked in Lean: only the lower bound for all l ≥ m ≥ n ≥ 1, and an embedding of exactly that genus whenever n is odd, except when n = 1, m is even, m ≥ 4 and l ≡ 2 (mod 4), with embeddings described by rotation systems; the cases with n even and those exceptions are proved on paper only. | Full resolution. Proved | [A. T. White (1969, as printed by V. Kurauskas)](https://arxiv.org/abs/1612.07888) | 2026-12-18 |
-| [Outerthickness of complete graphs: K_{4t−1} is the union of t outerplanar graphs, for every t except three kinds](conjectures/outerthickness_complete_graphs/)<br>The complete graph K_{4t−1} is the union of t outerplanar graphs, so its outerthickness is t, for every t ≥ 3 unless t − 1 is a prime ≥ 23, twice a prime p with p ≥ 11, or a power of 2 ≥ 32. Infinitely many t stay open; the smallest is t = 23 (K_91). The case t = 4 was found earlier by computer (Poranen, 2004).<br>⚠ That this case was still open rests on a 2026 paper (arXiv:2601.05885) and on a problem R. K. Guy posed in 2002; the two 1990 papers of Guy and Nowakowski could not be read in full (the first states the full formula as its Theorem 1), and if they, or work of L. S. Mel'nikov that the first one mentions, contain a correct proof of this case, the result is known.<br>Checked in Lean: only the upper bounds: K_{4t−1} is the union of t graphs drawn on a circle without crossings, for every t ≥ 4 with t ≡ 1 (mod 3), every t with t − 1 = u·d (u ≥ 4, u ≠ 6, d ≥ 5 odd) and every t with t − 1 ≥ 22 not a prime, twice a prime or a power of 2. Not in Lean: the lower bound (a count of edges), the step from such drawings to outerplanar graphs, and the twelve values t − 1 ∈ {2, 4, 5, 7, 8, 10, 11, 13, 14, 16, 17, 19}, which are certificates checked by a script. | Partial result. θ_o(K_{4t−1}) = t proved for every t ≥ 3 except when t − 1 is a prime ≥ 23, twice a prime p with p ≥ 11, or a power of 2 ≥ 32; those t stay open | [Y. Okada, Y. Otachi, L. Volk](https://arxiv.org/abs/2601.05885) | 2026-12-06 |
-| [Queue-number against treewidth: graphs of treewidth k that need k + ⌈(k + 1)/16⌉ queues](conjectures/queue_treewidth/)<br>For every k ≥ 2 there is a finite graph of treewidth at most k whose queue-number is at least k + ⌈(k + 1)/16⌉, about 17k/16. The published lower bound is k + 1 (Wiechert, 2017) and the upper bound is 2^k − 1, and the new bound is still linear, so it does not decide the open problem, whether queue-number is bounded by a polynomial in treewidth. (Two separate results here go further: a bound of order k²/log k, larger than this one from k = 1403 on, and the answer to the problem, which is no.) Written proof, not machine-checked as a whole, with two reviews. The proof was found by OpenAI's GPT-6.3 Astra, then reviewed with Claude.<br>⚠ Partly anticipated: for k ≤ 15 the bound is Wiechert's k + 1, and a public, unrefereed, AI-assisted repository of 27 November 2026 (GitHub `123dd114514/queue-number-treewidth`) claims k + 2 for every k ≥ 3, which is better up to k = 15 and equal up to k = 31; the bound here is larger from k = 32 on. The description of layers at the start of the proof comes from notes of that repository, credited on the page. That repository's claim has not been checked here.<br>Checked in Lean: only three steps of the argument, each on its own (the score step of the game, the matching behind inequality (3), and the arithmetic that turns inequalities (2) and (4) into n ≤ 16d); the theorem on graphs is written in Lean but not proved there. | Partial result. Proved: for every k ≥ 2 there is a finite graph of treewidth at most k with queue-number at least k + ⌈(k + 1)/16⌉, about 17k/16; this bound does not decide whether queue-number is bounded by a polynomial in treewidth (a separate result here answers that: no) | [V. Dujmović, P. Morin, D. R. Wood](https://arxiv.org/abs/cs/0406024) | 2026-12-19 |
+| Result | Asked by | Proof by |
+|---|---|---|
+| [**Outerthickness of complete graphs**](conjectures/outerthickness_complete_graphs/)<br>**Proved for all t outside three kinds.** For t ≥ 3 the complete graph K_{4t−1} splits into t outerplanar graphs, and into no fewer, unless t − 1 is a prime ≥ 23, twice a prime p with p ≥ 11, or a power of 2 ≥ 32. Those t stay open; the smallest is t = 23.<br>*Checked in Lean:* that t graphs are enough, each drawn on a circle without crossings, for every t covered except twelve small ones. The rest is proved on paper.<br>⚠ Two papers of 1990 by Guy and Nowakowski could not be read in full. The first states the formula for every t; if its proof covers this case, the result is known. The case t = 4 is Poranen's (2004). | [Guy 2002; Okada, Otachi, Volk 2026](https://arxiv.org/abs/2601.05885) | Claude |
 
 ### Partial results
 
-Each of these settles part of a question. The question itself is still open, unless the row says otherwise.
+Each of these settles part of a question.
 
-| Result | What is proved | Source | Checked |
-|---|---|---|---|
-| [Queue-number against treewidth: graphs of treewidth k that need about k²/log k queues](conjectures/queue_power/) | For every k ≥ 56 there is a finite bipartite graph of treewidth at most k whose queue-number is at least k²/(120⌈log₂ k⌉), and for every k ≥ 2³² one whose queue-number is at least k^(3/2). The published lower bound is k + 1 (Wiechert, 2017) and the upper bound is 2^k − 1; this is the first lower bound that grows faster than a multiple of k, and it exceeds k + 1 from k = 1321 on. This bound does not decide the open problem, whether queue-number is bounded by a polynomial in treewidth; a separate result here answers it (no). The whole statement is checked in Lean. The proof and its Lean formalisation were produced by OpenAI's GPT-6.3 Astra, then reviewed with Claude, and the Lean check was re-run independently. | [V. Dujmović, P. Morin, D. R. Wood](https://arxiv.org/abs/cs/0406024) | 2026-12-19 |
-| [Complete tripartite graphs split into 7-cycles exactly when four simple conditions hold](conjectures/tripartite_c7/) | For positive integers r ≤ s ≤ t, the edges of the complete tripartite graph K_{r,s,t} can be partitioned into 7-cycles if and only if r + s + t ≥ 7, r, s and t have the same parity, 7 divides rs + rt + st, and t(r + s) ≤ 6rs. The whole proof, both directions, is checked in Lean. Billington's question for odd cycle lengths 9 and more stays open. The proof and its Lean formalisation were produced by OpenAI's GPT-6.3 Astra, then reviewed with Claude, and the Lean check was re-run independently. | [E. J. Billington](https://lematematiche.dmi.unict.it/index.php/lematematiche/article/view/162) | 2026-12-12 |
-| [Kourovka problem 20.52: the odd half](conjectures/kourovka_20_52_class_deficiency/) | \|G\| − k(G) = 16m is attained by an odd-order group for every m in which 2 occurs to an odd power, and for every odd m.<br>⚠ Partly anticipated: Alper Ferudun's preprint of 27 October 2026 already covers every m in which 2 occurs to an odd power up to 2¹¹⁹. What is new here is the whole infinite family. The Kourovka Notebook (30 November 2026) cites this result. A public, unrefereed claim of 28 November 2026 (GitHub `MortisQAQ/kourovka-20-52`) answers the rest of the problem in the negative: no odd-order group has deficiency 262,144 = 16 · 2¹⁴. It is consistent with the result here and has not been checked here. | [*Unsolved Problems in Group Theory. The Kourovka Notebook*](https://arxiv.org/abs/1401.0300) | 2026-11-27 |
-| [Good colourings of Schwartz's triangulated spheres: the sharp lower bound on the number of folds](conjectures/schwartz_eisenstein_isoperimetric/) | Every good colouring of every triangulated sphere 𝒯(β) has at least 3h(β) folds, so η ≥ 9/2, which is attained on every 𝒯(n) (Schwartz's Theorem 1.2 has η ≥ 3); on 𝒯(1 + nα) it has at least (9n + 3)/2 folds. Neither Conjecture 1.3 nor Conjecture 1.4 is settled.<br>⚠ Partly anticipated: the case β = n of the first bound (at least 3n folds on 𝒯(n), attained) is Theorem 1.1 of Fernando, Dhananjaya, Ranasinghe and Priyadarshani (arXiv:2611.12065, November 2026). New here: the bound for every β, the equality case, and the bound on 𝒯(1 + nα). | [R. E. Schwartz](https://arxiv.org/abs/2208.05254) | 2026-12-04 |
-| [Procesi's embedding problem: Cayley–Hamilton algebras in characteristic p with no embedding compatible with the norm](conjectures/procesi_embedding_charp/) | For every prime p and every k ≥ 1, the algebra A/(θ) × A over A = F_p[θ]/(θ²), with the norm x^{pk}·b, is a Cayley–Hamilton algebra of degree pk + 1 in Procesi's sense, and every ring homomorphism from it to (pk + 1) × (pk + 1) matrices over a commutative ring that respects the norm kills the scalar θ, so none is injective. Every example fails through a scalar that all representations kill, which Procesi treats separately, and nothing is said in degrees d ≤ p, so nothing in degree 2.<br>⚠ Partly anticipated: the third part of the Lean statement, a lemma on 2 × 2 matrices, is J. Luo's (arXiv:2310.16953), proved there by computer; what is new in that part is only a proof by hand, checked in Lean. For the examples themselves nothing earlier was found. | [C. Procesi](https://doi.org/10.55630/serdica.2025.51.253-282) | 2026-12-11 |
-| [Odd cycles of length 9 and more in complete tripartite graphs: the exact conditions when the parts are large](conjectures/tripartite_odd/) | For every odd length L = 2k + 1 ≥ 9 and positive integers r ≤ s ≤ t with r ≥ 2·10⁹·k⁸, the edges of the complete tripartite graph K_{r,s,t} can be partitioned into L-cycles if and only if r, s and t have the same parity, L divides rs + rt + st, and t(r + s) ≤ 2k·rs, equality included. A second theorem gives the same for parts of any size that share a suitable divisor (at length 9: all multiples of 4), and for small parts one more necessary condition is recorded. No single length from 9 on is settled completely: the bound is far beyond any computation. Every theorem here is checked in Lean. The proof was found by OpenAI's GPT-6.3 Astra, then reviewed with Claude; the Lean formalisation was written with Claude. | [E. J. Billington](https://lematematiche.dmi.unict.it/index.php/lematematiche/article/view/162) | 2026-12-18 |
-| [Tight Hamilton cycles for triples: every admissible number of points up to 64, and two steps to larger ones](conjectures/tight_triples_lift/) | For every n from 5 to 64 that 3 does not divide, the sets of three points among n points can be divided among tight Hamilton cycles (placements of all the points on a circle, each using its n sets of three neighbours in a row), every set used exactly once; in print it was known up to 46, with 43 missing. Two steps extend it: from m points to 2m, and for odd t from t points to 7t. All of this is checked in Lean. The Bailey–Stevens conjecture for triples, that this is possible whenever 3 does not divide n, stays open from 65 on. The proof, and the Lean proof of the orders up to 64, were produced by OpenAI's GPT-6.3 Astra, then reviewed with Claude; the Lean proof of the two steps was written with Claude.<br>⚠ A theorem for all large orders was announced in November 2026 (Piga, Lang and Sanhueza-Matamala) without a bound or a paper; and doubling extends a 2024 theorem of Saengchampa and Uiyyasathian (for t ≡ 4, 8 mod 12) whose proof could not be read. | [R. F. Bailey, B. Stevens](https://doi.org/10.1016/j.disc.2009.03.047) | 2026-12-18 |
-| [Flag layered families of triples can have almost 2m layers (a follow-up to someone else's disproof)](conjectures/flag_layered_blowup/) | The conjecture (at most m − r + 1 layers) was disproved by others, with one family of triples: first in a note by IRSI dated 8 November 2026, then with a Lean proof by `rterzini` on 29 November 2026; that is not from here. Proved here, and checked in Lean: for every k there is a flag layered family of triples on m points with more than (2 − 1/k)·m layers; more generally at least 2m − O(m^{3/4}) layers for every m and every r ≥ 3. By S. Levinstein's upper bound 2m − 5 (25 November 2026) the factor 2 cannot be improved for triples. The exact maximum is not known. | [B. Benedetti, G. Menara](https://arxiv.org/abs/2611.08071) | 2026-12-04 |
-| [A recursively differentiable quasigroup of order 18: the last open case of the Couselo–González–Markov–Nechaev conjecture](conjectures/cgmn_recursive_mds_q18/) | There is a full recursive [4, 2, 3]₁₈ code: a quasigroup of order 18 whose recursive derivative a ∗₁ b = b ∗ (a ∗ b) is again a quasigroup. Only q = 18 is proved here. With earlier results of other people for every other q (q = 14 in a note that is not refereed), the conjecture now holds for every q ∉ {2, 6}.<br>⚠ Not fully searched: Russian-language sources could not be opened, nor the 1998 paper (seen through its review) and the 2009 paper on q = 42 (title only). | [E. Couselo, S. González, V. T. Markov, A. A. Nechaev](https://doi.org/10.1515/dma.1998.8.3.217) | 2026-12-05 |
+| Result | Asked by | Proof by |
+|---|---|---|
+| [**Complete tripartite graphs and 7-cycles**](conjectures/tripartite_c7/)<br>**Settled for length 7.** For r ≤ s ≤ t, K_{r,s,t} splits into 7-cycles if and only if r + s + t ≥ 7, r, s, t have the same parity, 7 divides rs + rt + st, and t(r + s) ≤ 6rs. | [Billington 2004](https://lematematiche.dmi.unict.it/index.php/lematematiche/article/view/162) | Astra |
+| [**Kourovka problem 20.52: the odd half**](conjectures/kourovka_20_52_class_deficiency/)<br>**Yes, for five sixths of all m.** There is a non-abelian group G of odd order with \|G\| − k(G) = 16m for every odd m and every m in which 2 occurs to an odd power (k(G) is the number of conjugacy classes). The problem asked for every m; others have since shown that m = 2¹⁴ is impossible.<br>⚠ Ferudun (October 2026) had the odd powers of 2 up to 2¹¹⁹. The full answer, no, is not from here: H. Jiao announced it in November 2026, and Lean proofs by others followed in December. | [MacHale, Kourovka Notebook 20.52](https://arxiv.org/abs/1401.0300) | Claude |
+| [**Good colourings of Schwartz's triangulated spheres**](conjectures/schwartz_eisenstein_isoperimetric/)<br>**Sharp lower bound.** Every good colouring of every triangulated sphere 𝒯(β) has at least 3h(β) folds. This raises the constant in Schwartz's Theorem 1.2 from 3 to 9/2, which is attained. His Conjectures 1.3 and 1.4 stay open.<br>⚠ The case β = n is Theorem 1.1 of Fernando, Dhananjaya, Ranasinghe and Priyadarshani (November 2026). | [Schwartz 2022](https://arxiv.org/abs/2208.05254) | Claude |
+| [**Procesi's embedding problem in characteristic p**](conjectures/procesi_embedding_charp/)<br>**Examples.** For every prime p and k ≥ 1 there is a Cayley–Hamilton algebra of degree pk + 1 over F_p[θ]/(θ²) with no norm-compatible embedding into matrices over a commutative ring. All fail through a scalar that every representation kills, a case Procesi sets apart, so his problem stays open.<br>⚠ One part of the Lean statement, a lemma on 2 × 2 matrices, is J. Luo's (2023). | [Procesi 2025](https://doi.org/10.55630/serdica.2025.51.253-282) | Claude |
+| [**Complete tripartite graphs and longer odd cycles**](conjectures/tripartite_odd/)<br>**Settled for large parts.** For odd L = 2k + 1 ≥ 9 and r ≤ s ≤ t with r ≥ 2·10⁹·k⁸, K_{r,s,t} splits into L-cycles if and only if r, s, t have the same parity, L divides rs + rt + st, and t(r + s) ≤ 2k·rs. Most smaller sizes stay open. | [Billington 2004](https://lematematiche.dmi.unict.it/index.php/lematematiche/article/view/162) | Astra; Lean: Claude |
+| [**Tight Hamilton cycles for triples, up to 64 points**](conjectures/tight_triples_lift/)<br>**Settled up to n = 64.** For every n from 5 to 64 not divisible by 3, the triples of n points split into tight Hamilton cycles (in print: up to 46, without 43). Solutions also pass from m points to 2m and, for odd t, from t to 7t. The first open case is n = 65.<br>⚠ A theorem for all large n was announced in November 2026, without a paper yet; the doubling step extends a theorem of 2024. | [Bailey, Stevens 2010](https://doi.org/10.1016/j.disc.2009.03.047) | Astra; Lean: Astra and Claude |
+| [**Flag layered families can have almost 2m layers**](conjectures/flag_layered_blowup/)<br>**Lower bound.** For every k there is a flag layered family of triples on m points with more than (2 − 1/k)·m layers. The conjecture allowed only m − r + 1. Others disproved it first, and others proved the upper bound 2m − 5. | [Benedetti, Menara 2026](https://arxiv.org/abs/2611.08071) | Claude |
 
 ### Known results
 
-These were proved and machine-checked here, but someone else had them first. They are not claimed as new.
+Proved and checked in Lean here, but someone else had them first. They are not claimed as new.
 
 <details>
-<summary>Show the 15 known results, each with who had it first</summary>
+<summary>Show the 18 known results, each with who had it first</summary>
 
-| Result | Outcome | Source | Who had it first |
-|---|---|---|---|
-| [Random equations on a cycle: the printed formula is wrong, the corrected one is proved](conjectures/cycle_consistency_probability/)<br>The printed formula for the consistency probability of a cycle is false; the corrected formula is proved. | Disproved as printed; corrected formula proved | [P. Horak, I. Semaev](https://arxiv.org/abs/2603.24890) | The corrected formula had already been proved earlier, in October 2026, about a month before the proof here (26 November 2026), and the printed formula was a misprint. This became known here in December 2026. No public note of that earlier proof was found on 13 December 2026; it will be cited here once it is public. The proof here is a later, independent one, checked in Lean. |
-| [Stable consecutive patterns need not be monotone](conjectures/stable_consecutive_pattern_nonmonotone/)<br>"A consecutive pattern is stable if and only if it is monotone" is false: 12435 is stable. | Disproved | [S. Chen, H. Fang, S. Kitaev](https://arxiv.org/abs/2602.13566) | Alex Chengyu Li, "Stable Consecutive Patterns and Chain Clusters", Zenodo, 7 September 2026 (DOI 10.5281/zenodo.22568329). It proves that the stable consecutive patterns are exactly the chain patterns, says that 12435 is stable, and so disproves the conjecture, with more besides. Its proofs are written, not machine-checked; the proof here was found independently on 26 November 2026 and is, as far as we know, the first one checked in Lean, but the result is his. Found in the search of 2 December 2026. |
-| [Restricting a positively expansive map keeps it positively expansive](conjectures/expansive_restriction_torsion/)<br>On a torsion abelian group, the restriction of a positively expansive endomorphism to an invariant subgroup is positively expansive. | Proved, under one reading of the wording | [M. Achigar](https://arxiv.org/abs/2604.24556) | Known in another form. The source paper's Theorem 5.1 says that, by Pontryagin duality, this statement is the same as one about profinite groups: a quotient of a positively expansive profinite group, by a closed subgroup the map sends into itself, is again positively expansive. That is Lemma 3.5(ii) of M. Wibmer, "Expansive dynamics on profinite groups", arXiv:2008.00755 (2020), Fund. Math. 256 (2022). Nobody was found to have written the few lines joining the two, but the content was published first. Found in the search of 2 December 2026. |
-| [A divisor sum over shifted squares is always a multiple of 4](conjectures/sigma0_shifted_squares_mod4/)<br>For N = 16n + 6, the sum of σ₀(N − k²) over 1 ≤ k < √N is divisible by 4. | Proved | [S. Jirattikansakul, T. Kittipassorn, K. Kongsiri, N. Moonwichit, K. Sriamorn](https://arxiv.org/abs/2604.25394) | Qianghao Wu, `KenWuqianghao/kenwu-lab`, folder `results/square-plus-product-divisors` (Zenodo DOI 10.5281/zenodo.24580854): a public Lean proof of a stronger statement (every N that leaves remainder 6 when divided by 8), first committed on 27 November 2026 at 01:44 UTC and released that morning. The proof here was checked on 26 November, about fourteen hours earlier, and the two were found independently; but the proof here was not public then, so theirs is the first published proof. |
-| [No set meets every line of the k × k torus exactly twice when 3 divides k](conjectures/torus_two_per_line/)<br>Ku's restated Conjecture 5.1: no set meets every row, column and diagonal of the k × k torus exactly twice when 3 \| k. | Proved | [K.-H. Ku](https://arxiv.org/abs/2606.12880) | A proof in words in `the-omega-institute/trureturing`, 4 November 2026. The proof here is the first machine-checked one known to this repository. |
-| [Euler liars: the half and quarter cases](conjectures/euler_liars_quarter/)<br>Odd squarefree composites with φ(n)/2 or φ(n)/4 Euler liars are Carmichael numbers or of the form p(2p−1). | Proved | [A. Alcantarilla Sánchez, J. Cottaar, T. Lange, B. de Weger](https://arxiv.org/abs/2602.21840) | The half case is in a 2011 paper (Di Biagio, arXiv:1109.3596). The quarter case is reported to be stated as a theorem on the web page of the paper's own authors, which says a proof exists and a write-up is in preparation; that page could not be opened from here and its content is as reported by a public record. No earlier machine-checked proof was found. |
-| [A conjecture on Davenport constants of cosets is false as stated](conjectures/relative_davenport_coset_difference/)<br>d_β(G) = d_{β∖α}(G) fails for G = ℤ/4. | Disproved as stated | [J. Kettinger, G. Moles](https://arxiv.org/abs/2605.17595) | The same counterexample in words in `the-omega-institute/trureturing`, 5 November 2026. The version here is the first machine-checked one known to this repository. |
-| [Unimodal products of q-analogs: one clause of the conjecture is false](conjectures/qanalog_product_unimodality/)<br>The clause "necessary when p ≤ 3" fails for (1+q)⁶(1+q³). | Disproved as printed | [B. B. Connelly, E. Ito, T. C. Martinez, O. Shevchenko, K. Yang](https://arxiv.org/abs/2605.12822) | The same counterexample with a Lean proof, in `the-omega-institute/trureturing`, merged 10 September 2026. |
-| [Dimitrov's Conjecture 7](conjectures/dimitrov3_conj7/)<br>A lower bound on an expression in φ(n), ψ(n) and σ(n), for all n ≥ 2 and k ≥ 1. | Proved | [S. I. Dimitrov](https://arxiv.org/abs/2606.12484) | `the-omega-institute/trureturing`, issue 30579: that group's public record says the full statement was proved in Lean and checked independently on their side on 14 to 15 November 2026, twelve days before the proof here. They had not published the proof when this was checked, so it could not be read or compared. |
-| [Dimitrov's Conjecture 4](conjectures/dimitrov3_conj4/)<br>[Dimitrov's Conjecture 5](conjectures/dimitrov3_conj5/)<br>[Dimitrov's Conjecture 6](conjectures/dimitrov3_conj6/)<br>[Dimitrov's Conjecture 8](conjectures/dimitrov3_conj8/)<br>A lower bound on an expression in φ(n), ψ(n) and σ(n), for all n ≥ 2 and k ≥ 1. | Proved | [S. I. Dimitrov](https://arxiv.org/abs/2606.12484) | A public Lean proof in `the-omega-institute/trureturing`, merged 14 November 2026. |
-| [Dimitrov's Conjecture 1](conjectures/phi_psi_sigma_power_bound/)<br>A lower bound on an expression in φ(n), ψ(n) and σ(n), for all n ≥ 2 and k ≥ 1. | Proved | [S. I. Dimitrov](https://arxiv.org/abs/2606.12484) | A public Lean proof, `pro20541/dimitrov-conjectures-lean`, September 2026. |
-| [Ku's Conjecture 5.4 on the torus board is false](conjectures/ku_kinarow_conj54/)<br>Sets of 2k+2 points meeting every line of the k × k torus at least twice exist for k = 6 and 9. | Disproved | [K.-H. Ku](https://arxiv.org/abs/2606.12880) | `vixhal-baraiya/k-in-a-row-conjectures` (GitHub; repository created 25 November 2026, 20:39 UTC, in one commit): sets of 2k+2 points for k = 6, 9, ..., 33 and 39, so Conjecture 5.4 is false. That was about fifteen hours before the proof here (26 November, 11:46 UTC). Found on 4 December 2026; its k = 6 set was checked here. Later, independent disproofs: Mariscal Fernández (Zenodo DOI 10.5281/zenodo.24672602, 30 November) and two Lean ones (2 and 3 December). |
+| Result | Asked by | Who had it first |
+|---|---|---|
+| [**White's conjecture on the genus of complete tripartite graphs**](conjectures/white_genus/)<br>**Proved.** For all l ≥ m ≥ n ≥ 1 the orientable genus of K_{l,m,n} is ⌈(l − 2)(m + n − 2)/4⌉. | [White 1969, as printed by Kurauskas 2016](https://arxiv.org/abs/1612.07888) | M. N. Ellingham, D. C. Stephens and X. Zha announced a proof in 2017 and 2018 ([cited here](https://arxiv.org/abs/1801.03860)). We found no published proof of theirs. |
+| [**Random equations on a cycle**](conjectures/cycle_consistency_probability/)<br>**Disproved as printed; corrected formula proved.** The printed formula for the chance that a random system of equations on a cycle is consistent is false; the corrected one is proved. | [Horak, Semaev 2026](https://arxiv.org/abs/2603.24890) | The corrected formula was proved earlier by someone else, in October 2026; the printed one was a misprint. No public note of that proof was found; it will be cited here once there is one. |
+| [**A recursively differentiable quasigroup of order 18**](conjectures/cgmn_recursive_mds_q18/)<br>**Case q = 18 proved.** There is a full recursive [4, 2, 3]₁₈ code, that is, a quasigroup of order 18 whose recursive derivative is again a quasigroup. | [Couselo, González, Markov, Nechaev 1998](https://doi.org/10.1515/dma.1998.8.3.217) | Alejandro Lizardi, [preprint](https://github.com/alejlizardi/Periapsis_papers/tree/cd417e430281f86c603ad2ea478c1afc5a1ecea7/quasigroup-core-14-18) of 19 June 2026 with tables of orders 14 and 18 (not refereed; the order-18 table was checked here). |
+| [**Stable consecutive patterns need not be monotone**](conjectures/stable_consecutive_pattern_nonmonotone/)<br>**Disproved.** "A consecutive pattern is stable if and only if it is monotone" is false: 12435 is stable. | [Chen, Fang, Kitaev 2026](https://arxiv.org/abs/2602.13566) | Alex Chengyu Li, [Zenodo 22568329](https://doi.org/10.5281/zenodo.22568329), 7 September 2026, with a stronger theorem. |
+| [**Restricting a positively expansive map keeps it positively expansive**](conjectures/expansive_restriction_torsion/)<br>**Proved, under one reading.** On a torsion abelian group, the restriction of a positively expansive endomorphism to an invariant subgroup is positively expansive. | [Achigar 2026](https://arxiv.org/abs/2604.24556) | M. Wibmer, [arXiv:2008.00755](https://arxiv.org/abs/2008.00755) (2020), Lemma 3.5(ii), in a dual form. |
+| [**A divisor sum over shifted squares is always a multiple of 4**](conjectures/sigma0_shifted_squares_mod4/)<br>**Proved.** For N = 16n + 6, the sum of σ₀(N − k²) over 1 ≤ k < √N is divisible by 4. | [Jirattikansakul and others 2026](https://arxiv.org/abs/2604.25394) | Qianghao Wu, `KenWuqianghao/kenwu-lab`, 27 November 2026, a stronger statement (Lean). The proof here is some fourteen hours older but was not public. |
+| [**No set meets every line of the k × k torus exactly twice when 3 divides k**](conjectures/torus_two_per_line/)<br>**Proved.** No set of points meets every row, column and diagonal of the k × k torus exactly twice when 3 divides k. | [Ku 2026, Conjecture 5.1](https://arxiv.org/abs/2606.12880) | `the-omega-institute/trureturing`, 4 November 2026 (a proof in words). |
+| [**Euler liars: the half and quarter cases**](conjectures/euler_liars_quarter/)<br>**Proved.** Odd squarefree composites with φ(n)/2 or φ(n)/4 Euler liars are Carmichael numbers or of the form p(2p−1). | [Alcantarilla Sánchez, Cottaar, Lange, de Weger 2026](https://arxiv.org/abs/2602.21840) | The half case: Di Biagio, [arXiv:1109.3596](https://arxiv.org/abs/1109.3596) (2011). The quarter case: reported as a theorem on the web page of the source's authors. |
+| [**A conjecture on Davenport constants of cosets is false as stated**](conjectures/relative_davenport_coset_difference/)<br>**Disproved as stated.** d_β(G) = d_{β∖α}(G) fails for G = ℤ/4. | [Kettinger, Moles 2026](https://arxiv.org/abs/2605.17595) | `the-omega-institute/trureturing`, 5 November 2026 (the same counterexample, in words). |
+| [**Unimodal products of q-analogs: one clause of the conjecture is false**](conjectures/qanalog_product_unimodality/)<br>**Disproved as printed.** The clause "necessary when p ≤ 3" fails for (1+q)⁶(1+q³). | [Connelly, Ito, Martinez, Shevchenko, Yang 2026](https://arxiv.org/abs/2605.12822) | `the-omega-institute/trureturing`, 10 September 2026 (the same counterexample, in Lean). |
+| [**Dimitrov's Conjecture 7**](conjectures/dimitrov3_conj7/)<br>**Proved.** A lower bound on an expression in φ(n), ψ(n) and σ(n), for all n ≥ 2 and k ≥ 1. | [Dimitrov 2026](https://arxiv.org/abs/2606.12484) | `the-omega-institute/trureturing`, issue 30579: recorded as proved in Lean on 14 to 15 November 2026. That proof was not public when this was checked. |
+| [**Dimitrov's Conjecture 4**](conjectures/dimitrov3_conj4/)<br>[**Dimitrov's Conjecture 5**](conjectures/dimitrov3_conj5/)<br>[**Dimitrov's Conjecture 6**](conjectures/dimitrov3_conj6/)<br>[**Dimitrov's Conjecture 8**](conjectures/dimitrov3_conj8/)<br>**Proved.** A lower bound on an expression in φ(n), ψ(n) and σ(n), for all n ≥ 2 and k ≥ 1. | [Dimitrov 2026](https://arxiv.org/abs/2606.12484) | `the-omega-institute/trureturing`, 14 November 2026 (Lean). |
+| [**Dimitrov's Conjecture 1**](conjectures/phi_psi_sigma_power_bound/)<br>**Proved.** A lower bound on an expression in φ(n), ψ(n) and σ(n), for all n ≥ 2 and k ≥ 1. | [Dimitrov 2026](https://arxiv.org/abs/2606.12484) | `pro20541/dimitrov-conjectures-lean`, September 2026 (Lean). |
+| [**Ku's Conjecture 5.4 on the torus board is false**](conjectures/ku_kinarow_conj54/)<br>**Disproved.** Sets of 2k + 2 points that meet every line of the k × k torus at least twice exist for k = 6 and k = 9. | [Ku 2026, Conjecture 5.4](https://arxiv.org/abs/2606.12880) | `vixhal-baraiya/k-in-a-row-conjectures`, 25 November 2026, about fifteen hours before the proof here. |
+| [**Erdős problem 579: graphs with no octahedron and n²/36 edges**](conjectures/erdos_579_density/)<br>**Proved.** For every ε > 0 there are arbitrarily large graphs with no octahedron K_{2,2,2}, at least n²/36 edges and no independent set of more than εn vertices. | [Erdős, Hajnal, Sós, Szemerédi 1983](https://www.erdosproblems.com/579) | Tanmay Patil, 20 December 2026 (Lean), for every density below 1/16, three hours before this page. The problem itself was first answered by "Jordan" on conjectures.io, 3 October 2026. |
 
 </details>
 
 <!-- END RESULTS -->
 
-## What these results are
+## Who did what
 
-- **Machine-checked proofs.** Lean guarantees that a proof proves its Lean statement;
-  that each Lean statement is the source's statement was checked by reading the two side
-  by side.
-- **Answers to questions that researchers asked.** Each result settles, or partly
-  settles, a conjecture printed in a research paper or on a problem list. Apart from the
-  eight highlights above, nearly all are conjectures from papers of 2025 and 2026.
-- **"Full resolution" means the statement as printed.** Where a result depends on how a
-  sentence of the source is read, its page says which reading was taken.
-- **"New" means that no earlier solution was found**, after the searches described in
-  [docs/prior-art.md](docs/prior-art.md). Results that someone else had first are kept
-  in their own table and credited to whoever was first.
-- **Not yet peer-reviewed.** Corrections are welcome and are recorded in
-  [HISTORY.md](HISTORY.md).
-
-## How these results were produced
-
-- **Who found the proofs.** The proofs here were found and written by Anthropic's Claude
-  Fable 5.2 (an AI model), through agentic work in Claude Code. In some results part of
-  the work, mostly Lean proofs, was done by Claude Opus 5.5 under its direction, and the
-  written proofs behind
-  [the result on Schwartz's colourings](conjectures/schwartz_eisenstein_isoperimetric/)
-  were found by Claude Opus 5.5. Nine results are different: the proofs of
-  [the result on queue-number and stack-number](conjectures/queue_by_stack/) and of
-  [the Mahmoodian–Mirzakhani conjecture](conjectures/tripartite_c5/) were found by
-  OpenAI's GPT-6.3 Astra, then reviewed and formalised in Lean with Claude; the proof of
-  [the result on tight Hamilton cycles](conjectures/tight_triples_lift/) and the Lean proof
-  of its orders up to 64 were produced by OpenAI's GPT-6.3 Astra, then reviewed with
-  Claude, and its two steps to larger orders were formalised in Lean with Claude; the
-  proofs of [the 7-cycle classification](conjectures/tripartite_c7/), of
-  [the formula for the thickness of complete bipartite graphs](conjectures/bipartite_thickness/) and of
-  [the Oberwolfach problem with three tables](conjectures/oberwolfach_three/), and their Lean
-  formalisations, were produced by OpenAI's GPT-6.3 Astra, then reviewed with Claude; the proofs
-  of [the two problems on Heffter array sets](conjectures/heffter_arrays/) and of
-  [the result on odd cycles of length 9 and more](conjectures/tripartite_odd/) were found by
-  OpenAI's GPT-6.3 Astra, then reviewed with Claude, and later formalised in Lean with
-  Claude; and the proof of [White's conjecture](conjectures/white_genus/) was found
-  by OpenAI's GPT-6.3 Astra, then reviewed with Claude (it is proved on paper; a part
-  of it is also checked in Lean, formalised with Claude).
-- **How a result is accepted.** Each attempt to prove or disprove a conjecture is written
-  in Lean; a separate agent then compares the Lean statement with the original source
-  and searches for any previous solution. A fixed checker script, which the agents
-  cannot change, decides whether a proof is accepted.
+- **The proofs were found by AI models**, and the last column of each table says which.
+  "Claude" is Anthropic's Claude, working in Claude Code: Claude Fable 5.2 for most proofs,
+  with Claude Opus 5.5 for much of the Lean work and for the written proofs behind
+  [the result on Schwartz's spheres](conjectures/schwartz_eisenstein_isoperimetric/).
+  "Astra" is OpenAI's GPT-6.3 Astra; every result found by Astra was then reviewed with
+  Claude. "Lean" names the model that wrote the Lean proof, where that is a different one.
 - **What I did.** The checker, the rules and the pages in this repository, the harness as
   a whole, were closely directed by me and written by Claude. I set up the project and
   the harness, decided what counts as a result, read the results, and decided what to
@@ -202,22 +144,20 @@ Marcos Martín Salvador
    pinned Lean and Mathlib, confirms that `result` proves exactly `Claim`, walks the
    proof to find every axiom it rests on, accepts only the three standard ones
    (`propext`, `Classical.choice`, `Quot.sound`), refuses `sorry` and `native_decide`,
-   and replays the proof in Lean's kernel. Its output is quoted on each result's page.
+   and replays the proof in Lean's kernel. The AI models cannot change it. Its output is
+   quoted on each result's page.
 4. **A review**, by a session that did not write the proof, compares `Statement.lean`
-   with the source, hypotheses and all, and searches for an earlier solution.
+   with the source, hypotheses and all, and searches for an earlier solution
+   ([how](docs/prior-art.md)).
+5. **A second checker**, nanoda, written in Rust by other people and sharing no code with
+   Lean, goes over the same proof again on GitHub
+   ([results](docs/verification.md#a-second-checker-not-leans-own)).
 
-**If Lean cannot reach a result.** Two results here are in that position at present.
-[White's conjecture on the genus of complete tripartite graphs](conjectures/white_genus/)
-is proved on paper: Mathlib has no theory of graphs drawn on surfaces. Since 18 December
-2026 a large part of it is checked in Lean all the same, with each drawing described by a
-rotation system (the order of the edges around every vertex) instead of a surface: the
-lower bound for all sizes, and every case where the smallest part is odd, except one
-family with a single vertex in it. Mathlib has no outerplanar graphs either, so in
-[the result on the outerthickness of complete graphs](conjectures/outerthickness_complete_graphs/)
-Lean checks only the constructions, and the rest is proved on paper. Such a result
-is listed in a table of its own kind, never among the machine-checked results, and
-its page says exactly which part is checked in Lean and which is proved on paper. The
-rules are in [docs/adding-a-result.md](docs/adding-a-result.md#a-result-proved-on-paper-only).
+A result that is not checked in Lean as a whole never has a row among the others. There are
+two. [The first bound on queue-number against treewidth](conjectures/queue_treewidth/) was
+overtaken by later results here, checked as a whole; the front page links to it as proved on
+paper. [The outerthickness of complete graphs](conjectures/outerthickness_complete_graphs/)
+has a table of its own. Each of the two pages says exactly which part is checked.
 
 Details, limits, and what the checker's output means: [docs/verification.md](docs/verification.md).
 
@@ -229,6 +169,7 @@ cd conjecture-proofs
 ./setup.sh                                   # Lean 4.36.0 and Mathlib (about 10 GB)
 export PATH="$HOME/.elan/bin:$PATH"
 tools/check_lean.sh kourovka_20_52_class_deficiency      # one result
+scripts/second_checker.sh kourovka_20_52_class_deficiency   # the same, with nanoda
 lake build                                   # or simply build everything
 ```
 
@@ -239,8 +180,8 @@ fingerprints as on that result's page.
 
 If a proof is wrong, a statement misreads its source, or a result was done before:
 please [open an issue](https://github.com/marcosmartinsalvador/conjecture-proofs/issues).
-Corrections and withdrawals are recorded in [HISTORY.md](HISTORY.md). A result that
-turns out to be wrong is marked withdrawn, with the reason; it is not deleted.
+[HISTORY.md](HISTORY.md) records every addition, correction and reclassification. A result
+that turns out to be wrong is marked withdrawn, with the reason; it is not deleted.
 
 ## Credit, citation and licence
 

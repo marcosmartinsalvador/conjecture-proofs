@@ -1,15 +1,15 @@
 # Kourovka problem 20.52: the odd half
 
-**Partial result, checked in Lean, and cited in the Kourovka Notebook.** For every odd m, and every m in which 2 occurs to an odd power, there is a non-abelian group G of odd order with |G| − k(G) = 16m. The case where 2 occurs to an even power is not proved here; an unrefereed public note of 28 November 2026 claims to answer it. What is not proved is set out in the [overview](#overview).
+**Partial result, checked in Lean, and cited in the Kourovka Notebook.** For every odd m, and every m in which 2 occurs to an odd power, there is a non-abelian group G of odd order with |G| − k(G) = 16m. The problem asked for such a group for every m, and **the answer to that is no, by others**: no group of odd order works for m = 2¹⁴ = 16384. That was announced on 28 November 2026, the day after this page, and proved in Lean by two people on 15 December. See [the full answer](#the-full-answer-by-others).
 
-**Read:** [idea of the proof](#idea-of-the-proof) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean)
+**Read:** [idea of the proof](#idea-of-the-proof) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean) · [the full answer, by others](#the-full-answer-by-others)
 
 **Archived copy.** Zenodo, version 1 of 5 December 2026: [doi:10.5281/zenodo.24858377](https://doi.org/10.5281/zenodo.24858377). This page is the current version.
 
 | | |
 |---|---|
-| Kind | Partial result |
-| Outcome | Odd half proved; the rest is claimed elsewhere (unrefereed) |
+| Kind | Partial result. The problem as a whole has been answered (no) by others |
+| Outcome | Yes for every odd m and every m in which 2 occurs to an odd power. As a whole the answer is no: m = 2¹⁴ is impossible (others, November and December 2026) |
 | Source | [*Unsolved Problems in Group Theory. The Kourovka Notebook*, No. 21, edited by E. I. Khukhro and V. D. Mazurov, arXiv:1401.0300v50 (November 2026), problem 20.52, posed by D. MacHale](https://arxiv.org/abs/1401.0300) |
 | Machine check | Lean 4.36.0 with Mathlib v4.36.0; accepted on 2026-11-27 |
 | New? | Partly anticipated: most cases up to 2¹¹⁹ were published first; the infinite family is new. See [is it new?](#is-it-new) |
@@ -21,7 +21,17 @@ For a group G of odd order, the number of elements minus the number of conjugacy
 
 **What is proved.** Yes for every odd m, and for every m in which 2 occurs to an odd power (m = 2, 6, 8, 10, 14, 18, 22, 24, …). That is five sixths of all m. One family of groups does it.
 
-**What is not proved.** Anything for m = 4, 12, 16, 20, 28, … (2 to an even power, at least 2), beyond what was already known. **The problem is not solved.** Computer searches found no group for the first open case, m = 2¹⁴ = 16384, so this half is not a formality and could even be false. A public, unrefereed claim of 28 November 2026, in the GitHub repository `MortisQAQ/kourovka-20-52`, says that no group of odd order has deficiency 262,144 = 16 · 2¹⁴ and that every smaller positive multiple of 16 occurs, which would answer the problem in the negative. It is consistent with the result here (2¹⁴ is 2 to an even power). It was found on 4 December 2026 and has not been checked here.
+**What is not proved.** Anything for m = 4, 12, 16, 20, 28, … (2 to an even power, at least 2), beyond what was already known.
+
+### The full answer, by others
+
+The problem asks whether every m > 0 occurs. It does not: m = 2¹⁴ = 16384 is impossible, and it is the smallest one that is. This agrees with the result here, since 14 is even.
+
+- **H. Jiao**, GitHub repository [`MortisQAQ/kourovka-20-52`](https://github.com/MortisQAQ/kourovka-20-52), 28 November 2026: the first public claim, an unrefereed note, that no group of odd order has |G| − k(G) = 16 · 2¹⁴ and that every smaller positive multiple of 16 occurs.
+- **Lean proofs**, all of m = 2¹⁴ being impossible: [`SohaibAli9/math-research`](https://github.com/SohaibAli9/math-research) (15 December 2026, [PALOMAR-2026-12-18-000152](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000152)); [`tonerio/kourovka_20_52_disproof`](https://github.com/tonerio/kourovka_20_52_disproof) (15 December 2026, [PALOMAR-2026-12-18-000126](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000126)), which also proves that every smaller m occurs; and [`Presencis-com/kourovka-20-52-disproof`](https://github.com/Presencis-com/kourovka-20-52-disproof) (17 December 2026).
+- Google DeepMind's collection `formal-conjectures` has [marked the problem as disproved](https://github.com/google-deepmind/formal-conjectures/commit/8bbd284598464d7935ef944a22d88a0669a2c265) since 21 December 2026.
+
+These proofs were not run again here. What stands from this page is the positive half: one family of groups that works for five sixths of all m.
 
 ## The statement as printed
 
@@ -44,7 +54,8 @@ How the definitions compare with the Notebook:
 
 - `Claim` is **not** the problem. The problem asks for every `m > 0`; `Claim`
   covers odd `m` and `m` in which 2 occurs to an odd power. Nothing is said
-  about `m = 4, 12, 16, 20, ...`.
+  about `m = 4, 12, 16, 20, ...`. For every `m > 0` the statement is false
+  ([others](#the-full-answer-by-others)).
 - "Non-abelian" is `∃ x y, x * y ≠ y * x`. "Odd order" is `Odd (Nat.card G)`
   together with `Finite G`. `k(G)` is `Nat.card (ConjClasses G)`, Mathlib's
   type of conjugacy classes. The equation is written with `+` because natural
@@ -95,7 +106,7 @@ This says that Lean's kernel accepts `result : Claim`, that the proof rests on n
 
 ## Is it new?
 
-**Partly anticipated.** Found in the search of 2 December 2026:
+**Partly anticipated.** Several groups worked on this problem in the same weeks. For the half proved here, the search of 2 December 2026 found:
 
 - **Alper Ferudun**, "Groups of Odd Order with Conjugate Deficiency 16m (Kourovka Notebook Problem 20.52)", Zenodo, 27 October 2026, [DOI 10.5281/zenodo.23685551](https://doi.org/10.5281/zenodo.23685551), an unrefereed note. It reduces the question to m = 2ʲ, as the 2013 paper below does, and gives a group for every j ≤ 13 and, by a computer-assisted search with certificates, for every j ≤ 120 except 14, 34 and 64. That includes every odd j up to 119, so every m in which 2 occurs to an odd power, up to 2¹¹⁹, was settled there first. Its groups for odd j ≤ 13 include the family used here (C_N ⋊ C₃ with N = 3·2ʲ⁺¹ + 1), but it checks each case separately and says that no family covering all j is known to it. What is new here is the proof that the family works for every odd j, so for infinitely many values (first new case: j = 121), with a Lean proof.
 - **`TRBF/kogaion`**, a public repository, file `problems/kourovka-20-52-machale-order-minus-classes/lit_check.md`, committed on 27 November 2026 at 15:31 UTC: it states the same family for every odd j, with the same reason (−3 is a square modulo every prime factor of N). That is the same day as the proof here (accepted by the checker at 15:27 UTC, public at 17:20 UTC), and the two were found independently.

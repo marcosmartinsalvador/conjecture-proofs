@@ -1,16 +1,15 @@
 # Tight Hamilton cycles for triples: every admissible number of points up to 64, and two steps to larger ones
 
-**A partial result on the Bailey–Stevens conjecture for triples; the conjecture stays
-open.** For every n from 5 to 64 that is not divisible by 3, the sets of three points
-among n points can be divided among tight Hamilton cycles. Before, this was in print up
-to 46, with 43 missing. Two further steps pass from m points to 2m and, for odd t, from t
-points to 7t; they give infinitely many larger orders. The first order not reached is 65.
-**All of this is checked in Lean:** the orders up to 64 since 12 December 2026, the two
-steps and the orders they give since 18 December 2026. The proof, and the Lean proof of
-the orders up to 64, were produced by OpenAI's GPT-6.3 Astra, then reviewed with Claude;
-the Lean proof of the two steps was written with Claude. The one thing Lean cannot check
-is that the statement says what the conjecture says; it was compared with the source by
-AI sessions that did not write it.
+**Theorem.** For every n from 5 to 64 that 3 does not divide, the sets of three points among
+n points can be divided among tight Hamilton cycles. If this can be done for m points, it can
+be done for 2m points; if it can be done for an odd number t of points, it can be done for 7t.
+
+**All of this is checked in Lean. The conjecture itself stays open:** R. F. Bailey and B.
+Stevens (2010) conjectured that it can be done whenever 3 does not divide n. In print it was
+known up to 46, with 43 missing. The two steps give infinitely many larger orders; the first
+order not reached is 65. The proof, and the Lean proof of the orders up to 64, were produced
+by OpenAI's GPT-6.3 Astra; the review and the Lean proof of the two steps were made with
+Claude.
 
 **Read:** [idea of the proof](#idea-of-the-proof) · [written proof of the two steps](PROOF.md) · [machine check](#machine-check) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean)
 

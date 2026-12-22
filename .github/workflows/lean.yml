@@ -76,3 +76,6 @@ jobs:
             fi
           done < /tmp/folders.txt
           exit "$failed"
+      - name: Check again with a checker that is not Lean's own
+        if: steps.pick.outputs.count != '0'
+        run: xargs scripts/second_checker.sh < /tmp/folders.txt

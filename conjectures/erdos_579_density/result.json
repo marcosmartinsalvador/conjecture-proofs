@@ -1,0 +1,17 @@
+{
+  "slug": "erdos_579_density",
+  "title": "Erdős problem 579: graphs with no octahedron and n²/36 edges",
+  "kind": "known",
+  "outcome": "Proved",
+  "summary": "For every ε > 0 there are arbitrarily large graphs with no octahedron K_{2,2,2}, at least n²/36 edges and no independent set of more than εn vertices.",
+  "asked": "Erdős, Hajnal, Sós, Szemerédi 1983",
+  "source": "Erdős problem 579; P. Erdős, A. Hajnal, V. T. Sós, E. Szemerédi, \"More results on Ramsey–Turán type problems\", Combinatorica 3 (1983), 69–81.",
+  "url": "https://www.erdosproblems.com/579",
+  "found_by": "Astra",
+  "lean_by": "Astra",
+  "label": "lean",
+  "checked": "2026-12-20",
+  "rank": 41,
+  "new": "no",
+  "first_by": "Tanmay Patil, 20 December 2026 (Lean), for every density below 1/16, three hours before this page. The problem itself was first answered by \"Jordan\" on conjectures.io, 3 October 2026."
+}

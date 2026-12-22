@@ -1,17 +1,14 @@
 # Queue-number is not bounded by stack-number: graphs on three stacks that need arbitrarily many queues
 
-**Answered in the negative, and machine-checked.** Stack layouts and queue layouts are
-two ways of drawing a graph with all its vertices on a line. Whether the number of queues
-a graph needs is bounded by a function of the number of stacks it needs is a question
-that goes back to Heath, Leighton and Rosenberg (1992) and was stated as an open problem
-by Dujmović and Wood (2005). The answer is no: for every q there is a graph with a layout
-on three stacks and no layout on q queues. Lean accepts a theorem whose statement is this
-answer, with no hypotheses, so the whole proof is checked by machine (12 December 2026),
-including three theorems of harmonic analysis that the proof uses and that Lean's library
-does not have. The proof was found by OpenAI's GPT-6.3 Astra, then reviewed and
-formalised in Lean with Claude. The one thing Lean cannot check is that the 48-line
-statement asks the question of Dujmović and Wood; it was compared with the sources by AI
-sessions that did not write it.
+**Theorem.** For every q there is a finite graph that has a layout on three stacks and no
+layout on q queues. So queue-number is not bounded by any function of stack-number.
+
+**The whole proof is checked in Lean.** Stack layouts and queue layouts are two ways of
+drawing a graph with all its vertices on a line. Whether the number of queues a graph needs
+is bounded by a function of the number of stacks it needs goes back to Heath, Leighton and
+Rosenberg (1992) and is an open problem of Dujmović and Wood (2005). The Lean proof includes
+three theorems of harmonic analysis that Lean's library does not have. The proof was found
+by OpenAI's GPT-6.3 Astra; the review and the Lean version were made with Claude.
 
 **Read:** [written proof](PROOF.md) · [idea of the proof](#idea-of-the-proof) · [machine check](#machine-check) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean)
 

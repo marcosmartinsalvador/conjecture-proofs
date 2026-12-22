@@ -1,14 +1,13 @@
 # The Mahmoodian–Mirzakhani conjecture: complete tripartite graphs split into 5-cycles whenever the three necessary conditions hold
 
-**Proved, and machine-checked.** In 1995 Mahmoodian and Mirzakhani showed that a
-complete tripartite graph can be split into 5-cycles only if the sizes of its three
-parts satisfy three simple conditions, and they conjectured that the conditions are
-also enough. They are. Lean accepts a theorem whose statement is the conjecture, so the
-whole proof is checked by machine (11 December 2026). The proof was found by OpenAI's
-GPT-6.3 Astra, then reviewed and formalised in Lean with Claude. A written proof is
-kept here as the argument a person can read. The one thing Lean cannot check is that
-the 38-line statement says what the paper says; it was compared with the 1995 chapter
-and with five later papers that restate the conjecture.
+**Theorem (the Mahmoodian–Mirzakhani conjecture, 1995).** Let r ≤ s ≤ t be positive integers,
+all even or all odd, such that 5 divides rs + rt + st and t ≤ 4rs/(r + s). Then the edges of
+the complete tripartite graph $`K_{r,s,t}`$ can be partitioned into 5-cycles.
+
+**The whole proof is checked in Lean.** Mahmoodian and Mirzakhani showed that these
+conditions are necessary and conjectured that they are enough; a survey of 2004 and papers up
+to 2026 list the conjecture as open. The proof was found by OpenAI's GPT-6.3 Astra; the
+review and the Lean version were made with Claude.
 
 **Read:** [written proof](PROOF.md) · [idea of the proof](#idea-of-the-proof) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean)
 

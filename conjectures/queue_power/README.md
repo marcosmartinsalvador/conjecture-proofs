@@ -33,7 +33,8 @@ bound that is only linear in k but at least as large as this one for every k up 
 It is a proof on paper with three steps checked in Lean, by a different method. A third
 page, [queue-number is not bounded by a polynomial in treewidth](../queue_quadratic/),
 answers the problem by a later proof; its bound is larger than the one here only for k
-above about 3.5·10¹¹.
+above about 3.5·10¹¹. A fourth, [at least 2 to the power of a cube root](../queue_delay/),
+improves that bound and is larger than the one here for every k from 953,312 on.
 
 ## Overview
 

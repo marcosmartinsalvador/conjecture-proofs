@@ -3,8 +3,121 @@
 What was added, corrected or reclassified, newest first. Nothing is removed from this
 file.
 
+## 2026-12-22
+
+- **Queue-number against treewidth now has one row on the front page, not four.** The row of
+  [the full answer](conjectures/queue_quadratic/) links to the three pages with other bounds:
+  [the cube root](conjectures/queue_delay/), [k²/log k](conjectures/queue_power/) and
+  [the first bound](conjectures/queue_treewidth/), which is proved on paper with three steps in
+  Lean. All four pages stay as they were, and so do their statements, proofs and grades.
+- **[White's conjecture on the genus of complete tripartite graphs](conjectures/white_genus/):
+  now checked in Lean in full, and reclassified as a known result.**
+  - *In Lean.* `Claim` is now the whole conjecture, for all l ≥ m ≥ n ≥ 1 and with no
+    exceptions (statement sha256 `5cb850ac51595db2`, proof sha256 `ec910e0e7c493ec9`, 83 files).
+    Before, the drawings for even n and one family with n = 1 were proved on paper only. The new
+    part was written with Claude, and its statement was checked by a session that wrote none of
+    it. For odd m and even n it uses other constructions than the written proof.
+  - *Not the first.* M. N. Ellingham, D. C. Stephens and X. Zha announced a proof of the whole
+    conjecture in 2017 and 2018 (mentioned by V. Kurauskas and U. Šiurienė, arXiv:1801.03860).
+    No published proof was found. The page said that a proof of the whole was found nowhere and
+    that some classes had never been announced; both were wrong. The grade changes from "partly
+    anticipated" to "no", and the credit now stands at the top of the page.
+
+- **The front page and nine result pages rewritten for a reader who comes here first.** No
+  Lean file, statement, proof or grade changed.
+  - Each row of the front page now says what is proved in one or two sentences, who asked,
+    and which model found the proof. The longer accounts that stood there are on the
+    results' own pages. The nine pages (thickness, Heffter arrays, three tables,
+    queue-number and stack-number, tight cycles, 5-cycles, 7-cycles, longer odd cycles,
+    Tree Product) now open with the theorem.
+  - Corrected: the summary tables of [the cycle formula](conjectures/cycle_consistency_probability/)
+    and of [Ku's Conjecture 5.4](conjectures/ku_kinarow_conj54/) still said "Full
+    resolution" though both are known results; a link on the page of
+    [flag layered families](conjectures/flag_layered_blowup/) led nowhere; the front page
+    said that every result had been searched again on 2 and 5 December, which was not true
+    of those added later, and that nearly all come from papers of 2025 and 2026, which is
+    no longer so.
+  - The automatic check of the front page now also compares each page with its data,
+    checks the fingerprints a page quotes and every link inside the repository, and
+    refuses rows that are too long. It would have caught the first two mistakes.
+- **Every result listed as new was searched for again**, with a program that asks the
+  literature, GitHub, Zenodo and the registries of machine-found results the same questions
+  for each. Two pages changed because of it:
+  - **Reclassified: [a quasigroup of order 18](conjectures/cgmn_recursive_mds_q18/) is a
+    known result.** Alejandro Lizardi published tables of orders 14 and 18, with a program
+    that checks them, on 19 June 2026 (`alejlizardi/Periapsis_papers`, commit cd417e4), and
+    two more constructions were public before the page here. The searches of 4 and
+    5 December missed all three. The page here called the case "the last open case", which
+    was wrong. The proof is correct, checked in Lean and independent, but it is not a first.
+  - **[Kourovka problem 20.52](conjectures/kourovka_20_52_class_deficiency/) has been
+    answered in full by others**, and the answer is no: m = 2¹⁴ is impossible (announced by
+    H. Jiao on 28 November 2026, proved in Lean by two people on 15 December). The page
+    and the front page now say so. The partial result here, the family of groups for odd
+    powers of 2, stands as it was, with the same grade.
+- **Corrected: the row and page of [Procesi's embedding problem](conjectures/procesi_embedding_charp/)**
+  said that the algebras are over F_p. They are over F_p[θ]/(θ²), as the Lean statement and
+  the rest of the page always said. It was the one mismatch found when all 41 Lean
+  statements were read next to the front page.
+- **A second proof checker.** [`scripts/second_checker.sh`](scripts/second_checker.sh) hands
+  a proof to nanoda, a checker written by other people that shares no code with Lean's own.
+  It now runs on GitHub whenever a proof changes. What it gave for the proofs here is in
+  [docs/verification.md](docs/verification.md#a-second-checker-not-leans-own).
+- **Added: [queue-number against treewidth, at least 2 to the power of a cube root](conjectures/queue_delay/)**,
+  a partial result on what is left of Open Problem 4 of Dujmović, Morin and Wood (2005):
+  how fast the largest queue-number of a graph of treewidth k grows. Proved: for every
+  D ≥ 1 there is a finite bipartite graph of treewidth at most 32·D³ that needs at least
+  2^(D−2) queues; [the page of 19 December](conjectures/queue_quadratic/) had 256·D⁵. The
+  upper bound is 2^k − 1 (Wiechert, 2017), and whether the growth is of the form c^k stays
+  open. **The whole statement is checked in Lean, with no hypotheses.** The proof and its
+  Lean formalisation were produced by OpenAI's GPT-6.3 Astra, then reviewed with Claude;
+  the proof in words was written with Claude from the Lean files. "New": fairly sure. The
+  three earlier pages on the same quantity now point to it.
+- **Reclassified: [graphs with no octahedron and n²/36 edges](conjectures/erdos_579_density/)
+  is a known result.** Tanmay Patil published a Lean proof for every density below 1/16, made
+  with OpenAI Codex, on 20 December 2026 at 16:38 UTC
+  (`TanmayPatil-1/math-research-records`, commit b9f583c). That contains the bound n²/36, which
+  was added here three hours later as a partial result graded "fairly sure". The search made
+  before the release did not find that record; it was found on 22 December. The proof here is
+  correct, checked in Lean and independent, but it is not a first. The page, the table and
+  the counts now say so; no Lean file changed. It moved from rank 25 to the end of the
+  known results (ranks of the results below it shifted by one).
+
+## 2026-12-20
+
+- **Added: [graphs with no octahedron, n²/36 edges and only small independent sets](conjectures/erdos_579_density/)**,
+  a partial result on Erdős problem 579, and a follow-up to someone else's answer. The
+  problem asks whether a graph on n vertices with no octahedron K_{2,2,2} and at least δn²
+  edges must have an independent set of linear size, for every δ > 0. The answer is no,
+  and that answer is not from here: it was first proved, with a Lean proof and
+  δ = 3/2048, by a solver named "Jordan" on conjectures.io (accepted there on 3 October
+  2026, and since rebuilt by three other groups). Proved here, by a different
+  construction: for every ε > 0 there are arbitrarily large graphs with no octahedron, at
+  least n²/36 edges and no independent set of more than εn vertices. So the largest such
+  density is at least 1/36 instead of 3/2048, about 19 times more; it is at most 1/8
+  (Erdős, Hajnal, Sós and Szemerédi, 1983), and its exact value stays open. **The whole
+  statement is checked in Lean** (statement sha256 `b37334257aa5865b`, proof sha256
+  `49b1c14786e07f38`, 9 files). The construction and its Lean proof were produced by
+  OpenAI's GPT-6.3 Astra, then reviewed with Claude: the bound was stated as a claim of
+  its own and proved from the author's lemma, the Lean statement was compared with the
+  sentence above and with Mathlib's definitions and tested in Lean, and the checker was
+  run again. Graded "fairly sure" for the number 1/36: nothing above 3/2048 was found in
+  the searches of 20 December 2026; the negative answer itself is graded as someone
+  else's. Ranked 25th, next to the other follow-up to someone else's disproof (ranks of
+  the results below it shifted by one). The front page now names thirteen results with
+  proofs by OpenAI's GPT-6.3 Astra, and [docs/prior-art.md](docs/prior-art.md) says
+  fifteen of forty results.
+
 ## 2026-12-19
 
+- **Corrected: counts and credits on the front page**, which had not followed the three
+  results on queue-number and treewidth added the same day. Two results, not one, are
+  proved on paper with a part checked in Lean
+  ([White's conjecture](conjectures/white_genus/) and
+  [the first bound on queue-number against treewidth](conjectures/queue_treewidth/));
+  twelve results, not nine, have proofs by OpenAI's GPT-6.3 Astra, and the three new ones
+  are now named there; and [docs/prior-art.md](docs/prior-art.md) says fifteen of
+  thirty-nine results, not of thirty-six. The answer to the treewidth question was added
+  to the highlights. No result, statement or grade changed.
 - **Added: [queue-number is not bounded by a polynomial in treewidth](conjectures/queue_quadratic/)**,
   a full answer to Open Problem 4 of Dujmović, Morin and Wood (2005): is the queue-number
   of a graph bounded by a polynomial in its treewidth? The answer is no. For every D ≥ 1
@@ -396,10 +509,8 @@ file.
   the 1990 papers of Guy and Nowakowski could not be read in full, and if they contain a
   correct proof of this case the result is known. The case t = 4 is in T. Poranen's thesis
   (2004) and is credited. Searched for earlier work on 6 December 2026 (00:12 to 00:32 UTC):
-  nothing found beyond t = 4. It is one of three results here that are not checked in Lean
-  in full: all three are in the table "Partly machine-checked" on the front page,
-  and the status note there says so. In the order of significance it stands nineteenth, after the
-  Kourovka result, and every result after it moved one place down.
+  nothing found beyond t = 4; and again on 22 December 2026, with the same outcome. On the
+  front page it has a table of its own, "Partly machine-checked".
 - **Ultra-Euclidean pages: standard terms, and an acknowledgement.** Both pages now use
   the words *support* and *order* of a Laurent polynomial, as suggested by Neil Epstein,
   and the page that answers Elliott and Epstein's Problem 8.6 thanks him for a useful

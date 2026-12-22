@@ -73,8 +73,9 @@ multiple of k is not reached either. (A second page,
 [about k²/log k queues](../queue_power/), reaches one by a different method, checked in
 Lean. It is weak for small k: the bound on this page is at least as large for every k up
 to 1402. A third page, [no polynomial bound](../queue_quadratic/), answers the question
-itself; its bound is larger than the one here only for k above about 1.5·10¹⁰.) The method cannot be pushed much further as it
-stands: its two main inequalities, taken alone, cannot give more than about 11k/10 (see
+itself; its bound is larger than the one here only for k above about 1.5·10¹⁰. A fourth,
+[at least 2 to the power of a cube root](../queue_delay/), is larger from k = 296,352 on.) The
+method cannot be pushed much further as it stands: its two main inequalities, taken alone, cannot give more than about 11k/10 (see
 [the end of the idea of the proof](#idea-of-the-proof)).
 
 **Who did what.** The proof was found by OpenAI's GPT-6.3 Astra, then reviewed with

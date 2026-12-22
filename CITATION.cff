@@ -3,7 +3,7 @@ message: >-
   If you use or write about a result in this repository, please link to that
   result's page and cite the original source of the conjecture as well.
 type: software
-title: "Conjecture proofs: machine-checked proofs and disproofs of conjectures from recent papers"
+title: "Conjecture proofs: machine-checked proofs and disproofs of open problems"
 authors:
   - family-names: "Martín Salvador"
     given-names: "Marcos"
@@ -33,8 +33,8 @@ keywords:
   - formal verification
   - counterexamples
 abstract: >-
-  Unrefereed proofs, disproofs and partial results on conjectures from recent
-  mathematics papers and problem lists, found with AI agents and checked in
+  Unrefereed proofs, disproofs and partial results on conjectures and open
+  problems from mathematics papers and problem lists, found with AI agents and checked in
   Lean 4 against Mathlib (a result that Lean does not check in full is listed
   in a table of its own and is marked as such). Each result states its source,
   what exactly is proved, how it was checked, and how sure it is to be new.
