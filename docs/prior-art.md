@@ -66,8 +66,8 @@ described on their page.
 
 The [known results](../README.md#known-results) are those that someone else had first. Most
 were found before they were published here, usually in a public collection of machine-found
-proofs or a preprint on Zenodo rather than in a paper. Five were published here as new and
-moved later:
+proofs or a preprint on Zenodo rather than in a paper. Seven were published here as new, or as
+new in part, and moved later:
 
 | Result | How the earlier work was found | Why it was missed |
 |---|---|---|
@@ -76,6 +76,8 @@ moved later:
 | [Ku's Conjecture 5.4](../conjectures/ku_kinarow_conj54/) | Search of 4 December 2026 | A GitHub repository made fifteen hours before the proof here |
 | [Cycle formula](../conjectures/cycle_consistency_probability/) | No search: it became known here in December 2026 | The earlier proof (October 2026) was not public |
 | [Erdős problem 579, density 1/36](../conjectures/erdos_579_density/) | Search of 22 December 2026 | Published on GitHub three hours before the page here |
+| [Quasigroup of order 18](../conjectures/cgmn_recursive_mds_q18/) | Search of 22 December 2026 | A preprint and tables on GitHub only |
+| [White's conjecture](../conjectures/white_genus/) | A web search on 22 December 2026, made when its Lean statement was checked | Announced in two conference abstracts and never published, as far as we found. A paper that mentions it had been on our list of citing papers and was not opened |
 
 So a result listed as new can still turn out not to be. [HISTORY.md](../HISTORY.md) has the
 record.

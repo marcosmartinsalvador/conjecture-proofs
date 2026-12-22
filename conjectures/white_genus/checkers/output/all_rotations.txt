@@ -1,0 +1,12 @@
+K_{1,1,1}: 1 rotation systems, most faces 2, least genus 0, W 0, ceiling 0  ok
+K_{2,1,1}: 4 rotation systems, most faces 3, least genus 0, W 0, ceiling 0  ok
+K_{3,1,1}: 36 rotation systems, most faces 4, least genus 0, W 0, ceiling 0  ok
+K_{4,1,1}: 576 rotation systems, most faces 5, least genus 0, W 0, ceiling 0  ok
+K_{5,1,1}: 14400 rotation systems, most faces 6, least genus 0, W 0, ceiling 0  ok
+K_{2,2,1}: 96 rotation systems, most faces 5, least genus 0, W 0, ceiling 0  ok
+K_{3,2,1}: 6912 rotation systems, most faces 5, least genus 1, W 1, ceiling 1  ok
+K_{4,2,1}: 1105920 rotation systems, most faces 7, least genus 1, W 1, ceiling 1  ok
+K_{2,2,2}: 46656 rotation systems, most faces 8, least genus 0, W 0, ceiling 0  ok
+K_{3,3,1}: 5598720 rotation systems, most faces 8, least genus 1, W 1, ceiling 1  ok
+K_{3,2,2}: 71663616 rotation systems, most faces 9, least genus 1, W 1, ceiling 1  ok
+all agree
