@@ -128,7 +128,7 @@ The same fingerprints were printed in the repository where the work was done, an
 
 - arXiv, zbMATH Open, OpenAlex and Zenodo by topic: "symmetric chain" together with L(m,n), Young's lattice, partitions in a box, Grassmannian, plethysm, "sufficiently large", "asymptotic" and "normalized matching"; and
   the works that cite the papers of West (1980), Wen (2004, 2024, 2026), Dhand and Dorward;
-- GitHub (code, commits, issues, pull requests and repositories), the public collections and registries of machine-found proofs listed in [the prior-art note](../../docs/prior-art.md), MathOverflow, and general web searches.
+- GitHub (code, commits, issues, pull requests and repositories), the public collections and registries of machine-found proofs listed in [the prior-art note](../../docs/prior-art.md), MathOverflow, Google Scholar, and general web searches.
 
 **Who calls it open.** Stanley in 1980, in the words quoted above; D. B. West's list of open problems; R. Dorward ([arXiv:2606.15891](https://arxiv.org/abs/2606.15891), June 2026); and A. Bingham, N. F. Díaz Morera and Ö. Uğurlu
 ([arXiv:2611.12707](https://arxiv.org/abs/2611.12707), November 2026).
@@ -144,7 +144,7 @@ The same fingerprints were printed in the repository where the work was done, an
 | Chain decompositions that may miss a small share of L(m,n), for large n | S. David, H. Spink and M. Tiba, [arXiv:1703.10954](https://arxiv.org/abs/1703.10954) | 2017 |
 | A conjecture about the number of decompositions for fixed m and growing n, which would imply the theorem here; proved for m = 2 | R. Dorward, [arXiv:2606.15891](https://arxiv.org/abs/2606.15891) | 2026 |
 
-**Not searched, or not readable:** Google Scholar and MathSciNet, which do not open from the machines used here, and O. Zjevik's master's thesis on symmetric chain decompositions (University of Minnesota, 2014). A group that publishes machine-found
+**Not searched, or not readable:** MathSciNet, which does not open from the machines used here, and O. Zjevik's master's thesis on symmetric chain decompositions (University of Minnesota, 2014). A group that publishes machine-found
 proofs announced on 21 December 2026 that it is trying the case m = 7 for every n; no result was public on 22 December. If you know of earlier work, please [open an issue](../../README.md#corrections).
 
 ## Files
