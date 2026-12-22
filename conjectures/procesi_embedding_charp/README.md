@@ -274,11 +274,6 @@ and Representation Theory (behind paywalls), the theses of C. Wang-Erickson (201
 J. Quast (2023) (behind bot checks), Google Scholar and MathSciNet (no route from the
 machines used), and the archive of the Lean Zulip chat.
 
-**Reasons for doubt.** The construction is short and sits two steps from facts in print
-(Rydh's example and the product of norms); a specialist may have known it without writing it
-down. Specialists may also regard examples of this kind as showing how the problem should
-be posed rather than as an answer to it; this page does not claim more.
-
 More on what "new" means here is in [the prior-art note](../../docs/prior-art.md). No
 search can show that nobody did this before; if you know of earlier work, please
 [open an issue](../../README.md#corrections).

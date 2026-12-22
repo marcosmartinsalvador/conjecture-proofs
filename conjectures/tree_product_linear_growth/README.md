@@ -284,11 +284,6 @@ cycles, and is not chordal. Nothing found contradicts the Theorem: the published
 theorems on tree-partitions bound the degree, the order or the pathwidth of the tree,
 never its growth.
 
-**Reasons for doubt.** The conjecture has been known since 2022 and was taken up by
-strong groups in 2026; a specialist could hold a counterexample that is not yet public.
-Several groups work through open conjectures with AI and post what they find within
-days.
-
 **Not searched:** Google Scholar (no route from the machines used); the keyword search
 of Semantic Scholar (refused every query; its citation lists worked); zbMATH's list of
 citing works; MathSciNet; anything that exists only in an unmerged branch on GitHub,

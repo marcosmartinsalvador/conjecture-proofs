@@ -325,10 +325,6 @@ Luminary archive (its results are drawn by script and could not be searched), an
 GitHub commit searches (rate limit). Public collections that GitHub's code index does not
 list were not opened one by one; the OpenAlex and Zenodo phrase searches cover them in part.
 
-**Reasons for doubt.** The argument for the first bound is short, and at least three groups
-were working around the follow-up paper in November 2026; someone could have the same bound
-unpublished.
-
 More on what "new" means here is in [the prior-art note](../../docs/prior-art.md). No
 search can show that nobody did this before; if you know of earlier work, please
 [open an issue](../../README.md#corrections).

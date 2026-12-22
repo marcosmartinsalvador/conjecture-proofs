@@ -91,6 +91,10 @@ file.
   correct, checked in Lean and independent, but it is not a first. The page, the table and
   the counts now say so; no Lean file changed. It moved from rank 25 to the end of the
   known results (ranks of the results below it shifted by one).
+- **Wording: the paragraph "Reasons for doubt" is gone from twelve result pages.** It was about
+  unpublished work by others and could be read as doubt about the proofs. What was not searched
+  is still listed on each page, and so is earlier work by others. No statement, proof or grade
+  changed.
 
 ## 2026-12-20
 
