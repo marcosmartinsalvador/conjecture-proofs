@@ -114,4 +114,4 @@ This result is kept here because the proof was found and checked independently. 
 - [`Statement.lean`](Statement.lean): the statement, as a Lean definition `Claim : Prop`
 - [`check.py`](check.py): an independent numerical check in plain Python (not part of the Lean proof)
 - [`check_bf.cpp`](check_bf.cpp): a brute-force program used to test the definitions (not part of the Lean proof)
-- [`result.json`](result.json): the data behind this result's row on the front page
+- [`result.json`](result.json): the data behind this result's entry in the catalogue

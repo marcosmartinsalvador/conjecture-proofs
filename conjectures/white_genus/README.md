@@ -438,4 +438,4 @@ the journal versions of the papers read in preprint.
 | [`checkers/statement_checks.lean.txt`](checkers/statement_checks.lean.txt), [`checkers/statement_checks_2.lean.txt`](checkers/statement_checks_2.lean.txt), [`checkers/all_rotations.cpp`](checkers/all_rotations.cpp) | The tests of `Statement.lean` described under [machine check](#machine-check) |
 | [`both_odd/`](both_odd/) | The first version of this page's proof: the case of two odd smaller parts, written out from scratch, with its own programs |
 | [`lean_programs/base_lists.py`](lean_programs/base_lists.py), [`lean_programs/gap_model.py`](lean_programs/gap_model.py) | Two programs behind the Lean proof: the first re-checks the lists used for n = 1 with m odd, the second compares the Lean form of section 3 with the text's construction. Nothing in the Lean proof rests on them |
-| `result.json` | The data behind this result's row on the front page |
+| `result.json` | The data behind this result's entry in the catalogue |

@@ -421,10 +421,10 @@ arXiv papers not yet listed on the day of the search. More on what "new" means h
 | [`checkers/lead_check.py`](checkers/lead_check.py) | The independent checking program written for the review, from the text of the proof. `python3 lead_check.py` takes about a minute; `--assembly` adds the correction step on 20 triples |
 | [`checkers/lead_check_neg.py`](checkers/lead_check_neg.py) | The 14 broken variants that the checker must reject |
 | [`checkers/output/`](checkers/output/) | Saved output of both |
-| `result.json` | The data behind this result's row on the front page |
+| `result.json` | The data behind this result's entry in the catalogue |
 
 The files in `programs/` are the author's, unchanged, except `lean_blocks.py` and
 `lean_seeds.py`, which were written with Claude for the Lean proof. A comment in `test.py` mentions a
 program of the 5-cycle work that is not in this repository; nothing depends on it.
 
-The Lean files are byte for byte the files that were checked. Theorem 1 is not in them.
+The Lean files are byte for byte the files that were checked.

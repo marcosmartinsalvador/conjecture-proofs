@@ -643,7 +643,8 @@ The only new hit is this result's own Zenodo archive, which now appears as a wor
 both papers. Not read: the files on one author's homepage (access refused, as on
 4 December).
 The Lean proof of Theorem B was added to this page later the same day; no new search was
-made for it, so the search above, of the same afternoon, is the latest.
+made for it, so the search above, of the same afternoon, is the latest
+from that time; every result listed as new was searched again on 22 December 2026.
 
 Not searched: MathSciNet. zbMATH Open was searched on 5 and 6 December 2026, and the
 works that Google Scholar lists as citing the source paper were read on 5 December

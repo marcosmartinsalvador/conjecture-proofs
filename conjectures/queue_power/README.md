@@ -407,7 +407,7 @@ earlier work, please [open an issue](../../README.md#corrections).
 | [`checkers/statement_checks.lean.txt`](checkers/statement_checks.lean.txt) | The review's four Lean theorems about the two definitions of `Statement.lean`. Not part of the proof; kept as text because the checker reads only the Lean files of the folder itself |
 | [`checkers/limit_check.py`](checkers/limit_check.py), [`checkers/thresholds.py`](checkers/thresholds.py) | The review's programs |
 | [`checkers/output/`](checkers/output/) | Saved output of the programs and of the Lean test file, as run on 19 December 2026 |
-| `result.json` | The data behind this result's row on the front page |
+| `result.json` | The data behind this result's entry in the catalogue |
 
 The Lean files and `programs/family.py` are the author's, unchanged; in `programs/check.py`
 one path was changed (it uses a program of [the first page](../queue_treewidth/)). The

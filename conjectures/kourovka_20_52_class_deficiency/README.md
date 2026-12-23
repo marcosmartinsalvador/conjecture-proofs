@@ -12,7 +12,7 @@
 | Outcome | Yes for every odd m and every m in which 2 occurs to an odd power. As a whole the answer is no: m = 2¹⁴ is impossible (others, November and December 2026) |
 | Source | [*Unsolved Problems in Group Theory. The Kourovka Notebook*, No. 21, edited by E. I. Khukhro and V. D. Mazurov, arXiv:1401.0300v50 (November 2026), problem 20.52, posed by D. MacHale](https://arxiv.org/abs/1401.0300) |
 | Machine check | Lean 4.36.0 with Mathlib v4.36.0; accepted on 2026-11-27 |
-| New? | Partly anticipated: most cases up to 2¹¹⁹ were published first; the infinite family is new. See [is it new?](#is-it-new) |
+| New? | Partly anticipated: every case up to 2¹¹⁹ was published first; the infinite family is new. See [is it new?](#is-it-new) |
 | Registry | [PALOMAR-2026-11-27-000085](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000085&version=1) on the Palomar registry, registered on 2026-11-27. Palomar checked the proof again itself; its review is automated, not a mathematician's. The registered files are in [conjecture-proofs-palomar](https://github.com/marcosmartinsalvador/conjecture-proofs-palomar/tree/cc2c9abe671ff1219cd8d573aeac3436ff1dd176/kourovka_20_52_class_deficiency) |
 
 ## Overview
@@ -112,9 +112,9 @@ This says that Lean's kernel accepts `result : Claim`, that the proof rests on n
 - **`TRBF/kogaion`**, a public repository, file `problems/kourovka-20-52-machale-order-minus-classes/lit_check.md`, committed on 27 November 2026 at 15:31 UTC: it states the same family for every odd j, with the same reason (−3 is a square modulo every prime factor of N). That is the same day as the proof here (accepted by the checker at 15:27 UTC, public at 17:20 UTC), and the two were found independently.
 - **The Kourovka Notebook** itself, [arXiv:1401.0300v51](https://arxiv.org/abs/1401.0300) (30 November 2026), now has a "Comment of 2026" under problem 20.52 saying that a group exists for every odd m and every m in which 2 occurs to an odd power, citing this result and this repository.
 
-**The grade before 2 December 2026 was "fairly sure; the proof is short"**, on this record. The question comes from a 2013 paper: S. M. Buckley and D. MacHale, "Conjugate deficiency in finite groups", Irish Math. Soc. Bulletin 71 (2013), 13 to 19, Problem 5. That paper was read in full. It already gives a group for every m below 512, by nine single examples, so below 512 nothing here is new. Four of those examples are the first groups of the family used here, but the paper says it sees no clear enough pattern, and does not have the family. What is added here is that pattern: one proof for all odd powers of two, with first new value m = 512.
+**The grade before 2 December 2026 was "fairly sure; the proof is short"**, on this record. The question comes from a 2013 paper: S. M. Buckley and D. MacHale, "Conjugate deficiency in finite groups", Irish Math. Soc. Bulletin 71 (2013), 13 to 19, Problem 5. That paper was read in full. It already gives a group for every m below 512, by nine single examples, so below 512 nothing here is new. Four of those examples are the first groups of the family used here, but the paper says it sees no clear enough pattern, and does not have the family. What seemed to be added here was that pattern: one proof for all odd powers of two, with first new value m = 512. Ferudun's note, found later, moves the first new case to j = 121.
 
-Another public project, `JUrban/kour1`, read the 2013 paper, checked every group of odd order up to 1727 and found every m ≤ 64. Its notes describe the same kind of group for m = 1, 2, 4, 8, 16, 32 and say that the general question remains unresolved there. Those notes are how the 2013 paper was found for this result. No other public project was found with an answer.
+Another public project, `JUrban/kour1`, read the 2013 paper, checked every group of odd order up to 1727 and found every m ≤ 64. Its notes describe the same kind of group for m = 1, 2, 4, 8, 16, 32 and say that the general question remains unresolved there. Those notes are how the 2013 paper was found for this result. At the time no other public project was found with an answer; see [the full answer](#the-full-answer-by-others) for those that came later.
 
 On 2 December 2026 the papers that cite the 2013 paper were also searched, through a citation index: there are three (2015, 2016 and an August 2026 preprint on Kourovka problem 21.88), and none is on this question. MathSciNet was not searched.
 
@@ -126,4 +126,4 @@ What was searched, and what could not be, is in [the prior-art note](../../docs/
 - [`Statement.lean`](Statement.lean): the statement, as a Lean definition `Claim : Prop`
 - [`check.g`](check.g): a GAP script that rebuilds the groups and counts their classes (not part of the Lean proof)
 - [`check_output.txt`](check_output.txt): the output of `check.g`
-- [`result.json`](result.json): the data behind this result's row on the front page
+- [`result.json`](result.json): the data behind this result's entry in the catalogue

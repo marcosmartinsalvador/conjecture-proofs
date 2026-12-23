@@ -151,4 +151,4 @@ proofs announced on 21 December 2026 that it is trying the case m = 7 for every 
 
 - [`Statement.lean`](Statement.lean): the statement. [`Proof.lean`](Proof.lean) and the other `.lean` files: the proof.
 - [`PROOF.md`](PROOF.md): the proof for a reader.
-- [`result.json`](result.json): the data for the front page.
+- [`result.json`](result.json): the data behind this result's entry in the catalogue.

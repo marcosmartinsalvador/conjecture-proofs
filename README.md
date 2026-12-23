@@ -11,7 +11,7 @@ proofs to understand them myself. So far:
 [queue-number and treewidth](conjectures/queue_quadratic/),
 [the Tree Product Conjecture](conjectures/tree_product_linear_growth/),
 [ultra-Euclidean functions](conjectures/ultra_euclidean_ring_not_poly/) and
-[Kourovka problem 20.52](conjectures/kourovka_20_52_class_deficiency/), with
+[part of Kourovka problem 20.52](conjectures/kourovka_20_52_class_deficiency/), with
 [more to come](docs/about.md#what-i-have-studied).
 
 ## Results

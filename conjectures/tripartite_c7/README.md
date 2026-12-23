@@ -287,7 +287,7 @@ earlier work, please [open an issue](../../README.md#corrections).
 - [`Statement.lean`](Statement.lean): the definitions and `Claim`.
 - [`Proof.lean`](Proof.lean): `theorem result : Claim`, assembled from the 29 helper
   files listed under [machine check](#machine-check).
-- [`result.json`](result.json): the data behind this result's row on the front page.
+- [`result.json`](result.json): the data behind this result's entry in the catalogue.
 
 The Lean files are byte for byte the files that were checked. Some of their comments
 mention `PROOF.md`, `tables.jsonl`, `gen_lean_data.py` and `DataStub.lean`: the written

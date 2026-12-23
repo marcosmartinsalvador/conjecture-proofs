@@ -167,8 +167,8 @@ Reading choices:
   the Lean proof takes nothing, and proves that bound too.
 
 **The open sizes, concretely.** Write k for the number in the formula, m = 2k + a and
-n = 2k + b. The sizes left open in 1964 are exactly those with a and b both odd and
-0 < 4k(k − 1) − ab < a. The first few are (13, 17), (17, 21), (19, 29), (19, 47), (21, 25),
+n = 2k + b. The odd sizes of the special form of 1964 are exactly those with a and b both odd and
+0 < 4k(k − 1) − ab < a. The first few are (13, 17), which was settled then, and (17, 21), (19, 29), (19, 47), (21, 25),
 (23, 75), (25, 29), (25, 59). There are 221 of them with m ≤ 100 and 1,029 with m ≤ 200.
 
 ## Idea of the proof
@@ -290,7 +290,7 @@ there).
    - every size of the special form of 1964 with m ≤ 90, whatever the parities
      ([968 sizes](checkers/output/boundary.txt)), and the sizes one and two columns below
      them for m ≤ 60 ([840 sizes](checkers/output/below.txt));
-   - **every size left open in 1964 with m ≤ 200**: 1,029 sizes and 51,154 layers, in
+   - **every odd size of the special form of 1964 with m ≤ 200**: 1,029 sizes and 51,154 layers, in
      two runs ([m ≤ 150](checkers/output/exceptional150.txt),
      [m from 151 to 200](checkers/output/exceptional151_200.txt)).
 3. **The arithmetic steps, case by case.** A second program
@@ -309,7 +309,7 @@ there).
    [`generator/verify.py`](generator/verify.py) checks the drawings by counting faces, and
    [`generator/direct.py`](generator/direct.py) checks planarity with NetworkX instead. The
    five sweeps listed in Section 7 of `PROOF.md` were run again in the review and gave the
-   same totals, among them all 1,029 sizes left open in 1964 with m ≤ 200 (51,154 layers).
+   same totals, among them all 1,029 odd sizes of the special form with m ≤ 200 (51,154 layers).
 
 **What these checks do not give.** The programs test finitely many sizes; the statement
 for all sizes rests on the Lean proof, and before it rested on the proof on paper. The

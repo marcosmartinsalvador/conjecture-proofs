@@ -53,7 +53,7 @@ at most k. In 2017 Wiechert proved
 and wrote that "it seems unlikely that k+1 is the right answer for the maximal
 queue-number of k-trees. A quadratic lower bound would already be an exciting
 improvement." Both bounds have stood since then in the literature. So, for example, graphs of treewidth 3 need between 4 and 7 queues in
-the worst case, and for large k nobody knows whether the truth is nearer to k or to 2^k.
+the worst case, and before the later pages here nobody knew, for large k, whether the truth is nearer to k or to 2^k.
 
 **This page raises the lower bound by a constant factor:**
 
@@ -446,7 +446,7 @@ collections were searched by word, not read. More on what "new" means here is in
 | [`checkers/recheck.py`](checkers/recheck.py) | The first review's own checking program |
 | [`checkers/layers_check.py`](checkers/layers_check.py), [`checkers/chain_check.py`](checkers/chain_check.py), [`checkers/profile_check.py`](checkers/profile_check.py) | The second review's own checking programs |
 | [`checkers/output/`](checkers/output/) | Saved output of all of the above, as run on 19 December 2026 |
-| `result.json` | The data behind this result's row on the front page |
+| `result.json` | The data behind this result's entry in the catalogue |
 
 The Lean files and the files in `programs/` are the author's, unchanged. All programs need
 Python 3.11 or later and its standard library only; run them with assertions on, as each

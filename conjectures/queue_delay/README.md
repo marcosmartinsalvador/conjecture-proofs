@@ -288,7 +288,7 @@ not yet public. More on what "new" means here is in
 | [`Sampling.lean`](Sampling.lean), [`Weights.lean`](Weights.lean), [`Packets.lean`](Packets.lean), [`Merge.lean`](Merge.lean), [`Count.lean`](Count.lean) | The coin tosses; the choice of a sample; the stack of packets and its accounts; the merge of two packets; the final count |
 | [`PROOF.md`](PROOF.md) | The proof in words, written from the Lean files with Claude |
 | [`checkers/`](checkers/) | The review's Lean theorems about the statement (kept as text because the checker reads only the Lean files of the folder itself), its two programs, and in [`output/`](checkers/output/) their saved output |
-| `result.json` | The data behind this result's row on the front page |
+| `result.json` | The data behind this result's entry in the catalogue |
 
 The Lean files are the author's, unchanged. The programs need Python 3.11 or later and its
 standard library only.

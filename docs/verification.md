@@ -6,7 +6,7 @@ search for earlier solutions has been made and recorded. This page is about the 
 
 **One kind of result is listed without the first:** a result proved on paper only. The
 checker never sees it, and nothing on this page applies to it. Its `result.json` says
-`"machine_checked": false`, the catalogue lists it in a table of its own, and its
+`"machine_checked": false`, it never has a row among the results checked in Lean, and its
 page says what stands in for the machine check (a line-by-line review and programs
 that test small cases) and that this is weaker. See
 [adding-a-result.md](adding-a-result.md). A result proved on paper may have one part
@@ -110,8 +110,9 @@ with every definition and theorem it uses, those of Mathlib included, allows onl
 three axioms, and confirms that the statement of `result` is `Claim`. A mistake in Lean's
 kernel or in the compiled Mathlib would have to be repeated in nanoda to go unnoticed.
 
-**What it gave.** On 22 December 2026 nanoda 0.4.17 accepted the `result` of all 41 pages. For
-each it re-checked between about 4,500 and 54,000 definitions and theorems, in most cases within
+**What it gave.** On 22 December 2026 nanoda 0.4.17 accepted the `result` of the 41 pages
+there were at the time. The pages added later that day were checked by it on GitHub, except for the four-table proof. For each
+of the 41 it re-checked between about 4,500 and 54,000 definitions and theorems, in most cases within
 a few seconds; the three-table proof, which holds large finite computations, took six and a half
 minutes. For the result that is only partly in Lean, this covers the part that is.
 
@@ -139,5 +140,6 @@ tools/check_lean.sh <folder>
 
 `./setup.sh` installs `elan`, the Lean toolchain (about 3 GB) and Mathlib with its
 prebuilt cache (about 7 GB). On a 4-core machine it takes a few minutes; a check then
-takes about half a minute, except for the four-table proof, which takes about seven hours. If you
+takes from about half a minute to about 25 minutes, depending on the result. The three-table proof takes
+about 50 minutes and the four-table proof about seven hours. If you
 already have Lean, `lake exe cache get && lake build` builds every result without the checker.

@@ -377,6 +377,6 @@ search for the problem itself. More on what "new" means here is in
 | [`checkers/statement_checks.lean.txt`](checkers/statement_checks.lean.txt) | The review's Lean theorems about what `Claim` means. Not part of the proof; kept as text because the checker reads only the Lean files of the folder itself |
 | [`checkers/frame_check.py`](checkers/frame_check.py) | The review's program for the rule on the labels |
 | [`checkers/output/`](checkers/output/) | Saved output of the program and of the Lean test file, as run on 20 December 2026 |
-| `result.json` | The data behind this result's row on the front page |
+| `result.json` | The data behind this result's entry in the catalogue |
 
 The program needs Python 3 and its standard library only.
