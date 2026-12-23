@@ -24,6 +24,9 @@ $0<\varepsilon<1$, where $Q(k)$ is the maximum queue-number at
 treewidth at most $k$. Whether $Q(k)$ has a polynomial upper bound
 remains open.
 
+*Added in review.* It has since been answered: there is no such bound; see
+[the third page](../queue_quadratic/).
+
 *Added in review.* "Sufficiently large" can be made exact. The Lean statement gives the
 bound for all $k$ and $m$ with $m\ge2$, $k\ge20$, $4(2m+2)\le k$ and $k\le2^m$; with
 $m=\lceil\log_2 k\rceil$ these hold exactly when $k\ge56$. So the theorem holds for every

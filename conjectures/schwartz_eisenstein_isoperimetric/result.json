@@ -3,7 +3,7 @@
   "title": "Good colourings of Schwartz's triangulated spheres",
   "kind": "partial",
   "outcome": "Sharp lower bound",
-  "summary": "Every good colouring of every triangulated sphere 𝒯(β) has at least 3h(β) folds. This raises the constant in Schwartz's Theorem 1.2 from 3 to 9/2, which is attained. His Conjectures 1.3 and 1.4 stay open.",
+  "summary": "Every good colouring of every triangulated sphere 𝒯(β) has at least 3h(β) folds. For these spheres it raises the constant in Schwartz's Theorem 1.2 from 3 to 9/2, which is attained. His Conjectures 1.3 and 1.4 stay open.",
   "asked": "Schwartz 2022",
   "source": "R. E. Schwartz, \"Continued Fractions and the 4-Color Theorem\", arXiv:2208.05254v7 (9 January 2026), J. Exp. Math. 1 (2025), Conjectures 1.3 and 1.4 and Theorem 1.2.",
   "url": "https://arxiv.org/abs/2208.05254",

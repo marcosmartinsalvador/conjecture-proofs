@@ -29,7 +29,7 @@ Couselo, González, Markov and Nechaev showed in 1998 that this happens exactly 
 - the general case (every q except 2, 6, 14, 18, 26, 42) is the 1998 paper's theorem. **That paper could not be opened from here**; it was seen only through its zbMATH review, which states the theorem. Its proof was not read;
 - q = 42 is the paper of Markov, Nechaev, Skazhenik and Tveritinov, "Pseudogeometries with clusters and an example of a recursive [4,2,3]₄₂-code" (Fundam. Prikl. Mat. 14(4) (2008); J. Math. Sci. 163 (2009) 563–571). **It was seen by title only**, and its construction was not checked here;
 - q = 26 is Klimov's refereed paper; its printed 26 × 26 table was checked again here by a program;
-- q = 14 is Lizardi's, and again Nithil R's; neither text **is refereed**. The second example was rebuilt here from the note's text and checked exhaustively by two separate programs, so that case is secure whatever its status.
+- q = 14 is Lizardi's, and again Nithil R's; **neither text is refereed**. The second example was rebuilt here from the note's text and checked exhaustively by two separate programs, so that case is secure whatever its status.
 
 Nothing is claimed about higher recursive differentiability: the operation found here is not recursively 2-differentiable, so it says nothing about longer recursive MDS codes over 18 letters.
 
@@ -118,4 +118,4 @@ How searches are made here, and what they can miss, is in [the prior-art note](.
 - [`Proof.lean`](Proof.lean): the proof, `theorem result : Claim`, with the table
 - [`Statement.lean`](Statement.lean): the statement, as a Lean definition `Claim : Prop`
 - [`verify_table.py`](verify_table.py): a check of the table without Lean (`python3 -I verify_table.py`; not part of the Lean proof)
-- [`result.json`](result.json): the data behind this result's row on the front page
+- [`result.json`](result.json): the data behind this result's entry in the catalogue

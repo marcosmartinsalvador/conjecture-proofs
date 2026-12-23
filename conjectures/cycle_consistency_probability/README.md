@@ -4,7 +4,7 @@
 
 **Read:** [idea of the proof](#idea-of-the-proof) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean)
 
-**Archived copy.** Zenodo, version 1 of 5 December 2026: [doi:10.5281/zenodo.24858441](https://doi.org/10.5281/zenodo.24858441). It was made before the correction of 13 December 2026 and still describes the result as new. This page is the current version.
+**Archived copy.** Zenodo, version 1 of 5 December 2026: [doi:10.5281/zenodo.24858441](https://doi.org/10.5281/zenodo.24858441). Its files are from before the correction of 13 December 2026 and still describe the result as new; since 23 December 2026 the description on Zenodo says that an earlier proof exists. This page is the current version.
 
 | | |
 |---|---|
@@ -99,4 +99,4 @@ What was searched, and what could not be, is in [the prior-art note](../../docs/
 - [`Proof.lean`](Proof.lean): the proof, `theorem result : Claim`
 - [`Statement.lean`](Statement.lean): the statement, as a Lean definition `Claim : Prop`
 - [`check.py`](check.py): an independent numerical check in plain Python (not part of the Lean proof)
-- [`result.json`](result.json): the data behind this result's row on the front page
+- [`result.json`](result.json): the data behind this result's entry in the catalogue

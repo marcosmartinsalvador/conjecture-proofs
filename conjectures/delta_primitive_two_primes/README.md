@@ -33,7 +33,7 @@ V. N. Schvöllner, "The Δ property: a bridge between split graphs and Number Th
 
 ## Idea of the proof
 
-The proof shows slightly more than the claim: if n = pˣqʸ is primitive and has the Δ property, then the three divisor pairs involved force n ∈ {24, 40, 216}, and 216 = 3² · 24 is not primitive. The full argument on paper, in seven steps, is in [`PROOF_NOTES.md`](PROOF_NOTES.md); `Proof.lean` follows those steps. `check.py` tests each step of the paper proof that can be tested by computer.
+The proof shows slightly more than the claim: if n = pˣqʸ has the Δ property through three divisor pairs whose six numbers are neither all divisible by p nor all divisible by q, then n ∈ {24, 40, 216}. For a primitive n the pairs are always of this kind, and 216 = 3² · 24 is not primitive. The full argument on paper, in seven steps, is in [`PROOF_NOTES.md`](PROOF_NOTES.md); `Proof.lean` follows those steps. `check.py` tests each step of the paper proof that can be tested by computer.
 
 ## Machine check
 

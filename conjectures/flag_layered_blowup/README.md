@@ -137,7 +137,7 @@ Levinstein's bound is stated there for the stronger wording of "flag". His argum
 
 **Searched again on 4 December 2026**, before the general statements were added to this page: arXiv (the paper is still version 1; no paper cites it yet; a new paper by the same authors, arXiv:2611.39748, is on another subject), OpenAlex, Zenodo, aiXiv, Hexagon, the Palomar registry, `isitsolved.com`, the IRSI notes, `vibemathed.com`, MathOverflow and Mathematics Stack Exchange, the Left to Solve repository and Levinstein's repository, several public collections, and a general web search. Nobody was found with a family of more than about m layers. New since 2 December: the 30-point counterexample is now on the main branch of the Left to Solve repository, and a compendium of Left to Solve formalisations (Zenodo record 24765189, 3 December 2026) lists it again, crediting the IRSI note. The same day GitHub's own code, pull-request and issue search was run for the arXiv number 2611.08071: 58 code hits, 8 pull requests and 1 issue. They are Levinstein's repository (r = 2 and the upper bound), the known computer search for m ≤ 8, other parts or other questions of the same paper, lists of arXiv numbers, three Left to Solve pull requests on the 30-point example or the statement of the conjecture, one batch merge, and this repository's own pull requests. No file has a lower bound for layered families: nobody else was found with a family of more than m − 1 layers beyond the one 30-point example.
 
-**Not searched:** MathSciNet, zbMATH and citation indexes; the 2010 paper of Eisenbrand, Hähnle, Razborov and Rothvoß itself; the Left to Solve website (its GitHub repository was read instead).
+**Not searched:** MathSciNet; the 2010 paper of Eisenbrand, Hähnle, Razborov and Rothvoß itself; the Left to Solve website (its GitHub repository was read instead).
 
 More on what "new" means here is in [the prior-art note](../../docs/prior-art.md). No search can show that nobody did this before; if you know of earlier work, please [open an issue](../../README.md#corrections).
 
@@ -153,4 +153,4 @@ More on what "new" means here is in [the prior-art note](../../docs/prior-art.md
 - [`PROOF.md`](PROOF.md): the proof on paper of the general statements
 - [`scripts/`](scripts/): Python programs that build the families and test the definitions and the counts on many cases (not part of the Lean proof); `independent_check.py` was written separately for the review
 - [`logs/`](logs/): the output of those programs
-- [`result.json`](result.json): the data behind this result's row on the front page
+- [`result.json`](result.json): the data behind this result's entry in the catalogue

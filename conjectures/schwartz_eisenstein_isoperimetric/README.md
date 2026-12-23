@@ -340,7 +340,7 @@ search can show that nobody did this before; if you know of earlier work, please
 - [`scripts/`](scripts/): Python programs that test the lemmas and theorems on small
   cases, with their outputs; [`scripts/README.md`](scripts/README.md) says what each tests
   and how to run it. Not part of the Lean proof.
-- [`result.json`](result.json): the data behind this result's row on the front page.
+- [`result.json`](result.json): the data behind this result's entry in the catalogue.
 
 The Lean files are byte for byte the files that were checked. Their comments refer to
 `PROOF.md` and sometimes to working notes that are not in this repository; the comments

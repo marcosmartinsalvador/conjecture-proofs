@@ -5,11 +5,11 @@ reach it: the graphs $G_{n,M}$ of section 1, their growth (Lemma 1), and the ele
 facts about tree-partitions of sections 3 and 4, on small cases. **They are evidence,
 not proof.** The steps that decide the matter (the Claim of Step 3, Step 4, the
 conclusion of Lemma L, Lemmas 2 and 3 and the Theorem) need $M\ge24kK$, which is far
-beyond any computer, and none of these programs tests them. Of those steps, Steps 2 to
-4 and the string part of Step 5 are covered by the Lean check (section 8 of
-`PROOF.md`); the rest rests on the written proof and the two reviews.
+beyond any computer, and none of these programs tests them. Since
+4 December 2026 the whole disproof is checked in Lean (section 9 of `PROOF.md`), so nothing
+rests on these programs.
 
-There are three sets, written separately:
+There are three sets, written separately, in four folders:
 
 | Folder | Written | What it tests |
 |---|---|---|

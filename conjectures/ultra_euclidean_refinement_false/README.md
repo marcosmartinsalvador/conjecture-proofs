@@ -24,7 +24,7 @@ S. Sekhon, "A Necessary and Sufficient Condition for Uniqueness of Euclidean Div
 
 ## What is proved
 
-**Both statements are false.** `Statement.lean` here states the negation of the "Conjecture", and
+**The statement is false.** `Statement.lean` here states the negation of the "Conjecture", and
 `Proof.lean` proves it.
 
 **How the Lean statement reads the source.**

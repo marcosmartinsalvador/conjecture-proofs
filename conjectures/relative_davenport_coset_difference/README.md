@@ -100,4 +100,4 @@ This result is kept here because the proof was found and checked independently, 
 - [`Proof.lean`](Proof.lean): the proof, `theorem result : Claim`
 - [`Statement.lean`](Statement.lean): the statement, as a Lean definition `Claim : Prop`
 - [`check.py`](check.py): an independent numerical check in plain Python (not part of the Lean proof)
-- [`result.json`](result.json): the data behind this result's row on the front page
+- [`result.json`](result.json): the data behind this result's entry in the catalogue

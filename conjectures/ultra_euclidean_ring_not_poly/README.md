@@ -45,7 +45,7 @@ In both, a Euclidean function takes values in the nonnegative integers on nonzer
 
 ## What is proved
 
-**Both statements are false.** `Statement.lean` here states the negation of the "Corollary", and
+**The statement is false.** `Statement.lean` here states the negation of the "Corollary", and
 `Proof.lean` proves it.
 
 **How the Lean statement reads the source.**
@@ -55,9 +55,8 @@ In both, a Euclidean function takes values in the nonnegative integers on nonzer
   copied literally.
 - The paper's `f` is defined on `R ∖ {0}` with values in `ℤ≥0`. `Statement.lean` uses a
   total `f : R → ℕ`. The value `f 0` never matters: in the Euclidean condition it only
-  appears as `f r` in a disjunction whose other side is `r = 0`, the ultra inequality is
-  only asked for nonzero `a, b, a + b`, and (R being a domain) `f̃(a)` for `a ≠ 0` only
-  looks at `f` on nonzero elements.
+  appears as `f r` in a disjunction whose other side is `r = 0`, and the ultra
+  inequality is only asked for nonzero `a, b, a + b`.
 - "`R` is a field" is `IsField R`. "`R ≅ K[x]` for some field `K`" is a ring isomorphism
   `R ≃+* Polynomial K` with `K : Type` a field. Taking `K : Type` loses nothing: if
   `R : Type` were isomorphic to `K[x]` for a field `K` in a larger universe, then `K` is

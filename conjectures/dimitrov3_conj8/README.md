@@ -90,4 +90,4 @@ This result is kept here because the proof was found and checked independently, 
 - [`Basic.lean`](Basic.lean): helper lemmas imported by the proof
 - [`Proof.lean`](Proof.lean): the proof, `theorem result : Claim`
 - [`Statement.lean`](Statement.lean): the statement, as a Lean definition `Claim : Prop`
-- [`result.json`](result.json): the data behind this result's row on the front page
+- [`result.json`](result.json): the data behind this result's entry in the catalogue

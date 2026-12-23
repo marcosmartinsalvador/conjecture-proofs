@@ -45,7 +45,8 @@ all of them on 22 December 2026. Together, these searches covered:
   source paper).
 - **MathOverflow and Mathematics Stack Exchange**, **Mathlib**, and a general web
   search.
-- **Google Scholar** (on 5 December 2026, for the results listed as new on that day): every
+- **Google Scholar** (on 5 December 2026, for the results listed as new on that day; for later results, where
+  their page says so): every
   work that Scholar lists as citing the source paper.
 
 Results on problems from an established list had a further search of their own,

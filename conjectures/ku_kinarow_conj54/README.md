@@ -110,4 +110,4 @@ What was searched, and what could not be, is in [the prior-art note](../../docs/
 - [`Proof.lean`](Proof.lean): the proof, `theorem result : Claim`
 - [`Statement.lean`](Statement.lean): the statement, as a Lean definition `Claim : Prop`
 - [`search/`](search): the programs that found the examples (not part of the Lean proof)
-- [`result.json`](result.json): the data behind this result's row on the front page
+- [`result.json`](result.json): the data behind this result's entry in the catalogue

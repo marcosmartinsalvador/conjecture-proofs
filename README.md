@@ -11,7 +11,7 @@ proofs to understand them myself. So far:
 [queue-number and treewidth](conjectures/queue_quadratic/),
 [the Tree Product Conjecture](conjectures/tree_product_linear_growth/),
 [ultra-Euclidean functions](conjectures/ultra_euclidean_ring_not_poly/) and
-[Kourovka problem 20.52](conjectures/kourovka_20_52_class_deficiency/), with
+[part of Kourovka problem 20.52](conjectures/kourovka_20_52_class_deficiency/), with
 [more to come](docs/about.md#what-i-have-studied).
 
 ## Results
@@ -24,7 +24,7 @@ proofs to understand them myself. So far:
 |---|:---:|---|:---:|
 | **1.** [Pak–Wilson's polynomial grid conjecture for triangulated polyhedra](conjectures/steinitz_polynomial_grid/) | 2017 | **11.** [Mahmoodian–Mirzakhani's 5-cycle conjecture](conjectures/tripartite_c5/) | 1995 |
 | **2.** [Kierstead's on-line chain partitioning question](conjectures/online_chains/) | 1981 | **12.** [Tree Product Conjecture for linear growth](conjectures/tree_product_linear_growth/) | 2022 |
-| **3.** [Di Battista–Frati's question on drawing trees in linear area](conjectures/tree_drawing_area/) | 2014 | **13.** [Morini–Pellegrini's Heffter array problems](conjectures/heffter_arrays/) † | 2025 |
+| **3.** [Di Battista–Frati's question on drawing trees in linear area](conjectures/tree_drawing_area/) † | 2014 | **13.** [Morini–Pellegrini's Heffter array problems](conjectures/heffter_arrays/) † | 2025 |
 | **4.** [Dudeney's round table problem](conjectures/dudeney_round_table/) † | 1905 | **14.** [Gao–Gao–Gao and He–Yu's tilted R-polynomial conjectures](conjectures/tilted_r_polynomial_comparison/) | 2026 |
 | **5.** [Heath–Leighton–Rosenberg's stacks and queues question](conjectures/queue_by_stack/) | 1992 | **15.** [Schvöllner's Δ-primitive numbers with two prime factors](conjectures/delta_primitive_two_primes/) | 2025 |
 | **6.** [Dujmović–Morin–Wood's queue-number and treewidth question](conjectures/queue_quadratic/) | 2005 | **16.** [Sekhon's refinement conjecture for ultra-Euclidean functions](conjectures/ultra_euclidean_refinement_false/) † | 2026 |

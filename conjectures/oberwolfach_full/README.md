@@ -159,7 +159,8 @@ ACCEPTED  slug=oberwolfach_full  result : Claim  (Claim as defined in conjecture
           not checked here: that Claim says what the paper says. That is REVIEW.md.
 ```
 
-The run took 23 minutes; the list of files is shortened here. (`REVIEW.md` in the last line is the review file of the
+The run took 23 minutes; the list of files is shortened here. The checker's fingerprint differs from the one on the other pages
+because that repository had a newer version of it; the version here accepted the same files on GitHub on the same day. (`REVIEW.md` in the last line is the review file of the
 repository where the work was done; what it found is summarised on this page.) The output says that the kernel accepts `result : Claim` with the three standard axioms only. Whether `Claim`
 says what the problem says is a judgement, made by reading [`Statement.lean`](Statement.lean) against the source; see
 [how results are checked](../../docs/verification.md).
@@ -246,4 +247,4 @@ Semantic Scholar.
   `lean_data.py`, `lean_tiles.py`, `lean_caps.py`, `lean_fares.py` and `lean_windows.py` (build the data in the Lean files);
   and the data files `*.jsonl` and `uniform48.json`.
 - [`checkers/`](checkers/): the tests written for the review, with saved output.
-- `result.json`: the data behind this result's row on the front page.
+- `result.json`: the data behind this result's entry in the catalogue.
