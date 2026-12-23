@@ -76,11 +76,13 @@ somebody else solved a problem first, the page says who.
 **Author.** Marcos Martín Salvador, ORCID
 [0009-0004-0341-8151](https://orcid.org/0009-0004-0341-8151).
 
-**Archived copies.** Five results have a fixed copy on Zenodo (version 1 of 5 December
-2026); the pages here are the current versions.
+**Archived copies.** Seven results have a fixed copy on Zenodo (version 1, of 23 December 2026 for
+the first two and 5 December 2026 for the others); the pages here are the current versions.
 
 | Result | Archived copy |
 |---|---|
+| [Triangulated polyhedra on a polynomial grid](../conjectures/steinitz_polynomial_grid/) | [doi:10.5281/zenodo.25568161](https://doi.org/10.5281/zenodo.25568161) |
+| [On-line chain partitioning](../conjectures/online_chains/) | [doi:10.5281/zenodo.25568236](https://doi.org/10.5281/zenodo.25568236) |
 | [Tree Product Conjecture, linear growth](../conjectures/tree_product_linear_growth/) | [doi:10.5281/zenodo.24858301](https://doi.org/10.5281/zenodo.24858301) |
 | [Kourovka problem 20.52, the odd half](../conjectures/kourovka_20_52_class_deficiency/) | [doi:10.5281/zenodo.24858377](https://doi.org/10.5281/zenodo.24858377) |
 | [Schwartz's triangulated spheres](../conjectures/schwartz_eisenstein_isoperimetric/) | [doi:10.5281/zenodo.24858417](https://doi.org/10.5281/zenodo.24858417) |
