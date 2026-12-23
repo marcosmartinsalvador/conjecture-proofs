@@ -8,6 +8,8 @@ I directed this project and the harness behind it. The proofs were found by AI m
 proofs to understand them myself. So far:
 [polyhedra](conjectures/steinitz_polynomial_grid/),
 [Kierstead's question](conjectures/online_chains/),
+[drawing trees](conjectures/tree_drawing_area/),
+[the Oberwolfach problem for large tables](conjectures/oberwolfach_full/),
 [queue-number and treewidth](conjectures/queue_quadratic/),
 [the Tree Product Conjecture](conjectures/tree_product_linear_growth/),
 [ultra-Euclidean functions](conjectures/ultra_euclidean_ring_not_poly/) and

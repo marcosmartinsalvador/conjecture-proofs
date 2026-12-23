@@ -25,8 +25,11 @@
 
 I am working through the proofs one by one, to be able to explain them myself. So far:
 
-- [Pak and Wilson's polyhedra](../conjectures/steinitz_polynomial_grid/) and
-  [Kierstead's question](../conjectures/online_chains/): the whole argument, without every estimate;
+- [Pak and Wilson's polyhedra](../conjectures/steinitz_polynomial_grid/),
+  [Kierstead's question](../conjectures/online_chains/) and
+  [drawing trees in linear area](../conjectures/tree_drawing_area/): the whole argument, without every estimate;
+- the [Oberwolfach problem for any number of large tables](../conjectures/oberwolfach_full/): how the construction works,
+  without the data that a computer checks;
 - [queue-number and treewidth](../conjectures/queue_quadratic/);
 - the [disproof of the Tree Product Conjecture for linear growth](../conjectures/tree_product_linear_growth/);
 - the two results on ultra-Euclidean functions
