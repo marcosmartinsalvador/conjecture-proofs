@@ -1,15 +1,18 @@
 #!/usr/bin/env python3
-"""Rebuild the results tables on the front page from conjectures/<folder>/result.json.
+"""Rebuild the results tables from conjectures/<folder>/result.json.
 
-    python3 scripts/build_index.py           rewrite README.md
-    python3 scripts/build_index.py --check   change nothing; exit 1 if README.md is out of
-                                             date or one of the checks below fails
+    python3 scripts/build_index.py           rewrite README.md and CONTENTS.md
+    python3 scripts/build_index.py --check   change nothing; exit 1 if one of the two is out
+                                             of date or one of the checks below fails
 
-What is checked, besides the front page being up to date:
+The front page, README.md, names the full resolutions and nothing more. The catalogue,
+CONTENTS.md, says what is proved in each result, who asked and who found the proof.
+
+What is checked, besides the two pages being up to date:
 
 * every result folder is complete: README.md, result.json, Statement.lean and Proof.lean
   (for the two kinds of result not checked in Lean as a whole, see below);
-* result.json has every field, and the texts shown on the front page are short (LIMITS):
+* result.json has every field, and the texts shown in the catalogue are short (LIMITS):
   a row says what is proved in one or two sentences, the rest belongs on the page;
 * the page agrees with result.json: its row "Kind" starts with the same kind, and it
   quotes the current fingerprints of Statement.lean and Proof.lean;
@@ -20,6 +23,8 @@ PROOF.md and no Lean files. A result proved on paper of which one part is checke
 also has "lean_part" (which part), the label "lean-partial" and the Lean files. Each of
 the two kinds has a table of its own, so that nothing in the tables of results checked in
 Lean rests on paper.
+
+"name" is optional: how the front page names the problem, where "title" is not its usual name.
 
 "doubt" is optional: one short sentence, shown under a result with a mark, when there is a
 stated reason to doubt that it was first. The full account is on the result's page.
@@ -46,12 +51,13 @@ KINDS = {'full': 'Full', 'partial': 'Partial', 'known': 'Known'}   # how the pag
 LABELS = ('lean', 'lean-partial', 'written')
 FIELDS = ('slug', 'title', 'kind', 'outcome', 'summary', 'asked', 'source', 'url',
           'found_by', 'lean_by', 'label', 'checked', 'rank', 'new')
-# the longest text the front page takes, in characters
-LIMITS = {'title': 80, 'outcome': 50, 'summary': 330, 'asked': 70, 'doubt': 230,
+# the longest text the catalogue takes, in characters
+LIMITS = {'title': 80, 'name': 80, 'outcome': 50, 'summary': 330, 'asked': 70, 'doubt': 230,
           'lean_part': 200, 'first_by': 260, 'row_text': 160}
 # the last time every result listed as new was searched again for earlier work
 LAST_NEW_SEARCH = '22 December 2026'
 DOUBT_MARK = '⚠'
+PART_MARK = '†'                # the same thing on the front page
 
 
 # ---- reading and checking ---------------------------------------------------
@@ -86,7 +92,7 @@ def check_result(r, slug, d):
     bad = [f'result.json has no "{f}"' for f in FIELDS if f not in r]
     if r.get('machine_checked', True) not in (True, False):
         bad.append('"machine_checked" must be true or false')
-    for f in ('lean_part', 'doubt', 'first_by', 'row_of', 'row_text'):
+    for f in ('name', 'lean_part', 'doubt', 'first_by', 'row_of', 'row_text'):
         if f in r and (not isinstance(r[f], str) or not r[f].strip()):
             bad.append(f'"{f}" must be a non-empty sentence')
     needed = (REQUIRED_LEAN_PART if lean_part(r) else
@@ -118,7 +124,7 @@ def check_result(r, slug, d):
                 for f in ('Statement.lean', 'Proof.lean') if os.path.isfile(os.path.join(d, f))]
     for f, most in LIMITS.items():
         if len(str(r.get(f, ''))) > most:
-            bad.append(f'"{f}" has {len(r[f])} characters; the front page takes {most}. '
+            bad.append(f'"{f}" has {len(r[f])} characters; the catalogue takes {most}. '
                        'Say it shorter there, and in full on the page')
     page = os.path.join(d, 'README.md')
     if os.path.isfile(page):
@@ -149,14 +155,15 @@ def anchors(text):
     return out
 
 
-def broken_links(front):
-    """Links inside the repository that lead nowhere. `front` is the text of README.md."""
+def broken_links(pages):
+    """Links inside the repository that lead nowhere. `pages` holds the new text of the
+    generated pages, by file name."""
     bad, cache = [], {}
 
     def read(path):
         if path not in cache:
-            cache[path] = front if os.path.relpath(path, ROOT) == 'README.md' else \
-                open(path, encoding='utf-8').read()
+            name = os.path.relpath(path, ROOT)
+            cache[path] = pages[name] if name in pages else open(path, encoding='utf-8').read()
         return cache[path]
     for folder, dirs, files in os.walk(ROOT):
         dirs[:] = [x for x in dirs if not x.startswith('.')]
@@ -241,6 +248,31 @@ def plural(n, one, many):
     return f'{n} {one if n == 1 else many}'
 
 
+def front(results):
+    """The front page: the full resolutions by name, in two columns."""
+    full = [r for r in results if r['kind'] == 'full' and not on_paper(r)]
+    part = [r for r in results if r['kind'] == 'partial' and 'row_of' not in r]
+    known = [r for r in results if r['kind'] == 'known']
+    cells = []
+    for i, r in enumerate(full, 1):
+        mark = f' {PART_MARK}' if r.get('doubt') else ''
+        cells.append(f"**{i}.** [{cell(r.get('name') or r['title'])}](conjectures/{r['slug']}/)"
+                     f'{mark} | ✅')
+    half = (len(cells) + 1) // 2
+    out = [BEGIN, '', '| Problem | Lean | Problem | Lean |', '|---|:---:|---|:---:|']
+    for i in range(half):
+        right = cells[half + i] if half + i < len(cells) else ' | '
+        out.append(f'| {cells[i]} | {right} |')
+    out += ['', f'**More:** [{plural(len(part), "partial result", "partial results")}]'
+            f'(CONTENTS.md#partial-results) · [{plural(len(known), "result", "results")} that '
+            'someone else had first](CONTENTS.md#known-results)', '',
+            '✅ Checked in Lean from start to finish']
+    if any(r.get('doubt') for r in full):
+        out[-1] += (f' · {PART_MARK} Others had a part of it, or the search for earlier work has a '
+                    'gap; [the catalogue](CONTENTS.md) says which')
+    return '\n'.join(out + ['', END])
+
+
 def tables(results):
     whole = [r for r in results if not on_paper(r)]
     full = [r for r in whole if r['kind'] == 'full']
@@ -311,24 +343,30 @@ def tables(results):
 def main():
     check = '--check' in sys.argv[1:]
     results, problems = load()
-    path = os.path.join(ROOT, 'README.md')
-    text = open(path, encoding='utf-8').read()
-    if BEGIN not in text or END not in text:
-        problems.append('README.md has lost its BEGIN RESULTS / END RESULTS markers')
+    old = {}
+    for name in ('README.md', 'CONTENTS.md'):
+        old[name] = open(os.path.join(ROOT, name), encoding='utf-8').read()
+        if BEGIN not in old[name] or END not in old[name]:
+            problems.append(f'{name} has lost its BEGIN RESULTS / END RESULTS markers')
     if problems:                            # the tables cannot be trusted: stop here
         print('\n'.join(problems))
         return 1
-    head, rest = text.split(BEGIN, 1)
-    new = head + tables(results) + rest.split(END, 1)[1]
+    new = {}
+    for name, make in (('README.md', front), ('CONTENTS.md', tables)):
+        head, rest = old[name].split(BEGIN, 1)
+        new[name] = head + make(results) + rest.split(END, 1)[1]
     problems = broken_links(new)
-    if check and new != text:
-        problems.append('README.md is out of date: run  python3 scripts/build_index.py')
+    if check:
+        problems += [f'{name} is out of date: run  python3 scripts/build_index.py'
+                     for name in new if new[name] != old[name]]
     if problems:
         print('\n'.join(problems))
         return 1
     if not check:
-        open(path, 'w', encoding='utf-8').write(new)
-    print(f'README.md {"is up to date" if check else "rebuilt"} ({len(results)} results)')
+        for name in new:
+            open(os.path.join(ROOT, name), 'w', encoding='utf-8').write(new[name])
+    print(f'README.md and CONTENTS.md {"are up to date" if check else "rebuilt"} '
+          f'({len(results)} results)')
     return 0
 
 

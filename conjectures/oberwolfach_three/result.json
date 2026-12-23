@@ -1,6 +1,7 @@
 {
   "slug": "oberwolfach_three",
   "title": "The Oberwolfach problem with three tables",
+  "name": "Oberwolfach problem with three tables",
   "kind": "full",
   "outcome": "Settled",
   "summary": "For all a, b, c ≥ 3 the complete graph on a + b + c vertices (minus a perfect matching if that number is even) splits into copies of three disjoint cycles of lengths a, b, c, except for 3, 3, 5. Four tables: the row above.",

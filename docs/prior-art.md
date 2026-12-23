@@ -3,7 +3,7 @@
 A result is called new when a search for an earlier solution found nothing. That is a
 statement about the search, not a proof that nobody did it before.
 
-On the front page there is no "New?" column. A result in the tables of full resolutions
+In the [catalogue](../CONTENTS.md) there is no "New?" column. A result in the tables of full resolutions
 and partial results was searched and nothing earlier was found, unless it carries a
 short note marked ⚠, which says what the doubt is. Results that someone else had first
 are in the table of known results, with credit. Each result's own page gives a grade:
@@ -64,7 +64,7 @@ described on their page.
 
 ## What the searches changed
 
-The [known results](../README.md#known-results) are those that someone else had first. Most
+The [known results](../CONTENTS.md#known-results) are those that someone else had first. Most
 were found before they were published here, usually in a public collection of machine-found
 proofs or a preprint on Zenodo rather than in a paper. Seven were published here as new, or as
 new in part, and moved later:

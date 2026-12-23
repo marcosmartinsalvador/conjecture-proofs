@@ -1,6 +1,7 @@
 {
   "slug": "tree_product_linear_growth",
   "title": "The Tree Product Conjecture fails for linear growth",
+  "name": "Tree Product Conjecture for linear growth",
   "kind": "full",
   "outcome": "Disproved",
   "summary": "For every g and h there is a finite connected graph with at most 45r vertices in every ball of radius r that is not a subgraph of T ⊠ K_g for any tree T with at most h·r vertices in every ball of radius r.",

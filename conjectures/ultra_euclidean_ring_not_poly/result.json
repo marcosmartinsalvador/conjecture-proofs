@@ -1,6 +1,7 @@
 {
   "slug": "ultra_euclidean_ring_not_poly",
   "title": "Rings with an ultra-Euclidean function need not be fields or K[x]",
+  "name": "Sekhon's conjecture on rings with an ultra-Euclidean function",
   "kind": "full",
   "outcome": "Disproved",
   "summary": "ℚ[T, T⁻¹] has an ultra-Euclidean function and is neither a field nor a polynomial ring over a field. This also answers an open problem of Elliott and Epstein.",

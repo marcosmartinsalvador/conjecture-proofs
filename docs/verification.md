@@ -6,7 +6,7 @@ search for earlier solutions has been made and recorded. This page is about the 
 
 **One kind of result is listed without the first:** a result proved on paper only. The
 checker never sees it, and nothing on this page applies to it. Its `result.json` says
-`"machine_checked": false`, the front page lists it in a table of its own, and its
+`"machine_checked": false`, the catalogue lists it in a table of its own, and its
 page says what stands in for the machine check (a line-by-line review and programs
 that test small cases) and that this is weaker. See
 [adding-a-result.md](adding-a-result.md). A result proved on paper may have one part

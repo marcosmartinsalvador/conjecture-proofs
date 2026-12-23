@@ -1,6 +1,7 @@
 {
   "slug": "heffter_arrays",
   "title": "Integer Heffter array sets of widths three and five",
+  "name": "Morini–Pellegrini's Heffter array problems",
   "kind": "full",
   "outcome": "Proved",
   "summary": "The sets IHS(m, k; c) exist for every c ≥ 1 and every odd m with mkc ≡ 0, 3 (mod 4), for k = 3, m ≥ 5 and for k = 5, m ≥ 7. This answers Problems 1 and 2 of the source.",

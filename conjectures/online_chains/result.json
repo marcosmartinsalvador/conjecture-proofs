@@ -1,6 +1,7 @@
 {
   "slug": "online_chains",
   "title": "On-line chain partitioning is polynomial",
+  "name": "Kierstead's on-line chain partitioning question",
   "kind": "full",
   "outcome": "Answered: yes",
   "summary": "For every w there is an on-line algorithm that partitions every order of width at most w, shown one point at a time, into at most 17340·w²⁴ chains. The best bound before was w^{O(log log w)}. The right power of w stays open.",
