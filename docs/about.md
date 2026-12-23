@@ -28,6 +28,8 @@ I am working through the proofs one by one, to be able to explain them myself. S
 - [Pak and Wilson's polyhedra](../conjectures/steinitz_polynomial_grid/),
   [Kierstead's question](../conjectures/online_chains/) and
   [drawing trees in linear area](../conjectures/tree_drawing_area/): the whole argument, without every estimate;
+- [Dudeney's round table problem](../conjectures/dudeney_round_table/): how the seatings are built and repaired, without the
+  lists of orders and small cases that a computer checks;
 - the [Oberwolfach problem for any number of large tables](../conjectures/oberwolfach_full/): how the construction works,
   without the data that a computer checks;
 - [queue-number and treewidth](../conjectures/queue_quadratic/);

@@ -9,6 +9,7 @@ proofs to understand them myself. So far:
 [polyhedra](conjectures/steinitz_polynomial_grid/),
 [Kierstead's question](conjectures/online_chains/),
 [drawing trees](conjectures/tree_drawing_area/),
+[Dudeney's round table problem](conjectures/dudeney_round_table/),
 [the Oberwolfach problem for large tables](conjectures/oberwolfach_full/),
 [queue-number and treewidth](conjectures/queue_quadratic/),
 [the Tree Product Conjecture](conjectures/tree_product_linear_growth/),
