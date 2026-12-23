@@ -1,6 +1,7 @@
 {
   "slug": "bipartite_thickness",
   "title": "The thickness of complete bipartite graphs",
+  "name": "Beineke–Harary–Moon's thickness formula for complete bipartite graphs",
   "kind": "full",
   "outcome": "Proved",
   "summary": "For all m, n with m + n ≥ 3, the edges of K_{m,n} split into ⌈mn/(2(m + n − 2))⌉ planar graphs, and into no fewer.",

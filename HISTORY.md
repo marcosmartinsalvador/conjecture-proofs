@@ -3,6 +3,15 @@
 What was added, corrected or reclassified, newest first. Nothing is removed from this
 file.
 
+## 2026-12-23
+
+- **A shorter front page.** It now names the full resolutions, links to their pages, and says how to check one. What was
+  there before has moved, with nothing removed: the tables that say what is proved, who asked and who found the proof are in the
+  [catalogue](CONTENTS.md), with the partial and the known results and the note on what is certain; who did what, how each result
+  is checked, and the credits are in [How this was made](docs/about.md). No result, kind, outcome or rank changed.
+- **Credits brought up to date.** [How this was made](docs/about.md) now names Claude Opus 5.6, which found the proofs of
+  22 December 2026, and lists the proofs Marcos has worked through since the last update.
+
 ## 2026-12-22
 
 - **New result: [triangulated polyhedra fit on a polynomial grid](conjectures/steinitz_polynomial_grid/)**, a

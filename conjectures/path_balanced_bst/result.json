@@ -1,6 +1,7 @@
 {
   "slug": "path_balanced_bst",
   "title": "Path-balanced search trees cost O(log n) per look-up",
+  "name": "Sleator's path-balanced search trees",
   "kind": "full",
   "outcome": "Proved: O(log n) amortized",
   "summary": "If after every look-up in a binary search tree the search path is rebuilt into a complete balanced tree, then m look-ups in any starting tree with n keys cost O((m + n) log n) in total. The best bound before was larger by a factor 2^(log* n) (log* n)².",

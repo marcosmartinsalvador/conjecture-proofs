@@ -1,6 +1,7 @@
 {
   "slug": "queue_quadratic",
   "title": "Queue-number is not bounded by a polynomial in treewidth",
+  "name": "Dujmović–Morin–Wood's queue-number and treewidth question",
   "kind": "full",
   "outcome": "Answered: no",
   "summary": "For every D ≥ 1 there is a graph of treewidth at most 256·D⁵ that needs at least 2^(D−2) queues. How fast the number of queues really grows, between this and 2^k − 1, stays open.",

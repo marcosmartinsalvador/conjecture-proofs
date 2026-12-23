@@ -1,6 +1,7 @@
 {
   "slug": "tree_drawing_area",
   "title": "Every tree can be drawn in linear area",
+  "name": "Di Battista–Frati's question on drawing trees in linear area",
   "kind": "full",
   "outcome": "Answered: yes",
   "summary": "There is a constant C such that every tree with n vertices can be drawn with its vertices on the points of an integer grid of area at most C·n, with straight edges and no crossings. The best bound before was n·2^{O(√(log log n · log log log n))}.",

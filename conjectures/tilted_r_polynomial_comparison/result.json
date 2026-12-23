@@ -1,6 +1,7 @@
 {
   "slug": "tilted_r_polynomial_comparison",
   "title": "Tilted R-polynomials in type A: two conjectures",
+  "name": "Gao–Gao–Gao and He–Yu's tilted R-polynomial conjectures",
   "kind": "full",
   "outcome": "Proved, both",
   "summary": "The tilted R-polynomial of Gao, Gao and Gao is their conjectured sum over increasing paths, and it equals the tilted R-polynomial of He and Yu.",

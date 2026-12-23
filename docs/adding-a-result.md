@@ -1,14 +1,14 @@
 # Adding a result
 
-Every result is one folder under `conjectures/`. The front page is generated from the
-folders, so adding a result never means editing a table by hand.
+Every result is one folder under `conjectures/`. The front page (`README.md`) and the
+catalogue (`CONTENTS.md`) are generated from the folders, so adding a result never means editing a table by hand.
 
 ## The folder
 
 ```
 conjectures/<folder>/
   README.md         the result's page (sections below)
-  result.json       the data behind its row on the front page
+  result.json       the data behind its row on the front page and in the catalogue
   Statement.lean    def Claim : Prop := ...
   Proof.lean        theorem result : Claim
   <Name>.lean       optional helpers imported by Proof.lean
@@ -24,6 +24,7 @@ start with a letter and contain only letters, digits and underscores.
 {
   "slug": "<folder>",
   "title": "A short title that names the object",
+  "name": "optional: the usual name of the problem, for the front page",
   "kind": "full | partial | known",
   "outcome": "Proved | Disproved | Answered: no | Lower bound | ...",
   "summary": "The theorem, in one or two sentences.",
@@ -44,19 +45,22 @@ start with a letter and contain only letters, digits and underscores.
 - `summary` is the theorem and nothing else: no history, no credits, no remarks on how it
   was checked. Those belong on the page. `scripts/build_index.py --check` refuses texts
   that are too long for a row (the limits are at the top of that script).
+- The front page names the full resolutions and nothing more: `name`, or `title` if there is no
+  `name`, with the first year in `asked`. A name says whose problem it is ("Kierstead's on-line chain partitioning question").
+  Everything else in `result.json` is shown in the catalogue.
 - `kind`: `full` settles the statement as its source prints it. `partial` settles part
   of a question that stays open. `known` means someone else had it first.
-- `rank` orders the front page, most significant first. To put a result between the ones
+- `rank` orders both pages, most significant first. To put a result between the ones
   ranked 6 and 7, give it 6.5. Never renumber the others.
 - `new` is the grade shown on the result's own page ([prior-art.md](prior-art.md)). The
-  front page does not show it. It shows `doubt`, when there is one, under the result,
-  marked ⚠. Leave `doubt` out when the searches found nothing and there is no stated
+  catalogue does not show it. It shows `doubt`, when there is one, under the result,
+  marked ⚠, and the front page marks that result with †. Leave `doubt` out when the searches found nothing and there is no stated
   reason for doubt; a known result has `first_by` instead.
 - If the result settles conjectures of two papers, the second goes in an optional
   `"more_sources"` list of `{"asked": ..., "source": ..., "url": ...}`.
 - One question has one row. A partial result on a question that another result here answers
   better keeps its page, and has `"row_of": "<that folder>"` and `"row_text"`, a few words on
-  what it adds, in place of a row. The front page then links to it from that row. If it is
+  what it adds, in place of a row. The catalogue then links to it from that row. If it is
   proved on paper, `row_text` says so.
 
 ## A result proved on paper only
@@ -130,7 +134,7 @@ Use the same sections as the existing pages, in the same order:
    `Statement.lean` with the source. Earlier solutions are searched for twice
    ([prior-art.md](prior-art.md) says where): before the work starts, and again on the day
    the page is published, because other groups publish within hours.
-3. `python3 scripts/build_index.py` has been run, so the front page includes the new
+3. `python3 scripts/build_index.py` has been run, so the front page and the catalogue include the new
    row. The automatic check fails if it has not, if the page and `result.json` disagree,
    if a fingerprint on the page is not that of the file, or if a link leads nowhere.
    A second automatic check runs the checker on every result whose Lean files changed

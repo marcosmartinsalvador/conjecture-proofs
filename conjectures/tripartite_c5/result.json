@@ -1,6 +1,7 @@
 {
   "slug": "tripartite_c5",
   "title": "The Mahmoodian–Mirzakhani conjecture on 5-cycles",
+  "name": "Mahmoodian–Mirzakhani's 5-cycle conjecture",
   "kind": "full",
   "outcome": "Proved",
   "summary": "For r ≤ s ≤ t, K_{r,s,t} splits into 5-cycles whenever r, s, t have the same parity, 5 divides rs + rt + st, and t ≤ 4rs/(r + s). These conditions were known to be necessary.",

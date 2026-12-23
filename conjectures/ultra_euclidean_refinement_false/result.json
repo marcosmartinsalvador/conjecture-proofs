@@ -1,6 +1,7 @@
 {
   "slug": "ultra_euclidean_refinement_false",
   "title": "The refinement conjecture for ultra-Euclidean functions",
+  "name": "Sekhon's refinement conjecture for ultra-Euclidean functions",
   "kind": "full",
   "outcome": "Disproved",
   "summary": "The refinement of an ultra-Euclidean function need not be ultra-Euclidean: a function on ℚ[T, T⁻¹] is a counterexample.",

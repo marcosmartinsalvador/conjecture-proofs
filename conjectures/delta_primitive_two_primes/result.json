@@ -1,6 +1,7 @@
 {
   "slug": "delta_primitive_two_primes",
   "title": "Only 24 and 40 are Δ-primitive among numbers with two prime factors",
+  "name": "Schvöllner's Δ-primitive numbers with two prime factors",
   "kind": "full",
   "outcome": "Proved",
   "summary": "Of all numbers pˣqʸ with p and q different primes, only 24 and 40 are Δ-primitive (a condition on differences of divisors, from the study of split graphs).",

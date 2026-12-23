@@ -1,6 +1,7 @@
 {
   "slug": "queue_by_stack",
   "title": "Queue-number is not bounded by stack-number",
+  "name": "Heath–Leighton–Rosenberg's stacks and queues question",
   "kind": "full",
   "outcome": "Answered: no",
   "summary": "For every q there is a finite graph that has a layout on 3 stacks but none on q queues.",
