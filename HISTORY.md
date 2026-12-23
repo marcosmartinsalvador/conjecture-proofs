@@ -5,6 +5,11 @@ file.
 
 ## 2026-12-23
 
+- **Every tree in linear area is archived on Zenodo too** ([10.5281/zenodo.25572189](https://doi.org/10.5281/zenodo.25572189)), with the
+  folder as it stood at commit `4c5eb51` and what is needed to re-run the checker. Nothing about the result changed.
+- **Two more Zenodo descriptions brought up to date**, with their files unchanged: Kourovka 20.52
+  ([10.5281/zenodo.24858377](https://doi.org/10.5281/zenodo.24858377)) now says that others have since settled the full question, and tilted
+  R-polynomials ([10.5281/zenodo.24858461](https://doi.org/10.5281/zenodo.24858461)) that both conjectures are now checked in Lean in full.
 - **What Marcos has studied.** [How this was made](docs/about.md) and the front page now also list the proofs on drawing trees in
   linear area and on the Oberwolfach problem for any number of large tables.
 - **All pages read through for text that was out of date or did not agree.** About twenty passages were corrected, and one line on
