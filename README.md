@@ -4,10 +4,8 @@
 
 Solved conjectures and open problems, mostly in graph theory and combinatorics, by Marcos Martín Salvador.
 
-I directed this project and the harness behind it: I set it up, decided what counts as a result, and chose what to
-publish. The proofs were found by AI models.
-
-I am also working through the proofs to understand them myself. So far:
+I directed this project and the harness behind it. The proofs were found by AI models. I am also working through the
+proofs to understand them myself. So far:
 [polyhedra](conjectures/steinitz_polynomial_grid/),
 [Kierstead's question](conjectures/online_chains/),
 [queue-number and treewidth](conjectures/queue_quadratic/),
