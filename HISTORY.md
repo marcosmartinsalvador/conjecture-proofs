@@ -5,6 +5,8 @@ file.
 
 ## 2026-12-23
 
+- **What Marcos has studied.** [How this was made](docs/about.md) and the front page now also list the proofs on drawing trees in
+  linear area and on the Oberwolfach problem for any number of large tables.
 - **All pages read through for text that was out of date or did not agree.** About twenty passages were corrected, and one line on
   every page of a partial or known result. Among them:
   the odd sizes of K_{m,n} that were open in 1964 no longer include K_{13,17}, which was settled then; the note on running the checker gives
