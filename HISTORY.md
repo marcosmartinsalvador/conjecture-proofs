@@ -5,6 +5,11 @@ file.
 
 ## 2026-12-23
 
+- **Two more results archived on Zenodo**, each as its own record with a DOI: triangulated polyhedra on a polynomial grid
+  ([10.5281/zenodo.25568161](https://doi.org/10.5281/zenodo.25568161)) and on-line chain partitioning
+  ([10.5281/zenodo.25568236](https://doi.org/10.5281/zenodo.25568236)). Each record holds that result's folder as it
+  stood at commit `6d951d8`, with what is needed to re-run the checker. The two pages now link to their records. Nothing
+  about the results changed.
 - **A shorter front page.** It now names the full resolutions, links to their pages, and says how to check one. What was
   there before has moved, with nothing removed: the tables that say what is proved, who asked and who found the proof are in the
   [catalogue](CONTENTS.md), with the partial and the known results and the note on what is certain; who did what, how each result

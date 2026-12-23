@@ -11,6 +11,12 @@ authors:
 repository-code: "https://github.com/marcosmartinsalvador/conjecture-proofs"
 identifiers:
   - type: doi
+    value: 10.5281/zenodo.25568161
+    description: "Archived copy of the result on triangulated polyhedra on a polynomial grid"
+  - type: doi
+    value: 10.5281/zenodo.25568236
+    description: "Archived copy of the on-line chain partitioning result"
+  - type: doi
     value: 10.5281/zenodo.24858301
     description: "Archived copy of the Tree Product result (linear growth)"
   - type: doi
