@@ -10,6 +10,8 @@ The versions of the question with extra conditions on the drawing stay open.
 
 **Read:** [written proof](PROOF.md) · [idea of the proof](#idea-of-the-proof) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean)
 
+**Archived copy.** Zenodo, version 1 of 23 December 2026: [doi:10.5281/zenodo.25572189](https://doi.org/10.5281/zenodo.25572189). This page is the current version.
+
 | | |
 |---|---|
 | Kind | Full resolution (a proof) |

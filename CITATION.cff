@@ -17,6 +17,9 @@ identifiers:
     value: 10.5281/zenodo.25568236
     description: "Archived copy of the on-line chain partitioning result"
   - type: doi
+    value: 10.5281/zenodo.25572189
+    description: "Archived copy of the result on drawing trees in linear area"
+  - type: doi
     value: 10.5281/zenodo.24858301
     description: "Archived copy of the Tree Product result (linear growth)"
   - type: doi
