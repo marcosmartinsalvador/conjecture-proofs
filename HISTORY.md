@@ -11,6 +11,8 @@ file.
   realistic times; the page on longer odd cycles no longer says that its Theorem 1 is missing from the Lean files (it is
   in them); and the pages of partial and known results say that their data feed the catalogue, not the front page. No statement,
   proof, kind or rank changed.
+- **Every tree in linear area: marked † on the front page and ⚠ in the catalogue.** One paper of 2025 on drawing general trees could be read
+  only in abstract, as the page already said. The abstract names no bound on the area.
 - **The Zenodo description of the cycle formula** ([10.5281/zenodo.24858441](https://doi.org/10.5281/zenodo.24858441)) now says
   that an earlier, independent proof exists. Its files are unchanged.
 - **Two more results archived on Zenodo**, each as its own record with a DOI: triangulated polyhedra on a polynomial grid
