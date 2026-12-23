@@ -11,7 +11,7 @@ file.
   ([10.5281/zenodo.24858377](https://doi.org/10.5281/zenodo.24858377)) now says that others have since settled the full question, and tilted
   R-polynomials ([10.5281/zenodo.24858461](https://doi.org/10.5281/zenodo.24858461)) that both conjectures are now checked in Lean in full.
 - **What Marcos has studied.** [How this was made](docs/about.md) and the front page now also list the proofs on drawing trees in
-  linear area and on the Oberwolfach problem for any number of large tables.
+  linear area, on the Oberwolfach problem for any number of large tables and on Dudeney's round table problem.
 - **All pages read through for text that was out of date or did not agree.** About twenty passages were corrected, and one line on
   every page of a partial or known result. Among them:
   the odd sizes of K_{m,n} that were open in 1964 no longer include K_{13,17}, which was settled then; the note on running the checker gives
