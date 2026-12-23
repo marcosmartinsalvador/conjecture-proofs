@@ -46,7 +46,7 @@ start with a letter and contain only letters, digits and underscores.
   was checked. Those belong on the page. `scripts/build_index.py --check` refuses texts
   that are too long for a row (the limits are at the top of that script).
 - The front page names the full resolutions and nothing more: `name`, or `title` if there is no
-  `name`. A name says whose problem it is ("Kierstead's on-line chain partitioning question").
+  `name`, with the first year in `asked`. A name says whose problem it is ("Kierstead's on-line chain partitioning question").
   Everything else in `result.json` is shown in the catalogue.
 - `kind`: `full` settles the statement as its source prints it. `partial` settles part
   of a question that stays open. `known` means someone else had it first.

@@ -58,6 +58,7 @@ LIMITS = {'title': 80, 'name': 80, 'outcome': 50, 'summary': 330, 'asked': 70, '
 LAST_NEW_SEARCH = '22 December 2026'
 DOUBT_MARK = '⚠'
 PART_MARK = '†'                # the same thing on the front page
+PAPER_MARK = '‡'               # on the front page: not checked in Lean as a whole
 
 
 # ---- reading and checking ---------------------------------------------------
@@ -248,28 +249,42 @@ def plural(n, one, many):
     return f'{n} {one if n == 1 else many}'
 
 
+def year(r):
+    """The year in which the problem was asked: the first year in "asked"."""
+    m = re.search(r'\b1[5-9]\d\d\b|\b20\d\d\b', r['asked'])
+    return m.group(0) if m else ''
+
+
 def front(results):
     """The front page: the full resolutions by name, in two columns."""
-    full = [r for r in results if r['kind'] == 'full' and not on_paper(r)]
+    full = [r for r in results if r['kind'] == 'full']
     part = [r for r in results if r['kind'] == 'partial' and 'row_of' not in r]
     known = [r for r in results if r['kind'] == 'known']
     cells = []
     for i, r in enumerate(full, 1):
-        mark = f' {PART_MARK}' if r.get('doubt') else ''
+        marks = (PART_MARK if r.get('doubt') else '') + (PAPER_MARK if on_paper(r) else '')
         cells.append(f"**{i}.** [{cell(r.get('name') or r['title'])}](conjectures/{r['slug']}/)"
-                     f'{mark} | ✅')
+                     f"{' ' + marks if marks else ''} | {year(r)}")
     half = (len(cells) + 1) // 2
-    out = [BEGIN, '', '| Problem | Lean | Problem | Lean |', '|---|:---:|---|:---:|']
+    paper = any(on_paper(r) for r in full)
+    out = [BEGIN, '', f'**{"All but those marked " + PAPER_MARK if paper else "All of them"} are checked '
+           'in Lean 4 from start to finish.** They are in rough order of significance; read down '
+           'the left half, then the right.', '',
+           '| Problem | Asked | Problem | Asked |', '|---|:---:|---|:---:|']
     for i in range(half):
         right = cells[half + i] if half + i < len(cells) else ' | '
         out.append(f'| {cells[i]} | {right} |')
+    notes = []
+    if any(r.get('doubt') for r in full):
+        notes.append(f'{PART_MARK} Others had a part of it, or the search for earlier work has a gap; '
+                     '[the catalogue](CONTENTS.md) says which.')
+    if paper:
+        notes.append(f'{PAPER_MARK} Proved on paper, not checked in Lean as a whole.')
+    if notes:
+        out += ['', ' '.join(notes)]
     out += ['', f'**More:** [{plural(len(part), "partial result", "partial results")}]'
             f'(CONTENTS.md#partial-results) · [{plural(len(known), "result", "results")} that '
-            'someone else had first](CONTENTS.md#known-results)', '',
-            '✅ Checked in Lean from start to finish']
-    if any(r.get('doubt') for r in full):
-        out[-1] += (f' · {PART_MARK} Others had a part of it, or the search for earlier work has a '
-                    'gap; [the catalogue](CONTENTS.md) says which')
+            'someone else had first](CONTENTS.md#known-results)']
     return '\n'.join(out + ['', END])
 
 

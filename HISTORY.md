@@ -9,6 +9,8 @@ file.
   there before has moved, with nothing removed: the tables that say what is proved, who asked and who found the proof are in the
   [catalogue](CONTENTS.md), with the partial and the known results and the note on what is certain; who did what, how each result
   is checked, and the credits are in [How this was made](docs/about.md). No result, kind, outcome or rank changed.
+- **Credits brought up to date.** [How this was made](docs/about.md) now names Claude Opus 5.6, which found the proofs of
+  22 December 2026, and lists the proofs Marcos has worked through since the last update.
 
 ## 2026-12-22
 

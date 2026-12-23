@@ -6,8 +6,13 @@
 
 - **The proofs were found by AI models**, and the last column of each table in the
   [catalogue](../CONTENTS.md) says which.
-  "Claude" is Anthropic's Claude, working in Claude Code: Claude Fable 5.2 for most proofs,
-  with Claude Opus 5.5 for much of the Lean work and for the written proofs behind
+  "Claude" is Anthropic's Claude, working in Claude Code. Claude Opus 5.6 found the proofs of
+  22 December 2026: [polyhedra](../conjectures/steinitz_polynomial_grid/),
+  [on-line chains](../conjectures/online_chains/), [trees](../conjectures/tree_drawing_area/),
+  [the round table](../conjectures/dudeney_round_table/),
+  [search trees](../conjectures/path_balanced_bst/) and
+  [symmetric chains](../conjectures/stanley_lmn_scd/). Claude Fable 5.2 found most of the earlier
+  ones, with Claude Opus 5.5 for much of the Lean work and for the written proofs behind
   [the result on Schwartz's spheres](../conjectures/schwartz_eisenstein_isoperimetric/).
   "Astra" is OpenAI's GPT-6.3 Astra; every result found by Astra was then reviewed with
   Claude. "Lean" names the model that wrote the Lean proof, where that is a different one.
@@ -15,14 +20,25 @@
   a whole, were closely directed by me and written by Claude. I set up the project and
   the harness, decided what counts as a result, read the results, and decided what to
   publish.
-- **What I have studied.** So far I have studied six of these proofs closely enough to
-  explain them myself: [Ku's Conjecture 5.4](../conjectures/ku_kinarow_conj54/), the
-  [cycle formula](../conjectures/cycle_consistency_probability/), the
-  [partial result on Kourovka problem 20.52](../conjectures/kourovka_20_52_class_deficiency/),
-  the [disproof of the Tree Product Conjecture for linear growth](../conjectures/tree_product_linear_growth/)
-  and the two results on ultra-Euclidean functions
+
+### What I have studied
+
+I am working through the proofs one by one, to be able to explain them myself. So far:
+
+- [Pak and Wilson's polyhedra](../conjectures/steinitz_polynomial_grid/) and
+  [Kierstead's question](../conjectures/online_chains/): the whole argument, without every estimate;
+- [queue-number and treewidth](../conjectures/queue_quadratic/);
+- the [disproof of the Tree Product Conjecture for linear growth](../conjectures/tree_product_linear_growth/);
+- the two results on ultra-Euclidean functions
   ([the refinement](../conjectures/ultra_euclidean_refinement_false/) and
-  [the rings](../conjectures/ultra_euclidean_ring_not_poly/)). More will follow.
+  [the rings](../conjectures/ultra_euclidean_ring_not_poly/));
+- the [partial result on Kourovka problem 20.52](../conjectures/kourovka_20_52_class_deficiency/);
+- [Ku's Conjecture 5.4](../conjectures/ku_kinarow_conj54/) and the
+  [cycle formula](../conjectures/cycle_consistency_probability/);
+- in part: [stacks and queues](../conjectures/queue_by_stack/) (the graph theory, not the analysis) and
+  the [5-cycle conjecture](../conjectures/tripartite_c5/) (the idea of the proof).
+
+More will follow.
 
 Marcos Martín Salvador
 
