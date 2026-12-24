@@ -12,9 +12,9 @@ variable {n M : ℕ} [NeZero n] [NeZero M]
 def first (c : Fin n → Fin M) (z : ℤ) : ℤ := z - 1 + dist c (z - 1) (sg true) (n * M) 1
 
 /-- The contribution of the cell `z` to all keys. -/
-noncomputable def cell (out : ℤ → Bool) (w : ℕ) (z : ℤ) (c : Fin n → Fin M)
+noncomputable def cell (out : Way) (w : ℕ) (z : ℤ) (c : Fin n → Fin M)
     (x : Unit → Walker) : ℝ :=
-  ∑ a, ((Q out)^[w] (farF (tt n w) z)) c (trip out c a (x ()))
+  ∑ a, (itr Q out w (farF (tt n w) z)) c (trip out c a (x ()))
 
 noncomputable def C1 : ℝ := C2 * (1025 * (1 + Kr 1) + 4 * Cw)
 
@@ -62,11 +62,11 @@ lemma cell_alg {C K W t e e4 x δ d q : ℝ} (hC : 0 ≤ C) (hK : 1 ≤ K) (hW :
   refine mul_le_mul_of_nonneg_left ?_ hC
   nlinarith
 
-theorem E_cell (hn : 4 * L0 + 4 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) (w m : ℕ) (hm : m ≤ w + n)
+theorem E_cell (hn : N0 ≤ n) (hnM : n ≤ M) (out o : Way) (w m : ℕ) (hm : m ≤ w + n)
     (z : ℤ) :
     cav (fun _ => univ) (fun c : Fin n → Fin M =>
-      ((Q out)^[m] (cell out w z)) c (fun _ => mk out (first c z))) ≤ 2 * C1 := by
-  have hn16 : 16 ≤ n := by unfold L0 at hn; omega
+      (itr Q out m (cell o w z)) c (fun _ => mk out (first c z))) ≤ 2 * C1 := by
+  have hn16 : 16 ≤ n := by have := N0_ge'; omega
   have hnp : (0 : ℝ) < n := by exact_mod_cast Nat.pos_of_neZero n
   have hM := M_pos' (M := M)
   have hA : ∀ i : Fin n, ((fun _ => univ : Fin n → Finset (Fin M)) i).Nonempty :=
@@ -80,10 +80,10 @@ theorem E_cell (hn : 4 * L0 + 4 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) (w m
     gcongr
     exact_mod_cast hm
   unfold first
-  rw [cav_hop (z - 1) true (fun _ => univ) (fun c y => ((Q out)^[m] (cell out w z)) c
+  rw [cav_hop (z - 1) true (fun _ => univ) (fun c y => (itr Q out m (cell o w z)) c
     (fun _ => mk out (z - 1 + y)))]
   have h1 : hopE (z - 1) true (fun _ : Fin n => (univ : Finset (Fin M))) (fun A' y => cav A' (fun c : Fin n → Fin M =>
-      ((Q out)^[m] (cell out w z)) c (fun _ => mk out (z - 1 + y)))) ≤
+      (itr Q out m (cell o w z)) c (fun _ => mk out (z - 1 + y)))) ≤
       hopE (z - 1) true (fun _ : Fin n => (univ : Finset (Fin M))) (fun A' y => C1 *
         Real.exp (1 / 2 * D (insert (slot n (z - 1 + sg true * y)) ∅) A')) := by
     refine begin_mono (by omega) hA fun A' y hl => ?_
@@ -110,16 +110,16 @@ theorem E_cell (hn : 4 * L0 + 4 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) (w m
         rw [slots_unit, card_singleton]; omega)
       calc δ ≤ y / M := by rw [hδe]; gcongr; linarith
         _ ≤ _ := h3
-    have h2 := E_le_T_iter (by omega) out m (F := cell out w z)
+    have h2 := E_le_T_iter (by omega) out m (F := cell o w z)
       (H := fun A s => C2 * (Real.exp (1 / 2 * DD A s) +
         (((s ()).rest : ℝ) / M - z / M) ^ 2 * ex (DD A s) / t ^ 2))
       (fun A s hs hw => by
-        have := phase2_far hn hnM out w z hs.ne (hs.occ ()) (hw ())
+        have := phase2_far hn hnM o w z hs.ne (hs.occ ()) (hw ())
         unfold DD; rw [slots_unit]; exact this) A' s hok hwf
     refine h2.trans ?_
-    have h3 : ((T out)^[m] fun A s => C2 * (Real.exp (1 / 2 * DD A s) +
+    have h3 : (itr T out m fun A s => C2 * (Real.exp (1 / 2 * DD A s) +
         (((s ()).rest : ℝ) / M - z / M) ^ 2 * ex (DD A s) / t ^ 2)) A' s ≤
-        ((T out)^[m] fun A s => C2 * ((fun A s => (fun A s => Real.exp (1 / 2 * DD A s)) A s +
+        (itr T out m fun A s => C2 * ((fun A s => (fun A s => Real.exp (1 / 2 * DD A s)) A s +
           (fun A s => 2 / t ^ 2 * wS r0 A s) A s) A s +
           (fun A s => 2 * δ ^ 2 / t ^ 2 * Real.exp (1 / 8 * DD A s)) A s)) A' s := by
       refine T_iter_mono (by omega) out m (fun A s _ _ => ?_) A' s hok hwf

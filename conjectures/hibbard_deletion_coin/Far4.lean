@@ -49,12 +49,12 @@ lemma H4_ge {A : Fin n → Finset (Fin M)} {s : Fin 4 → Walker} (hs : (s 2).lo
   unfold H4; linarith
 
 /-- The way of the key, with the weight. -/
-lemma wa_ex (hn : 16 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) {e : Bool} (w : ℕ)
+lemma wa_ex (hn : 16 ≤ n) (hnM : n ≤ M) (out : Way) {e : Bool} (w : ℕ)
     {A : Fin n → Finset (Fin M)} {s : Fin 4 → Walker} (h : PC 0 1 e A s) :
-    ((TT 1 1 true out 0 1 e)^[w] fun A' s' =>
+    (itr (fun o => TT 1 1 true o 0 1 e) out w fun A' s' =>
       wa (M := M) ((s 2).rest / M) s' * ex (DD A' s')) A s ≤
       (3 * Kwg 4 * Cs + 200000 * (1 + Kq 4)) * (tt n w ^ 2 * Real.exp (1 / 4 * DD A s)) := by
-  have hn3 : 3 ≤ n := by omega
+  have hn3 : 3 ≤ n := by have := N0_ge'; omega
   have hnp : (0 : ℝ) < n := by exact_mod_cast Nat.pos_of_neZero n
   have hCs := Cs_nonneg
   have hK := Kq_ge 4
@@ -63,7 +63,7 @@ lemma wa_ex (hn : 16 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) {e : Bool} (w :
   have hE1 : 1 ≤ E4 := Real.one_le_exp (by have := DD_nonneg A s; positivity)
   have ht := one_le_tt n w
   have hts := tt_sq n w
-  have hX : ∀ k ≤ w, ((TT 1 1 true out (0 : Fin 4) 1 e)^[k]
+  have hX : ∀ k ≤ w, (itr (fun o => TT 1 1 true o (0 : Fin 4) 1 e) out k
       fun _ s' => (((s' 2).rest : ℝ) / M - (s 2).rest / M) ^ 2) A s ≤ 3 * Cs * (tt n w ^ 2 * E4) := by
     intro k hk
     have h1 := TT_iter_other hn3 out (u := (0 : Fin 4)) (v := 1) e (g := fun _ : Unit => 2)
@@ -117,8 +117,8 @@ lemma far4_alg {Ch C Cm c1 K t G q x1 x2 x3' x4' x5 : ℝ} (hCh : 0 ≤ Ch) (hC 
 
 set_option maxHeartbeats 1000000 in
 /-- **The mean contribution of a cell.** -/
-theorem E_far4 : ∃ N : ℕ, ∃ C : ℝ, 4 * L0 + 4 ≤ N ∧ 1 ≤ C ∧ ∀ (n M : ℕ) [NeZero n] [NeZero M],
-    N ≤ n → n ≤ M → ∀ (out : ℤ → Bool) (e : Bool) (w : ℕ) (z : ℤ) (A : Fin n → Finset (Fin M))
+theorem E_far4 : ∃ N : ℕ, ∃ C : ℝ, N0 ≤ N ∧ 1 ≤ C ∧ ∀ (n M : ℕ) [NeZero n] [NeZero M],
+    N ≤ n → n ≤ M → ∀ (out : Way) (e : Bool) (w : ℕ) (z : ℤ) (A : Fin n → Finset (Fin M))
       (s : Fin 4 → Walker), PC 0 1 e A s → (s 2).loc ≤ (s 3).loc →
         EE 1 out 0 1 e w (farF4 (tt n w) z) A s ≤
           1 / (((s 2).rest / M - z / M) ^ 2 + tt n w ^ 2) *
@@ -136,8 +136,8 @@ theorem E_far4 : ∃ N : ℕ, ∃ C : ℝ, 4 * L0 + 4 ≤ N ∧ 1 ≤ C ∧ ∀ 
     nlinarith, ?_⟩
   intro n M _ _ hNn hnM out e w z A s h hs
   have hn := hN.trans hNn
-  have hn16 : 16 ≤ n := by unfold L0 at hn; omega
-  have hn3 : 3 ≤ n := by omega
+  have hn16 : 16 ≤ n := by have := N0_ge'; omega
+  have hn3 : 3 ≤ n := by have := N0_ge'; omega
   have hcl := cl_pc (n := n) (M := M) (ι := Fin 4) hn3 out (u := 0) (v := 1) (by decide) e
   have ht1 := one_le_tt n w
   set t := tt n w with ht
@@ -177,7 +177,7 @@ theorem E_far4 : ∃ N : ℕ, ∃ C : ℝ, 4 * L0 + 4 ≤ N ∧ 1 ≤ C ∧ ∀ 
     TT_iter_mul, TT_iter_mul, TT_iter_mul] at h1
   refine h1.trans (mul_le_mul_of_nonneg_left ?_ hκ0)
   beta_reduce
-  have a1 : ((TT 1 1 true out 0 1 e)^[w] fun _ s' => u4 n s' * wa (M := M) k0 s') A s ≤
+  have a1 : (itr (fun o => TT 1 1 true o 0 1 e) out w fun _ s' => u4 n s' * wa (M := M) k0 s') A s ≤
       Ch * t * (2 * G4 A s) := by
     have b1 := TT_iter_other hn3 out (u := (0 : Fin 4)) (v := 1) e g23_ne w
       (fun s' => uu n s' * way (M := M) 1 k0 s') h.ok h.wf
@@ -185,14 +185,14 @@ theorem E_far4 : ∃ N : ℕ, ∃ C : ℝ, 4 * L0 + 4 ≤ N ∧ 1 ≤ C ∧ ∀ 
     refine le_trans (le_of_eq b1) (b2.trans ?_)
     gcongr
   have a2 := hS n M hNn hnM out e A s h hs w
-  have a3 : ((TT 1 1 true out 0 1 e)^[w] fun _ s' => u4 n s') A s ≤ Cm * (80 * H4 A s) / t := by
+  have a3 : (itr (fun o => TT 1 1 true o 0 1 e) out w fun _ s' => u4 n s') A s ≤ Cm * (80 * H4 A s) / t := by
     have b1 := TT_iter_other hn3 out (u := (0 : Fin 4)) (v := 1) e g23_ne w (fun s => uu n s) h.ok h.wf
     have b2 := meet3 hn hnM out w (h.ok.comp g23) (fun a => h.wf _) hs
     refine le_trans (le_of_eq b1) (b2.trans ?_)
     have := H4_ge (A := A) hs
     gcongr
   have a4 := wa_ex hn16 hnM out w h
-  have a5 : ((TT 1 1 true out 0 1 e)^[w] fun A' s' => ex (DD A' s')) A s ≤ E4 + Kq 4 := by
+  have a5 : (itr (fun o => TT 1 1 true o 0 1 e) out w fun A' s' => ex (DD A' s')) A s ≤ E4 + Kq 4 := by
     have h4 := TT_iter_exp (θ := 1 / 8) hn3 (tr := true) out (0 : Fin 4) 1 e (by norm_num)
       (by norm_num) w h.ok h.wf
     simp only [Fintype.card_fin] at h4
@@ -203,19 +203,19 @@ theorem E_far4 : ∃ N : ℕ, ∃ C : ℝ, 4 * L0 + 4 ≤ N ∧ 1 ≤ C ∧ ∀ 
     have k4 := ex_le_quarter (DD_nonneg A s)
     change (1 - 1 / (n : ℝ)) ^ w * ex (DD A s) + Kq 4 ≤ _
     nlinarith
-  have a2' : ((TT 1 1 true out 0 1 e)^[w] fun _ s' => u4 n s' * (((s' 1).rest : ℝ) / M - r0) ^ 2) A s ≤
+  have a2' : (itr (fun o => TT 1 1 true o 0 1 e) out w fun _ s' => u4 n s' * (((s' 1).rest : ℝ) / M - r0) ^ 2) A s ≤
       C * t * (2 * G4 A s) := a2.trans (by gcongr)
   have hW' : (r0 - z / M) ^ 2 = W := rfl
   rw [hW']
   rw [← hc1] at a4
-  have a4' : 36864 / t ^ 2 * ((TT 1 1 true out 0 1 e)^[w] fun A' s' =>
+  have a4' : 36864 / t ^ 2 * (itr (fun o => TT 1 1 true o 0 1 e) out w fun A' s' =>
       wa (M := M) k0 s' * ex (DD A' s')) A s ≤ 36864 * c1 * G4 A s := by
-    have : 36864 / t ^ 2 * ((TT 1 1 true out 0 1 e)^[w] fun A' s' =>
+    have : 36864 / t ^ 2 * (itr (fun o => TT 1 1 true o 0 1 e) out w fun A' s' =>
       wa (M := M) k0 s' * ex (DD A' s')) A s ≤ 36864 / t ^ 2 * (c1 * (t ^ 2 * E4)) := by gcongr
     refine this.trans ?_
     have e1 : 36864 / t ^ 2 * (c1 * (t ^ 2 * E4)) = 36864 * c1 * E4 := by field_simp
     rw [e1]; gcongr
-  have a3' : 4212 * W * ((TT 1 1 true out 0 1 e)^[w] fun _ s' => u4 n s') A s ≤
+  have a3' : 4212 * W * (itr (fun o => TT 1 1 true o 0 1 e) out w fun _ s' => u4 n s') A s ≤
       336960 * Cm * (W * H4 A s / t) := by
     refine (mul_le_mul_of_nonneg_left a3 (by positivity)).trans (le_of_eq ?_)
     ring
@@ -224,13 +224,13 @@ theorem E_far4 : ∃ N : ℕ, ∃ C : ℝ, 4 * L0 + 4 ≤ N ∧ 1 ≤ C ∧ ∀ 
   have h6 : E4 + Kq 4 ≤ G4 A s + Kq 4 := by linarith
   have h7 := a5.trans h6
   clear_value W κ E4 t c1
-  generalize ((TT 1 1 true out 0 1 e)^[w] fun _ s' => u4 n s' * wa (M := M) k0 s') A s = x1 at a1 ⊢
-  generalize ((TT 1 1 true out 0 1 e)^[w] fun _ s' =>
+  generalize (itr (fun o => TT 1 1 true o 0 1 e) out w fun _ s' => u4 n s' * wa (M := M) k0 s') A s = x1 at a1 ⊢
+  generalize (itr (fun o => TT 1 1 true o 0 1 e) out w fun _ s' =>
     u4 n s' * (((s' 1).rest : ℝ) / M - r0) ^ 2) A s = x2 at a2' ⊢
-  generalize ((TT 1 1 true out 0 1 e)^[w] fun _ s' => u4 n s') A s = x3 at a3' ⊢
-  generalize ((TT 1 1 true out 0 1 e)^[w] fun A' s' =>
+  generalize (itr (fun o => TT 1 1 true o 0 1 e) out w fun _ s' => u4 n s') A s = x3 at a3' ⊢
+  generalize (itr (fun o => TT 1 1 true o 0 1 e) out w fun A' s' =>
       wa (M := M) k0 s' * ex (DD A' s')) A s = x4 at a4' ⊢
-  generalize ((TT 1 1 true out 0 1 e)^[w] fun A' s' => ex (DD A' s')) A s = x5 at h7 ⊢
+  generalize (itr (fun o => TT 1 1 true o 0 1 e) out w fun A' s' => ex (DD A' s')) A s = x5 at h7 ⊢
   exact far4_alg hCh (by linarith) hCm.le hc1' (by linarith) ht1 hG1 hq a1 a2' a3' a4' h7
 
 end Coin

@@ -1,4 +1,5 @@
 import conjectures.hibbard_deletion_coin.Hop
+import conjectures.hibbard_deletion_coin.Way
 
 /-! One update with walkers: a random slot is picked, its walkers hop to the next key on the side
 that the coin shows, and the slot gets a fresh key. -/
@@ -28,9 +29,9 @@ def next (c : Fin n → Fin M) (j : Fin n) (b : Bool) : ℕ :=
   dist c (pos j (c j)) (sg b) (n * M) 1
 
 /-- The average of `F` after one update. -/
-noncomputable def Q (out : ℤ → Bool) (F : (Fin n → Fin M) → (ι → Walker) → ℝ)
+noncomputable def Q (out : Way) (F : (Fin n → Fin M) → (ι → Walker) → ℝ)
     (c : Fin n → Fin M) (s : ι → Walker) : ℝ :=
-  (∑ j, (∑ b : Bool, (∑ v, F (update c j v) (mv out j (sg b * next c j b) s)) / M) / 2) / n
+  (∑ j, ∑ b : Bool, out.wt b * ((∑ v, F (update c j v) (mv out j (sg b * next c j b) s)) / M)) / n
 
 /-- The slots with walkers. -/
 def slots (n : ℕ) [NeZero n] (s : ι → Walker) : Finset (Fin n) :=
@@ -43,11 +44,11 @@ structure Ok (A : Fin n → Finset (Fin M)) (s : ι → Walker) : Prop where
 
 open Classical in
 /-- One update, for functions of what is known. -/
-noncomputable def T (out : ℤ → Bool) (B : (Fin n → Finset (Fin M)) → (ι → Walker) → ℝ)
+noncomputable def T (out : Way) (B : (Fin n → Finset (Fin M)) → (ι → Walker) → ℝ)
     (A : Fin n → Finset (Fin M)) (s : ι → Walker) : ℝ :=
   (∑ j, if h : ∃ a, slot n (s a).loc = j then
-      (∑ b, hopE (s h.choose).loc b A
-        fun A' z => B (update A' j univ) (mv out j (sg b * z) s)) / 2
+      ∑ b, out.wt b * hopE (s h.choose).loc b A
+        fun A' z => B (update A' j univ) (mv out j (sg b * z) s)
     else B (update A j univ) s) / n
 
 omit [Fintype ι] in
@@ -87,17 +88,18 @@ lemma cav_hop (p : ℤ) (b : Bool) (A : Fin n → Finset (Fin M))
       hopE p b A (fun A' z => cav A' (fun c => G c z)) := cav_dist _ _ _ _ _ _
 
 /-- The average over the unknown keys goes along with an update. -/
-lemma cav_Q (hn : 2 ≤ n) (out : ℤ → Bool) (F : (Fin n → Fin M) → (ι → Walker) → ℝ)
+lemma cav_Q (hn : 2 ≤ n) (out : Way) (F : (Fin n → Fin M) → (ι → Walker) → ℝ)
     {A : Fin n → Finset (Fin M)} {s : ι → Walker} (h : Ok A s) :
     cav A (fun c => Q out F c s) = T out (fun A s => cav A fun c => F c s) A s := by
   unfold Q T
   rw [cav_div, cav_sum]
   congr 1
   refine sum_congr rfl fun j _ => ?_
-  rw [cav_div, cav_sum]
+  rw [cav_sum]
   split_ifs with hj
-  · congr 1
-    refine sum_congr rfl fun b _ => ?_
+  · refine sum_congr rfl fun b _ => ?_
+    rw [cav_const_mul]
+    congr 1
     have h1 := hj.choose_spec
     have h2 := h.occ hj.choose
     set x := (s hj.choose).loc with hx
@@ -119,8 +121,7 @@ lemma cav_Q (hn : 2 ≤ n) (out : ℤ → Bool) (F : (Fin n → Fin M) → (ι �
       rw [← cav_fresh (h.ne j)]
       refine cav_congr fun c _ => ?_
       rw [mv_eq_self out hj]
-    simp only [h1, Fintype.sum_bool]
-    ring
+    simp only [cav_const_mul, h1, Way.sum_const]
 
 omit [Fintype ι] in
 /-- What is known after an update of a slot with no walker is fine. -/
@@ -212,12 +213,12 @@ lemma card_slots_le (s : ι → Walker) : (slots n s).card ≤ Fintype.card ι :
 /-! ### Working with `T` -/
 
 /-- The average over the two hops of the walker `a`. -/
-noncomputable def hop2 (out : ℤ → Bool) (B : (Fin n → Finset (Fin M)) → (ι → Walker) → ℝ)
+noncomputable def hop2 (out : Way) (B : (Fin n → Finset (Fin M)) → (ι → Walker) → ℝ)
     (A : Fin n → Finset (Fin M)) (s : ι → Walker) (a : ι) : ℝ :=
-  (∑ b, hopE (s a).loc b A fun A' z =>
-    B (update A' (slot n (s a).loc) univ) (mv out (slot n (s a).loc) (sg b * z) s)) / 2
+  ∑ b, out.wt b * hopE (s a).loc b A fun A' z =>
+    B (update A' (slot n (s a).loc) univ) (mv out (slot n (s a).loc) (sg b * z) s)
 
-lemma T_le (out : ℤ → Bool) {B : (Fin n → Finset (Fin M)) → (ι → Walker) → ℝ}
+lemma T_le (out : Way) {B : (Fin n → Finset (Fin M)) → (ι → Walker) → ℝ}
     {A : Fin n → Finset (Fin M)} {s : ι → Walker} {u : Fin n → ℝ} {v : ℝ}
     (h1 : ∀ j ∉ slots n s, B (update A j univ) s ≤ u j) (h2 : ∀ a, hop2 out B A s a ≤ v) :
     T out B A s ≤ (∑ j ∈ (slots n s)ᶜ, u j + (slots n s).card * v) / n := by
@@ -236,7 +237,7 @@ lemma T_le (out : ℤ → Bool) {B : (Fin n → Finset (Fin M)) → (ι → Walk
     exact h4
 
 /-- One update, when no two walkers share a slot. -/
-lemma T_eq (out : ℤ → Bool) (B : (Fin n → Finset (Fin M)) → (ι → Walker) → ℝ)
+lemma T_eq (out : Way) (B : (Fin n → Finset (Fin M)) → (ι → Walker) → ℝ)
     (A : Fin n → Finset (Fin M)) {s : ι → Walker}
     (hs : Injective fun a => slot n (s a).loc) :
     T out B A s = (∑ j ∈ (slots n s)ᶜ, B (update A j univ) s + ∑ a, hop2 out B A s a) / n := by
@@ -255,7 +256,7 @@ lemma T_eq (out : ℤ → Bool) (B : (Fin n → Finset (Fin M)) → (ι → Walk
     unfold hop2
     rw [h3]
 
-lemma T_add (out : ℤ → Bool) (B B' : (Fin n → Finset (Fin M)) → (ι → Walker) → ℝ)
+lemma T_add (out : Way) (B B' : (Fin n → Finset (Fin M)) → (ι → Walker) → ℝ)
     (A : Fin n → Finset (Fin M)) (s : ι → Walker) :
     T out (fun A s => B A s + B' A s) A s = T out B A s + T out B' A s := by
   unfold T
@@ -263,10 +264,10 @@ lemma T_add (out : ℤ → Bool) (B B' : (Fin n → Finset (Fin M)) → (ι → 
   congr 1
   refine sum_congr rfl fun j _ => ?_
   split_ifs
-  · simp only [hopE_add, sum_add_distrib, add_div]
+  · simp only [hopE_add, mul_add, sum_add_distrib]
   · rfl
 
-lemma T_mul (out : ℤ → Bool) (r : ℝ) (B : (Fin n → Finset (Fin M)) → (ι → Walker) → ℝ)
+lemma T_mul (out : Way) (r : ℝ) (B : (Fin n → Finset (Fin M)) → (ι → Walker) → ℝ)
     (A : Fin n → Finset (Fin M)) (s : ι → Walker) :
     T out (fun A s => r * B A s) A s = r * T out B A s := by
   unfold T
@@ -274,27 +275,26 @@ lemma T_mul (out : ℤ → Bool) (r : ℝ) (B : (Fin n → Finset (Fin M)) → (
   congr 1
   refine sum_congr rfl fun j _ => ?_
   split_ifs
-  · simp only [hopE_mul, ← mul_sum, mul_div_assoc]
+  · simp only [hopE_mul, mul_sum, mul_left_comm]
   · rfl
 
-lemma T_const (out : ℤ → Bool) (r : ℝ) (A : Fin n → Finset (Fin M)) (s : ι → Walker) :
+lemma T_const (out : Way) (r : ℝ) (A : Fin n → Finset (Fin M)) (s : ι → Walker) :
     T out (fun _ _ => r) A s = r := by
   have hn : (n : ℝ) ≠ 0 := by exact_mod_cast (Nat.pos_of_neZero n).ne'
   unfold T
-  have h2 : (Fintype.card Bool : ℝ) * r / 2 = r := by rw [Fintype.card_bool]; push_cast; ring
-  simp only [hopE_const, dite_eq_ite, sum_const,
-    card_univ, Fintype.card_fin, nsmul_eq_mul, h2, ite_self]
+  simp only [hopE_const, dite_eq_ite, Way.sum_const, sum_const,
+    card_univ, Fintype.card_fin, nsmul_eq_mul, ite_self]
   field_simp
 
 /-- To compare two averages after an update, compare them wherever the update can lead. -/
-lemma T_mono (hn : 2 ≤ n) (out : ℤ → Bool)
+lemma T_mono (hn : 2 ≤ n) (out : Way)
     {B B' : (Fin n → Finset (Fin M)) → (ι → Walker) → ℝ} {A : Fin n → Finset (Fin M)}
     {s : ι → Walker} (h : Ok A s) (hB : ∀ A' s', Ok A' s' → B A' s' ≤ B' A' s') :
     T out B A s ≤ T out B' A s := by
   unfold T
   gcongr with j _
   split_ifs with hj
-  · gcongr with b _
+  · refine sum_le_sum fun b _ => mul_le_mul_of_nonneg_left ?_ (out.wt_nonneg b)
     have h1 := hj.choose_spec
     refine hopE_mono hn h.ne (h.occ _) fun A' z hl => hB _ _ ?_
     have := h.hop out hl
@@ -302,93 +302,91 @@ lemma T_mono (hn : 2 ≤ n) (out : ℤ → Bool)
   · exact hB _ _ (h.fresh hj)
 
 /-- The average of `F` over the unknown keys and over `w` updates. -/
-noncomputable def E (out : ℤ → Bool) (w : ℕ) (F : (Fin n → Fin M) → (ι → Walker) → ℝ)
-    (A : Fin n → Finset (Fin M)) (s : ι → Walker) : ℝ := cav A fun c => ((Q out)^[w] F) c s
+noncomputable def E (out : Way) (w : ℕ) (F : (Fin n → Fin M) → (ι → Walker) → ℝ)
+    (A : Fin n → Finset (Fin M)) (s : ι → Walker) : ℝ := cav A fun c => (itr Q out w F) c s
 
-lemma E_zero (out : ℤ → Bool) (F : (Fin n → Fin M) → (ι → Walker) → ℝ)
+lemma E_zero (out : Way) (F : (Fin n → Fin M) → (ι → Walker) → ℝ)
     (A : Fin n → Finset (Fin M)) (s : ι → Walker) :
     E out 0 F A s = cav A fun c => F c s := rfl
 
-lemma E_succ (hn : 2 ≤ n) (out : ℤ → Bool) (w : ℕ) (F : (Fin n → Fin M) → (ι → Walker) → ℝ)
+lemma E_succ (hn : 2 ≤ n) (out : Way) (w : ℕ) (F : (Fin n → Fin M) → (ι → Walker) → ℝ)
     {A : Fin n → Finset (Fin M)} {s : ι → Walker} (h : Ok A s) :
-    E out (w + 1) F A s = T out (E out w F) A s := by
+    E out (w + 1) F A s = T out (E out.sw w F) A s := by
   unfold E
-  simp only [iterate_succ_apply']
+  simp only [itr_succ]
   exact cav_Q hn out _ h
 
-lemma E_add_time (out : ℤ → Bool) (m w : ℕ) (F : (Fin n → Fin M) → (ι → Walker) → ℝ)
+lemma E_add_time (out : Way) (m w : ℕ) (F : (Fin n → Fin M) → (ι → Walker) → ℝ)
     (A : Fin n → Finset (Fin M)) (s : ι → Walker) :
-    E out (m + w) F A s = E out m ((Q out)^[w] F) A s := by
-  unfold E; simp only [iterate_add_apply]
+    E out (m + w) F A s = E out m (itr Q (out.at m) w F) A s := by
+  unfold E; simp only [itr_add]
 
-lemma Q_add (out : ℤ → Bool) (F G : (Fin n → Fin M) → (ι → Walker) → ℝ) :
+lemma Q_add (out : Way) (F G : (Fin n → Fin M) → (ι → Walker) → ℝ) :
     Q out (fun c s => F c s + G c s) = fun c s => Q out F c s + Q out G c s := by
   funext c s
-  simp only [Q, sum_add_distrib, add_div]
+  simp only [Q, sum_add_distrib, add_div, mul_add]
 
-lemma Q_mul (out : ℤ → Bool) (r : ℝ) (F : (Fin n → Fin M) → (ι → Walker) → ℝ) :
+lemma Q_mul (out : Way) (r : ℝ) (F : (Fin n → Fin M) → (ι → Walker) → ℝ) :
     Q out (fun c s => r * F c s) = fun c s => r * Q out F c s := by
   funext c s
-  simp only [Q, ← mul_sum, mul_div_assoc]
+  simp only [Q, ← mul_sum, mul_div_assoc, mul_left_comm _ r]
 
-lemma Q_const (out : ℤ → Bool) (r : ℝ) :
+lemma Q_const (out : Way) (r : ℝ) :
     Q (n := n) (M := M) (ι := ι) out (fun _ _ => r) = fun _ _ => r := by
   funext c s
   have hn : (n : ℝ) ≠ 0 := by exact_mod_cast (Nat.pos_of_neZero n).ne'
   have hM : (M : ℝ) ≠ 0 := by exact_mod_cast (Nat.pos_of_neZero M).ne'
-  simp only [Q, sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul, Fintype.card_bool]
-  field_simp
-  push_cast
-  ring
+  simp only [Q, sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul, mul_div_cancel_left₀ r hM,
+    Way.sum_const, mul_div_cancel_left₀ r hn]
 
-lemma Q_iter_add (out : ℤ → Bool) (w : ℕ) (F G : (Fin n → Fin M) → (ι → Walker) → ℝ) :
-    (Q out)^[w] (fun c s => F c s + G c s) =
-      fun c s => ((Q out)^[w] F) c s + ((Q out)^[w] G) c s := by
+lemma Q_iter_add (out : Way) (w : ℕ) (F G : (Fin n → Fin M) → (ι → Walker) → ℝ) :
+    itr Q out w (fun c s => F c s + G c s) =
+      fun c s => (itr Q out w F) c s + (itr Q out w G) c s := by
   induction w generalizing F G with
   | zero => rfl
-  | succ w ih => rw [iterate_succ_apply, Q_add, ih]; rfl
+  | succ w ih => rw [itr_last, Q_add, ih]; simp only [itr_last]
 
-lemma Q_iter_mul (out : ℤ → Bool) (w : ℕ) (r : ℝ) (F : (Fin n → Fin M) → (ι → Walker) → ℝ) :
-    (Q out)^[w] (fun c s => r * F c s) = fun c s => r * ((Q out)^[w] F) c s := by
+lemma Q_iter_mul (out : Way) (w : ℕ) (r : ℝ) (F : (Fin n → Fin M) → (ι → Walker) → ℝ) :
+    itr Q out w (fun c s => r * F c s) = fun c s => r * (itr Q out w F) c s := by
   induction w generalizing F with
   | zero => rfl
-  | succ w ih => rw [iterate_succ_apply, Q_mul, ih]; rfl
+  | succ w ih => rw [itr_last, Q_mul, ih]; simp only [itr_last]
 
-lemma Q_iter_const (out : ℤ → Bool) (w : ℕ) (r : ℝ) :
-    (Q (n := n) (M := M) (ι := ι) out)^[w] (fun _ _ => r) = fun _ _ => r := by
+lemma Q_iter_const (out : Way) (w : ℕ) (r : ℝ) :
+    itr (Q (n := n) (M := M) (ι := ι)) out (w) (fun _ _ => r) = fun _ _ => r := by
   induction w with
   | zero => rfl
-  | succ w ih => rw [iterate_succ_apply, Q_const, ih]
+  | succ w ih => rw [itr_last, Q_const, ih]
 
-lemma E_add (out : ℤ → Bool) (w : ℕ) (F G : (Fin n → Fin M) → (ι → Walker) → ℝ)
+lemma E_add (out : Way) (w : ℕ) (F G : (Fin n → Fin M) → (ι → Walker) → ℝ)
     (A : Fin n → Finset (Fin M)) (s : ι → Walker) :
     E out w (fun c s => F c s + G c s) A s = E out w F A s + E out w G A s := by
   unfold E; rw [Q_iter_add, cav_add]
 
-lemma E_mul (out : ℤ → Bool) (w : ℕ) (r : ℝ) (F : (Fin n → Fin M) → (ι → Walker) → ℝ)
+lemma E_mul (out : Way) (w : ℕ) (r : ℝ) (F : (Fin n → Fin M) → (ι → Walker) → ℝ)
     (A : Fin n → Finset (Fin M)) (s : ι → Walker) :
     E out w (fun c s => r * F c s) A s = r * E out w F A s := by
   unfold E; rw [Q_iter_mul, cav_const_mul]
 
-lemma E_const (out : ℤ → Bool) (w : ℕ) (r : ℝ) {A : Fin n → Finset (Fin M)}
+lemma E_const (out : Way) (w : ℕ) (r : ℝ) {A : Fin n → Finset (Fin M)}
     (hA : ∀ i, (A i).Nonempty) (s : ι → Walker) : E out w (fun _ _ => r) A s = r := by
   unfold E; rw [Q_iter_const, cav_const hA]
 
 /-- Walkers do not notice each other: a function of some of them can forget the rest. -/
-lemma Q_comp (out : ℤ → Bool) (F : (Fin n → Fin M) → (κ → Walker) → ℝ) (g : κ → ι) :
+lemma Q_comp (out : Way) (F : (Fin n → Fin M) → (κ → Walker) → ℝ) (g : κ → ι) :
     Q out (fun c (s : ι → Walker) => F c (s ∘ g)) = fun c s => Q out F c (s ∘ g) := by
   funext c s
   rfl
 
-lemma Q_iter_comp (out : ℤ → Bool) (w : ℕ) (F : (Fin n → Fin M) → (κ → Walker) → ℝ)
+lemma Q_iter_comp (out : Way) (w : ℕ) (F : (Fin n → Fin M) → (κ → Walker) → ℝ)
     (g : κ → ι) :
-    (Q out)^[w] (fun c (s : ι → Walker) => F c (s ∘ g)) =
-      fun c s => ((Q out)^[w] F) c (s ∘ g) := by
+    itr Q out w (fun c (s : ι → Walker) => F c (s ∘ g)) =
+      fun c s => (itr Q out w F) c (s ∘ g) := by
   induction w generalizing F with
   | zero => rfl
-  | succ w ih => rw [iterate_succ_apply, Q_comp, ih]; rfl
+  | succ w ih => rw [itr_last, Q_comp, ih]; simp only [itr_last]
 
-lemma E_comp (out : ℤ → Bool) (w : ℕ) (F : (Fin n → Fin M) → (κ → Walker) → ℝ) (g : κ → ι)
+lemma E_comp (out : Way) (w : ℕ) (F : (Fin n → Fin M) → (κ → Walker) → ℝ) (g : κ → ι)
     (A : Fin n → Finset (Fin M)) (s : ι → Walker) :
     E out w (fun c (s : ι → Walker) => F c (s ∘ g)) A s = E out w F A (s ∘ g) := by
   unfold E; rw [Q_iter_comp]
@@ -398,33 +396,35 @@ lemma Ok.comp {A : Fin n → Finset (Fin M)} {s : ι → Walker} (h : Ok A s) (g
     Ok A (s ∘ g) := ⟨h.ne, fun a => h.occ (g a)⟩
 
 /-- Pointwise comparison of averages, for configurations that fit the walkers. -/
-lemma Q_iter_mono (out : ℤ → Bool) (w : ℕ) {F G : (Fin n → Fin M) → (ι → Walker) → ℝ}
+lemma Q_iter_mono (out : Way) (w : ℕ) {F G : (Fin n → Fin M) → (ι → Walker) → ℝ}
     (h : ∀ c s, F c s ≤ G c s) (c : Fin n → Fin M) (s : ι → Walker) :
-    ((Q out)^[w] F) c s ≤ ((Q out)^[w] G) c s := by
+    (itr Q out w F) c s ≤ (itr Q out w G) c s := by
   induction w generalizing F G with
   | zero => exact h c s
   | succ w ih =>
-    rw [iterate_succ_apply, iterate_succ_apply]
+    rw [itr_last, itr_last]
     refine ih fun c s => ?_
     unfold Q
+    refine div_le_div_of_nonneg_right (sum_le_sum fun j _ => sum_le_sum fun b _ =>
+      mul_le_mul_of_nonneg_left ?_ (Way.wt_nonneg _ b)) (Nat.cast_nonneg n)
     gcongr
     exact h _ _
 
-lemma E_mono (out : ℤ → Bool) (w : ℕ) {F G : (Fin n → Fin M) → (ι → Walker) → ℝ}
+lemma E_mono (out : Way) (w : ℕ) {F G : (Fin n → Fin M) → (ι → Walker) → ℝ}
     (h : ∀ c s, F c s ≤ G c s) (A : Fin n → Finset (Fin M)) (s : ι → Walker) :
     E out w F A s ≤ E out w G A s := cav_mono fun c _ => Q_iter_mono out w h c s
 
 /-- A bound that is kept by one update is kept by all. -/
-lemma E_le_of_step (hn : 2 ≤ n) (out : ℤ → Bool) {F : (Fin n → Fin M) → (ι → Walker) → ℝ}
+lemma E_le_of_step (hn : 2 ≤ n) (out : Way) {F : (Fin n → Fin M) → (ι → Walker) → ℝ}
     {B : ℕ → (Fin n → Finset (Fin M)) → (ι → Walker) → ℝ}
     (h0 : ∀ A s, Ok A s → cav A (fun c => F c s) ≤ B 0 A s)
-    (hs : ∀ w A s, Ok A s → T out (B w) A s ≤ B (w + 1) A s) (w : ℕ) :
+    (hs : ∀ (o : Way) w A s, Ok A s → T o (B w) A s ≤ B (w + 1) A s) (w : ℕ) :
     ∀ A s, Ok A s → E out w F A s ≤ B w A s := by
-  induction w with
+  induction w generalizing out with
   | zero => exact h0
   | succ w ih =>
     intro A s h
     rw [E_succ hn out w F h]
-    exact (T_mono hn out h ih).trans (hs w A s h)
+    exact (T_mono hn out h (ih _)).trans (hs _ w A s h)
 
 end Coin

@@ -93,13 +93,13 @@ noncomputable def C2 : ℝ := 18 * 13824 * 1056 * Cz16
 lemma C2_pos : 0 < C2 := by unfold C2; have := Cz16_pos; positivity
 
 /-- What a cell contributes, seen from the time when the keys of the window are all there. -/
-theorem phase2_far (hn : 4 * L0 + 4 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) (w : ℕ) (z : ℤ)
+theorem phase2_far (hn : N0 ≤ n) (hnM : n ≤ M) (out : Way) (w : ℕ) (z : ℤ)
     {A : Fin n → Finset (Fin M)} (hA : ∀ i, (A i).Nonempty) {x : Walker}
     (hx : A (slot n x.loc) = {lev n M x.loc}) (hw : x.live = true → x.rest = x.loc) :
-    cav A (fun c => ∑ a, ((Q out)^[w] (farF (tt n w) z)) c (trip out c a x)) ≤
+    cav A (fun c => ∑ a, (itr Q out w (farF (tt n w) z)) c (trip out c a x)) ≤
       C2 * (Real.exp (1 / 2 * D {slot n x.loc} A) +
         ((x.rest : ℝ) / M - z / M) ^ 2 * ex (D {slot n x.loc} A) / tt n w ^ 2) := by
-  have hn6 : 6 ≤ n := by unfold L0 at hn; omega
+  have hn6 : 6 ≤ n := by have := N0_ge'; omega
   set d := D {slot n x.loc} A with hd
   have hd0 : 0 ≤ d := D_nonneg _ _
   set t := tt n w with ht
@@ -111,7 +111,7 @@ theorem phase2_far (hn : 4 * L0 + 4 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) 
   set R := 13824 * (Cz16 * (18 * t * Real.exp (1 / 4 * d) + 66 * W * e16 d / t)) with hR
   have hR0 : 0 ≤ R := by have := e16_pos d; positivity
   rw [cav_sum]
-  have h1 : ∀ a, cav A (fun c => ((Q out)^[w] (farF t z)) c (trip out c a x)) ≤
+  have h1 : ∀ a, cav A (fun c => (itr Q out w (farF t z)) c (trip out c a x)) ≤
       (∑ u ∈ A a, 1 / (((pos a u : ℝ) / M - z / M) ^ 2 + t ^ 2) * R) / ((A a).card : ℝ) := by
     intro a
     refine trip_avg hA out a (fun _ => x) _ fun u hu => ?_
@@ -137,7 +137,7 @@ theorem phase2_far (hn : 4 * L0 + 4 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) 
       rw [hA1, D_update_mem A {u} (by simp [hS])]
       exact D_anti (by simp [hS]) A
     have h2 : hopE (pos a u) true A1 (fun A' y => cav A' fun c =>
-        ((Q out)^[w] (farF t z)) c ![x, mk out (pos a u), mk out (pos a u + sg true * y)]) ≤
+        (itr Q out w (farF t z)) c ![x, mk out (pos a u), mk out (pos a u + sg true * y)]) ≤
         hopE (pos a u) true A1 (fun A' y =>
           g * 13824 * Cz16 * (9 * t) *
             Real.exp (1 / 4 * D (insert (slot n (pos a u + sg true * y)) S) A') +
@@ -211,7 +211,7 @@ theorem phase2_far (hn : 4 * L0 + 4 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) 
     _ = _ := by unfold C2; ring
 
 /-- A quantity that is bounded by the gap, summed over all keys. -/
-theorem phase2_gen (hn : 6 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool)
+theorem phase2_gen (hn : 6 ≤ n) (hnM : n ≤ M) (out : Way)
     {F : (Fin n → Fin M) → (Fin 3 → Walker) → ℝ} {K : ℝ} (hK : 0 ≤ K)
     (hF : ∀ A s, Ok A s → Wf s → (s 1).loc ≤ (s 2).loc → cav A (fun c => F c s) ≤ K * Ge A s) :
     cav (fun _ => univ) (fun c : Fin n → Fin M => ∑ a, F c
@@ -266,21 +266,21 @@ theorem phase2_gen (hn : 6 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool)
   field_simp
 
 /-- What the keys near an old key contribute. -/
-theorem phase2_near (hn : 4 * L0 + 4 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) (w : ℕ) :
-    cav (fun _ => univ) (fun c : Fin n → Fin M => ∑ a, ((Q out)^[w] (nearF (tt n w))) c
+theorem phase2_near (hn : N0 ≤ n) (hnM : n ≤ M) (out : Way) (w : ℕ) :
+    cav (fun _ => univ) (fun c : Fin n → Fin M => ∑ a, (itr Q out w (nearF (tt n w))) c
       (trip out c a (mk out (pos a (c a))))) ≤ n * (256 * Cv16 * 66) :=
-  phase2_gen (by unfold L0 at hn; omega) hnM out (by have := Cv16_pos; positivity)
+  phase2_gen (by have := N0_ge'; omega) hnM out (by have := Cv16_pos; positivity)
     fun _ _ h hw hs => E_near hn hnM out w h hw hs
 
 /-- The chance that neighbours have not met, summed over all keys. -/
-theorem phase2_meet (hn : 4 * L0 + 4 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) (w : ℕ) :
-    cav (fun _ => univ) (fun c : Fin n → Fin M => ∑ a, ((Q out)^[w] (fun _ s => uu n s)) c
+theorem phase2_meet (hn : N0 ≤ n) (hnM : n ≤ M) (out : Way) (w : ℕ) :
+    cav (fun _ => univ) (fun c : Fin n → Fin M => ∑ a, (itr Q out w (fun _ s => uu n s)) c
       (trip out c a (mk out (pos a (c a))))) ≤ n * (16 * Cm / tt n w * 66) := by
   have hC := Cm_pos
   have ht := tt_pos n w
-  refine phase2_gen (by unfold L0 at hn; omega) hnM out (by positivity) fun A s h hw hs => ?_
+  refine phase2_gen (by have := N0_ge'; omega) hnM out (by positivity) fun A s h hw hs => ?_
   have h1 := meet3 hn hnM out w h hw hs
-  rw [T_iter_eq_E (by unfold L0 at hn; omega) out w (fun s => uu n s) A s h] at h1
+  rw [T_iter_eq_E (by have := N0_ge'; omega) out w (fun s => uu n s) A s h] at h1
   refine h1.trans ?_
   have h2 := (Ge_ge (A := A) hs).2
   calc _ ≤ Cm * (16 * Ge A s) / tt n w := by gcongr

@@ -45,11 +45,11 @@ noncomputable def Cv16 : ℝ := 32 * Cm * Kr 3 + 2 * (1 + Kr 3)
 lemma Cv16_pos : 0 < Cv16 := by
   have h1 := Cm_pos; have h2 := Kr_ge 3; unfold Cv16; positivity
 
-lemma e16_uu (hn : 4 * L0 + 4 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) (w : ℕ)
+lemma e16_uu (hn : N0 ≤ n) (hnM : n ≤ M) (out : Way) (w : ℕ)
     {A : Fin n → Finset (Fin M)} {s : Fin 3 → Walker} (h : Ok A s) (hw : Wf s)
     (hs : (s 1).loc ≤ (s 2).loc) :
-    ((T out)^[w] fun A s => uu n s * e16 (DD A s)) A s ≤ Cv16 * Ge A s / tt n w := by
-  have hn2 : 2 ≤ n := by omega
+    (itr T out w fun A s => uu n s * e16 (DD A s)) A s ≤ Cv16 * Ge A s / tt n w := by
+  have hn2 : 2 ≤ n := by have := N0_ge'; omega
   have hCm := Cm_pos
   have hK := Kr_ge 3
   obtain ⟨hG1, hG2⟩ := Ge_ge (n := n) (A := A) (M := M) hs
@@ -61,20 +61,20 @@ lemma e16_uu (hn : 4 * L0 + 4 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) (w : �
   set q := (1 - 1 / (n : ℝ)) ^ m' with hq
   have hq0 : 0 ≤ q := pow_nonneg (one_sub_inv n).1 _
   have h1 : ∀ (A' : Fin n → Finset (Fin M)) (s' : Fin 3 → Walker), Ok A' s' → Wf s' →
-      ((T out)^[m'] fun A s => uu n s * e16 (DD A s)) A' s' ≤
+      (itr T (out.at m) m' fun A s => uu n s * e16 (DD A s)) A' s' ≤
         q * e16 (DD A' s') + Kr 3 * uu n s' + 0 * 0 + 0 * 0 := by
     intro A' s' h' hw'
-    have h2 := T_iter_uu hn2 out m' (Y := fun A s => e16 (DD A s)) (fun _ _ _ => (e16_pos _).le)
+    have h2 := T_iter_uu hn2 (out.at m) m' (Y := fun A s => e16 (DD A s)) (fun _ _ _ => (e16_pos _).le)
       h' hw'
-    have h3 := T_iter_exp_decay (θ := 1 / 16) hn2 out (by norm_num) (by norm_num) m' A' s' h' hw'
+    have h3 := T_iter_exp_decay (θ := 1 / 16) hn2 (out.at m) (by norm_num) (by norm_num) m' A' s' h' hw'
     simp only [Fintype.card_fin] at h3
     have h4 := mul_le_mul_of_nonneg_left h3 (uu_nonneg (n := n) s')
     have h5 := uu_le (n := n) s'
     have h6 : 0 ≤ q * e16 (DD A' s') := mul_nonneg hq0 (e16_pos _).le
     change _ ≤ uu n s' * (q * e16 (DD A' s') + Kr 3) at h4
-    change _ ≤ uu n s' * ((T out)^[m'] fun A s => Real.exp (1 / 16 * DD A s)) A' s' at h2
+    change _ ≤ uu n s' * (itr T (out.at m) m' fun A s => Real.exp (1 / 16 * DD A s)) A' s' at h2
     nlinarith
-  rw [hmm, iterate_add_apply]
+  rw [hmm, itr_add]
   have h2 := T_iter_mono hn2 out m h1 A s h hw
   rw [T_iter_comb out m q (Kr 3) 0 0 (fun A' s' => e16 (DD A' s')) (fun _ s' => uu n s')
     (fun _ _ => 0) (fun _ _ => 0)] at h2
@@ -83,8 +83,8 @@ lemma e16_uu (hn : 4 * L0 + 4 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) (w : �
   have h3 := meet3 hn hnM out m h hw hs
   have h4 := T_iter_exp (θ := 1 / 16) hn2 out (by norm_num) (by norm_num) m h hw
   simp only [Fintype.card_fin] at h4
-  change ((T out)^[m] fun A' s' => e16 (DD A' s')) A s ≤ e16 (DD A s) + Kr 3 at h4
-  have h5 : ((T out)^[m] fun _ s' => uu n s') A s ≤ 32 * Cm * Ge A s / tt n w := by
+  change (itr T out m fun A' s' => e16 (DD A' s')) A s ≤ e16 (DD A s) + Kr 3 at h4
+  have h5 : (itr T out m fun _ s' => uu n s') A s ≤ 32 * Cm * Ge A s / tt n w := by
     refine h3.trans ?_
     rw [div_le_div_iff₀ htm htw]
     have h6 : Cm * (gp M s + 1 + DD A s) ≤ Cm * (16 * Ge A s) := by gcongr
@@ -98,9 +98,9 @@ lemma e16_uu (hn : 4 * L0 + 4 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) (w : �
     have h7 := decay n m'
     rw [← hq] at h7
     linarith
-  have h7 : q * ((T out)^[m] fun A' s' => e16 (DD A' s')) A s ≤
+  have h7 : q * (itr T out m fun A' s' => e16 (DD A' s')) A s ≤
       2 / tt n w * ((1 + Kr 3) * Ge A s) := by
-    have h8 : ((T out)^[m] fun A' s' => e16 (DD A' s')) A s ≤ (1 + Kr 3) * Ge A s := by
+    have h8 : (itr T out m fun A' s' => e16 (DD A' s')) A s ≤ (1 + Kr 3) * Ge A s := by
       refine h4.trans ?_
       nlinarith
     refine (mul_le_mul_of_nonneg_left h8 hq0).trans ?_
@@ -123,13 +123,13 @@ lemma Cz16_pos : 0 < Cz16 := by
   have := Cx_pos; have := Cv16_pos; unfold Cz16; positivity
 
 /-- **All in one**, with the smaller weight. -/
-theorem all16 (hn : 4 * L0 + 4 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) (w : ℕ) (z : ℝ)
+theorem all16 (hn : N0 ≤ n) (hnM : n ≤ M) (out : Way) (w : ℕ) (z : ℝ)
     {A : Fin n → Finset (Fin M)} {s : Fin 3 → Walker} (h : Ok A s) (hw : Wf s)
     (hs : (s 1).loc ≤ (s 2).loc) :
-    ((T out)^[w] fun A s' => uu n s' * ((way (M := M) 0 z s' +
+    (itr T out w fun A s' => uu n s' * ((way (M := M) 0 z s' +
         way (M := M) 1 ((s 1).rest / M) s' + tt n w ^ 2) * e16 (DD A s'))) A s ≤
       Cz16 * (tt n w * G1 A s + way (M := M) 0 z s * Ge A s / tt n w) := by
-  have hn2 : 2 ≤ n := by omega
+  have hn2 : 2 ≤ n := by have := N0_ge'; omega
   have htw := one_le_tt n w
   have hCx := Cx_pos
   have hCu := Cv16_pos

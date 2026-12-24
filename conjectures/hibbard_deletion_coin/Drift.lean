@@ -1,4 +1,4 @@
-import conjectures.hibbard_deletion_coin.Sym
+import conjectures.hibbard_deletion_coin.Moments
 
 /-! One walker has no drift, up to a constant and to what is known about the keys. -/
 
@@ -8,16 +8,42 @@ open Finset Function
 
 variable {n M : ℕ} [NeZero n] [NeZero M]
 
-/-- If a function has mean zero for fresh keys, it is small when little is known. -/
-lemma fill {G : (Fin n → Fin M) → ℝ} {x : ℤ} (hfull : cav (full x) G = 0) {β : ℝ}
+section
+variable {ι : Type*} [Fintype ι]
+
+/-- The step of a hop, in units of the mean distance. -/
+lemma loc_hop {s : ι → Walker} (out : Way) (i : ι)
+    (b : Bool) (z : ℕ) :
+    (((mv out (slot n (s i).loc) (sg b * z) s) i).loc : ℝ) / M =
+      (s i).loc / M + sg b * (z / M) := by
+  simp only [mv, if_true, Walker.go]
+  push_cast; ring
+
+lemma abs_sg (b : Bool) : |(sg b : ℝ)| = 1 := by cases b <;> simp [sg]
+lemma sg_sq (b : Bool) : (sg b : ℝ) ^ 2 = 1 := by cases b <;> simp [sg]
+
+/-- The length of a hop, bounded by what is known after it. -/
+lemma hop_len {A A' : Fin n → Finset (Fin M)} {s : ι → Walker} (hnM : n ≤ M)
+    (hι : 2 * (Fintype.card ι + 1) ≤ n) {i : ι} {b : Bool} {z : ℕ}
+    (hl : Leaf (s i).loc b A A' z) :
+    (z : ℝ) / M ≤ 1 + 2 * D (insert (slot n ((s i).loc + sg b * z)) (slots n s)) A' := by
+  refine hl.dist_le hnM ?_
+  have h8 := card_insert_le (slot n ((s i).loc + sg b * z)) (slots n s)
+  have h9 := card_slots_le (n := n) s
+  omega
+
+end
+
+/-- If a function has a small mean for fresh keys, it is small when little is known. -/
+lemma fill {G : (Fin n → Fin M) → ℝ} {x : ℤ} {δ : ℝ} (hfull : |cav (full x) G| ≤ δ) {β : ℝ}
     (h : ∀ A : Fin n → Finset (Fin M), (∀ i, (A i).Nonempty) → A (slot n x) = {lev n M x} →
       D {slot n x} A ≤ 2 → |cav A G| ≤ β) (k : ℕ) :
     ∀ A : Fin n → Finset (Fin M), (∀ i, (A i).Nonempty) → A (slot n x) = {lev n M x} →
       D {slot n x} A ≤ 1 → (univ.filter fun i => i ≠ slot n x ∧ A i ≠ univ).card ≤ k →
-      |cav A G| ≤ 2 * β * D {slot n x} A := by
+      |cav A G| ≤ δ + 2 * β * D {slot n x} A := by
   have hM := M_pos' (M := M)
   have base : ∀ A : Fin n → Finset (Fin M), A (slot n x) = {lev n M x} →
-      (∀ i, i ≠ slot n x → A i = univ) → |cav A G| ≤ 2 * β * D {slot n x} A := by
+      (∀ i, i ≠ slot n x → A i = univ) → |cav A G| ≤ δ + 2 * β * D {slot n x} A := by
     intro A hx hA
     have h1 : A = full x := by
       funext i
@@ -31,7 +57,7 @@ lemma fill {G : (Fin n → Fin M) → ℝ} {x : ℤ} (hfull : cav (full x) G = 0
       rw [mem_compl, mem_singleton] at hi
       unfold cj
       rw [hA i hi]; simp [hM.ne']
-    rw [h1, hfull, ← h1, h2]; simp
+    rw [h2, h1]; simpa using hfull
   induction k with
   | zero =>
     intro A _ hx _ hk
@@ -190,7 +216,7 @@ lemma slots_unit (s : Unit → Walker) : slots n s = {slot n (s ()).loc} := by
   exact ⟨fun ⟨_, h⟩ => h.symm, fun h => ⟨(), h.symm⟩⟩
 
 /-- The bound for a hop of the walker. -/
-lemma hop_bound (hn : 16 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool)
+lemma hop_bound (hn : 16 ≤ n) (hnM : n ≤ M) (out : Way)
     {B : (Fin n → Finset (Fin M)) → (Unit → Walker) → ℝ}
     (hB : ∀ A s, Ok A s → |B A s - (s ()).loc / M| ≤ gg (DD A s))
     {A : Fin n → Finset (Fin M)} {s : Unit → Walker} (h : Ok A s) (b : Bool) :
@@ -263,12 +289,163 @@ lemma hop_bound (hn : 16 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool)
   rw [abs_le]
   constructor <;> linarith
 
+/-- One update moves the mean place by a bounded number of mean distances over `n`. -/
+lemma one_step (hn : 16 ≤ n) (hnM : n ≤ M) (o : Way) {A : Fin n → Finset (Fin M)}
+    {s : Unit → Walker} (h : Ok A s) :
+    |cav A (fun c => Q o locF c s) - (s ()).loc / M| ≤ (3 + 2 * DD A s) / n := by
+  have hn0 : (0 : ℝ) < n := by exact_mod_cast Nat.pos_of_neZero n
+  have hD := DD_nonneg A s
+  set x := (s ()).loc with hx
+  have hcard : ((slots n s)ᶜ.card : ℝ) = n - 1 := by
+    rw [card_compl, slots_unit, card_singleton, Fintype.card_fin, Nat.cast_sub (by omega)]; simp
+  have h1 : cav A (fun c => Q o locF c s) =
+      T o (fun _ s => ((s ()).loc : ℝ) / M) A s := by
+    rw [cav_Q (by omega) o _ h]
+    exact le_antisymm (T_mono (by omega) o h fun A' s' h' => (cav_const h'.ne _).le)
+      (T_mono (by omega) o h fun A' s' h' => (cav_const h'.ne _).ge)
+  have h2 : ∀ b, |hopE x b A (fun _ z => (((mv o (slot n x) (sg b * z) s) ()).loc : ℝ) / M) -
+      x / M| ≤ 3 + 2 * DD A s := by
+    intro b
+    have e : (fun (_ : Fin n → Finset (Fin M)) (z : ℕ) =>
+        (((mv o (slot n x) (sg b * z) s) ()).loc : ℝ) / M) =
+        fun A' z => (fun _ _ => (x : ℝ) / M) A' z + (fun A' z => (sg b : ℝ) *
+          (fun (_ : Fin n → Finset (Fin M)) (z : ℕ) => (z : ℝ) / M) A' z) A' z := by
+      funext A' z
+      exact loc_hop o () b z
+    rw [e, hopE_add, hopE_const, hopE_mul, add_sub_cancel_left, abs_mul, abs_sg, one_mul, abs_le]
+    have h3 : hopE x b A (fun _ z => (z : ℝ) / M) ≤ 1 + 2 * (DD A s + 1) :=
+      (hopE_mono (by omega) h.ne (h.occ ()) fun A' z hl =>
+        hop_len (s := s) (i := ()) hnM (by simp only [Fintype.card_unit]; omega) hl).trans
+        (hopE_lin (by norm_num) x b (slots n s) A)
+    have h4 : 0 ≤ hopE x b A (fun _ z => (z : ℝ) / M) := by
+      have := hopE_mono (F := fun _ _ => (0 : ℝ)) (G := fun _ z => (z : ℝ) / M) (b := b)
+        (by omega : 2 ≤ n) h.ne (h.occ ()) fun A' z hl => by positivity
+      rwa [hopE_const] at this
+    constructor <;> linarith
+  rw [h1, T_eq o _ A (unit_inj s), Fintype.sum_unique, sum_const, nsmul_eq_mul, hcard, ← hx]
+  have h5 : ((n - 1 : ℝ) * (x / M) + hop2 o (fun _ s => ((s ()).loc : ℝ) / M) A s default) / n -
+      x / M = (hop2 o (fun _ s => ((s ()).loc : ℝ) / M) A s default - x / M) / n := by
+    field_simp; ring
+  rw [h5, abs_div, abs_of_pos hn0]
+  gcongr
+  rw [abs_le]
+  constructor
+  · have := o.le_sum fun b => (abs_le.1 (h2 b)).1
+    have e := o.sum_const (x / M : ℝ)
+    simp only [mul_sub, sum_sub_distrib, e] at this
+    exact this
+  · have := o.sum_le fun b => (abs_le.1 (h2 b)).2
+    have e := o.sum_const (x / M : ℝ)
+    simp only [mul_sub, sum_sub_distrib, e] at this
+    exact this
+
+/-- One more update at the end changes the mean place only a little. -/
+lemma last_step (hn : 16 ≤ n) (hnM : n ≤ M) (out : Way) (w : ℕ)
+    {A : Fin n → Finset (Fin M)} {s : Unit → Walker} (h : Ok A s) :
+    |E out (w + 1) locF A s - E out w locF A s| ≤ (5 + 2 * DD A s) / n := by
+  have hn0 : (0 : ℝ) < n := by exact_mod_cast Nat.pos_of_neZero n
+  set o := out.at w with ho
+  have hb : (0 : ℝ) ≤ 2 / n := by positivity
+  have e : E out (w + 1) locF A s - E out w locF A s =
+      E out w (fun c s => Q o locF c s + (fun c s => (-1) * locF c s) c s) A s := by
+    rw [E_add, E_mul, E_add_time]
+    change _ = E out w (Q o locF) A s + _
+    have : itr Q o 1 (locF (n := n) (M := M)) = Q o locF := rfl
+    rw [← ho, this]; ring
+  have hc : ∀ (A : Fin n → Finset (Fin M)) (s : Unit → Walker), Ok A s →
+      cav A (fun c => Q o locF c s + (fun c s => (-1) * locF c s) c s) =
+        cav A (fun c => Q o locF c s) - (s ()).loc / M := by
+    intro A s h
+    rw [cav_add, cav_const_mul]
+    have : cav A (fun c => locF c s) = ((s ()).loc : ℝ) / M := cav_const h.ne _
+    rw [this]; ring
+  rw [e, abs_le]
+  have h1 := E_lin (F := fun c s => Q o locF c s + (fun c s => (-1) * locF c s) c s)
+    (a := 3 / n) (by omega) out hb (fun A s h => by
+      rw [hc A s h]
+      exact ((abs_le.1 (one_step hn hnM o h)).2).trans (le_of_eq (by ring))) w h
+  have h2 := E_lin (F := fun c s => (-1) * (fun c s => Q o locF c s +
+      (fun c s => (-1) * locF c s) c s) c s)
+    (a := 3 / n) (by omega) out hb (fun A s h => by
+      rw [cav_const_mul, hc A s h]
+      have := (abs_le.1 (one_step hn hnM o h)).1
+      have e : (3 + 2 * DD A s) / n = 3 / n + 2 / n * DD A s := by ring
+      linarith) w h
+  rw [E_mul] at h2
+  simp only [Fintype.card_unit, Nat.cast_one] at h1 h2
+  have e2 : (5 + 2 * DD A s) / n = 3 / n + 2 / n * (DD A s + 1) := by ring
+  constructor <;> linarith
+
+/-- An average over the two sides, close to a value. -/
+lemma hop_sum (o : Way) {f : Bool → ℝ} {y v : ℝ} (h : ∀ b, |f b - y| ≤ v) :
+    |∑ b, o.wt b * f b - y| ≤ v := by
+  rw [abs_le]
+  have h1 := o.le_sum (f := f) (v := y - v) fun b => by linarith [(abs_le.1 (h b)).1]
+  have h2 := o.sum_le (f := f) (v := y + v) fun b => by linarith [(abs_le.1 (h b)).2]
+  constructor <;> linarith
+
+lemma full_fresh (x : ℤ) {j : Fin n} (hj : j ≠ slot n x) :
+    update (full (n := n) (M := M) x) j univ = full x := by
+  funext i
+  by_cases hi : i = j
+  · subst hi; simp [full, hj]
+  · rw [update_of_ne hi]
+
+/-- For fresh keys the drift is small: it changes its sign with one more update at the start, and
+it hardly changes with one more update at the end. -/
+lemma mean_full (hn : 16 ≤ n) (hnM : n ≤ M) (out : Way) (w : ℕ)
+    (ih : ∀ (A : Fin n → Finset (Fin M)) (s : Unit → Walker), Ok A s →
+      |E out w locF A s - (s ()).loc / M| ≤ gg (DD A s)) (s : Unit → Walker) :
+    |E out w (locF (n := n) (M := M)) (full (s ()).loc) s - (s ()).loc / M| ≤ 32300 := by
+  have hn0 : (16 : ℝ) ≤ n := by exact_mod_cast hn
+  have hnp : (0 : ℝ) < n := by linarith
+  set x := (s ()).loc with hx
+  have hok : Ok (full (n := n) (M := M) x) s := ⟨full_ne x, fun a => by simp [full, hx]⟩
+  have hDD : DD (full (n := n) (M := M) x) s = 0 := by
+    unfold DD D
+    refine sum_eq_zero fun i hi => ?_
+    rw [slots_unit, mem_compl, mem_singleton] at hi
+    have hM := M_pos' (M := M)
+    unfold cj full
+    rw [update_of_ne (by rw [hx]; exact hi)]; simp [hM.ne']
+  have hcard : ((slots n s)ᶜ.card : ℝ) = n - 1 := by
+    rw [card_compl, slots_unit, card_singleton, Fintype.card_fin, Nat.cast_sub (by omega)]; simp
+  have h1 := E_full (n := n) (M := M) (by omega) out w s
+  have h2 := last_step hn hnM out.sw w hok
+  have h3 : E out.sw (w + 1) (locF (n := n) (M := M)) (full x) s =
+      ((n - 1) * E out w (locF (n := n) (M := M)) (full x) s +
+        hop2 out.sw (E out w (locF (n := n) (M := M))) (full x) s default) / n := by
+    rw [E_succ (by omega) _ w _ hok, T_eq _ _ _ (unit_inj s), Fintype.sum_unique, out.sw_sw]
+    congr 2
+    rw [← hcard, ← nsmul_eq_mul, ← sum_const]
+    refine sum_congr rfl fun j hj => ?_
+    rw [slots_unit, mem_compl, mem_singleton] at hj
+    rw [full_fresh (n := n) (M := M) x hj]
+  have h4 := hop_sum out.sw fun b => hop_bound hn hnM out.sw ih hok b
+  change |hop2 out.sw (E out w (locF (n := n) (M := M))) (full x) s default - x / M| ≤ _ at h4
+  rw [hDD] at h2 h4
+  have h5 : hh 0 ≤ 1000100 := by unfold hh; norm_num
+  rw [← hx] at h1
+  set a := E out w (locF (n := n) (M := M)) (full x) s
+  set b := E out.sw w (locF (n := n) (M := M)) (full x) s
+  set y := (x : ℝ) / M
+  set h := hop2 out.sw (E out w (locF (n := n) (M := M))) (full x) s default
+  rw [h3] at h2
+  have h6 : (((n : ℝ) - 1) * a + h) / n - b = ((2 * n - 1) * (a - y) + (h - y)) / n := by
+    have : b = 2 * y - a := by linarith
+    rw [this]; field_simp; ring
+  rw [h6, abs_div, abs_of_pos hnp, div_le_div_iff_of_pos_right hnp] at h2
+  have h7 := abs_le.1 h2
+  have h8 := abs_le.1 h4
+  rw [abs_le]
+  constructor <;> nlinarith
+
 /-- **One walker has no drift**, up to a constant and to what is known about the keys. -/
-lemma drift_aux (hn : 16 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) (w : ℕ) :
+lemma drift_aux (hn : 16 ≤ n) (hnM : n ≤ M) (out : Way) (w : ℕ) :
     ∀ (A : Fin n → Finset (Fin M)) (s : Unit → Walker), Ok A s →
       |E out w locF A s - (s ()).loc / M| ≤ gg (DD A s) := by
   have hn0 : (16 : ℝ) ≤ n := by exact_mod_cast hn
-  induction w with
+  induction w generalizing out with
   | zero =>
     intro A s h
     have h1 : E out 0 (locF (n := n) (M := M)) A s = (s ()).loc / M := by
@@ -285,8 +462,8 @@ lemma drift_aux (hn : 16 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) (w : ℕ) :
     have hcard : (Sᶜ.card : ℝ) = n - 1 := by
       rw [card_compl, hSx, card_singleton, Fintype.card_fin, Nat.cast_sub (by omega)]; simp
     have hsum : ∑ i ∈ Sᶜ, cj A i = d := rfl
-    set B := E out w (locF (n := n) (M := M)) with hB
-    have hop : ∀ b, _ := fun b => hop_bound hn hnM out ih h b
+    set B := E out.sw w (locF (n := n) (M := M)) with hB
+    have hop : ∀ b, _ := fun b => hop_bound hn hnM out (ih out.sw) h b
     rw [← hx, ← hd] at hop
     have key : ∀ u : Fin n → ℝ, (∀ j ∈ Sᶜ, |B (update A j univ) s - x / M| ≤ u j) →
         |E out (w + 1) locF A s - x / M| ≤ (∑ j ∈ Sᶜ, u j + hh d) / n := by
@@ -301,17 +478,12 @@ lemma drift_aux (hn : 16 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) (w : ℕ) :
       gcongr
       refine (abs_add_le _ _).trans (add_le_add ((abs_sum_le_sum_abs _ _).trans
         (sum_le_sum hu)) ?_)
-      have h1 := abs_le.1 (hop true)
-      have h2 := abs_le.1 (hop false)
       unfold hop2
-      rw [Fintype.sum_bool, abs_le]
-      change _ ≤ (hopE x true A _ + hopE x false A _) / 2 - x / M ∧
-        (hopE x true A _ + hopE x false A _) / 2 - x / M ≤ _
-      constructor <;> linarith
+      exact hop_sum out hop
     have hfresh : ∀ j ∈ Sᶜ, |B (update A j univ) s - x / M| ≤ gg (d - cj A j) := by
       intro j hj
       rw [mem_compl] at hj
-      have h1 := ih _ s (h.fresh fun hh => hj (mem_slots.2 hh))
+      have h1 := ih out.sw _ s (h.fresh fun hh => hj (mem_slots.2 hh))
       rwa [DD_fresh hj] at h1
     have hcle : ∀ j ∈ Sᶜ, cj A j ≤ d := by
       intro j hj
@@ -323,19 +495,12 @@ lemma drift_aux (hn : 16 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) (w : ℕ) :
         div_le_iff₀ (by linarith)]
       have := hh_key hd1
       linarith
-    · have hG : cav (full x) (fun c => ((Q out)^[w] (locF (n := n) (M := M))) c s - x / M) = 0 := by
-        have h1 := E_full (n := n) (M := M) (by omega) out w s
-        have h2 : ∀ i, (full (n := n) (M := M) x i).Nonempty := by
-          intro i; unfold full
-          by_cases hi : i = slot n x
-          · subst hi; simp
-          · simp [hi]
-        rw [cav_sub, cav_const h2]
-        unfold E at h1
-        rw [← hx] at h1
-        rw [h1, sub_self]
+    · have hG : |cav (full x) (fun c =>
+          (itr Q out.sw w (locF (n := n) (M := M))) c s - x / M)| ≤ 32300 := by
+        rw [cav_sub, cav_const (full_ne x)]
+        exact mean_full hn hnM out.sw w (ih out.sw) s
       have hG2 : ∀ A : Fin n → Finset (Fin M), (∀ i, (A i).Nonempty) →
-          cav A (fun c => ((Q out)^[w] (locF (n := n) (M := M))) c s - x / M) =
+          cav A (fun c => (itr Q out.sw w (locF (n := n) (M := M))) c s - x / M) =
             B A s - x / M := by
         intro A hA
         rw [cav_sub, cav_const hA]; rfl
@@ -344,11 +509,12 @@ lemma drift_aux (hn : 16 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) (w : ℕ) :
       have hf := fill hG (β := 1000025) (by
         intro A' h1 h2 h3
         rw [hG2 A' h1]
-        refine (ih A' s (hok A' h1 h2)).trans ?_
+        refine (ih _ A' s (hok A' h1 h2)).trans ?_
         have h4 : DD A' s ≤ 2 := by unfold DD; rw [slots_unit]; exact h3
         have := gg_le (DD_nonneg A' s)
         linarith)
-      have hfresh2 : ∀ j ∈ Sᶜ, |B (update A j univ) s - x / M| ≤ 2 * 1000025 * (1 / 32) := by
+      have hfresh2 : ∀ j ∈ Sᶜ, |B (update A j univ) s - x / M| ≤
+          32300 + 2 * 1000025 * (1 / 32) := by
         intro j hj
         rw [mem_compl] at hj
         have h1 := h.fresh (fun hh => hj (mem_slots.2 hh))
@@ -371,7 +537,7 @@ lemma drift_aux (hn : 16 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) (w : ℕ) :
         linarith
       nlinarith
 
-lemma drift (hn : 16 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) (w : ℕ)
+lemma drift (hn : 16 ≤ n) (hnM : n ≤ M) (out : Way) (w : ℕ)
     {A : Fin n → Finset (Fin M)} {s : Unit → Walker} (h : Ok A s) :
     |E out w locF A s - (s ()).loc / M| ≤ 1000000 * (1 + DD A s) := by
   have h1 := gg_le (DD_nonneg A s)

@@ -26,7 +26,7 @@ lemma PC.two {A : Fin n → Finset (Fin M)} {s : Fin 4 → Walker} {e : Bool} (h
     PC 0 1 e A (s ∘ ![(0 : Fin 4), 1]) :=
   ⟨h.ok.comp _, fun a => h.wf _, h.pos, h.le⟩
 
-lemma cl_met4 (hn : 3 ≤ n) (out : ℤ → Bool) (e : Bool) :
+lemma cl_met4 (hn : 3 ≤ n) (out : Way) (e : Bool) :
     Cl (n := n) (M := M) true out (0 : Fin 4) 1 e
       fun A s => PC 0 1 e A s ∧ slot n (s 2).loc = slot n (s 3).loc := by
   have hcl := cl_pc (n := n) (M := M) (ι := Fin 4) hn out (u := 0) (v := 1) (by decide) e
@@ -49,12 +49,12 @@ lemma cl_met4 (hn : 3 ≤ n) (out : ℤ → Bool) (e : Bool) :
   rwa [add_sub_add_right_eq_sub]
 
 /-- Once the last two have met, nothing counts any more. -/
-lemma TT_iter_u4 (hn : 3 ≤ n) (out : ℤ → Bool) {e : Bool} (k : ℕ)
+lemma TT_iter_u4 (hn : 3 ≤ n) (out : Way) {e : Bool} (k : ℕ)
     {Y : (Fin n → Finset (Fin M)) → (Fin 4 → Walker) → ℝ} (hY : ∀ A s, PC 0 1 e A s → 0 ≤ Y A s)
     {A : Fin n → Finset (Fin M)} {s : Fin 4 → Walker} (h : PC 0 1 e A s) :
-    ((TT 1 1 true out 0 1 e)^[k] fun A s => u4 n s * Y A s) A s ≤
-      u4 n s * ((TT 1 1 true out 0 1 e)^[k] Y) A s := by
-  have hn2 : 2 ≤ n := by omega
+    (itr (fun o => TT 1 1 true o 0 1 e) out k fun A s => u4 n s * Y A s) A s ≤
+      u4 n s * (itr (fun o => TT 1 1 true o 0 1 e) out k Y) A s := by
+  have hn2 : 2 ≤ n := by have := N0_ge'; omega
   by_cases hs : slot n (s 2).loc = slot n (s 3).loc
   · have h1 := TT_iter_class (κ0 := 1) (κ1 := 1) hn2 zero_le_one zero_le_one (cl_met4 (M := M) hn out e) k
       (B := fun A s => u4 n s * Y A s) (B' := fun _ _ => 0)
@@ -88,34 +88,34 @@ lemma DD_sub {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq ι] (A : Fin
   linarith
 
 /-- The chance that the last two have not met. -/
-lemma meet4 (hn : 4 * L0 + 4 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) {e : Bool} (m : ℕ)
+lemma meet4 (hn : N0 ≤ n) (hnM : n ≤ M) (out : Way) {e : Bool} (m : ℕ)
     {A : Fin n → Finset (Fin M)} {s : Fin 4 → Walker} (h : PC 0 1 e A s)
     (hs : (s 2).loc ≤ (s 3).loc) :
-    ((TT 1 1 true out 0 1 e)^[m] fun _ s => u4 n s) A s ≤ 128 * Cm * G0 A (s ∘ g23) / tt n m := by
-  have hn3 : 3 ≤ n := by omega
+    (itr (fun o => TT 1 1 true o 0 1 e) out m fun _ s => u4 n s) A s ≤ 128 * Cm * G0 A (s ∘ g23) / tt n m := by
+  have hn3 : 3 ≤ n := by have := N0_ge'; omega
   have h1 := TT_iter_other hn3 out (u := (0 : Fin 4)) (v := 1) e g23_ne m (fun s => uu n s) h.ok h.wf
   have h2 := meet3 hn hnM out m (h.ok.comp g23) (fun a => h.wf _) hs
   have h3 := (G0_ge (A := A) (M := M) (s := s ∘ g23) hs).2
   have hC := Cm_pos
   have ht := tt_pos n m
-  change ((TT 1 1 true out 0 1 e)^[m] fun _ s => uu n (s ∘ g23)) A s ≤ _
+  change (itr (fun o => TT 1 1 true o 0 1 e) out m fun _ s => uu n (s ∘ g23)) A s ≤ _
   rw [h1]
   refine h2.trans ?_
   rw [show 128 * Cm * G0 A (s ∘ g23) = Cm * (128 * G0 A (s ∘ g23)) by ring]
   gcongr
 
-lemma u4_iter_nonneg (hn : 3 ≤ n) (out : ℤ → Bool) {e : Bool} (m : ℕ)
+lemma u4_iter_nonneg (hn : 3 ≤ n) (out : Way) {e : Bool} (m : ℕ)
     {A : Fin n → Finset (Fin M)} {s : Fin 4 → Walker} (h : PC 0 1 e A s) :
-    0 ≤ ((TT 1 1 true out 0 1 e)^[m] fun _ s => u4 n s) A s :=
+    0 ≤ (itr (fun o => TT 1 1 true o 0 1 e) out m fun _ s => u4 n s) A s :=
   TT_iter_nonneg (by omega) zero_le_one zero_le_one
     (cl_pc (n := n) (M := M) (ι := Fin 4) hn out (u := 0) (v := 1) (by decide) e)
     (fun _ s _ => u4_nonneg s) m A s h
 
 /-- **The way of `V` as long as the last two have not met.** -/
-theorem four_v : ∃ N : ℕ, ∃ C : ℝ, 4 * L0 + 4 ≤ N ∧ 1 ≤ C ∧ ∀ (n M : ℕ) [NeZero n] [NeZero M],
-    N ≤ n → n ≤ M → ∀ (out : ℤ → Bool) (e : Bool) (A : Fin n → Finset (Fin M))
+theorem four_v : ∃ N : ℕ, ∃ C : ℝ, N0 ≤ N ∧ 1 ≤ C ∧ ∀ (n M : ℕ) [NeZero n] [NeZero M],
+    N ≤ n → n ≤ M → ∀ (out : Way) (e : Bool) (A : Fin n → Finset (Fin M))
       (s : Fin 4 → Walker), PC 0 1 e A s → (s 2).loc ≤ (s 3).loc → ∀ w : ℕ,
-        ((TT 1 1 true out 0 1 e)^[w] fun _ s' =>
+        (itr (fun o => TT 1 1 true o 0 1 e) out w fun _ s' =>
           u4 n s' * (((s' 1).rest : ℝ) / M - (s 1).rest / M) ^ 2) A s ≤
           C * tt n w * G0 A (s ∘ g23) := by
   obtain ⟨N, C, hN, hC, hS⟩ := stay
@@ -125,8 +125,8 @@ theorem four_v : ∃ N : ℕ, ∃ C : ℝ, 4 * L0 + 4 ≤ N ∧ 1 ≤ C ∧ ∀ 
   refine ⟨N, 200 * C * (128 * Cm + 1 + Kq 4), hN, by nlinarith, ?_⟩
   intro n M _ _ hNn hnM out e A s h hs w
   have hn := hN.trans hNn
-  have hn3 : 3 ≤ n := by omega
-  have hn2 : 2 ≤ n := by omega
+  have hn3 : 3 ≤ n := by have := N0_ge'; omega
+  have hn2 : 2 ≤ n := by have := N0_ge'; omega
   have hnp : (0 : ℝ) < n := by exact_mod_cast Nat.pos_of_neZero n
   have hcl := cl_pc (n := n) (M := M) (ι := Fin 4) hn3 out (u := 0) (v := 1) (by decide) e
   have hG1 := (G0_ge (A := A) (M := M) (s := s ∘ g23) hs).1
@@ -137,11 +137,11 @@ theorem four_v : ∃ N : ℕ, ∃ C : ℝ, 4 * L0 + 4 ≤ N ∧ 1 ≤ C ∧ ∀ 
   set r : ℝ := (s 1).rest / M with hr
   set G := G0 A (s ∘ g23) with hG
   -- the bound for `V` alone, from any state
-  have one : ∀ (m : ℕ) (q : ℝ) (A' : Fin n → Finset (Fin M)) (s' : Fin 4 → Walker), PC 0 1 e A' s' →
+  have one : ∀ (out : Way) (m : ℕ) (q : ℝ) (A' : Fin n → Finset (Fin M)) (s' : Fin 4 → Walker), PC 0 1 e A' s' →
       q = (s' 1).rest / M →
-      ((TT 1 1 true out 0 1 e)^[m] fun _ s'' => (((s'' 1).rest : ℝ) / M - q) ^ 2) A' s' ≤
+      (itr (fun o => TT 1 1 true o 0 1 e) out m fun _ s'' => (((s'' 1).rest : ℝ) / M - q) ^ 2) A' s' ≤
         C * (m / n + 2 * ex (DD A' s')) := by
-    intro m q A' s' h' hq
+    intro out m q A' s' h' hq
     have h1 := TT_iter_pair hn3 out (u := (0 : Fin 4)) (v := 1) (by decide) e m
       (fun s : Fin 2 → Walker => (((s 1).rest : ℝ) / M - q) ^ 2) h'.ok h'.wf
     have h2 := hS n M hNn hnM out e m q A' _ h'.two
@@ -178,7 +178,7 @@ theorem four_v : ∃ N : ℕ, ∃ C : ℝ, 4 * L0 + 4 ≤ N ∧ 1 ≤ C ∧ ∀ 
           have h2 := u4_le (n := n) s
           have h3 := sq_nonneg (((s 1).rest : ℝ) / M - r)
           nlinarith) A s h
-      have h2 := one w r A s h hr
+      have h2 := one out w r A s h hr
       have h3 : (w : ℝ) / n ≤ 10 := by rw [div_le_iff₀ hnp]; exact_mod_cast hwn
       have h4 : C * (w / n + 2 * ex (DD A s)) ≤ C * (12 * G) := by
         gcongr; linarith
@@ -195,14 +195,14 @@ theorem four_v : ∃ N : ℕ, ∃ C : ℝ, 4 * L0 + 4 ≤ N ∧ 1 ≤ C ∧ ∀ 
       have ihm := ih m (by omega)
       have htm := tt_pos n m
       have h1 : ∀ (A' : Fin n → Finset (Fin M)) (s' : Fin 4 → Walker), PC 0 1 e A' s' →
-          ((TT 1 1 true out 0 1 e)^[m'] fun _ s' => u4 n s' * (((s' 1).rest : ℝ) / M - r) ^ 2) A' s' ≤
+          (itr (fun o => TT 1 1 true o 0 1 e) (out.at m) m' fun _ s' => u4 n s' * (((s' 1).rest : ℝ) / M - r) ^ 2) A' s' ≤
           5 / 4 * (u4 n s' * (((s' 1).rest : ℝ) / M - r) ^ 2) + (10 * C * (m' / n) * u4 n s' +
             10 * C * ex (DD A' s')) := by
         intro A' s' h'
-        have h2 := TT_iter_u4 hn3 out m' (Y := fun _ s' => (((s' 1).rest : ℝ) / M - r) ^ 2)
+        have h2 := TT_iter_u4 hn3 (out.at m) m' (Y := fun _ s' => (((s' 1).rest : ℝ) / M - r) ^ 2)
           (fun _ _ _ => sq_nonneg _) h'
         set q : ℝ := (s' 1).rest / M with hq
-        have h3 := TT_iter_class (κ0 := 1) (κ1 := 1) hn2 zero_le_one zero_le_one hcl m'
+        have h3 := TT_iter_class (κ0 := 1) (κ1 := 1) hn2 zero_le_one zero_le_one (hcl.shift m) m'
           (B := fun _ s'' => (((s'' 1).rest : ℝ) / M - r) ^ 2)
           (B' := fun A s'' => (fun _ _ => 5 / 4 * (q - r) ^ 2) A s'' +
             (fun _ s'' => 5 * (fun _ s'' => (((s'' 1).rest : ℝ) / M - q) ^ 2) A s'') A s'')
@@ -210,8 +210,8 @@ theorem four_v : ∃ N : ℕ, ∃ C : ℝ, 4 * L0 + 4 ≤ N ∧ 1 ≤ C ∧ ∀ 
               beta_reduce
               nlinarith [sq_nonneg ((q - r) / 2 - 2 * (((s'' 1).rest : ℝ) / M - q))]) A' s' h'
         rw [TT_iter_add, TT_iter_const, TT_iter_mul] at h3
-        have h4 := one m' q A' s' h' hq
-        have h5 : ((TT 1 1 true out 0 1 e)^[m'] fun _ s'' => (((s'' 1).rest : ℝ) / M - r) ^ 2) A' s' ≤
+        have h4 := one (out.at m) m' q A' s' h' hq
+        have h5 : (itr (fun o => TT 1 1 true o 0 1 e) (out.at m) m' fun _ s'' => (((s'' 1).rest : ℝ) / M - r) ^ 2) A' s' ≤
             5 / 4 * (q - r) ^ 2 + 10 * C * (m' / n + ex (DD A' s')) := by
           have : 0 ≤ C * ((m' : ℝ) / n) := by positivity
           change _ ≤ 5 / 4 * (q - r) ^ 2 + 5 * _ at h3
@@ -222,7 +222,7 @@ theorem four_v : ∃ N : ℕ, ∃ C : ℝ, 4 * L0 + 4 ≤ N ∧ 1 ≤ C ∧ ∀ 
         have h9 : u4 n s' * (10 * C * ex (DD A' s')) ≤ 1 * (10 * C * ex (DD A' s')) := by
           gcongr
         linarith
-      rw [hmm, iterate_add_apply]
+      rw [hmm, itr_add]
       have h2 := TT_iter_class (κ0 := 1) (κ1 := 1) hn2 zero_le_one zero_le_one hcl m h1 A s h
       rw [TT_iter_add, TT_iter_add, TT_iter_mul, TT_iter_mul, TT_iter_mul] at h2
       rw [← hmm]
@@ -230,8 +230,8 @@ theorem four_v : ∃ N : ℕ, ∃ C : ℝ, 4 * L0 + 4 ≤ N ∧ 1 ≤ C ∧ ∀ 
       have h3 := meet4 hn hnM out m h hs
       have h4 := TT_iter_exp (θ := 1 / 8) hn3 (tr := true) out (0 : Fin 4) 1 e (by norm_num) (by norm_num) m h.ok h.wf
       simp only [Fintype.card_fin] at h4
-      change ((TT 1 1 true out 0 1 e)^[m] fun A' s' => ex (DD A' s')) A s ≤ _ * ex (DD A s) + Kq 4 at h4
-      have h4' : ((TT 1 1 true out 0 1 e)^[m] fun A' s' => ex (DD A' s')) A s ≤ G + Kq 4 := by
+      change (itr (fun o => TT 1 1 true o 0 1 e) out m fun A' s' => ex (DD A' s')) A s ≤ _ * ex (DD A s) + Kq 4 at h4
+      have h4' : (itr (fun o => TT 1 1 true o 0 1 e) out m fun A' s' => ex (DD A' s')) A s ≤ G + Kq 4 := by
         have k1 := one_sub_inv' n
         have k2 := pow_le_one₀ k1.1 k1.2 (n := m)
         have k3 := ex_pos (DD A s)
@@ -242,9 +242,9 @@ theorem four_v : ∃ N : ℕ, ∃ C : ℝ, 4 * L0 + 4 ≤ N ∧ 1 ≤ C ∧ ∀ 
           have : m' ≤ m + n := by omega
           exact_mod_cast this
         gcongr
-      have h6 : (m' : ℝ) / n * ((TT 1 1 true out 0 1 e)^[m] fun _ s' => u4 n s') A s ≤
+      have h6 : (m' : ℝ) / n * (itr (fun o => TT 1 1 true o 0 1 e) out m fun _ s' => u4 n s') A s ≤
           128 * Cm * tt n m * G := by
-        calc (m' : ℝ) / n * ((TT 1 1 true out 0 1 e)^[m] fun _ s' => u4 n s') A s
+        calc (m' : ℝ) / n * (itr (fun o => TT 1 1 true o 0 1 e) out m fun _ s' => u4 n s') A s
             ≤ tt n m ^ 2 * (128 * Cm * G / tt n m) :=
               mul_le_mul h5 h3 (u4_iter_nonneg hn3 out m h) (by positivity)
           _ = _ := by field_simp

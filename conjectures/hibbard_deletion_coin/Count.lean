@@ -229,13 +229,13 @@ lemma cav_near (hnM : n ≤ M) {t : ℝ} (ht : 1 ≤ t)
   linarith
 
 /-- The mean contribution of a cell. -/
-lemma E_far (hn : 4 * L0 + 4 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) (w : ℕ) (z : ℤ)
+lemma E_far (hn : N0 ≤ n) (hnM : n ≤ M) (out : Way) (w : ℕ) (z : ℤ)
     {A : Fin n → Finset (Fin M)} {s : Fin 3 → Walker} (h : Ok A s) (hw : Wf s)
     (hs : (s 1).loc ≤ (s 2).loc) :
     E out w (farF (tt n w) z) A s ≤
       13824 / (((s 1).rest / M - z / M) ^ 2 + tt n w ^ 2) *
         (Cz16 * (tt n w * G1 A s + way (M := M) 0 (z / M) s * Ge A s / tt n w)) := by
-  have hn2 : 2 ≤ n := by omega
+  have hn2 : 2 ≤ n := by have := N0_ge'; omega
   have h1 := E_le_T_iter hn2 out w (F := farF (tt n w) z)
     (H := fun A s' => 13824 / (((s 1).rest / M - z / M) ^ 2 + tt n w ^ 2) *
       (fun A s' => uu n s' * ((way (M := M) 0 (z / M) s' +
@@ -247,11 +247,11 @@ lemma E_far (hn : 4 * L0 + 4 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) (w : �
   exact mul_le_mul_of_nonneg_left (all16 hn hnM out w (z / M) h hw hs) (by positivity)
 
 /-- The mean contribution of the keys nearby. -/
-lemma E_near (hn : 4 * L0 + 4 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) (w : ℕ)
+lemma E_near (hn : N0 ≤ n) (hnM : n ≤ M) (out : Way) (w : ℕ)
     {A : Fin n → Finset (Fin M)} {s : Fin 3 → Walker} (h : Ok A s) (hw : Wf s)
     (hs : (s 1).loc ≤ (s 2).loc) :
     E out w (nearF (tt n w)) A s ≤ 256 * Cv16 * Ge A s := by
-  have hn2 : 2 ≤ n := by omega
+  have hn2 : 2 ≤ n := by have := N0_ge'; omega
   have h1 := E_le_T_iter hn2 out w (F := nearF (tt n w))
     (H := fun A s' => 256 * tt n w * (fun A s' => uu n s' * e16 (DD A s')) A s')
     (fun A s h _ => cav_near hnM (one_le_tt n w) h) A s h hw
