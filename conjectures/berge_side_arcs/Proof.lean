@@ -139,11 +139,11 @@ theorem isChain_con {P : Finset (List V)} {p : List V} (hp : p ∈ P) : p.IsChai
         · exact (List.suffix_cons x (y :: t)).isInfix.trans h
   exact this p (List.infix_refl p)
 
-/-- At most one path has more than half of the vertices. -/
+/-- With fewer than `2 k + 4` vertices at most one path has more than `k + 1`. -/
 theorem no_ties_of_card [Fintype V] {adj : V → V → Prop} {k : ℕ} {P : Finset (List V)}
-    (hP : IsPathPartition adj P) (hk : Fintype.card V < 2 * k) :
-    NoCycleTiesTwoLongPaths adj k P := by
-  intro _ _ _ _ p hp q hq _ _ h1 h2
+    (hP : IsPathPartition adj P) (hk : Fintype.card V < 2 * k + 4) :
+    ∀ p ∈ P, ∀ q ∈ P, k + 2 ≤ p.length → k + 2 ≤ q.length → p = q := by
+  intro p hp q hq h1 h2
   by_contra hne
   have hd : Disjoint p.toFinset q.toFinset := by
     rw [Finset.disjoint_left]
@@ -152,8 +152,6 @@ theorem no_ties_of_card [Fintype V] {adj : V → V → Prop} {k : ℕ} {P : Fins
   have h3 := Finset.card_le_univ (p.toFinset ∪ q.toFinset)
   rw [Finset.card_union_of_disjoint hd, List.toFinset_card_of_nodup (hP.1 p hp).2.1,
     List.toFinset_card_of_nodup (hP.1 q hq).2.1] at h3
-  have := h1.1
-  have := h2.1
   omega
 
 end BergeSideArcs
@@ -161,7 +159,12 @@ end BergeSideArcs
 open BergeSideArcs Relation Classical in
 theorem result : Claim := by
   intro V _ adj hirr k hk P hopt hcase
-  have hno : NoCycleTiesTwoLongPaths adj k P := hcase.elim id (no_ties_of_card hopt.1)
+  have hno : NoCycleTiesTwoBigPaths adj k P := by
+    rcases hcase with h | h | h
+    · exact h
+    · exact fun _ _ _ _ p hp q hq _ _ h1 h2 => h p hp q hq h1.1 h2.1
+    · exact fun _ _ _ _ p hp q hq _ _ h1 h2 =>
+        no_ties_of_card hopt.1 h p hp q hq h1.1 h2.1
   have hP := hopt.1
   obtain ⟨A, hCon, hA, hAac, hAmax⟩ := exists_maximal (k := k) hP
   have hPA : ∀ p ∈ P, p.IsChain A := fun p hp => (isChain_con hp).imp fun u v h => hCon u v h
@@ -172,7 +175,7 @@ theorem result : Claim := by
   have hG : Good b a k P := hL
   refine ⟨fun i => {v | Cls b a k P (i.val + 1 : ℤ) v}, ⟨?_, ?_⟩, ?_⟩
   · intro i u hu v hv
-    exact stable hirr hP hG hF.arc (fun u v h => (hA u v h).2) hAmax
+    exact stable hirr hP hG hF.one hF.arc (fun u v h => (hA u v h).2) hAmax
       (by have := i.isLt; omega) (by omega) hu hv
   · intro i j hij
     rw [Set.disjoint_left]

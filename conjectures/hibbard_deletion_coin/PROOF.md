@@ -1,9 +1,10 @@
 # With a fair coin, long random updates keep the average depth of order log n
 
 **Theorem** (`Statement.lean`, whole proof in Lean). There are constants 0 < c < C such that for all n >= 2 and all T >= 0: insert n keys in random order in an empty search tree, then T times delete a random key and insert a
-new random key; each deletion follows Hibbard's rule or its mirror image as a fair coin says; all orders of the n + T keys are equally likely. Then c log n <= expected average depth of a key <= C log n.
+new random key; all orders of the n + T keys are equally likely, and a fair coin is thrown for each deletion. Then c log n <= expected average depth of a key <= C log n. This holds for both ways to use the coin:
+(1) *the coin counts always:* Hibbard's rule or its mirror image in full; (2) *the textbook rule* (Knuth's form): if one subtree is empty, the other one moves up; only with two subtrees the coin chooses the next larger or the next smaller key.
 
-This page is a map of the proof; the names in brackets are the Lean files, where every step is written out.
+Sections 1 to 7 prove rule (1), section 8 rule (2). This page is a map of the proof; the names in brackets are the Lean files, where every step is written out.
 
 ## 1. From trees to walkers
 - Give every key a *stamp*: the time of its insertion. If x is deleted and the key y chosen by the coin replaces it, y gets the older of the two stamps. Then the tree is always the "oldest on top" tree, and v is an ancestor of i exactly when v
@@ -41,6 +42,26 @@ If v still has a stamp from the first n insertions, relabel the slots at random 
 ## 7. The ends
 Sum: O(n) for each of O(log n) windows and n(1 + log n) for the first keys. For n < 4 * 10^7 + 4 use that the average depth is at most n. The lower bound holds for every tree with n >= 2 keys: average depth >= (log n)/5 (`Bounds`, `Proof`).
 
+## 8. The textbook rule
+**Stamps** (`Trees`, `StampsT`). Deleted key x: if one of its two neighbours is older or missing, one of its subtrees is empty, and the stamp of x vanishes. Otherwise a fair hop, as before. With the same coins a stamp is never older than under rule (1), and a stamp that survives has followed the path
+of a fair walker. So in the count of pairs (i, v) of section 5 nothing changes on the side of v: the walkers of a and a+ are fair and have not met. New is only that an *older* stamp must be found near a given place z: stamps can vanish, so the old stamp at z may be gone.
+
+**The pair (U, V)** (`Rule`, `Pairs`, `PairRun`, `Envelope`). Let W follow a stamp, and jump to the older neighbour when it vanishes. Let U start where W starts and V at the next key on the side e. Both do fair hops, except at a *contact*, when there is no key between them: if the key of U is
+deleted, they move to (V, next key after V); if the key of V is deleted and the coin points to U, they move to (U, next key after V). Every update keeps this: W is not beyond U, and no stamp between U and V is older than W. With one pair for each side, W stays between the two V. So V alone bounds the place
+of an old stamp.
+
+**How far V goes** (`After` to `Stay2`). Only contacts push V, by O(1 + D) on average each.
+- From a gap g, the chance that after s updates there was no contact and the two have not met is at most C (g + 1 + D)/t, as in section 4 (`Kill`, `First`, `Contact`).
+- The chance of no contact at all, and of not having met, is at least c exp(-4 D)/t: the fair gap has mean about g and second moment at most C t (g + exp(D/8)) (`Gap2`, `Alive`, `Alive2`).
+- These two give: the expected number of contacts in w updates is at most C t (`Occup`).
+- The expected later place of V under the fair rule is a martingale up to the contacts, and one update changes it with a variance of order 1/n (`Var`). So E (V - start)^2 <= C t^2, also when V stops at the end of the line, and weighted with an exponential in D (`Chain`, `Stay`, `Weigh`).
+
+**Four walkers** (`Comp`, `Four`). E [(way of V)^2; the walkers of a and a+ have not met] <= C t (gap of a and a+ + 1 + D^2), by halving the time as in section 4.
+
+**Counting** (`Count4` to `Cell4`, `CountS`, `AgesT`). Section 5 again, with V in the place of the old walker: at most C n pairs for each window of ages. The ages beyond n^3 updates cost at most C n pairs, because there are not more survivors than under rule (1) (`FirstT`).
+
+**The first n keys** (`Sparse`, `SparseFar`, `SparseSum`, `FirstT`). The relabelling of section 6 fails, because stamps vanish. Instead cut the first keys into the groups q <= stamp < 2q (or 2q + 1). Only the first 2q slots matter for one group; their keys lie n/q apart in units of M, and the older stamps are
+at the keys of the first q slots. Section 5 with this longer unit gives at most C n pairs for each group, with the same C for all q, and there are log2 n + 1 groups.
+
 ## What it does not cover
-Culberson and Munro (1990) use the coin only if both subtrees are nonempty, and otherwise move the only subtree up. In terms of stamps: a stamp also vanishes when just one of the two neighbours is older and the coin points to the other one. So the coin of a walker is not fair near an older walker,
-and section 3 does not apply as it stands. In experiments the two versions behave alike.
+Taking turns between the two sides instead of a coin, and that the average depth falls *below* that of a fresh random tree, which is what the tests show.

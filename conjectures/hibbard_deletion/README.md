@@ -40,7 +40,7 @@ and they call a simple and efficient way to delete a longstanding open problem.
 
 At these sizes the share of log n is still large, so the last column has not settled yet.
 
-A better rule is not the subject of this page. The natural candidate, already in the papers of 1983 and 1990, is to toss a coin between the next larger and the next smaller key. This keeps the depth at order log n: [proved here](../hibbard_deletion_coin/), for a coin toss at every deletion.
+A better rule is not the subject of this page. The natural candidate, already in the papers of 1983 and 1990, is to toss a coin between the next larger and the next smaller key. This keeps the depth at order log n: [proved here](../hibbard_deletion_coin/), whether the coin counts at every deletion or only for keys with two subtrees.
 
 ## The statement as printed
 

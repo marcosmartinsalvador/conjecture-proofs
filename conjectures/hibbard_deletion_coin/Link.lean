@@ -1,5 +1,5 @@
 import conjectures.hibbard_deletion_coin.Trees
-import conjectures.hibbard_deletion_coin.Stamps
+import conjectures.hibbard_deletion_coin.StampsT
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Logic.Function.Basic
 
@@ -17,12 +17,18 @@ structure Inv (θ : ℕ) (t : BinaryTree ℕ) (c b : Fin n → ℕ) : Prop where
   sorted : t.Sorted
   mem : ∀ a, a ∈ t.keys ↔ ∃ k, c k = a
   lt : ∀ k, b k < θ
+  inj : Injective b
   heap : ∃ β : ℕ → ℕ, (∀ k, β (c k) = b k) ∧ t.Heap β
 
+/-- The rule for the deletions: the coin counts for all of them, or as in the textbooks. -/
+def joinOf : Bool → Bool → BinaryTree ℕ → BinaryTree ℕ → BinaryTree ℕ
+  | false => BinaryTree.fullJoin
+  | true => BinaryTree.textbookJoin
+
 /-- The tree after the updates in the list. -/
-def trt (t : BinaryTree ℕ) (c : Fin n → ℕ) : List (Fin n × Bool × ℕ) → BinaryTree ℕ
+def trt (x : Bool) (t : BinaryTree ℕ) (c : Fin n → ℕ) : List (Fin n × Bool × ℕ) → BinaryTree ℕ
   | [] => t
-  | p :: l => trt ((t.delete p.2.1 (c p.1)).insert p.2.2) (update c p.1 p.2.2) l
+  | p :: l => trt x ((t.delete (joinOf x p.2.1) (c p.1)).insert p.2.2) (update c p.1 p.2.2) l
 
 lemma Inv.nb {θ : ℕ} {t : BinaryTree ℕ} {c b : Fin n → ℕ} (h : Inv θ t c b) (e : Bool)
     (j k : Fin n) : BinaryTree.NB e t (c j) (c k) ↔ IsNb e c j k := by
@@ -37,11 +43,11 @@ lemma Inv.nb {θ : ℕ} {t : BinaryTree ℕ} {c b : Fin n → ℕ} (h : Inv θ t
     obtain ⟨x, rfl⟩ := (h.mem z).1 hz
     exact g x hzx
 
-lemma Inv.step {θ : ℕ} {t : BinaryTree ℕ} {c b : Fin n → ℕ} (h : Inv θ t c b) (hc : Injective c)
+lemma Inv.step0 {θ : ℕ} {t : BinaryTree ℕ} {c b : Fin n → ℕ} (h : Inv θ t c b) (hc : Injective c)
     {j : Fin n} {v : ℕ} (hc' : Injective (update c j v)) (e : Bool) :
-    Inv (θ + 1) ((t.delete e (c j)).insert v) (update c j v) (bstep θ c b j e) := by
+    Inv (θ + 1) ((t.delete (BinaryTree.fullJoin e) (c j)).insert v) (update c j v) (bstep θ c b j e) := by
   classical
-  have hmem : ∀ y, y ∈ (t.delete e (c j)).keys ↔ ∃ k, k ≠ j ∧ c k = y := by
+  have hmem : ∀ y, y ∈ (t.delete (BinaryTree.fullJoin e) (c j)).keys ↔ ∃ k, k ≠ j ∧ c k = y := by
     intro y
     rw [BinaryTree.mem_keys_delete h.sorted, h.mem]
     constructor
@@ -49,14 +55,14 @@ lemma Inv.step {θ : ℕ} {t : BinaryTree ℕ} {c b : Fin n → ℕ} (h : Inv θ
       exact ⟨k, fun hk => h1 (by rw [hk]), rfl⟩
     · rintro ⟨k, hk, rfl⟩
       exact ⟨fun h1 => hk (hc h1), k, rfl⟩
-  have hnew : v ∉ (t.delete e (c j)).keys := by
+  have hnew : v ∉ (t.delete (BinaryTree.fullJoin e) (c j)).keys := by
     rw [hmem]
     rintro ⟨k, hk, hk'⟩
     have := @hc' k j (by rw [update_of_ne hk, update_self, hk'])
     exact hk this
   obtain ⟨β, hβ, hH⟩ := h.heap
   refine ⟨BinaryTree.sorted_insert (BinaryTree.sorted_delete h.sorted) hnew, fun a => ?_,
-    fun k => ?_, extend (update c j v) (bstep θ c b j e) 0, fun k => hc'.extend_apply _ _ k, ?_⟩
+    fun k => ?_, ?_, extend (update c j v) (bstep θ c b j e) 0, fun k => hc'.extend_apply _ _ k, ?_⟩
   · rw [BinaryTree.mem_keys_insert, hmem]
     constructor
     · rintro (rfl | ⟨k, hk, rfl⟩)
@@ -68,6 +74,26 @@ lemma Inv.step {θ : ℕ} {t : BinaryTree ℕ} {c b : Fin n → ℕ} (h : Inv θ
       · rw [update_of_ne hkj] at hk; exact Or.inr ⟨k, hkj, hk⟩
   · have := h.lt k
     unfold bstep; split_ifs <;> omega
+  · have hnb : ∀ x y, IsNb e c j x → IsNb e c j y → x = y := by
+      intro x y hx hy
+      apply hc
+      unfold IsNb at hx hy
+      cases e
+      · simp only [Bool.false_eq_true, ite_false] at hx hy
+        exact le_antisymm (hy.2 x hx.1) (hx.2 y hy.1)
+      · simp only [ite_true] at hx hy
+        exact le_antisymm (hx.2 y hy.1) (hy.2 x hx.1)
+    intro x y hxy
+    have b1 := h.lt x
+    have b2 := h.lt y
+    have b3 := h.lt j
+    have b4 : b x = b y → x = y := fun h' => h.inj h'
+    have b5 : b x = b j → x = j := fun h' => h.inj h'
+    have b6 : b y = b j → y = j := fun h' => h.inj h'
+    unfold bstep at hxy
+    split_ifs at hxy with g1 g2 g3 g4 g5 g6 g7 g8
+    · rw [g1, g2]
+    all_goals first | omega | exact hnb x y ‹_› ‹_›
   · have e1 : ∀ k, k ≠ j → extend (update c j v) (bstep θ c b j e) 0 (c k) =
         bstep θ c b j e k := by
       intro k hk
@@ -97,14 +123,63 @@ lemma Inv.step {θ : ℕ} {t : BinaryTree ℕ} {c b : Fin n → ℕ} (h : Inv θ
       have := h.lt k
       unfold bstep; split_ifs <;> omega
 
-lemma Inv.run {l : List (Fin n × Bool × ℕ)} : ∀ {θ : ℕ} {t : BinaryTree ℕ} {c b : Fin n → ℕ},
-    Inv θ t c b → Good c l → Inv (θ + l.length) (trt t c l) (krun c l) (brun θ c b l) := by
+lemma Inv.step (x : Bool) {θ : ℕ} {t : BinaryTree ℕ} {c b : Fin n → ℕ} (h : Inv θ t c b)
+    (hc : Injective c) {j : Fin n} {v : ℕ} (hc' : Injective (update c j v)) (e : Bool) :
+    Inv (θ + 1) ((t.delete (joinOf x e) (c j)).insert v) (update c j v) (stepS x θ c b j e) := by
+  classical
+  cases x
+  · exact h.step0 hc hc' e
+  obtain ⟨β, hβ, hH⟩ := h.heap
+  obtain ⟨d, h1, h2⟩ := BinaryTree.textbook_full e h.sorted hH (by
+    intro y hy z hz hyz
+    obtain ⟨k, rfl⟩ := (h.mem y).1 hy
+    obtain ⟨k', rfl⟩ := (h.mem z).1 hz
+    rw [hβ, hβ] at hyz
+    rw [h.inj hyz]) ((h.mem _).2 ⟨j, rfl⟩)
+  have h3 : bstepT θ c b j e = bstep θ c b j d := by
+    funext u
+    unfold bstepT bstep
+    by_cases hu : u = j
+    · rw [ite_eq_left hu, ite_eq_left hu]
+    rw [ite_eq_right hu, ite_eq_right hu]
+    rcases h2 with ⟨rfl, y, hy, h2, h4⟩ | h2
+    · obtain ⟨k, rfl⟩ := (h.mem y).1 hy
+      rw [h.nb] at h2
+      rw [hβ, hβ] at h4
+      by_cases hn : IsNb d c j u
+      · rw [ite_eq_left hn, ite_eq_left ⟨hn, k, h2, h4⟩]
+      · rw [ite_eq_right hn, ite_eq_right fun h => hn h.1]
+    · have h5 : ∀ k, IsNb d c j k → b k ≤ b j := by
+        intro k hk
+        have := h2 (c k) ((h.mem _).2 ⟨k, rfl⟩) ((h.nb _ _ _).2 hk)
+        rwa [hβ, hβ] at this
+      have h6 : (if IsNb d c j u then min (b u) (b j) else b u) = b u := by
+        split_ifs with hn
+        · exact min_eq_left (h5 u hn)
+        · rfl
+      rw [h6]
+      split_ifs with hn
+      · obtain ⟨hn, k, hk, hk'⟩ := hn
+        by_cases hde : d = e
+        · subst hde; exact min_eq_left (h5 u hn)
+        · have : (!e) = d := by cases d <;> cases e <;> simp_all
+          rw [this] at hk
+          have := h5 k hk; omega
+      · rfl
+  change Inv (θ + 1) ((t.delete (BinaryTree.textbookJoin e) (c j)).insert v) (update c j v)
+    (bstepT θ c b j e)
+  rw [h1, h3]
+  exact h.step0 hc hc' d
+
+lemma Inv.run (x : Bool) {l : List (Fin n × Bool × ℕ)} :
+    ∀ {θ : ℕ} {t : BinaryTree ℕ} {c b : Fin n → ℕ},
+    Inv θ t c b → Good c l → Inv (θ + l.length) (trt x t c l) (krun c l) (runS x θ c b l) := by
   induction l with
-  | nil => intro θ t c b h _; exact h
+  | nil => intro θ t c b h _; rw [runS_nil]; exact h
   | cons p l ih =>
     intro θ t c b h hg
-    have := ih (h.step hg.1 hg.2.inj p.2.1) hg.2
-    rw [List.length_cons, show θ + (l.length + 1) = θ + 1 + l.length by ring]
+    have := ih (h.step x hg.1 hg.2.inj p.2.1) hg.2
+    rw [List.length_cons, show θ + (l.length + 1) = θ + 1 + l.length by ring, runS_cons]
     exact this
 
 /-- The keys as a function on all numbers. -/
@@ -152,7 +227,7 @@ lemma inv_start (c : Fin n → ℕ) (hc : Injective c) :
     Inv n (insertAll (ext c) n) c (fun k => (k : ℕ)) := by
   obtain ⟨h1, h2, h3⟩ := inv_insertAll c hc n le_rfl
   exact ⟨h1, fun a => (h2 a).trans ⟨fun ⟨k, _, hk⟩ => ⟨k, hk⟩, fun ⟨k, hk⟩ => ⟨k, k.2, hk⟩⟩,
-    fun k => k.2, _, fun k => hc.extend_apply _ _ k, h3⟩
+    fun k => k.2, Fin.val_injective, _, fun k => hc.extend_apply _ _ k, h3⟩
 
 /-- The sum of the depths is at most the number of pairs. -/
 lemma Inv.depth {θ : ℕ} {t : BinaryTree ℕ} {c b : Fin n → ℕ} (h : Inv θ t c b) {P : ℕ → Prop}
@@ -192,19 +267,19 @@ lemma Inv.keys_length {θ : ℕ} {t : BinaryTree ℕ} {c b : Fin n → ℕ} (h :
 /-! ### Ranks and slots -/
 
 /-- Updates in which the key to delete is given by its rank. -/
-def rrun (t : BinaryTree ℕ) : List (ℕ × Bool × ℕ) → BinaryTree ℕ
+def rrun (x : Bool) (t : BinaryTree ℕ) : List (ℕ × Bool × ℕ) → BinaryTree ℕ
   | [] => t
-  | p :: l => rrun ((t.delete p.2.1 (t.keys.getD p.1 0)).insert p.2.2) l
+  | p :: l => rrun x ((t.delete (joinOf x p.2.1) (t.keys.getD p.1 0)).insert p.2.2) l
 
-lemma rrun_append (t : BinaryTree ℕ) (l l' : List (ℕ × Bool × ℕ)) :
-    rrun t (l ++ l') = rrun (rrun t l) l' := by
+lemma rrun_append (x : Bool) (t : BinaryTree ℕ) (l l' : List (ℕ × Bool × ℕ)) :
+    rrun x t (l ++ l') = rrun x (rrun x t l) l' := by
   induction l generalizing t with
   | nil => rfl
   | cons p l ih => simp only [List.cons_append, rrun, ih]
 
-lemma afterUpdates_eq (key pick : ℕ → ℕ) (coin : ℕ → Bool) (T : ℕ) :
-    afterUpdates n key pick coin T =
-      rrun (insertAll key n) ((List.range T).map fun j => (pick j, coin j, key (n + j))) := by
+lemma afterUpdates_eq (x : Bool) (key pick : ℕ → ℕ) (coin : ℕ → Bool) (T : ℕ) :
+    afterUpdates (joinOf x) n key pick coin T =
+      rrun x (insertAll key n) ((List.range T).map fun j => (pick j, coin j, key (n + j))) := by
   induction T with
   | zero => rfl
   | succ T ih => rw [List.range_succ, List.map_append, rrun_append, ← ih]; rfl
@@ -256,10 +331,10 @@ lemma Fresh.good {c : Fin n → ℕ} {us : Fin T → ℕ} (h : Fresh c us) (i : 
     rw [List.ofFn_succ]
     exact ⟨h.inj, ih (h.upd (i 0)) (fun j => i j.succ) (fun j => ε j.succ)⟩
 
-lemma ranks_slots (Ψ : BinaryTree ℕ → ℝ) (ε : Fin T → Bool) {θ : ℕ} {t : BinaryTree ℕ}
+lemma ranks_slots (x : Bool) (Ψ : BinaryTree ℕ → ℝ) (ε : Fin T → Bool) {θ : ℕ} {t : BinaryTree ℕ}
     {c b : Fin n → ℕ} (h : Inv θ t c b) {us : Fin T → ℕ} (hf : Fresh c us) :
-    ∑ d : Fin T → Fin n, Ψ (rrun t (List.ofFn fun j => ((d j : ℕ), ε j, us j))) =
-      ∑ i : Fin T → Fin n, Ψ (trt t c (List.ofFn fun j => (i j, ε j, us j))) := by
+    ∑ d : Fin T → Fin n, Ψ (rrun x t (List.ofFn fun j => ((d j : ℕ), ε j, us j))) =
+      ∑ i : Fin T → Fin n, Ψ (trt x t c (List.ofFn fun j => (i j, ε j, us j))) := by
   induction T generalizing θ t c b with
   | zero => simp [rrun, trt]
   | succ T ih =>
@@ -271,10 +346,10 @@ lemma ranks_slots (Ψ : BinaryTree ℕ → ℝ) (ε : Fin T → Bool) {θ : ℕ}
     rw [e, e]
     simp only [List.ofFn_succ, Fin.cons_zero, Fin.cons_succ, rrun, trt]
     rw [sum_rank h hf.inj (fun a => ∑ d : Fin T → Fin n,
-      Ψ (rrun ((t.delete (ε 0) a).insert (us 0))
+      Ψ (rrun x ((t.delete (joinOf x (ε 0)) a).insert (us 0))
         (List.ofFn fun j => ((d j : ℕ), ε j.succ, us j.succ))))]
     exact sum_congr rfl fun i _ =>
-      ih (fun j => ε j.succ) (h.step hf.inj (hf.upd i).inj (ε 0)) (hf.upd i)
+      ih (fun j => ε j.succ) (h.step x hf.inj (hf.upd i).inj (ε 0)) (hf.upd i)
 
 /-! ### The sum over the slots -/
 
@@ -296,31 +371,31 @@ lemma fresh_of {κ : Fin (n + T) → ℕ} (hκ : Injective κ) :
     omega
 
 /-- The number of pairs after random updates, for given keys, slots and coins. -/
-noncomputable def one (P : ℕ → Prop) (κ : Fin (n + T) → ℕ) (i : Fin T → Fin n)
+noncomputable def one (x : Bool) (P : ℕ → Prop) (κ : Fin (n + T) → ℕ) (i : Fin T → Fin n)
     (ε : Fin T → Bool) : ℕ :=
-  cnt P (krun (fst κ) (lst κ i ε)) (brun n (fst κ) (fun k => (k : ℕ)) (lst κ i ε))
+  cnt P (krun (fst κ) (lst κ i ε)) (runS x n (fst κ) (fun k => (k : ℕ)) (lst κ i ε))
 
 /-- The same on the other side. -/
-noncomputable def oneL (P : ℕ → Prop) (κ : Fin (n + T) → ℕ) (i : Fin T → Fin n)
+noncomputable def oneL (x : Bool) (P : ℕ → Prop) (κ : Fin (n + T) → ℕ) (i : Fin T → Fin n)
     (ε : Fin T → Bool) : ℕ :=
-  cntL P (krun (fst κ) (lst κ i ε)) (brun n (fst κ) (fun k => (k : ℕ)) (lst κ i ε))
+  cntL P (krun (fst κ) (lst κ i ε)) (runS x n (fst κ) (fun k => (k : ℕ)) (lst κ i ε))
 
 /-- The depths after random updates, as trees with slots. -/
-lemma sum_depth (Ψ : BinaryTree ℕ → ℝ) {κ : Fin (n + T) → ℕ} (hκ : Injective κ)
+lemma sum_depth (x : Bool) (Ψ : BinaryTree ℕ → ℝ) {κ : Fin (n + T) → ℕ} (hκ : Injective κ)
     (ε : Fin T → Bool) :
-    ∑ d : Fin T → Fin n, Ψ (afterUpdates n (ext κ)
+    ∑ d : Fin T → Fin n, Ψ (afterUpdates (joinOf x) n (ext κ)
       (fun t => if h : t < T then d ⟨t, h⟩ else 0)
       (fun t => if h : t < T then ε ⟨t, h⟩ else false) T) =
-    ∑ i : Fin T → Fin n, Ψ (trt (insertAll (ext (fst κ)) n) (fst κ) (lst κ i ε)) := by
+    ∑ i : Fin T → Fin n, Ψ (trt x (insertAll (ext (fst κ)) n) (fst κ) (lst κ i ε)) := by
   have h0 : insertAll (ext κ) n = insertAll (ext (fst κ)) n := by
     refine insertAll_congr fun i hi => ?_
     have h1 : i < n + T := by omega
     simp only [ext, hi, h1, dite_true, fst]
     rfl
-  have h1 : ∀ d : Fin T → Fin n, afterUpdates n (ext κ)
+  have h1 : ∀ d : Fin T → Fin n, afterUpdates (joinOf x) n (ext κ)
       (fun t => if h : t < T then d ⟨t, h⟩ else 0)
       (fun t => if h : t < T then ε ⟨t, h⟩ else false) T =
-        rrun (insertAll (ext (fst κ)) n)
+        rrun x (insertAll (ext (fst κ)) n)
           (List.ofFn fun j => ((d j : ℕ), ε j, κ (Fin.natAdd n j))) := by
     intro d
     rw [afterUpdates_eq, h0]
@@ -331,15 +406,15 @@ lemma sum_depth (Ψ : BinaryTree ℕ → ℝ) {κ : Fin (n + T) → ℕ} (hκ : 
     simp only [List.getElem_map, List.getElem_range, List.getElem_ofFn, h2, dite_true, ext, h3]
     rfl
   simp only [h1]
-  exact ranks_slots Ψ ε (inv_start _ (fresh_of hκ).inj) (fresh_of hκ)
+  exact ranks_slots x Ψ ε (inv_start _ (fresh_of hκ).inj) (fresh_of hκ)
 
 /-- What a tree after random updates is like. -/
-lemma inv_end {κ : Fin (n + T) → ℕ} (hκ : Injective κ) (i : Fin T → Fin n) (ε : Fin T → Bool) :
-    ((trt (insertAll (ext (fst κ)) n) (fst κ) (lst κ i ε)).depthSum 0 ≤
-      one (fun _ => True) κ i ε + oneL (fun _ => True) κ i ε) ∧
-    (trt (insertAll (ext (fst κ)) n) (fst κ) (lst κ i ε)).keys.length = n := by
+lemma inv_end (x : Bool) {κ : Fin (n + T) → ℕ} (hκ : Injective κ) (i : Fin T → Fin n) (ε : Fin T → Bool) :
+    ((trt x (insertAll (ext (fst κ)) n) (fst κ) (lst κ i ε)).depthSum 0 ≤
+      one x (fun _ => True) κ i ε + oneL x (fun _ => True) κ i ε) ∧
+    (trt x (insertAll (ext (fst κ)) n) (fst κ) (lst κ i ε)).keys.length = n := by
   have hg := (fresh_of hκ).good i ε
-  have h := (inv_start _ (fresh_of hκ).inj).run hg
+  have h := (inv_start _ (fresh_of hκ).inj).run x hg
   exact ⟨h.depth fun _ => trivial, h.keys_length (good_run hg)⟩
 
 end Coin

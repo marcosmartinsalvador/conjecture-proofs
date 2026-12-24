@@ -189,7 +189,7 @@ lemma names_right (τ : Equiv.Perm (Fin n)) (k : Fin T) :
 
 lemma one_names (P : ℕ → Prop) (κ : Fin (n + T) → ℕ) (i : Fin T → Fin n) (ε : Fin T → Bool)
     (τ : Equiv.Perm (Fin n)) :
-    one P κ (fun j => τ (i j)) ε = cnt P (krun (fst (κ ∘ names T τ)) (lst (κ ∘ names T τ) i ε))
+    one false P κ (fun j => τ (i j)) ε = cnt P (krun (fst (κ ∘ names T τ)) (lst (κ ∘ names T τ) i ε))
       (brun n (fst (κ ∘ names T τ)) (fun k => (τ k : ℕ)) (lst (κ ∘ names T τ) i ε)) := by
   have h : Same false τ (fst (κ ∘ names T τ)) (lst (κ ∘ names T τ) i ε) (fst κ)
       (lst κ (fun j => τ (i j)) ε) := by
@@ -203,9 +203,9 @@ lemma one_names (P : ℕ → Prop) (κ : Fin (n + T) → ℕ) (i : Fin T → Fin
 
 /-- The pairs whose stamp is from the first keys. -/
 theorem total_first (n T : ℕ) :
-    total n T (fun x => x < n) ≤ all n T * (n * (1 + Real.log n)) := by
+    total false n T (fun x => x < n) ≤ all n T * (n * (1 + Real.log n)) := by
   classical
-  have h1 : ∀ τ : Equiv.Perm (Fin n), total n T (fun x => x < n) =
+  have h1 : ∀ τ : Equiv.Perm (Fin n), total false n T (fun x => x < n) =
       ∑ σ : Equiv.Perm (Fin (n + T)), ∑ i : Fin T → Fin n, ∑ ε : Fin T → Bool,
         (cnt (fun x => x < n) (krun (fst fun k => (σ k : ℕ)) (lst (fun k => (σ k : ℕ)) i ε))
           (brun n (fst fun k => (σ k : ℕ)) (fun k => (τ k : ℕ))
@@ -218,11 +218,11 @@ theorem total_first (n T : ℕ) :
     exact (sum_congr rfl fun i _ => sum_congr rfl fun ε _ => congrArg Nat.cast
       (one_names (fun x => x < n) (fun k => (σ k : ℕ)) i ε τ).symm).trans
         (Equiv.sum_comp (Equiv.arrowCongr (Equiv.refl (Fin T)) τ) fun i => ∑ ε : Fin T → Bool,
-          (one (fun x => x < n) (fun k => (σ k : ℕ)) i ε : ℝ))
-  have h2 : (n.factorial : ℝ) * total n T (fun x => x < n) ≤
+          (one false (fun x => x < n) (fun k => (σ k : ℕ)) i ε : ℝ))
+  have h2 : (n.factorial : ℝ) * total false n T (fun x => x < n) ≤
       n.factorial * (all n T * (n * (1 + Real.log n))) := by
-    have h3 : (n.factorial : ℝ) * total n T (fun x => x < n) =
-        ∑ _τ : Equiv.Perm (Fin n), total n T (fun x => x < n) := by
+    have h3 : (n.factorial : ℝ) * total false n T (fun x => x < n) =
+        ∑ _τ : Equiv.Perm (Fin n), total false n T (fun x => x < n) := by
       rw [sum_const, card_univ, Fintype.card_perm, Fintype.card_fin, nsmul_eq_mul]
     rw [h3, sum_congr rfl fun τ _ => h1 τ, sum_comm]
     calc _ ≤ ∑ _σ : Equiv.Perm (Fin (n + T)), ∑ _i : Fin T → Fin n, ∑ _ε : Fin T → Bool,

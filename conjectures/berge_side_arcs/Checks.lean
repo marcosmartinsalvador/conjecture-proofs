@@ -7,12 +7,12 @@ Small facts that would fail if a definition of the statement were wrong.
 
 namespace BergeSideArcs
 
-/-- On the path `0, 1, 2, 3`, with `k = 4`: the arcs `0 → 2` and `3 → 1` are side arcs, the arc
+/-- On the path `0, 1, 2, 3`, with `k = 2`: the arcs `0 → 2` and `3 → 1` are side arcs, the arc
 `1 → 2` of the path and the arc `3 → 0` into the first vertex are not. -/
 theorem sideArc_examples :
-    SideArc 4 [(0 : Fin 4), 1, 2, 3] 0 2 ∧ SideArc 4 [(0 : Fin 4), 1, 2, 3] 3 1 ∧
-      ¬ SideArc 4 [(0 : Fin 4), 1, 2, 3] 1 2 ∧ ¬ SideArc 4 [(0 : Fin 4), 1, 2, 3] 3 0 ∧
-      ¬ SideArc 5 [(0 : Fin 4), 1, 2, 3] 0 2 := by
+    SideArc 2 [(0 : Fin 4), 1, 2, 3] 0 2 ∧ SideArc 2 [(0 : Fin 4), 1, 2, 3] 3 1 ∧
+      ¬ SideArc 2 [(0 : Fin 4), 1, 2, 3] 1 2 ∧ ¬ SideArc 2 [(0 : Fin 4), 1, 2, 3] 3 0 ∧
+      ¬ SideArc 3 [(0 : Fin 4), 1, 2, 3] 0 2 := by
   unfold SideArc; decide
 
 /-- The norm: a path with five vertices and one with two have norm `3 + 2` for `k = 3`. -/
