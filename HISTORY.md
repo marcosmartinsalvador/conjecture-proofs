@@ -5,6 +5,9 @@ file.
 
 ## 2026-12-24
 
+- **New partial result: [polyhedra with three faces at each corner](conjectures/polyhedra_simple_grid/)**, one case of a question of Ziegler (1995). Every convex polyhedron with n corners and exactly three
+  faces at each corner can be redrawn with the same faces and whole-number corners between 0 and n^C, for one constant C. The proof starts from the theorem for triangular faces. For all other polyhedra the question
+  stays open. The whole theorem is checked in Lean (statement sha256 `aed5e4adf68f460c`, proof sha256 `6830732ae3166657`, 33 files).
 - **New result: [the Oberwolfach problem for tables of 3 and 4](conjectures/oberwolfach_3_4/)**, a partial result. For any numbers of round tables of 3 and 4
   there is a plan in which every two people sit next to each other exactly once, except for 3, 3 and 3, 3, 3, 3. Every n up to 100, all large n without a
   bound and several families were known. Checked in Lean from start to finish (statement sha256 `f1dc145123204472`, proof sha256 `3a3f3e4faeb177de`, 47 files).

@@ -1,0 +1,16 @@
+{
+  "slug": "polyhedra_simple_grid",
+  "title": "Polyhedra with three faces at each corner fit on a polynomial grid",
+  "kind": "partial",
+  "outcome": "Proved for three faces at each corner",
+  "summary": "There is a constant C such that every convex polyhedron with n corners and exactly three faces at each corner can be redrawn, with the same faces and all corners at whole-number points between 0 and n^C. This is one case of Ziegler's question about all polyhedra, which stays open.",
+  "asked": "Ziegler 1995 for all polyhedra; Pak 2026 names this case",
+  "source": "G. M. Ziegler, \"Lectures on Polytopes\", Springer (1995), Problem 4.16; in the same words as here: \"Non-rational configurations, polytopes, and surfaces\", arXiv:0710.4453 (2007), last section.",
+  "url": "https://arxiv.org/abs/0710.4453",
+  "found_by": "Claude",
+  "lean_by": "Claude",
+  "label": "lean",
+  "checked": "2026-12-24",
+  "rank": 4.2,
+  "new": "fairly sure"
+}

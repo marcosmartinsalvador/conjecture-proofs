@@ -7,7 +7,7 @@ have whole-number coordinates between 0 and n^C.
 The best bound before was n^{O(log n)}, by [Igor Pak](https://hexagonmath.org/abs/2612.05654), published one day before this proof was found. His paper shows how to get the polyhedron from a good flat drawing, and
 says exactly what was still missing; this work started from it and supplies that step.
 **Since then**, on 23 December 2026, [Pak](https://hexagonmath.org/abs/2612.06450) has built on this proof and announced a far smaller grid, of side O(n^{13.495}).
-For polyhedra with larger faces the question stays open. The proof and the Lean version were made with Claude.
+For polyhedra with exactly three faces at each corner see [this page](../polyhedra_simple_grid/README.md); for all others the question stays open. The proof and the Lean version were made with Claude.
 
 **Read:** [written proof](PROOF.md) · [idea of the proof](#idea-of-the-proof) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean)
 
@@ -46,7 +46,7 @@ of corners. Pak and Wilson conjectured that for triangular faces a fixed power o
 Up to 21 December 2026 the table follows the introduction of Pak's first paper of 2026.
 
 **What is not proved.** The power 2281 is what comes out of a proof that never tries to save. It says nothing about the right power; [Pak's later paper](#what-came-after) has much better bounds. In the tests with up to 121 corners the smallest face of the flat drawing was at least n^{−3.5},
-so the truth for this method is far smaller. And nothing is said about polyhedra with faces that are not triangles.
+so the truth for this method is far smaller. And nothing is said here about polyhedra with faces that are not triangles; those with exactly three faces at each corner have [their own page](../polyhedra_simple_grid/README.md).
 
 ## The statement as printed
 
