@@ -5,6 +5,9 @@ file.
 
 ## 2026-12-24
 
+- **New result: [the shuffle-exchange conjecture is false](conjectures/shuffle_exchange/).** 2n − 1 rounds of a perfect shuffle and a column of switches do not
+  reach every order of 2ⁿ packets for any n ≥ 5, and the same holds for k-way switches with k ≥ 3 and n ≥ 3 (the case n = 3 is Chojecki's, July 2026).
+  With what others proved true, every case of the conjecture is decided. The whole proof is checked in Lean.
 - **Triangulated polyhedra: a later paper added to [the page](conjectures/steinitz_polynomial_grid/#what-came-after).** I. Pak
   (hexagon:2612.06450, 23 December 2026) builds on this proof and lowers the bound from n^{2281} to O(n^{13.495}); he also gives examples
   that need n^{3/2}. His paper credits this proof for the tripods and their masses. The statement, the proof and the Lean files did not change.
