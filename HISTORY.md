@@ -5,6 +5,10 @@ file.
 
 ## 2026-12-24
 
+- **New result: [angles in straight-line drawings of graphs](conjectures/angular_resolution/)**, a question that goes back to Formann, Hagerup, Haralambides, Kaufmann, Leighton,
+  Symvonis, Welzl and Woeginger (1990) and is open problem 6 on graph drawing in the Handbook of Discrete and Computational Geometry (2017). Every graph of maximum degree d can be drawn with
+  straight edges and all angles at least a constant times log d / d². The bound known before was a constant times 1/d², and some graphs allow no more than log d / d² (both 1990), so the gap is closed.
+  The new bound is checked in Lean from start to finish (statement sha256 `1286fdec104c7655`, proof sha256 `1f820af5d957a5df`, 16 files).
 - **New result: [the crossing number of the product of two cycles](conjectures/torus_grid_crossing/)**, the conjecture
   of Harary, Kainen and Schwenk of 1973, in full. For all 3 ≤ m ≤ n the graph C_m □ C_n can be drawn in the plane with (m−2)n crossings,
   and with no fewer. It was known for m ≤ 7, and for n ≥ m(m+1). Checked in Lean from start to finish, the drawing and the lower
