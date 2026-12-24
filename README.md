@@ -36,7 +36,7 @@ proofs to understand them myself. So far:
 | **9.** [Dujmović–Morin–Wood's queue-number and treewidth question](conjectures/queue_quadratic/) | 2005 | **21.** [Sekhon's conjecture on rings with an ultra-Euclidean function](conjectures/ultra_euclidean_ring_not_poly/) † | 2026 |
 | **10.** [Sleator's path-balanced search trees](conjectures/path_balanced_bst/) | 2018 | **22.** [Dimitrov's Conjecture 2](conjectures/dimitrov3_conj2/) | 2026 |
 | **11.** [Kotzig's problem on splitting complete graphs into cubes](conjectures/kotzig_cubes/) † | 1979 | **23.** [Dimitrov's Conjecture 9](conjectures/dimitrov3_conj9/) | 2026 |
-| **12.** [Beineke–Harary–Moon's thickness formula for complete bipartite graphs](conjectures/bipartite_thickness/) † | 1964 |  |  |
+| **12.** [Beineke–Harary–Moon's thickness formula for complete bipartite graphs](conjectures/bipartite_thickness/) † | 1964 | **24.** [Alon–Kohayakawa–Mauduit–Moreira–Rödl's gap for the normality measure](conjectures/normality_measure_minimum/) | 2006 |
 
 † Others had a part of it, or the search for earlier work has a gap; [the catalogue](CONTENTS.md) says which.
 
