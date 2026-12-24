@@ -1,0 +1,18 @@
+{
+  "slug": "hales_jewett_pairing",
+  "title": "Draws by pairing in tic-tac-toe on the n^d board",
+  "name": "Hales–Jewett's tic-tac-toe conjecture",
+  "kind": "full",
+  "outcome": "Proved",
+  "summary": "On the tic-tac-toe board of side n in d dimensions, every winning line can be given two cells of its own if and only if there are at least twice as many cells as winning lines. On all these boards the second player can draw by answering in pairs.",
+  "asked": "Hales and Jewett 1963; Golomb and Hales 2002; Beck 2008",
+  "source": "S. W. Golomb and A. W. Hales, \"Hypercube Tic-Tac-Toe\", More Games of No Chance, MSRI Publ. 42 (2002), p. 168; J. Beck, Combinatorial Games: Tic-Tac-Toe Theory (2008), Open Problem 34.1.",
+  "url": "https://library.slmath.org/books/Book42/files/golomb.pdf",
+  "found_by": "Claude",
+  "lean_by": "Claude",
+  "label": "lean",
+  "checked": "2026-12-24",
+  "rank": 0.45,
+  "new": "partly anticipated",
+  "doubt": "R. Schroeppel had it for n ≥ 3d (in Beck's book, 2008); the boards with about 2.885d ≤ n < 3d were found nowhere."
+}
