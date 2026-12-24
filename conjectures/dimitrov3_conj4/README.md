@@ -4,6 +4,8 @@
 
 **Read:** [idea of the proof](#idea-of-the-proof) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean)
 
+**How to cite.** Marcos Martín Salvador, "Dimitrov's Conjecture 4", conjecture-proofs, 27 November 2026, <https://github.com/marcosmartinsalvador/conjecture-proofs/tree/main/conjectures/dimitrov3_conj4>. Somebody else had this result first, so please cite their work before this page (see below).
+
 | | |
 |---|---|
 | Kind | Known result |

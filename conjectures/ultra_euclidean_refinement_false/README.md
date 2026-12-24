@@ -4,6 +4,8 @@
 
 **Read:** [idea of the proof](#idea-of-the-proof) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean)
 
+**How to cite.** Marcos Martín Salvador, "The refinement conjecture for ultra-Euclidean functions", conjecture-proofs, 27 November 2026, <https://github.com/marcosmartinsalvador/conjecture-proofs/tree/main/conjectures/ultra_euclidean_refinement_false>.
+
 | | |
 |---|---|
 | Kind | Full resolution |

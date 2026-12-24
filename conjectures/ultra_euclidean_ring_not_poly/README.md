@@ -4,6 +4,8 @@
 
 **Read:** [idea of the proof](#idea-of-the-proof) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean)
 
+**How to cite.** Marcos Martín Salvador, "Rings with an ultra-Euclidean function need not be fields or K[x]", conjecture-proofs, 27 November 2026, <https://github.com/marcosmartinsalvador/conjecture-proofs/tree/main/conjectures/ultra_euclidean_ring_not_poly>.
+
 | | |
 |---|---|
 | Kind | Full resolution |

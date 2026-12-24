@@ -12,6 +12,8 @@ The versions of the question with extra conditions on the drawing stay open.
 
 **Archived copy.** Zenodo, version 1 of 23 December 2026: [doi:10.5281/zenodo.25572189](https://doi.org/10.5281/zenodo.25572189). This page is the current version.
 
+**How to cite.** Marcos Martín Salvador, "Every tree can be drawn in linear area", conjecture-proofs, 22 December 2026, [doi:10.5281/zenodo.25572189](https://doi.org/10.5281/zenodo.25572189).
+
 | | |
 |---|---|
 | Kind | Full resolution (a proof) |

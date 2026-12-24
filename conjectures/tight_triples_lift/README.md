@@ -13,6 +13,8 @@ Claude.
 
 **Read:** [idea of the proof](#idea-of-the-proof) · [written proof of the two steps](PROOF.md) · [machine check](#machine-check) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean)
 
+**How to cite.** Marcos Martín Salvador, "Tight Hamilton cycles for triples, up to 64 points", conjecture-proofs, 12 December 2026, <https://github.com/marcosmartinsalvador/conjecture-proofs/tree/main/conjectures/tight_triples_lift>.
+
 | | |
 |---|---|
 | Kind | Partial result: finitely many orders and two infinite families of a conjecture made for all orders |

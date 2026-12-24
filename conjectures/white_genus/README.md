@@ -18,6 +18,8 @@ the review and the Lean version were made with Claude.
 
 **Read:** [idea of the proof](#idea-of-the-proof) · [written proof](PROOF.md) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean) · [who had what first](#is-it-new)
 
+**How to cite.** Marcos Martín Salvador, "White's conjecture on the genus of complete tripartite graphs", conjecture-proofs, 12 December 2026, <https://github.com/marcosmartinsalvador/conjecture-proofs/tree/main/conjectures/white_genus>. Somebody else had this result first, so please cite their work before this page (see below).
+
 | | |
 |---|---|
 | Kind | Known result: announced as proved by Ellingham, Stephens and Zha in 2017 and 2018, without a published proof as far as we found |

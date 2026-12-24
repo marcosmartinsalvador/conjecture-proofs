@@ -12,6 +12,8 @@ and its Lean version were produced by OpenAI's GPT-6.3 Astra and reviewed with C
 
 **Read:** [written proof](PROOF.md) · [idea of the proof](#idea-of-the-proof) · [machine check](#machine-check) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean) · [is it new?](#is-it-new)
 
+**How to cite.** Marcos Martín Salvador, "The thickness of complete bipartite graphs", conjecture-proofs, 12 December 2026, <https://github.com/marcosmartinsalvador/conjecture-proofs/tree/main/conjectures/bipartite_thickness>.
+
 | | |
 |---|---|
 | Kind | Full resolution: the conjecture as printed |

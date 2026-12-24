@@ -13,6 +13,8 @@ were produced by OpenAI's GPT-6.3 Astra, then checked and reviewed with Claude.
 
 **Read:** [what is proved](#what-is-proved) · [idea of the proof](#idea-of-the-proof) · [machine check](#machine-check) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean) · [the construction in words](PROOF.md) · [is it new?](#is-it-new)
 
+**How to cite.** Marcos Martín Salvador, "The Oberwolfach problem for any number of large tables", conjecture-proofs, 22 December 2026, <https://github.com/marcosmartinsalvador/conjecture-proofs/tree/main/conjectures/oberwolfach_full>.
+
 | | |
 |---|---|
 | Kind | Partial. Two sufficient conditions, for any number of tables. The Oberwolfach problem for every list of tables stays open |

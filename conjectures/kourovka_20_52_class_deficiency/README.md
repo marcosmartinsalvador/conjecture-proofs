@@ -6,6 +6,8 @@
 
 **Archived copy.** Zenodo, version 1 of 5 December 2026: [doi:10.5281/zenodo.24858377](https://doi.org/10.5281/zenodo.24858377). This page is the current version.
 
+**How to cite.** Marcos Martín Salvador, "Kourovka problem 20.52: the odd half", conjecture-proofs, 27 November 2026, [doi:10.5281/zenodo.24858377](https://doi.org/10.5281/zenodo.24858377).
+
 | | |
 |---|---|
 | Kind | Partial result. The problem as a whole has been answered (no) by others |

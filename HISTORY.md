@@ -5,6 +5,8 @@ file.
 
 ## 2026-12-24
 
+- **Every result page now says how to cite it**: author, title, the day it was first published here, and the DOI if it has one. On the
+  pages of known results the line asks to cite the earlier work first. No statement, proof, kind or rank changed.
 - **New result: [the shuffle-exchange conjecture is false](conjectures/shuffle_exchange/).** 2n − 1 rounds of a perfect shuffle and a column of switches do not
   reach every order of 2ⁿ packets for any n ≥ 5, and the same holds for k-way switches with k ≥ 3 and n ≥ 3 (the case n = 3 is Chojecki's, July 2026).
   With what others proved true, every case of the conjecture is decided. The whole proof is checked in Lean.
