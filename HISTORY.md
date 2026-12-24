@@ -5,6 +5,9 @@ file.
 
 ## 2026-12-24
 
+- **Now both halves: [Eppinger's conjecture on symmetric deletions in search trees](conjectures/hibbard_deletion_coin/)** (1983). Until now this page had the first half, that the average depth of a key stays of order log n, and the second half was listed as open below.
+  Now this is proved too: after n³ or more random updates the average depth is at most 94% of that of a fresh random tree, for large n, by turns and with a coin, when the side counts at every deletion, as in Eppinger's program. For the textbook rule only the first half is proved.
+  Checked in Lean from start to finish (statement sha256 `42f9929822dece0b`, proof sha256 `3831e2fbe1b40004`, 114 files). The page has a new title.
 - **New partial result: [two cycles of length k + 1 that share three to six vertices](conjectures/winter_cycles_six/)**, a step towards Kotzig's conjecture of 1974 on graphs with exactly one path of length k between any two vertices, which stays open for k ≥ 21.
   Two cycles of length k + 1 with no common edge and 3 to 6 common vertices give two different paths of length k with the same ends (Winter's conjecture of 2016 for these sizes). Sizes 3 and 4 are Winter's; Kotzig announced 5 and 6 in 1983, and we found no printed proof.
   Checked in Lean from start to finish, a case check of 558,305 cases included (statement sha256 `7a663f58cafbf4e5`, proof sha256 `85751edd6bead697`, 36 files).

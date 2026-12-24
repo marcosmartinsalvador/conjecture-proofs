@@ -1,4 +1,5 @@
 import conjectures.hibbard_deletion_coin.Statement
+import Mathlib.Algebra.BigOperators.Field
 
 /-! Small checks of the definitions in the statement. -/
 
@@ -69,3 +70,17 @@ example (join : Bool → BinaryTree ℕ → BinaryTree ℕ → BinaryTree ℕ) (
   unfold averageDepth
   simp only [afterUpdates, h]
   simp [Fintype.card_perm, Nat.factorial]
+
+/-- Without updates, three keys have the average depth 8/9: four of the six orders give a path, with
+the depths 0, 1, 2, and two orders give a root with two children. -/
+example (join : Bool → BinaryTree ℕ → BinaryTree ℕ → BinaryTree ℕ) (side : ℕ → Bool) :
+    averageDepth join side 3 0 = 8 / 9 := by
+  have h : ∑ σ : Equiv.Perm (Fin (3 + 0)), (insertAll (fun i => if h : i < 3 + 0 then
+      ((σ ⟨i, h⟩ : Fin (3 + 0)) : ℕ) else 0) 3).depthSum 0 = 16 := by decide +kernel
+  have h' : ∑ σ : Equiv.Perm (Fin (3 + 0)), ((insertAll (fun i => if h : i < 3 + 0 then
+      ((σ ⟨i, h⟩ : Fin (3 + 0)) : ℕ) else 0) 3).depthSum 0 : ℝ) = 16 := by exact_mod_cast h
+  unfold averageDepth
+  simp only [afterUpdates, Finset.univ_unique, Finset.sum_singleton, ← Finset.sum_div]
+  rw [h']
+  simp [Fintype.card_perm, Nat.factorial]
+  norm_num

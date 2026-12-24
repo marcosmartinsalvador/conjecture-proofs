@@ -27,8 +27,8 @@ proofs to understand them myself. So far:
 |---|:---:|---|:---:|
 | **1.** [Leighton's question on the layout area of planar networks](conjectures/planar_layout_area/) | 1981 | **16.** [Sleator's path-balanced search trees](conjectures/path_balanced_bst/) | 2018 |
 | **2.** [Simple symmetric Venn diagrams for every prime number of curves](conjectures/simple_symmetric_venn/) | 2005 | **17.** [Kotzig's problem on splitting complete graphs into cubes](conjectures/kotzig_cubes/) † | 1979 |
-| **3.** [Ziegler's question on polyhedral surfaces of high genus](conjectures/polyhedral_surface_genus/) | 2004 | **18.** [Beineke–Harary–Moon's thickness formula for complete bipartite graphs](conjectures/bipartite_thickness/) † | 1964 |
-| **4.** [Symmetric deletion in search trees, left open in Culberson's thesis](conjectures/hibbard_deletion_coin/) | 1986 | **19.** [Oberwolfach problem with four tables](conjectures/oberwolfach_many/) † | 1967 |
+| **3.** [Eppinger's conjecture on symmetric deletions in search trees](conjectures/hibbard_deletion_coin/) | 1983 | **18.** [Beineke–Harary–Moon's thickness formula for complete bipartite graphs](conjectures/bipartite_thickness/) † | 1964 |
+| **4.** [Ziegler's question on polyhedral surfaces of high genus](conjectures/polyhedral_surface_genus/) | 2004 | **19.** [Oberwolfach problem with four tables](conjectures/oberwolfach_many/) † | 1967 |
 | **5.** [Culberson–Munro's conjecture on Hibbard's deletion in search trees](conjectures/hibbard_deletion/) | 1990 | **20.** [Oberwolfach problem with three tables](conjectures/oberwolfach_three/) † | 1967 |
 | **6.** [Harary–Kainen–Schwenk's crossing number conjecture for products of cycles](conjectures/torus_grid_crossing/) | 1973 | **21.** [Mahmoodian–Mirzakhani's 5-cycle conjecture](conjectures/tripartite_c5/) | 1995 |
 | **7.** [Pak–Wilson's polynomial grid conjecture for triangulated polyhedra](conjectures/steinitz_polynomial_grid/) | 2017 | **22.** [Tree Product Conjecture for linear growth](conjectures/tree_product_linear_growth/) | 2022 |

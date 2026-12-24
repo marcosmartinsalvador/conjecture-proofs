@@ -1,6 +1,10 @@
-# Symmetric deletions keep the average depth of order log n, by turns or with a coin
+# Symmetric deletions keep the average depth of order log n, and below that of a fresh random tree
 
-**Theorem** (`Statement.lean`, whole proof in Lean). There are constants 0 < c < C such that for all n >= 2 and all T >= 0: insert n keys in random order in an empty search tree, then T times delete a random key and insert a
+**Theorem** (`Statement.lean`, whole proof in Lean; both halves of Eppinger's conjecture of 1983). Two parts, `StaysShallow` and `GetsShorter`.
+
+**Shorter than a fresh tree** (rule (1) below, Eppinger's own). There is an N such that for all n >= N and all T >= n^3, by turns (either side first) or with a coin: the average depth after T updates is at most 94% of the average depth before the first update, in a tree of n random keys. Proof: section 9.
+
+**Order log n.** There are constants 0 < c < C such that for all n >= 2 and all T >= 0: insert n keys in random order in an empty search tree, then T times delete a random key and insert a
 new random key; all orders of the n + T keys are equally likely. The sides of the deletions *take turns* (right, left, right, ..., or left first), or a fair coin chooses each of them. Then c log n <= expected average depth of a key <= C log n, in each of the three cases.
 This holds for both rules: (1) *the side counts always:* Hibbard's rule or its mirror image in full; (2) *the textbook rule* (Knuth's form): if one subtree is empty, the other one moves up; only with two subtrees the side chooses the next larger or the next smaller key. (By turns the side changes after every deletion, also after one that did not need it.)
 
@@ -69,5 +73,23 @@ of an old stamp.
 **The first n keys** (`Sparse`, `SparseFar`, `SparseSum`, `FirstT`). The relabelling of section 6 fails, because stamps vanish. Instead cut the first keys into the groups q <= stamp < 2q (or 2q + 1). Only the first 2q slots matter for one group; their keys lie n/q apart in units of M, and the older stamps are
 at the keys of the first q slots. Section 5 with this longer unit gives at most C n pairs for each group, with the same C for all q, and there are log2 n + 1 groups.
 
+## 9. Shorter than a fresh tree
+Rule (1), T >= n^3. In a fresh tree v is an ancestor of i with the chance 1/(|i - v| + 1), so the average depth is at least 2 log n - 4 (`Fresh`). After T updates it is at most 1.878 log n + C, and 1.878 < 0.94 * 2:
+
+**Old keys do not count.** Ages beyond n^3 cost O(n) pairs, and so does each of the finitely many windows between d n^3 and n^3 (section 5; d is small and fixed). So only the v inserted in the last W = d n^3 updates matter (`Recent`).
+
+**Three walkers.** When v is born, let a < v < b be its two neighbours. As long as a, v, b have not met, the keys below v lie between the walkers of a and b. X and Y are the distances from a to v and from v to b, in mean gaps, and Z = X + Y. Each of the three does fair hops, two of them can move in one update only if they meet.
+- *The potential* G = XYZ/4 - X^2 Y^2/Z is >= 0 and is 0 when v meets a or b. In one update it goes down on average by a multiple of (Z - 5 XY/Z + X^2 Y^2/Z^3)/n. At birth it is O(1). So, summed over all v alive at the end, the mean of Z is at most 5 times the mean of XY/Z, up to e n log n + C n for each e > 0 (`Taylor`, `Step3`, `Main1`, `Circle`; `Big` for walkers that are nearly all round the circle).
+  The hops are not independent and their variances depend on what is known. Three things repair this: G is taken at the expected later places, whose drift is exactly 0; the variance is the same for all states up to a bounded error (`Var`, `Shift`, `Unif`); and the cross terms are small if the walkers are far apart (`Osc`, `Cross`, `Err`, `Weight`), while walkers near each other meet soon and count little (`Near`, `Near2`, `Lyap`, `Sums`, `Sums2`).
+- *Entropy.* The arcs (a, b) of the alive v are nested or disjoint, and a later arc lies on one side of an earlier v. Cutting an arc of length Z in X and Y gains X log(Z/X) + Y log(Z/Y), and for each place the gains telescope: together at most n log n + O(n) (`Arcs`, `Arcs2`). Each gain is at least (8/3) XY/Z (`Gain`).
+- Together: the sum of Z is at most (5 * 3/8 + e) n log n + C n = (15/8 + e) n log n + C n (`Total`).
+
+**From walkers to pairs** (`Split`). Take a pair (i, v), i on the left of v, v the oldest from i to v. If no key on the right of v is older, v is the oldest of all keys from i on: at most one v for each i, so at most n pairs. If older keys are on both sides of v, then a, v, b have not met and i is one of the keys between a and v; on average there are at most X + O(1 + D) of them (`Birth`, `Fw`, `KeyNum`). With the mirror image (`Mirror`), X + Y = Z.
+
+**The left spine** (`Spine`, `SpineAv`). What remains are the v with an older key on their right and none on their left. For each window of ages they cost only e n pairs, if t = sqrt(w/n + 1) is small against n: section 5, but without an old walker on the left. If v is within b n of the edge, only b n cuts matter; if it is farther,
+all cuts are farther than b n/4 away, and the bound for a cut at distance l gains the factor t/l (`FarL`). There are O(log n) windows.
+
+**Random orders and random places.** With M >= 1000 (n + T)^2 the count over all orders is at most 1000/999 times the count on the grid (`Sharp`).
+
 ## What it does not cover
-That the average depth falls *below* that of a fresh random tree, which is what the tests show. And, for the textbook rule by turns, the variant in which the side changes only after a deletion with two subtrees.
+For the textbook rule: that the average depth falls below that of a fresh random tree, and by turns the variant in which the side changes only after a deletion with two subtrees. The exact constant: tests and a calculation for three walkers point to 3 sqrt(3)/pi = 1.654 in place of 1.878, that is, 83% of a fresh tree for very large n (88% in tests of the usual sizes).
