@@ -1,0 +1,17 @@
+{
+  "slug": "hibbard_deletion",
+  "title": "Depth of search trees after long random updates with Hibbard's deletion",
+  "name": "Culberson–Munro's conjecture on Hibbard's deletion in search trees",
+  "kind": "full",
+  "outcome": "Proved",
+  "summary": "Insert n random keys in a binary search tree, then n² or more times delete a random key by Hibbard's rule and insert a new random key. The expected average depth of a key is then of order √n. The same holds for the textbook variant of the rule.",
+  "asked": "Culberson and Munro 1990; the rule is from Hibbard 1962",
+  "source": "J. Culberson and J. I. Munro, \"Analysis of the standard deletion algorithms in exact fit domain binary search trees\", Algorithmica 5 (1990), 295–311, pages 296 and 310.",
+  "url": "https://doi.org/10.1007/BF01840390",
+  "found_by": "Claude",
+  "lean_by": "Claude",
+  "label": "lean",
+  "checked": "2026-12-24",
+  "rank": 0.15,
+  "new": "fairly sure"
+}

@@ -5,6 +5,9 @@ file.
 
 ## 2026-12-24
 
+- **New result: [Hibbard's deletion in search trees](conjectures/hibbard_deletion/)**, the conjecture of Culberson and Munro (1990) on the deletion rule of Hibbard (1962). Insert n random keys in a binary search tree, then n² or more times delete a random key and insert a new random key:
+  the average depth of a key is then of order √n, for Hibbard's rule and for the textbook variant. Culberson and Munro had this for updates that put back the deleted key. What a coin toss between the next larger and the next smaller key does stays open.
+  Checked in Lean from start to finish (statement sha256 `a373635d8c340d4f`, proof sha256 `87b733e307a490c1`, 23 files).
 - **New result: [polyhedral surfaces of high genus](conjectures/polyhedral_surface_genus/)**, the question of Ziegler (2004) on the largest genus of a surface of flat triangles in space with n vertices. For every m there is one with 6m vertices and genus (m−1)²,
   so the right order is n²; the record since McMullen, Schulz and Wills (1983) was n log n. The proof starts from an array of triangles of I. Pak (23 December 2026). The exact maximum stays open.
   Checked in Lean from start to finish (statement sha256 `2280227f9da92114`, proof sha256 `2633ba234fffec0c`, 8 files).
