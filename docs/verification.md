@@ -116,11 +116,11 @@ of the 41 it re-checked between about 4,500 and 54,000 definitions and theorems,
 a few seconds; the three-table proof, which holds large finite computations, took six and a half
 minutes. For the result that is only partly in Lean, this covers the part that is.
 
-On GitHub it runs whenever a proof is added or changed, after the main checker. There are two exceptions,
-both added later and nearly all data: [the four-table proof](../conjectures/oberwolfach_many/), about
-678,000 lines, for which the main checker alone needs about seven hours, and [the proof on Meir and Moser's squares](../conjectures/meir_moser_squares/), 82 MB.
-That is more than GitHub allows, so the main checker was run by hand, its output is on the
-result's page, and GitHub only compiles the proof. nanoda has not been run on these two.
+On GitHub it runs whenever a proof is added or changed, after the main checker. There are three exceptions,
+all added later and with a lot of data: [the four-table proof](../conjectures/oberwolfach_many/), about
+678,000 lines, for which the main checker alone needs about seven hours, [the proof on Meir and Moser's squares](../conjectures/meir_moser_squares/), 82 MB, and [the proof on two cycles that share up to six vertices](../conjectures/winter_cycles_six/), nearly three hours.
+That is more than the time limit of the check on GitHub, so the main checker was run by hand, its output is on the
+result's page, and GitHub only compiles the proof. nanoda has not been run on these three.
 
 ## A note on comments in the Lean files
 
@@ -141,5 +141,5 @@ tools/check_lean.sh <folder>
 `./setup.sh` installs `elan`, the Lean toolchain (about 3 GB) and Mathlib with its
 prebuilt cache (about 7 GB). On a 4-core machine it takes a few minutes; a check then
 takes from about half a minute to about 25 minutes, depending on the result. The three-table proof takes
-about 50 minutes, the four-table proof about seven hours and the proof on Meir and Moser's squares several hours (54 minutes with four files at a time). If you
+about 50 minutes, the proof on two cycles nearly three hours, the four-table proof about seven hours and the proof on Meir and Moser's squares several hours (54 minutes with four files at a time). If you
 already have Lean, `lake exe cache get && lake build` builds every result without the checker.
