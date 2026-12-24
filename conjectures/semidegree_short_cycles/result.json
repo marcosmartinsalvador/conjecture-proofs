@@ -1,0 +1,16 @@
+{
+  "slug": "semidegree_short_cycles",
+  "title": "Minimum in- and out-degree n/4 forces a directed cycle of length at most 4",
+  "kind": "partial",
+  "outcome": "Proved for length 4",
+  "summary": "If all in-degrees and all out-degrees of a digraph on n vertices are at least n/4, it has a directed cycle of length at most 4. The Caccetta–Häggkvist conjecture asks this with out-degrees only, and for every length.",
+  "asked": "Behzad, Chartrand and Wall 1970",
+  "source": "M. Behzad, G. Chartrand and C. E. Wall, \"On minimal regular digraphs with given girth\", Fund. Math. 69 (1970), 227–231, and L. Caccetta and R. Häggkvist, \"On minimal digraphs with given girth\", Congr. Numer. 21 (1978), 181–187, as stated by B. D. Sullivan, arXiv:math/0605646, Conjectures 2.1 and 6.1.",
+  "url": "https://arxiv.org/abs/math/0605646",
+  "found_by": "Claude",
+  "lean_by": "Claude",
+  "label": "lean",
+  "checked": "2026-12-24",
+  "rank": 4.05,
+  "new": "fairly sure"
+}
