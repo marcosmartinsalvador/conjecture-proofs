@@ -8,6 +8,9 @@ file.
 - **New partial result: [Razborov's theorem on short directed cycles, for every length](conjectures/short_cycles_forbidden_patterns/)**, a step towards the conjecture of Caccetta and Häggkvist (1978), which stays open.
   The conjecture holds, for every cycle length, for digraphs with no induced in-pendant, out-pendant or quasi-cycle; in-fan or squared path can take the place of the out-pendant. Razborov (2012) proved it for triangles. This answers a question of Bai (2014) and contains a theorem of Lichiardopol (2013).
   Checked in Lean from start to finish (statement sha256 `c86e25a275735ef2`, proof sha256 `1db37e2db75eeb1e`, 6 files).
+- **[Squares of side 1/2, 1/3, 1/4, ... fill a rectangle](conjectures/meir_moser_squares/) is now checked in Lean from start to finish**, the first 8.6 thousand million squares included (statement sha256 `0081a12461495058`, proof sha256 `613d069b530ea49b`, 166 files).
+  The answer itself stays a known result: Letian Cheng was the first to post it. The page is written anew around the Lean proof, which has a shorter start and another rectangle; the proof on paper of the same morning is kept in `first_version/`.
+  GitHub only compiles this proof, because the checker takes too long for it there; `.github/workflows/lean.yml` and the notes in `docs/` say so.
 - **New partial result: [minimum in- and out-degree n/4 forces a directed cycle of length at most 4](conjectures/semidegree_short_cycles/)**, a step towards the conjecture of Caccetta and Häggkvist (1978), which stays open.
   With all degrees equal it is the case of girth 5 of the conjecture of Behzad, Chartrand and Wall (1970). Behind it is a theorem on the vertices within j + 1 steps of a vertex, for every j, that contains Seymour's second neighbourhood conjecture (OpenAI 2026) as the case j = 1.
   Checked in Lean from start to finish (statement sha256 `4f1e681a939f0a93`, proof sha256 `337789ebe3fdb258`, 9 files).
