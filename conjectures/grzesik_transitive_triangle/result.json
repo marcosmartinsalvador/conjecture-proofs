@@ -1,0 +1,16 @@
+{
+  "slug": "grzesik_transitive_triangle",
+  "title": "Short directed cycles when there is no transitive triangle",
+  "kind": "partial",
+  "outcome": "Proved for k = 1",
+  "summary": "Every oriented graph on n vertices with no directed cycle of length at most l and no transitive triangle has a vertex of out-degree at most n/(l+1). This is the case k = 1 of the conjecture; the cases k ≥ 2 stay open.",
+  "asked": "Grzesik 2017",
+  "source": "A. Grzesik, \"On the Caccetta–Häggkvist conjecture with a forbidden transitive tournament\", Electronic J. Combin. 24(2) (2017), P2.19, Conjecture 2.",
+  "url": "https://doi.org/10.37236/5954",
+  "found_by": "Claude",
+  "lean_by": "Claude",
+  "label": "lean",
+  "checked": "2026-12-24",
+  "rank": 4.15,
+  "new": "fairly sure"
+}
