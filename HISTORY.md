@@ -3,6 +3,12 @@
 What was added, corrected or reclassified, newest first. Nothing is removed from this
 file.
 
+## 2026-12-24
+
+- **Triangulated polyhedra: a later paper added to [the page](conjectures/steinitz_polynomial_grid/#what-came-after).** I. Pak
+  (hexagon:2612.06450, 23 December 2026) builds on this proof and lowers the bound from n^{2281} to O(n^{13.495}); he also gives examples
+  that need n^{3/2}. His paper credits this proof for the tripods and their masses. The statement, the proof and the Lean files did not change.
+
 ## 2026-12-23
 
 - **Every tree in linear area is archived on Zenodo too** ([10.5281/zenodo.25572189](https://doi.org/10.5281/zenodo.25572189)), with the

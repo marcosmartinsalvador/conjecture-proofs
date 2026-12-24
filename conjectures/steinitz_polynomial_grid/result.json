@@ -4,7 +4,7 @@
   "name": "Pak–Wilson's polynomial grid conjecture for triangulated polyhedra",
   "kind": "full",
   "outcome": "Proved",
-  "summary": "There is a constant C such that every convex polyhedron with n corners and only triangular faces can be redrawn, with the same faces, with all corners at whole-number points between 0 and n^C. The best bound before was n^{O(log n)}. For polyhedra with larger faces the question stays open.",
+  "summary": "There is a constant C such that every convex polyhedron with n corners and only triangular faces can be redrawn, with the same faces and all corners at whole-number points between 0 and n^C. The best bound before was n^{O(log n)}. Pak has since built on it: O(n^{13.495}). For polyhedra with larger faces the question stays open.",
   "asked": "Pak and Wilson 2017; Ziegler 1995 for all polyhedra",
   "source": "I. Pak and S. Wilson, \"A quantitative Steinitz theorem for plane triangulations\", arXiv:1311.0558 (2013), section 6.1; published as \"Skyscraper polytopes and realizations of plane triangulations\", J. Combin. Theory Ser. B 127 (2017), 82–110.",
   "url": "https://arxiv.org/abs/1311.0558",
