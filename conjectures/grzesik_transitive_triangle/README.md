@@ -2,7 +2,7 @@
 
 **Theorem.** Let D be an oriented graph on n vertices with no directed cycle of length at most l and no transitive triangle (x → y → z with x → z). Then some vertex has out-degree at most n/(l+1). This holds for every l, and the bound cannot be improved.
 
-**The whole proof is checked in Lean.** This is the case k = 1 of a conjecture of Grzesik (2017), whose cases together imply the conjecture of Caccetta and Häggkvist (1978). Known before were l = 3, which is Mantel's theorem, and bipartite graphs (2026).
+**The whole proof is checked in Lean.** This is the case k = 1 of a conjecture of Grzesik (2017), whose cases together imply the conjecture of Caccetta and Häggkvist (1978). Known before were l = 3, which is Mantel's theorem, bipartite graphs (2026), and bounds of N. Ma (2026) that come very close for l = 4 and l = 5.
 The cases k ≥ 2 and the conjecture of 1978 stay open. The proof and the Lean version were made with Claude.
 
 **Read:** [written proof](PROOF.md) (one page) · [idea of the proof](#idea-of-the-proof) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean)
@@ -90,7 +90,7 @@ reading [`Statement.lean`](Statement.lean) next to the source.
 
 ## Is it new?
 
-**Fairly sure.** For l ≥ 4 no proof of this case, and no claim of one, was found.
+**Fairly sure.** For l ≥ 4 nobody was found with the sharp bound for every n.
 
 **What was searched**, on 24 December 2026, before the proof and after it: arXiv, zbMATH Open, OpenAlex, DataCite, Zenodo and Hexagon, by the names of the conjecture and of the objects (transitive triangle, transitive tournament, directed girth, minimum out-degree);
 GitHub; the public collections and registries of machine-found proofs listed in [the prior-art note](../../docs/prior-art.md); and general web searches.
@@ -102,7 +102,7 @@ GitHub; the public collections and registries of machine-found proofs listed in 
 | The conjecture; the case k = 2, l = 3 | A. Grzesik, [Electronic J. Combin. 24(2), P2.19](https://doi.org/10.37236/5954) | 2017 |
 | The case l = 3, which is Mantel's theorem once the directions are forgotten | W. Mantel; remarked by Grzesik | 1907 |
 | Bipartite digraphs, every l | [arXiv:2612.37087](https://arxiv.org/abs/2612.37087) | 2026 |
-| Bounds below n/l, not sharp, for some small l and small forbidden transitive tournaments | N. Ma, [Zenodo 24841262](https://zenodo.org/records/24841262) | 2026 |
+| For l = 4 less than 0.2002 n and for l = 5 less than 0.1670 n, for every n, by flag algebras. Out-degrees are whole numbers, so this already gives the sharp bound for up to 1,000 points (l = 4) and 500 points (l = 5). Also bounds for other small forbidden transitive tournaments | N. Ma, [Zenodo 24841262](https://zenodo.org/records/24841262) | 2026 |
 
 **Not searched, or not readable:** MathSciNet, which does not open from the machines used here. If you know of earlier work, please [open an issue](../../README.md#corrections).
 
