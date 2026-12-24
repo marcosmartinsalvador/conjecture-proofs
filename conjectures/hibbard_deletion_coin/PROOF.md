@@ -1,10 +1,16 @@
-# With a fair coin, long random updates keep the average depth of order log n
+# Symmetric deletions keep the average depth of order log n, by turns or with a coin
 
 **Theorem** (`Statement.lean`, whole proof in Lean). There are constants 0 < c < C such that for all n >= 2 and all T >= 0: insert n keys in random order in an empty search tree, then T times delete a random key and insert a
-new random key; all orders of the n + T keys are equally likely, and a fair coin is thrown for each deletion. Then c log n <= expected average depth of a key <= C log n. This holds for both ways to use the coin:
-(1) *the coin counts always:* Hibbard's rule or its mirror image in full; (2) *the textbook rule* (Knuth's form): if one subtree is empty, the other one moves up; only with two subtrees the coin chooses the next larger or the next smaller key.
+new random key; all orders of the n + T keys are equally likely. The sides of the deletions *take turns* (right, left, right, ..., or left first), or a fair coin chooses each of them. Then c log n <= expected average depth of a key <= C log n, in each of the three cases.
+This holds for both rules: (1) *the side counts always:* Hibbard's rule or its mirror image in full; (2) *the textbook rule* (Knuth's form): if one subtree is empty, the other one moves up; only with two subtrees the side chooses the next larger or the next smaller key. (By turns the side changes after every deletion, also after one that did not need it.)
 
-Sections 1 to 7 prove rule (1), section 8 rule (2). This page is a map of the proof; the names in brackets are the Lean files, where every step is written out.
+Sections 1 to 7 prove rule (1), section 8 rule (2). Section 0 says how turns and coins are one proof. This page is a map of the proof; the names in brackets are the Lean files, where every step is written out.
+
+## 0. Turns and coins at once
+Every update goes to the right with a chance p, and the update after it with the chance 1 - p (`Way`). A fair coin is p = 1/2, and taking turns is p = 1 or p = 0. All bounds below are uniform in p. "The side of the coin" means this side. The mirror image exchanges p and 1 - p. Three steps need more than for a coin:
+- *No drift:* the mirror image only gives x(p, w) = -x(1 - p, w) for the drift x with fresh keys. But one update moves little: x(p, w + 1) = (1 - 1/n) x(1 - p, w) + O(1/n) if it is the first one, and x(p, w + 1) = x(p, w) + O(1/n) if it is the last one. So x = O(1/n) (`Sym`, `Drift`).
+- *Two walkers meet:* a walker whose side has no chance now has it one update later. So take two updates in a row and compare "hop to one side" with "refresh a slot, then hop to the other side" (`Jump`, `Apart`, `Twice`, `Chance`).
+- *No contact for a long time:* the same wait of one update, with two bounds in place of one, for the two phases (`Alive`, `Alive2`).
 
 ## 1. From trees to walkers
 - Give every key a *stamp*: the time of its insertion. If x is deleted and the key y chosen by the coin replaces it, y gets the older of the two stamps. Then the tree is always the "oldest on top" tree, and v is an ancestor of i exactly when v
@@ -64,4 +70,4 @@ of an old stamp.
 at the keys of the first q slots. Section 5 with this longer unit gives at most C n pairs for each group, with the same C for all q, and there are log2 n + 1 groups.
 
 ## What it does not cover
-Taking turns between the two sides instead of a coin, and that the average depth falls *below* that of a fresh random tree, which is what the tests show.
+That the average depth falls *below* that of a fresh random tree, which is what the tests show. And, for the textbook rule by turns, the variant in which the side changes only after a deletion with two subtrees.
