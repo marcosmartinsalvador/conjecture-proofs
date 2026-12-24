@@ -1,0 +1,17 @@
+{
+  "slug": "normality_measure_minimum",
+  "title": "The smallest normality measure of a binary sequence has order log N",
+  "name": "Alon–Kohayakawa–Mauduit–Moreira–Rödl's gap for the normality measure",
+  "kind": "full",
+  "outcome": "Proved: the order is log N",
+  "summary": "There are constants c, C > 0 such that for all large N every binary sequence of length N has normality measure at least c·log N, and some binary sequence of length N has normality measure at most C·log N.",
+  "asked": "Alon, Kohayakawa, Mauduit, Moreira and Rödl 2006",
+  "source": "N. Alon, Y. Kohayakawa, C. Mauduit, C. G. Moreira and V. Rödl, \"Measures of pseudorandomness for finite sequences: minimal values\", Combin. Probab. Comput. 15 (2006), the gap in (13).",
+  "url": "https://web.math.princeton.edu/~nalon/PDFS/minima1.pdf",
+  "found_by": "Claude",
+  "lean_by": "Claude",
+  "label": "lean",
+  "checked": "2026-12-24",
+  "rank": 18.5,
+  "new": "fairly sure"
+}
