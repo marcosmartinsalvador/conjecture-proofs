@@ -1,0 +1,17 @@
+{
+  "slug": "polyhedral_surface_genus",
+  "title": "Polyhedral surfaces with n vertices and genus of order n²",
+  "name": "Ziegler's question on polyhedral surfaces of high genus",
+  "kind": "full",
+  "outcome": "Answered: order n²",
+  "summary": "For every m there is a closed surface of flat triangles in R³, without self-intersections, with 6m vertices and genus (m−1)². By counting, n vertices give genus at most (n−3)(n−4)/12, so the largest genus has order n². The exact maximum stays open.",
+  "asked": "Ziegler 2004; the record was from McMullen, Schulz and Wills 1983",
+  "source": "G. M. Ziegler, \"Polyhedral surfaces of high genus\", arXiv:math/0412093 (2004), abstract and introduction.",
+  "url": "https://arxiv.org/abs/math/0412093",
+  "found_by": "Claude",
+  "lean_by": "Claude",
+  "label": "lean",
+  "checked": "2026-12-24",
+  "rank": 0.1,
+  "new": "fairly sure"
+}
