@@ -1,7 +1,7 @@
 name: lean
 
 # Runs the checker. A full run replays every proof and takes about half an hour (without
-# the two longest, see the second job), so on
+# the three longest, see the second job), so on
 # a push or pull request only the results whose Lean files changed are checked. A
 # change to the checker, the pinned versions or the setup re-checks everything, and
 # so does a manual run (Actions tab, "Run workflow").
@@ -56,7 +56,7 @@ jobs:
             push)         range="$BEFORE..$SHA" ;;
             *)            range="all" ;;
           esac
-          scripts/changed_results.sh "$range" | { grep -vxE 'oberwolfach_many|meir_moser_squares' || true; } > /tmp/folders.txt
+          scripts/changed_results.sh "$range" | { grep -vxE 'oberwolfach_many|meir_moser_squares|winter_cycles_six' || true; } > /tmp/folders.txt
           echo "Results to check:"; cat /tmp/folders.txt
           echo "count=$(wc -l < /tmp/folders.txt | tr -d ' ')" >> "$GITHUB_OUTPUT"
       - name: Install Lean and Mathlib
@@ -81,9 +81,10 @@ jobs:
         if: steps.pick.outputs.count != '0'
         run: xargs scripts/second_checker.sh < /tmp/folders.txt
 
-  # Two proofs are nearly all data: four tables (about 678,000 lines) and Meir and Moser's
-  # squares (82 MB). The checker needs several hours for each, more than GitHub allows a job,
-  # so it is run by hand and its output is on the result's page. Here Lean compiles the whole
+  # Three proofs hold a lot of data: four tables (about 678,000 lines), Meir and Moser's
+  # squares (82 MB) and two cycles that share up to six vertices (13 MB). The checker needs
+  # hours for each, more than the time limit of the job above, so it is run by hand and its
+  # output is on the result's page. Here Lean compiles the whole
   # proof, several files at a time, and says which axioms `result` rests on. The second checker
   # is not run on them either.
   long-proofs:
@@ -93,7 +94,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        slug: [oberwolfach_many, meir_moser_squares]
+        slug: [oberwolfach_many, meir_moser_squares, winter_cycles_six]
     env:
       SLUG: ${{ matrix.slug }}
     steps:
