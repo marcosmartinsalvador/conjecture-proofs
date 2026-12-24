@@ -5,6 +5,9 @@ file.
 
 ## 2026-12-24
 
+- **New result: [the Oberwolfach problem for tables of 3 and 4](conjectures/oberwolfach_3_4/)**, a partial result. For any numbers of round tables of 3 and 4
+  there is a plan in which every two people sit next to each other exactly once, except for 3, 3 and 3, 3, 3, 3. Every n up to 100, all large n without a
+  bound and several families were known. Checked in Lean from start to finish (statement sha256 `f1dc145123204472`, proof sha256 `3a3f3e4faeb177de`, 47 files).
 - **New result: [angles in straight-line drawings of graphs](conjectures/angular_resolution/)**, a question that goes back to Formann, Hagerup, Haralambides, Kaufmann, Leighton,
   Symvonis, Welzl and Woeginger (1990) and is open problem 6 on graph drawing in the Handbook of Discrete and Computational Geometry (2017). Every graph of maximum degree d can be drawn with
   straight edges and all angles at least a constant times log d / d². The bound known before was a constant times 1/d², and some graphs allow no more than log d / d² (both 1990), so the gap is closed.

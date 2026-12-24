@@ -1,0 +1,18 @@
+{
+  "slug": "oberwolfach_3_4",
+  "title": "The Oberwolfach problem for tables of 3 and 4",
+  "kind": "partial",
+  "outcome": "Settled for cycles of lengths 3 and 4",
+  "summary": "Take any number of cycles of lengths 3 and 4, with n vertices in all. The complete graph on n vertices (minus a perfect matching if n is even) splits into copies of their disjoint union, except for two 3-cycles and for four 3-cycles. Other lists with many small cycles stay open.",
+  "asked": "Ringel 1967, as stated by Traetta 2024",
+  "source": "T. Traetta, \"A constructive solution to the Oberwolfach problem with a large cycle\", Discrete Math. 347 (2024), arXiv:2306.12713, page 1: the Oberwolfach problem of G. Ringel (1967), extended to even orders by C. Huang, A. Kotzig and A. Rosa (1979); here for lists of cycles of lengths 3 and 4, as in A. Shanmuga Vadivu and A. Muthusamy, AKCE Int. J. Graphs Comb. 16 (2019), 83-95.",
+  "url": "https://arxiv.org/abs/2306.12713",
+  "found_by": "Astra and Claude",
+  "lean_by": "Claude",
+  "label": "lean",
+  "machine_checked": true,
+  "checked": "2026-12-24",
+  "rank": 6.6,
+  "new": "partly anticipated",
+  "doubt": "Known before: every n up to 100, every large enough n (without a bound), and several families."
+}

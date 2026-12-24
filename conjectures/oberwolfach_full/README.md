@@ -47,7 +47,7 @@ Both are explicit constructions, with no "sufficiently large" in them. The progr
 
 **What it does not settle.** Lists whose average is below 44 and that contain a table of fewer than 23 seats. There the
 problem stays open for five or more tables and more than 100 people, apart from the families listed under
-[is it new?](#is-it-new). As lists go these are the majority, since most ways of dividing n people have many
+[is it new?](#is-it-new) and, since 24 December 2026, tables of 3 and 4 in any mixture, which have [a page of their own](../oberwolfach_3_4/). As lists go these are the majority, since most ways of dividing n people have many
 small tables. (The folder is called `oberwolfach_full` because the work in it aims at the whole problem.)
 
 **Who did what.** OpenAI's GPT-6.3 Astra found the construction, wrote the Lean proof, the programs in this folder and the

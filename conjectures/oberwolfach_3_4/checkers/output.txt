@@ -1,0 +1,3 @@
+200 correct plans accepted by both tests; 1000 damaged ones judged the same by both
+1598 plans, 3 to 192 people; wrong: []
+1283 pairs; {'few threes': 75, 'few fours': 100, 'frames': 185, 'one size': 58, 'special n': 19} ; covered by none: 896 (70 per cent)
