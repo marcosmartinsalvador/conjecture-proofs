@@ -214,6 +214,8 @@ def result_cell(r, others=()):
     out = f"{title_link(r)}<br>**{cell(r['outcome'])}.** {cell(r['summary'])}"
     if lean_part(r):
         out += f'<br>*Checked in Lean:* {cell(lean_part(r))}. The rest is proved on paper.'
+    elif on_paper(r) and r['kind'] == 'known':     # the others stand in a table of their own
+        out += '<br>*Proved on paper, not checked in Lean.*'
     if r.get('doubt'):
         out += f"<br>{DOUBT_MARK} {cell(r['doubt'])}"
     if others:
@@ -332,8 +334,8 @@ def tables(results):
             'Each of these settles part of a question.', ''] + (
                 table(part, results) if part else ['None yet.'])
     out += ['', '### Known results', '',
-            'Proved and checked in Lean here, but someone else had them first. They are not '
-            'claimed as new.', '']
+            'Proved here, but someone else had them first. They are not claimed as new. All are '
+            'checked in Lean, except where the row says otherwise.', '']
     if known:
         out += ['<details>', f'<summary>Show the {len(known)} known results, each with who '
                 'had it first</summary>', '', '| Result | Asked by | Who had it first |',

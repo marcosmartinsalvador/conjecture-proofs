@@ -5,6 +5,9 @@ file.
 
 ## 2026-12-24
 
+- **New page, a known result: [squares of side 1/2, 1/3, 1/4, ... fill a rectangle](conjectures/meir_moser_squares/)**, the question of Meir and Moser (1968). There is a rectangle of area π²/6 − 1 that holds one square of side 1/n for every
+  n ≥ 2 without overlaps. Letian Cheng was the first to post an answer, on the same day; the proof here was found independently. Both use the method that settled the twin question for rectangles 1/n × 1/(n+1) on 12 December 2026.
+  A proof on paper with a computed start, not checked in Lean yet.
 - **New result: [Hibbard's deletion in search trees](conjectures/hibbard_deletion/)**, the conjecture of Culberson and Munro (1990) on the deletion rule of Hibbard (1962). Insert n random keys in a binary search tree, then n² or more times delete a random key and insert a new random key:
   the average depth of a key is then of order √n, for Hibbard's rule and for the textbook variant. Culberson and Munro had this for updates that put back the deleted key. What a coin toss between the next larger and the next smaller key does stays open.
   Checked in Lean from start to finish (statement sha256 `a373635d8c340d4f`, proof sha256 `87b733e307a490c1`, 23 files).
