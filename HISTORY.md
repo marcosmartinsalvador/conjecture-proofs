@@ -8,6 +8,21 @@ file.
 - **New partial result: [two cycles of length k + 1 that share three to six vertices](conjectures/winter_cycles_six/)**, a step towards Kotzig's conjecture of 1974 on graphs with exactly one path of length k between any two vertices, which stays open for k ≥ 21.
   Two cycles of length k + 1 with no common edge and 3 to 6 common vertices give two different paths of length k with the same ends (Winter's conjecture of 2016 for these sizes). Sizes 3 and 4 are Winter's; Kotzig announced 5 and 6 in 1983, and we found no printed proof.
   Checked in Lean from start to finish, a case check of 558,305 cases included (statement sha256 `7a663f58cafbf4e5`, proof sha256 `85751edd6bead697`, 36 files).
+- **New partial result: [minimum in- and out-degree n/4 forces a directed cycle of length at most 4](conjectures/semidegree_short_cycles/)**, a step towards the conjecture of Caccetta and Häggkvist (1978), which stays open.
+  With all degrees equal it is the case of girth 5 of the conjecture of Behzad, Chartrand and Wall (1970). Behind it is a theorem on the vertices within j + 1 steps of a vertex, for every j, that contains Seymour's second neighbourhood conjecture (OpenAI 2026) as the case j = 1.
+  Checked in Lean from start to finish (statement sha256 `4f1e681a939f0a93`, proof sha256 `337789ebe3fdb258`, 9 files).
+- **New partial result: [Berge's strong path partition conjecture for k above half the number of vertices](conjectures/berge_side_arcs/)**, a case of the conjecture of Berge (1982), which stays open in general.
+  Every k-optimal path partition of a digraph on fewer than 2k vertices has k disjoint stable sets that meet each path p min(|p|, k) times. The same holds for every k when no directed cycle has side arcs into two different long paths.
+  Checked in Lean from start to finish (statement sha256 `0d244bf7b0d0bc10`, proof sha256 `af7caafa06555f60`, 8 files).
+- **New partial result: [Frankl's conjecture for large union-closed families of bounded VC dimension](conjectures/union_closed_bounded_vc/)**, a step towards the union-closed sets conjecture (1979), which stays open.
+  For every d there is N₀(d) such that every union-closed family of at least N₀(d) sets with VC dimension at most d has an element in more than half of its sets. In the same way, every large enough lattice of breadth at most d has a join-irreducible element below fewer than half of its elements.
+  It goes beyond [the result of the same day on small VC dimension](conjectures/union_closed_vc_dimension/), whose share only tends to one half; that page keeps its explicit bound and is now listed under this one.
+  Checked in Lean from start to finish (statement sha256 `8d14564df2fa7fed`, proof sha256 `8d48419defb184c9`, 15 files).
+- **Simple symmetric Venn diagrams is archived on Zenodo too** ([10.5281/zenodo.25608250](https://doi.org/10.5281/zenodo.25608250)), with the
+  folder as it stood at commit `d5a09e4` and what is needed to re-run the checker. Nothing about the result changed.
+- **New result: [simple symmetric Venn diagrams for every prime](conjectures/simple_symmetric_venn/)**, the open problem of Ruskey and Weston (2005) and of Ruskey, Savage and Wagon (2006). For every prime n there is a Venn diagram of n curves with n-fold rotational symmetry in which at most two curves meet in a point.
+  Such diagrams were known for the primes up to 23 only, one at a time; symmetric ones with many curves through a point were known for all primes (Griggs, Killian and Savage 2004). With pictures for 7 and 11 curves and a program that builds and checks the diagram for any prime.
+  Checked in Lean from start to finish (statement sha256 `09561ded07aa07e9`, proof sha256 `2d17d78bae390b56`, 15 files).
 - **New partial result: [union-closed families of small VC dimension](conjectures/union_closed_vc_dimension/)**, a step towards Frankl's union-closed sets conjecture (1979), which stays open.
   In a union-closed family of N sets with VC dimension d, some element lies in at least (1/2 − 5(d/ln N)(1 + ln(ln N/d)))·N of the sets, so the share tends to one half for each fixed d. For d ≤ 2 exactly one half was known (Wu and Peng, December 2026).
   Checked in Lean from start to finish (statement sha256 `5e8057c5e8c906bd`, proof sha256 `f9447625d2ba9e0e`, 8 files).
