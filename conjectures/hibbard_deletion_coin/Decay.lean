@@ -20,7 +20,7 @@ omit [DecidableEq ι] in
 lemma one_le_fx {θ : ℝ} (h : 0 ≤ θ) (A : Fin n → Finset (Fin M)) (s : ι → Walker) :
     1 ≤ fx θ A s := Real.one_le_exp (mul_nonneg h (DD_nonneg A s))
 
-lemma TT_fx_sum (hn : 2 ≤ n) {tr : Bool} (out : ℤ → Bool) (u v : ι) (e : Bool) {θ : ℝ}
+lemma TT_fx_sum (hn : 2 ≤ n) {tr : Bool} (out : Way) (u v : ι) (e : Bool) {θ : ℝ}
     (h0 : 0 ≤ θ) (h1 : θ ≤ 1 / 2) {A : Fin n → Finset (Fin M)} {s : ι → Walker} (h : Ok A s) :
     TT 1 1 tr out u v e (fx θ) A s ≤
       fx θ A s * (1 + (36 * Fintype.card ι - θ * DD A s / 2) / n) := by
@@ -45,7 +45,7 @@ lemma TT_fx_sum (hn : 2 ≤ n) {tr : Bool} (out : ℤ → Bool) (u v : ι) (e : 
     _ = _ := by field_simp
 
 /-- One update: a constant factor, but a smaller exponent. -/
-lemma TT_decay (hn : 2 ≤ n) {tr : Bool} (out : ℤ → Bool) (u v : ι) (e : Bool) {θ : ℝ}
+lemma TT_decay (hn : 2 ≤ n) {tr : Bool} (out : Way) (u v : ι) (e : Bool) {θ : ℝ}
     (h0 : 0 ≤ θ) (h1 : θ ≤ 1 / 2) {A : Fin n → Finset (Fin M)} {s : ι → Walker} (h : Ok A s) :
     TT 1 1 tr out u v e (fx θ) A s ≤
       Real.exp (36 * Fintype.card ι / n) * fx (θ * (1 - 1 / (2 * n))) A s := by
@@ -64,18 +64,18 @@ lemma q_mem (n : ℕ) [NeZero n] : (0 : ℝ) ≤ 1 - 1 / (2 * n) ∧ 1 - 1 / (2 
   have : (0 : ℝ) ≤ 1 / (2 * n) := by positivity
   constructor <;> linarith
 
-lemma TT_iter_decay (hn : 3 ≤ n) {tr : Bool} (out : ℤ → Bool) (u v : ι) (e : Bool) {θ : ℝ}
+lemma TT_iter_decay (hn : 3 ≤ n) {tr : Bool} (out : Way) (u v : ι) (e : Bool) {θ : ℝ}
     (h0 : 0 ≤ θ) (h1 : θ ≤ 1 / 2) (k : ℕ) {A : Fin n → Finset (Fin M)} {s : ι → Walker}
     (h : Ok A s) (hw : Wf s) :
-    ((TT 1 1 tr out u v e)^[k] (fx θ)) A s ≤
+    (itr (fun o => TT 1 1 tr o u v e) out k (fx θ)) A s ≤
       Real.exp (36 * Fintype.card ι / n) ^ k * fx (θ * (1 - 1 / (2 * n)) ^ k) A s := by
   have hq := q_mem n
   have := TT_iter_le (by omega) zero_le_one zero_le_one (cl_ok hn tr out u v e)
     (B := fun k A s => Real.exp (36 * Fintype.card ι / n) ^ k * fx (θ * (1 - 1 / (2 * n)) ^ k) A s)
-    (fun r A s hs => ?_) k A s ⟨h, hw⟩
+    (fun o _ r A s hs => ?_) k A s ⟨h, hw⟩
   · simpa using this
   · have h2 : θ * (1 - 1 / (2 * (n : ℝ))) ^ r ≤ θ := mul_le_of_le_one_right h0 (pow_le_one₀ hq.1 hq.2)
-    have h3 := TT_decay (tr := tr) (by omega : 2 ≤ n) out u v e
+    have h3 := TT_decay (tr := tr) (by omega : 2 ≤ n) o u v e
       (mul_nonneg h0 (pow_nonneg hq.1 r)) (h2.trans h1) hs.1
     rw [TT_mul]
     refine (mul_le_mul_of_nonneg_left h3 (by positivity)).trans (le_of_eq ?_)
@@ -83,18 +83,19 @@ lemma TT_iter_decay (hn : 3 ≤ n) {tr : Bool} (out : ℤ → Bool) (u v : ι) (
     simp only [mul_assoc]
 
 /-- After `S n` updates only a small power of the first exponential is left. -/
-lemma TT_late (hn : 3 ≤ n) {tr : Bool} (out : ℤ → Bool) (u v : ι) (e : Bool) {θ θ' : ℝ}
+lemma TT_late (hn : 3 ≤ n) {tr : Bool} (out : Way) (u v : ι) (e : Bool) {θ θ' : ℝ}
     (h0 : 0 ≤ θ) (h1 : θ ≤ 1 / 2) (h0' : 0 ≤ θ') (h1' : θ' ≤ 1 / 2) {S : ℕ}
     (hS : θ * Real.exp (-(S / 2)) ≤ θ') {k : ℕ} (hk : n * S ≤ k) {A : Fin n → Finset (Fin M)}
     {s : ι → Walker} (h : Ok A s) (hw : Wf s) :
-    ((TT 1 1 tr out u v e)^[k] (fx θ)) A s ≤
+    (itr (fun o => TT 1 1 tr o u v e) out k (fx θ)) A s ≤
       Real.exp (36 * Fintype.card ι * S) * (fx θ' A s + Kq (Fintype.card ι)) := by
   have hn0 : (0 : ℝ) < n := by exact_mod_cast Nat.pos_of_neZero n
   have hq := q_mem n
   have hq' := one_sub_inv' n
-  have h2 : ∀ (A : Fin n → Finset (Fin M)) (s : ι → Walker), Ok A s ∧ Wf s → ((TT 1 1 tr out u v e)^[n * S] (fx θ)) A s ≤
+  have h2 : ∀ (out : Way) (A : Fin n → Finset (Fin M)) (s : ι → Walker), Ok A s ∧ Wf s →
+      (itr (fun o => TT 1 1 tr o u v e) out (n * S) (fx θ)) A s ≤
       Real.exp (36 * Fintype.card ι * S) * fx θ' A s := by
-    intro A s hs
+    intro out A s hs
     refine (TT_iter_decay hn out u v e h0 h1 _ hs.1 hs.2).trans ?_
     have h3 : Real.exp (36 * Fintype.card ι / n) ^ (n * S) = Real.exp (36 * Fintype.card ι * S) := by
       rw [← Real.exp_nat_mul]; congr 1; push_cast; field_simp
@@ -109,9 +110,9 @@ lemma TT_late (hn : 3 ≤ n) {tr : Bool} (out : ℤ → Bool) (u v : ι) (e : Bo
           pow_le_pow_left₀ hq.1 h4 _
       _ = _ := by rw [← Real.exp_nat_mul]; congr 1; push_cast; field_simp
   obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le hk
-  rw [add_comm, iterate_add_apply]
-  refine (TT_iter_class (by omega) zero_le_one zero_le_one (cl_ok hn tr out u v e) m h2 A s
-    ⟨h, hw⟩).trans ?_
+  rw [add_comm, itr_add]
+  refine (TT_iter_class (by omega) zero_le_one zero_le_one (cl_ok hn tr out u v e) m
+    (h2 (out.at m)) A s ⟨h, hw⟩).trans ?_
   rw [TT_iter_mul]
   refine mul_le_mul_of_nonneg_left ?_ (Real.exp_pos _).le
   refine (TT_iter_exp hn out u v e h0' h1' m h hw).trans ?_
@@ -125,7 +126,7 @@ noncomputable def Kd (r : ℕ) (R : ℝ) : ℝ := (36 * r + R) * Real.exp (2 * (
 
 lemma Kd_nonneg (r : ℕ) {R : ℝ} (hR : 0 ≤ R) : 0 ≤ Kd r R := by unfold Kd; positivity
 
-lemma TT_fx_rate (hn : 2 ≤ n) {tr : Bool} (out : ℤ → Bool) (u v : ι) (e : Bool) {θ R : ℝ}
+lemma TT_fx_rate (hn : 2 ≤ n) {tr : Bool} (out : Way) (u v : ι) (e : Bool) {θ R : ℝ}
     (h0 : 0 ≤ θ) (h1 : θ ≤ 1 / 2) (hR : 1 ≤ R) {A : Fin n → Finset (Fin M)} {s : ι → Walker}
     (h : Ok A s) : TT 1 1 tr out u v e (fx θ) A s ≤
       fx θ A s + (Kd (Fintype.card ι) R - R * fx θ A s) / n := by
@@ -143,45 +144,46 @@ lemma TT_fx_rate (hn : 2 ≤ n) {tr : Bool} (out : ℤ → Bool) (u v : ι) (e :
     _ ≤ _ := by gcongr
 
 /-- The time average of the exponential. -/
-lemma sum_fx (hn : 3 ≤ n) {tr : Bool} (out : ℤ → Bool) (u v : ι) (e : Bool) {θ R : ℝ}
+lemma sum_fx (hn : 3 ≤ n) {tr : Bool} (out : Way) (u v : ι) (e : Bool) {θ R : ℝ}
     (h0 : 0 ≤ θ) (h1 : θ ≤ 1 / 2) (hR : 1 ≤ R) (m : ℕ) {A : Fin n → Finset (Fin M)}
     {s : ι → Walker} (h : Ok A s) (hw : Wf s) :
-    ∑ k ∈ range m, ((TT 1 1 tr out u v e)^[k] (fx θ)) A s / n ≤
+    ∑ k ∈ range m, (itr (fun o => TT 1 1 tr o u v e) out k (fx θ)) A s / n ≤
       fx θ A s / R + Kd (Fintype.card ι) R / R * (m / n) := by
   have hn0 : (0 : ℝ) < n := by exact_mod_cast Nat.pos_of_neZero n
   have hR0 : 0 < R := by linarith
-  have h2 : ∀ m : ℕ, ((TT 1 1 tr out u v e)^[m] (fx θ)) A s +
-      R * ∑ k ∈ range m, ((TT 1 1 tr out u v e)^[k] (fx θ)) A s / n ≤
+  have h2 : ∀ m : ℕ, (itr (fun o => TT 1 1 tr o u v e) out m (fx θ)) A s +
+      R * ∑ k ∈ range m, (itr (fun o => TT 1 1 tr o u v e) out k (fx θ)) A s / n ≤
       fx θ A s + Kd (Fintype.card ι) R * (m / n) := by
     intro m
     induction m with
-    | zero => simp
+    | zero => simp [itr_zero]
     | succ m ih =>
       have h3 := TT_iter_class (by omega) zero_le_one zero_le_one (cl_ok hn tr out u v e) m
-        (B := TT 1 1 tr out u v e (fx θ))
+        (B := TT 1 1 tr (out.at m) u v e (fx θ))
         (B' := fun A s => (1 - R / n) * fx θ A s + Kd (Fintype.card ι) R / n) (fun A s hs => by
-          refine (TT_fx_rate (by omega) out u v e h0 h1 hR hs.1).trans (le_of_eq ?_)
+          refine (TT_fx_rate (by omega) (out.at m) u v e h0 h1 hR hs.1).trans (le_of_eq ?_)
           ring) A s ⟨h, hw⟩
-      rw [TT_iter_add, TT_iter_mul, TT_iter_const, ← iterate_succ_apply] at h3
+      rw [TT_iter_add, TT_iter_mul, TT_iter_const,
+        ← itr_last (fun o => TT 1 1 tr o u v e)] at h3
       rw [sum_range_succ]
       push_cast
       have h4 : Kd (Fintype.card ι) R * ((m + 1) / n) =
         Kd (Fintype.card ι) R * (m / n) + Kd (Fintype.card ι) R / n := by ring
-      have h5 : R * (((TT 1 1 tr out u v e)^[m] (fx θ)) A s / n) =
-        R / n * ((TT 1 1 tr out u v e)^[m] (fx θ)) A s := by ring
+      have h5 : R * ((itr (fun o => TT 1 1 tr o u v e) out m (fx θ)) A s / n) =
+        R / n * (itr (fun o => TT 1 1 tr o u v e) out m (fx θ)) A s := by ring
       rw [h4, mul_add, h5]
       linarith
-  have h6 : 0 ≤ ((TT 1 1 tr out u v e)^[m] (fx θ)) A s :=
+  have h6 : 0 ≤ (itr (fun o => TT 1 1 tr o u v e) out m (fx θ)) A s :=
     TT_iter_nonneg (by omega) zero_le_one zero_le_one (cl_ok hn tr out u v e)
       (fun A s _ => (fx_pos θ A s).le) m A s ⟨h, hw⟩
-  have h7 : ∑ k ∈ range m, ((TT 1 1 tr out u v e)^[k] (fx θ)) A s / n ≤
+  have h7 : ∑ k ∈ range m, (itr (fun o => TT 1 1 tr o u v e) out k (fx θ)) A s / n ≤
       (fx θ A s + Kd (Fintype.card ι) R * (m / n)) / R := by
     rw [le_div_iff₀ hR0]; linarith [h2 m]
   refine h7.trans (le_of_eq ?_)
   ring
 
 /-- A contact is rare, whatever is known then. -/
-lemma TC_fx (hn : 2 ≤ n) {tr : Bool} (out : ℤ → Bool) (u v : ι) (e : Bool) {θ : ℝ} (h0 : 0 ≤ θ)
+lemma TC_fx (hn : 2 ≤ n) {tr : Bool} (out : Way) (u v : ι) (e : Bool) {θ : ℝ} (h0 : 0 ≤ θ)
     (h1 : θ ≤ 1 / 2) {A : Fin n → Finset (Fin M)} {s : ι → Walker} (h : Ok A s) :
     TT 0 1 tr out u v e (fx θ) A s ≤ 36 * Fintype.card ι * fx θ A s / n := by
   have h2 := TT_le (κ0 := 0) (κ1 := 1) (tr := tr) (out := out) (u := u) (v := v) (e := e)
@@ -190,7 +192,7 @@ lemma TC_fx (hn : 2 ≤ n) {tr : Bool} (out : ℤ → Bool) (u v : ι) (e : Bool
     (fun a => by
       refine le_trans (rv_mono hn h.ne (h.occ a) (h.occ v) fun A3 zp zm zv _ => ?_)
         (rv_exp' h0 h1 hn h a (tr := tr) (out := out) (u := u) (v := v) (e := e))
-      gcongr with b _
+      refine sum_le_sum fun b _ => mul_le_mul_of_nonneg_left ?_ (out.wt_nonneg _)
       have := fx_pos θ (update A3 (slot n (s a).loc) univ)
         (stt tr out u v e (slot n (s a).loc) b zp zm zv s)
       unfold fx at this ⊢
@@ -226,7 +228,7 @@ lemma D_split (S S' : Finset (Fin n)) (h : S ⊆ S') (A : Fin n → Finset (Fin 
 
 /-- An update forgets at most a constant when a known key is deleted. -/
 lemma DD_le_after {A A3 : Fin n → Finset (Fin M)} {s : ι → Walker} (h : Ok A s) (tr : Bool)
-    (out : ℤ → Bool) (u v a : ι) (e b : Bool) (zp zm zv : ℕ)
+    (out : Way) (u v a : ι) (e b : Bool) (zp zm zv : ℕ)
     (hl : L3 (s a).loc (s v).loc e A A3 zp zm zv) :
     DD A s ≤ DD (update A3 (slot n (s a).loc) univ)
       (stt tr out u v e (slot n (s a).loc) b zp zm zv s) + 3 := by

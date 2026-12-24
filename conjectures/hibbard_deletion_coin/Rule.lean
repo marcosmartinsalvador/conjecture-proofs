@@ -1,4 +1,4 @@
-import conjectures.hibbard_deletion_coin.Moments
+import conjectures.hibbard_deletion_coin.Drift
 
 /-! The textbook rule: two walkers `u` and `v` that bound an old stamp from one side `e`. When no
 key is between them, the deletion of the key of `u`, or a hop of `v` towards `u`, sends the pair to
@@ -87,21 +87,22 @@ def stt (tr : Bool) (out : ℤ → Bool) (u v : ι) (e : Bool) (j : Fin n) (b : 
 open Classical in
 /-- One update for functions of what is known: `κ1` is the weight of a contact, `κ0` of all the
 rest. -/
-noncomputable def TT (κ0 κ1 : ℝ) (tr : Bool) (out : ℤ → Bool) (u v : ι) (e : Bool)
+noncomputable def TT (κ0 κ1 : ℝ) (tr : Bool) (out : Way) (u v : ι) (e : Bool)
     (B : (Fin n → Finset (Fin M)) → (ι → Walker) → ℝ) (A : Fin n → Finset (Fin M))
     (s : ι → Walker) : ℝ :=
   (∑ j, if h : ∃ a, slot n (s a).loc = j then
       rv (s h.choose).loc (s v).loc e A fun A3 zp zm zv =>
-        (∑ b, (if isC u v e j b zp zm s then κ1 else κ0) *
-          B (update A3 j univ) (stt tr out u v e j b zp zm zv s)) / 2
+        ∑ b, out.wt (b == e) * ((if isC u v e j b zp zm s then κ1 else κ0) *
+          B (update A3 j univ) (stt tr out u v e j b zp zm zv s))
     else κ0 * B (update A j univ) s) / n
 
 /-- One update for functions of all keys. -/
-noncomputable def QQ (κ0 κ1 : ℝ) (tr : Bool) (out : ℤ → Bool) (u v : ι) (e : Bool)
+noncomputable def QQ (κ0 κ1 : ℝ) (tr : Bool) (out : Way) (u v : ι) (e : Bool)
     (F : (Fin n → Fin M) → (ι → Walker) → ℝ) (c : Fin n → Fin M) (s : ι → Walker) : ℝ :=
-  (∑ j, (∑ b, (∑ x, (if isC u v e j b (next c j e) (next c j (!e)) s then κ1 else κ0) *
+  (∑ j, ∑ b, out.wt (b == e) *
+    ((∑ x, (if isC u v e j b (next c j e) (next c j (!e)) s then κ1 else κ0) *
     F (update c j x) (stt tr out u v e j b (next c j e) (next c j (!e))
-      (dist c (s v).loc (sg e) (n * M) 1) s)) / M) / 2) / n
+      (dist c (s v).loc (sg e) (n * M) 1) s)) / M)) / n
 
 omit [Fintype ι] in
 lemma isC_free {u v : ι} {e : Bool} {j : Fin n} {b : Bool} {zp zm : ℕ} {s : ι → Walker}
@@ -119,7 +120,7 @@ lemma stt_free {tr : Bool} (out : ℤ → Bool) {u v : ι} {e : Bool} {j : Fin n
   exact mv_eq_self out h _
 
 /-- The average over the unknown keys goes along with an update. -/
-lemma cav_QQ (hn : 2 ≤ n) (κ0 κ1 : ℝ) (tr : Bool) (out : ℤ → Bool) (u v : ι) (e : Bool)
+lemma cav_QQ (hn : 2 ≤ n) (κ0 κ1 : ℝ) (tr : Bool) (out : Way) (u v : ι) (e : Bool)
     (F : (Fin n → Fin M) → (ι → Walker) → ℝ) {A : Fin n → Finset (Fin M)} {s : ι → Walker}
     (h : Ok A s) :
     cav A (fun c => QQ κ0 κ1 tr out u v e F c s) =
@@ -133,22 +134,23 @@ lemma cav_QQ (hn : 2 ≤ n) (κ0 κ1 : ℝ) (tr : Bool) (out : ℤ → Bool) (u 
     have h2 := h.occ hj.choose
     set x := (s hj.choose).loc with hx
     have key : ∀ A3 zp zm zv, L3 x (s v).loc e A A3 zp zm zv →
-        (∑ b, (if isC u v e j b zp zm s then κ1 else κ0) *
-          cav (update A3 j univ) (fun c => F c (stt tr out u v e j b zp zm zv s))) / 2 =
-        cav A3 fun c => (∑ b, (∑ x, (if isC u v e j b zp zm s then κ1 else κ0) *
-          F (update c j x) (stt tr out u v e j b zp zm zv s)) / M) / 2 := by
+        ∑ b, out.wt (b == e) * ((if isC u v e j b zp zm s then κ1 else κ0) *
+          cav (update A3 j univ) (fun c => F c (stt tr out u v e j b zp zm zv s))) =
+        cav A3 fun c => ∑ b, out.wt (b == e) *
+          ((∑ x, (if isC u v e j b zp zm s then κ1 else κ0) *
+          F (update c j x) (stt tr out u v e j b zp zm zv s)) / M) := by
       rintro A3 zp zm zv ⟨A1, A2, l1, l2, l3⟩
-      rw [cav_div, cav_sum]
-      congr 1
+      rw [cav_sum]
       refine sum_congr rfl fun b _ => ?_
-      rw [← cav_fresh (l3.ne j), ← cav_const_mul]
+      rw [cav_const_mul, ← cav_fresh (l3.ne j), ← cav_const_mul]
+      congr 1
       refine cav_congr fun c _ => ?_
       rw [← mul_sum, mul_div_assoc]
     rw [le_antisymm (rv_mono hn h.ne h2 (h.occ v) fun A3 zp zm zv hl => (key A3 zp zm zv hl).le)
       (rv_mono hn h.ne h2 (h.occ v) fun A3 zp zm zv hl => (key A3 zp zm zv hl).ge),
       rv_cav x (s v).loc e A fun c zp zm zv =>
-        (∑ b, (∑ x, (if isC u v e j b zp zm s then κ1 else κ0) *
-          F (update c j x) (stt tr out u v e j b zp zm zv s)) / M) / 2]
+        ∑ b, out.wt (b == e) * ((∑ x, (if isC u v e j b zp zm s then κ1 else κ0) *
+          F (update c j x) (stt tr out u v e j b zp zm zv s)) / M)]
     refine cav_congr fun c hc => ?_
     have h4 : c j = lev n M x := by
       have := hc (slot n x)
@@ -160,16 +162,15 @@ lemma cav_QQ (hn : 2 ≤ n) (κ0 κ1 : ℝ) (tr : Bool) (out : ℤ → Bool) (u 
       exact dist_congr c _ (by rw [slot_pos, h1]) (by rw [lev_pos, h4]) _ _
     rw [h5, h5]
   · simp only [if_neg (isC_free hj), stt_free out hj]
-    rw [cav_div, cav_sum]
+    rw [cav_sum]
     have h1 : cav A (fun c => (∑ x, κ0 * F (update c j x) s) / M) =
         κ0 * cav (update A j univ) (fun c => F c s) := by
       rw [← cav_fresh (h.ne j), ← cav_const_mul]
       refine cav_congr fun c _ => ?_
       rw [← mul_sum, mul_div_assoc]
-    simp only [h1, Fintype.sum_bool]
-    ring
+    simp only [cav_const_mul, h1, Way.sum_const']
 
-lemma TT_add (κ0 κ1 : ℝ) (tr : Bool) (out : ℤ → Bool) (u v : ι) (e : Bool)
+lemma TT_add (κ0 κ1 : ℝ) (tr : Bool) (out : Way) (u v : ι) (e : Bool)
     (B B' : (Fin n → Finset (Fin M)) → (ι → Walker) → ℝ) (A : Fin n → Finset (Fin M))
     (s : ι → Walker) : TT κ0 κ1 tr out u v e (fun A s => B A s + B' A s) A s =
       TT κ0 κ1 tr out u v e B A s + TT κ0 κ1 tr out u v e B' A s := by
@@ -181,11 +182,11 @@ lemma TT_add (κ0 κ1 : ℝ) (tr : Bool) (out : ℤ → Bool) (u v : ι) (e : Bo
   · rw [← rv_add]
     congr 1
     funext A3 zp zm zv
-    rw [← add_div, ← sum_add_distrib]
+    rw [← sum_add_distrib]
     simp only [mul_add]
   · ring
 
-lemma TT_mul (κ0 κ1 : ℝ) (tr : Bool) (out : ℤ → Bool) (u v : ι) (e : Bool) (r : ℝ)
+lemma TT_mul (κ0 κ1 : ℝ) (tr : Bool) (out : Way) (u v : ι) (e : Bool) (r : ℝ)
     (B : (Fin n → Finset (Fin M)) → (ι → Walker) → ℝ) (A : Fin n → Finset (Fin M))
     (s : ι → Walker) : TT κ0 κ1 tr out u v e (fun A s => r * B A s) A s =
       r * TT κ0 κ1 tr out u v e B A s := by
@@ -197,22 +198,22 @@ lemma TT_mul (κ0 κ1 : ℝ) (tr : Bool) (out : ℤ → Bool) (u v : ι) (e : Bo
   · rw [← rv_mul]
     congr 1
     funext A3 zp zm zv
-    rw [← mul_div_assoc, mul_sum]
-    simp only [mul_left_comm]
+    rw [mul_sum]
+    refine sum_congr rfl fun b _ => ?_
+    ring
   · ring
 
-lemma TT_const (r : ℝ) (tr : Bool) (out : ℤ → Bool) (u v : ι) (e : Bool)
+lemma TT_const (r : ℝ) (tr : Bool) (out : Way) (u v : ι) (e : Bool)
     (A : Fin n → Finset (Fin M)) (s : ι → Walker) :
     TT 1 1 tr out u v e (fun _ _ => r) A s = r := by
   have hn : (n : ℝ) ≠ 0 := by exact_mod_cast (Nat.pos_of_neZero n).ne'
   unfold TT
-  have h2 : (Fintype.card Bool : ℝ) * r / 2 = r := by rw [Fintype.card_bool]; push_cast; ring
-  simp only [ite_self, one_mul, rv_const, dite_eq_ite, sum_const, card_univ, Fintype.card_fin,
-    nsmul_eq_mul, h2]
+  simp only [ite_self, one_mul, Way.sum_const', rv_const, dite_eq_ite, sum_const, card_univ,
+    Fintype.card_fin, nsmul_eq_mul]
   field_simp
 
 /-- The parts with and without a contact add up. -/
-lemma TT_split (κ0 κ1 : ℝ) (tr : Bool) (out : ℤ → Bool) (u v : ι) (e : Bool)
+lemma TT_split (κ0 κ1 : ℝ) (tr : Bool) (out : Way) (u v : ι) (e : Bool)
     (B : (Fin n → Finset (Fin M)) → (ι → Walker) → ℝ) (A : Fin n → Finset (Fin M))
     (s : ι → Walker) : TT κ0 κ1 tr out u v e B A s =
       TT κ0 0 tr out u v e B A s + TT 0 κ1 tr out u v e B A s := by
@@ -224,14 +225,13 @@ lemma TT_split (κ0 κ1 : ℝ) (tr : Bool) (out : ℤ → Bool) (u v : ι) (e : 
   · rw [← rv_add]
     congr 1
     funext A3 zp zm zv
-    rw [← add_div, ← sum_add_distrib]
-    congr 1
+    rw [← sum_add_distrib]
     refine sum_congr rfl fun b _ => ?_
     split_ifs <;> ring
   · ring
 
 /-- Without a contact both rules agree. -/
-lemma TT_kill (κ0 : ℝ) (out : ℤ → Bool) (u v : ι) (e : Bool)
+lemma TT_kill (κ0 : ℝ) (out : Way) (u v : ι) (e : Bool)
     (B : (Fin n → Finset (Fin M)) → (ι → Walker) → ℝ) (A : Fin n → Finset (Fin M))
     (s : ι → Walker) : TT κ0 0 true out u v e B A s = TT κ0 0 false out u v e B A s := by
   unfold TT
@@ -240,7 +240,6 @@ lemma TT_kill (κ0 : ℝ) (out : ℤ → Bool) (u v : ι) (e : Bool)
   split_ifs
   · congr 1
     funext A3 zp zm zv
-    congr 1
     refine sum_congr rfl fun b _ => ?_
     by_cases hc : isC u v e j b zp zm s
     · simp [hc]

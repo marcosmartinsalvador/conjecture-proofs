@@ -1,7 +1,9 @@
-// Average depth of a binary search tree after long random updates, when a coin chooses the side of each deletion.
+// Average depth of a binary search tree after long random updates, when the deletions take turns between the two
+// sides, or a coin chooses the side of each deletion.
 //   g++ -O2 -std=c++17 simulate.cpp -o simulate && ./simulate <n> <rule> <repetitions>
 //   rule 0: Hibbard's rule, always the same side; rule 1: a fair coin between Hibbard's rule and its mirror image;
-//   rule 2: the coin only if both subtrees are nonempty, otherwise the only subtree moves up.
+//   rule 2: the coin only if both subtrees are nonempty, otherwise the only subtree moves up;
+//   rules 3 and 4: as rules 1 and 2, but the sides take turns (right, left, right, ...) in place of the coin.
 // Builds a tree from n random keys, then does 3 n^2 updates (delete a random key, insert a new random key).
 // Prints the average depth at the start, and at the end (mean over the second half of the updates).
 #include <cstdio>
@@ -16,6 +18,7 @@ vector<Node> node;
 vector<int> freeNodes;
 int root;
 mt19937_64 rng;
+int turn = 0;                                    // the side of the last deletion, when they take turns
 
 double randomKey() { return uniform_real_distribution<double>(0, 1)(rng); }
 
@@ -30,11 +33,11 @@ void insertKey(double k) {
 
 // side 1: the next larger key takes the place of k; side 0: the next smaller one
 void deleteKey(double k, int rule) {
-  int side = rule == 0 ? 1 : int(rng() >> 63);
+  int side = rule == 0 ? 1 : rule <= 2 ? int(rng() >> 63) : (turn = !turn);
   int *p = &root;
   while (node[*p].key != k) p = &node[*p].child[k > node[*p].key];
   int v = *p;
-  if (rule == 2 && node[v].child[!side] < 0) side = !side;
+  if ((rule == 2 || rule == 4) && node[v].child[!side] < 0) side = !side;
   if (node[v].child[side] < 0) { *p = node[v].child[!side]; freeNodes.push_back(v); return; }
   int *q = &node[v].child[side];
   while (node[*q].child[!side] >= 0) q = &node[*q].child[!side];
@@ -68,6 +71,7 @@ int main(int argc, char **argv) {
     freeNodes.clear();
     for (int i = 0; i < n; i++) freeNodes.push_back(i);
     root = -1;
+    turn = 0;
     vector<double> key(n);
     for (double &k : key) insertKey(k = randomKey());
     start += averageDepth(n);

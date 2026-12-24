@@ -14,11 +14,11 @@ def pair (out : ℤ → Bool) (e : Bool) (c : Fin n → Fin M) (z : ℤ) : Fin 2
   ![mk out (first c z), mk out (first c z + sg e * dist c (first c z) (sg e) (n * M) 1)]
 
 /-- The contribution of the cell `z` to all keys. -/
-noncomputable def cell4 (out : ℤ → Bool) (e : Bool) (w : ℕ) (z : ℤ) (c : Fin n → Fin M)
+noncomputable def cell4 (out : Way) (e : Bool) (w : ℕ) (z : ℤ) (c : Fin n → Fin M)
     (s : Fin 2 → Walker) : ℝ :=
-  ∑ a, ((QQ 1 1 true out 0 1 e)^[w] (farF4 (tt n w) z)) c (quad out c a s)
+  ∑ a, (itr (fun o => QQ 1 1 true o 0 1 e) out w (farF4 (tt n w) z)) c (quad out c a s)
 
-lemma pair_pc {e : Bool} (out : ℤ → Bool) {A A' : Fin n → Finset (Fin M)} {p : ℤ} {y : ℕ}
+lemma pair_pc {e : Bool} (out : Way) {A A' : Fin n → Finset (Fin M)} {p : ℤ} {y : ℕ}
     (h0 : A (slot n p) = {lev n M p}) (h : Leaf p e A A' y) :
     PC 0 1 e A' ![mk out p, mk out (p + sg e * y)] := by
   have e1 : sg e * sg e = 1 := by cases e <;> simp [sg]
@@ -35,7 +35,7 @@ lemma pair_pc {e : Bool} (out : ℤ → Bool) {A A' : Fin n → Finset (Fin M)} 
   · change sg e * (p + sg e * y - p) ≤ n * M
     rw [e2]; exact_mod_cast h.lt.le
 
-lemma slots_pair (e : Bool) (out : ℤ → Bool) (p : ℤ) (y : ℕ) :
+lemma slots_pair (e : Bool) (out : Way) (p : ℤ) (y : ℕ) :
     slots n ![mk out p, mk out (p + sg e * y)] =
       insert (slot n (p + sg e * y)) (insert (slot n p) ∅) := by
   ext j
@@ -68,21 +68,21 @@ lemma cell4_alg {C C' K t d q r : ℝ} (hC : 1 ≤ C) (hC' : 1 ≤ C') (hK : 0 �
   nlinarith
 
 set_option maxHeartbeats 1000000 in
-theorem E_cell4 : ∃ N : ℕ, ∃ C : ℝ, 4 * L0 + 4 ≤ N ∧ 1 ≤ C ∧
-    ∀ (n M : ℕ) [NeZero n] [NeZero M], N ≤ n → n ≤ M → ∀ (out : ℤ → Bool) (e : Bool) (w m : ℕ),
+theorem E_cell4 : ∃ N : ℕ, ∃ C : ℝ, N0 ≤ N ∧ 1 ≤ C ∧
+    ∀ (n M : ℕ) [NeZero n] [NeZero M], N ≤ n → n ≤ M → ∀ (out o : Way) (e : Bool) (w m : ℕ),
       m ≤ w + n → ∀ z : ℤ, cav (fun _ => univ) (fun c : Fin n → Fin M =>
-        ((QQ 1 1 true out 0 1 e)^[m] (cell4 out e w z)) c (pair out e c z)) ≤ C := by
+        (itr (fun o => QQ 1 1 true o 0 1 e) out m (cell4 o e w z)) c (pair out e c z)) ≤ C := by
   obtain ⟨N1, C1, hN1, hC1, hP⟩ := phase2_far4
   obtain ⟨N2, C2, hN2, hC2, hS⟩ := stay_weighted
   have hK := Kq_ge 2
   refine ⟨max N1 N2, 4 * (C1 * (1 + Kq 2 + 2050 * C2)), hN1.trans (le_max_left _ _), by
     nlinarith, ?_⟩
-  intro n M _ _ hNn hnM out e w m hm z
+  intro n M _ _ hNn hnM out o e w m hm z
   have hn1 : N1 ≤ n := (le_max_left _ _).trans hNn
   have hn2 : N2 ≤ n := (le_max_right _ _).trans hNn
   have hn := hN1.trans hn1
-  have hn16 : 16 ≤ n := by unfold L0 at hn; omega
-  have hn3 : 3 ≤ n := by omega
+  have hn16 : 16 ≤ n := by have := N0_ge'; omega
+  have hn3 : 3 ≤ n := by have := N0_ge'; omega
   have hnp : (0 : ℝ) < n := by exact_mod_cast Nat.pos_of_neZero n
   have hM := M_pos' (M := M)
   have hA : ∀ i : Fin n, ((fun _ => univ : Fin n → Finset (Fin M)) i).Nonempty :=
@@ -99,10 +99,10 @@ theorem E_cell4 : ∃ N : ℕ, ∃ C : ℝ, 4 * L0 + 4 ≤ N ∧ 1 ≤ C ∧
                            exact mul_nonneg (by linarith) this
   unfold pair first
   rw [cav_hop (z - 1) true (fun _ => univ) (fun c y =>
-    ((QQ 1 1 true out 0 1 e)^[m] (cell4 out e w z)) c ![mk out (z - 1 + y),
+    (itr (fun o => QQ 1 1 true o 0 1 e) out m (cell4 o e w z)) c ![mk out (z - 1 + y),
       mk out (z - 1 + y + sg e * dist c (z - 1 + y) (sg e) (n * M) 1)])]
   have h1 : hopE (z - 1) true (fun _ : Fin n => (univ : Finset (Fin M))) (fun A' y => cav A'
-      (fun c : Fin n → Fin M => ((QQ 1 1 true out 0 1 e)^[m] (cell4 out e w z)) c
+      (fun c : Fin n → Fin M => (itr (fun o => QQ 1 1 true o 0 1 e) out m (cell4 o e w z)) c
         ![mk out (z - 1 + y), mk out (z - 1 + y + sg e * dist c (z - 1 + y) (sg e) (n * M) 1)])) ≤
       hopE (z - 1) true (fun _ : Fin n => (univ : Finset (Fin M))) (fun A' y => C3 * 2 *
         Real.exp (1 / 2 * D (insert (slot n (z - 1 + sg true * y)) ∅) A')) := by
@@ -111,10 +111,10 @@ theorem E_cell4 : ∃ N : ℕ, ∃ C : ℝ, 4 * L0 + 4 ≤ N ∧ 1 ≤ C ∧
     have hland := hl.land
     rw [e0] at hland ⊢
     set p := z - 1 + (y : ℤ) with hp
-    rw [cav_hop p e A1 (fun c y' => ((QQ 1 1 true out 0 1 e)^[m] (cell4 out e w z)) c
+    rw [cav_hop p e A1 (fun c y' => (itr (fun o => QQ 1 1 true o 0 1 e) out m (cell4 o e w z)) c
       ![mk out p, mk out (p + sg e * y')])]
     have h2 : hopE p e A1 (fun A' y' => cav A' fun c =>
-        ((QQ 1 1 true out 0 1 e)^[m] (cell4 out e w z)) c ![mk out p, mk out (p + sg e * y')]) ≤
+        (itr (fun o => QQ 1 1 true o 0 1 e) out m (cell4 o e w z)) c ![mk out p, mk out (p + sg e * y')]) ≤
         hopE p e A1 (fun A' y' => C3 *
           Real.exp (1 / 2 * D (insert (slot n (p + sg e * y')) (insert (slot n p) ∅)) A')) := by
       refine hopE_mono (by omega) hl.ne hland fun A2 y' hl' => ?_
@@ -151,11 +151,11 @@ theorem E_cell4 : ∃ N : ℕ, ∃ C : ℝ, 4 * L0 + 4 ≤ N ∧ 1 ≤ C ∧
         have b11 : (y' / M : ℝ) ^ 2 ≤ (2 * (1 + d)) ^ 2 := by gcongr; linarith
         nlinarith
       have hcl := cl_pc (n := n) (M := M) (ι := Fin 2) hn3 out (u := 0) (v := 1) (by decide) e
-      have h3 := EE_le (by omega : 2 ≤ n) zero_le_one hcl (F := cell4 out e w z)
+      have h3 := EE_le (by omega : 2 ≤ n) zero_le_one hcl (F := cell4 o e w z)
         (H := fun A s => C1 * (fun A s => (fun A s => Real.exp (1 / 2 * DD A s)) A s +
           (fun A s => 1 / t ^ 2 * wG 1 (z / M : ℝ) A s) A s) A s)
         (fun A s h => by
-          refine (hP n M hn1 hnM out e w z A s h).trans (le_of_eq ?_)
+          refine (hP n M hn1 hnM o e w z A s h).trans (le_of_eq ?_)
           rw [← ht]
           unfold wG fx ex
           ring) m A2 s hpc
@@ -164,7 +164,7 @@ theorem E_cell4 : ∃ N : ℕ, ∃ C : ℝ, 4 * L0 + 4 ≤ N ∧ 1 ≤ C ∧
         hpc.ok hpc.wf
       have g2 := hS n M hn2 hnM out e m (z / M) A2 s hpc
       rw [Fintype.card_fin] at g1
-      have g1' : ((TT 1 1 true out 0 1 e)^[m] fun A s => Real.exp (1 / 2 * DD A s)) A2 s ≤
+      have g1' : (itr (fun o => TT 1 1 true o 0 1 e) out m fun A s => Real.exp (1 / 2 * DD A s)) A2 s ≤
           Real.exp (1 / 2 * d) + Kq 2 := by
         refine g1.trans ?_
         have k1 := one_sub_inv' n

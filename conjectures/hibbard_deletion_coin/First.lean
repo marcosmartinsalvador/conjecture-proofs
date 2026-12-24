@@ -9,24 +9,26 @@ open Finset Function
 variable {n M : ℕ} [NeZero n] [NeZero M] {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 /-- Killing gives less than the true rule. -/
-lemma kill_le_true (hn : 3 ≤ n) (out : ℤ → Bool) (u v : ι) (e : Bool)
+lemma kill_le_true (hn : 3 ≤ n) (out : Way) (u v : ι) (e : Bool)
     {P : (Fin n → Finset (Fin M)) → (ι → Walker) → Prop} (hP : Cl true out u v e P)
     {B : (Fin n → Finset (Fin M)) → (ι → Walker) → ℝ} (hB : ∀ A s, P A s → 0 ≤ B A s) (k : ℕ)
     {A : Fin n → Finset (Fin M)} {s : ι → Walker} (h : P A s) :
-    ((TT 1 0 true out u v e)^[k] B) A s ≤ ((TT 1 1 true out u v e)^[k] B) A s := by
-  have hn2 : 2 ≤ n := by omega
-  exact TT_iter_le hn2 zero_le_one le_rfl hP (B := fun k => (TT 1 1 true out u v e)^[k] B)
-    (fun r A s hs => by
-      rw [iterate_succ_apply']
-      exact TT_weight hn2 zero_le_one hP (fun A s hs =>
-        TT_iter_nonneg hn2 zero_le_one zero_le_one hP hB r A s hs) hs) k A s h
+    (itr (fun o => TT 1 0 true o u v e) out k B) A s ≤ (itr (fun o => TT 1 1 true o u v e) out k B) A s := by
+  have hn2 : 2 ≤ n := by have := N0_ge'; omega
+  induction k generalizing out A s with
+  | zero => rw [itr_zero, itr_zero]
+  | succ k ih =>
+    rw [itr_succ, itr_succ]
+    refine (TT_class hn2 zero_le_one le_rfl hP (fun A s hs => ih out.sw hP hs) h).trans ?_
+    exact TT_weight hn2 zero_le_one hP (fun A s hs =>
+      TT_iter_nonneg hn2 zero_le_one zero_le_one (out := out.sw) hP hB k A s hs) h
 
 /-- The chance of a contact is what the not met walkers lose. -/
-lemma contact_le (hn : 3 ≤ n) (out : ℤ → Bool) {e : Bool} {A : Fin n → Finset (Fin M)}
+lemma contact_le (hn : 3 ≤ n) (out : Way) {e : Bool} {A : Fin n → Finset (Fin M)}
     {s : Fin 2 → Walker} (h : PC 0 1 e A s) :
     TT 0 1 true out 0 1 e (fun _ _ => 1) A s + TT 1 0 true out 0 1 e (fun _ s => nm n s) A s ≤
       nm n s := by
-  have hn2 : 2 ≤ n := by omega
+  have hn2 : 2 ≤ n := by have := N0_ge'; omega
   have hcl := cl_pc (M := M) hn out (u := (0 : Fin 2)) (v := 1) (by decide) e
   by_cases hs : slot n (s 0).loc = slot n (s 1).loc
   · have h0 : nm n s = 0 := by unfold nm; rw [if_pos hs]
@@ -57,7 +59,7 @@ lemma contact_le (hn : 3 ≤ n) (out : ℤ → Bool) {e : Bool} {A : Fin n → F
       refine (rv_mono hn2 h.ok.ne (h.ok.occ a) (h.ok.occ 1) (G := fun _ _ _ _ => 0)
         fun A3 zp zm zv hl => ?_).trans (rv_const _ _ _ _ _).le
       have h2 : ∀ b, ¬ isC 0 1 e (slot n (s a).loc) b zp zm s := fun b => hcon a b A3 zp zm zv hl
-      simp only [h2, if_false, zero_mul, sum_const_zero, zero_div, le_refl]
+      simp only [h2, if_false, zero_mul, mul_zero, sum_const_zero, le_refl]
     have h2 : TT 1 0 true out 0 1 e (fun _ s => nm n s) A s ≤ 0 := by
       refine (TT_le (w := fun _ => 0) (x := 0) (fun j _ => by rw [h0]; simp) fun a => ?_).trans
         (by simp)
@@ -72,7 +74,7 @@ lemma contact_le (hn : 3 ≤ n) (out : ℤ → Bool) {e : Bool} {A : Fin n → F
           intro a'; fin_cases a <;> fin_cases a' <;> simp [hs]
         rw [mvf_loc, mvf_loc, if_pos (h2 0), if_pos (h2 1), (slot_lift h.ok (h2 0) _).1,
           (slot_lift h.ok (h2 1) _).1]
-      simp only [h3, mul_zero, sum_const_zero, zero_div, le_refl]
+      simp only [h3, mul_zero, sum_const_zero, le_refl]
     rw [h0]; linarith
   · have h0 : nm n s = 1 := by unfold nm; rw [if_neg hs]
     have h1 : TT 1 0 true out 0 1 e (fun _ s => nm n s) A s ≤

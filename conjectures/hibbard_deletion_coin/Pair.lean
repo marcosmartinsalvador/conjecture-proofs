@@ -17,33 +17,34 @@ structure Closed (out : ℤ → Bool) (P : (Fin n → Finset (Fin M)) → (ι �
   hop : ∀ {A s}, P A s → ∀ a b A' z, Leaf (s a).loc b A A' z →
     P (update A' (slot n (s a).loc) univ) (mv out (slot n (s a).loc) (sg b * z) s)
 
-lemma E_class_le (hn : 2 ≤ n) {out : ℤ → Bool}
+lemma E_class_le (hn : 2 ≤ n) {out : Way}
     {P : (Fin n → Finset (Fin M)) → (ι → Walker) → Prop} (hP : Closed out P)
     {F : (Fin n → Fin M) → (ι → Walker) → ℝ}
     {B : ℕ → (Fin n → Finset (Fin M)) → (ι → Walker) → ℝ}
     (h0 : ∀ A s, P A s → cav A (fun c => F c s) ≤ B 0 A s)
-    (hs : ∀ w A s, P A s → T out (B w) A s ≤ B (w + 1) A s) (w : ℕ) :
+    (hs : ∀ o : Way, o.out = out.out → ∀ w A s, P A s → T o (B w) A s ≤ B (w + 1) A s) (w : ℕ) :
     ∀ A s, P A s → E out w F A s ≤ B w A s := by
-  induction w with
+  induction w generalizing out with
   | zero => exact h0
   | succ w ih =>
     intro A s h
     rw [E_succ hn out w F (hP.ok h)]
-    exact (T_mono_succ hn out (hP.ok h) (fun j hj => ih _ _ (hP.fresh h j hj))
-      fun a b A' z hl => ih _ _ (hP.hop h a b A' z hl)).trans (hs w A s h)
+    exact (T_mono_succ hn out (hP.ok h) (fun j hj => ih (out := out.sw) hP hs _ _ (hP.fresh h j hj))
+      fun a b A' z hl => ih (out := out.sw) hP hs _ _ (hP.hop h a b A' z hl)).trans
+        (hs out rfl w A s h)
 
-lemma T_iter_class (hn : 2 ≤ n) {out : ℤ → Bool}
+lemma T_iter_class (hn : 2 ≤ n) {out : Way}
     {P : (Fin n → Finset (Fin M)) → (ι → Walker) → Prop} (hP : Closed out P) (k : ℕ)
     {B B' : (Fin n → Finset (Fin M)) → (ι → Walker) → ℝ}
     (hB : ∀ A s, P A s → B A s ≤ B' A s) :
-    ∀ A s, P A s → ((T out)^[k] B) A s ≤ ((T out)^[k] B') A s := by
-  induction k with
+    ∀ A s, P A s → (itr T out k B) A s ≤ (itr T out k B') A s := by
+  induction k generalizing out with
   | zero => exact hB
   | succ k ih =>
     intro A s h
-    rw [iterate_succ_apply', iterate_succ_apply']
-    exact T_mono_succ hn out (hP.ok h) (fun j hj => ih _ _ (hP.fresh h j hj))
-      fun a b A' z hl => ih _ _ (hP.hop h a b A' z hl)
+    rw [itr_succ, itr_succ]
+    exact T_mono_succ hn out (hP.ok h) (fun j hj => ih (out := out.sw) hP _ _ (hP.fresh h j hj))
+      fun a b A' z hl => ih (out := out.sw) hP _ _ (hP.hop h a b A' z hl)
 
 /-- Two walkers in order. -/
 structure Pair (A : Fin n → Finset (Fin M)) (s : Fin 2 → Walker) : Prop where
@@ -107,7 +108,7 @@ lemma pair_closed (out : ℤ → Bool) :
         · simp only [sg]; simp; omega
 
 /-- The mean final distance is not negative. -/
-lemma gap_nonneg (hn : 2 ≤ n) (out : ℤ → Bool) (w : ℕ) {A : Fin n → Finset (Fin M)}
+lemma gap_nonneg (hn : 2 ≤ n) (out : Way) (w : ℕ) {A : Fin n → Finset (Fin M)}
     {s : Fin 2 → Walker} (h : Pair A s) : 0 ≤ E out w gapF A s := by
   have hM := M_pos' (M := M)
   have h1 := E_class_le (B := fun _ _ _ => (0 : ℝ)) hn (pair_closed (M := M) out)
@@ -117,35 +118,39 @@ lemma gap_nonneg (hn : 2 ≤ n) (out : ℤ → Bool) (w : ℕ) {A : Fin n → Fi
       have h2 : ((s 0).loc : ℝ) ≤ (s 1).loc := by exact_mod_cast h.le
       have : 0 ≤ (((s 1).loc : ℝ) - (s 0).loc) / M := by
         apply div_nonneg _ hM.le; linarith
-      linarith) (fun w A s _ => (T_const out 0 A s).le) w A s h
+      linarith) (fun o _ w A s _ => (T_const o 0 A s).le) w A s h
   rw [E_mul] at h1
   linarith
 
+/-- Two walkers in the same slot stay together, and their distance does not change. -/
+lemma same_closed (out : ℤ → Bool) (r : ℝ) :
+    Closed (n := n) (M := M) out (fun A (s : Fin 2 → Walker) => Ok A s ∧
+      slot n (s 0).loc = slot n (s 1).loc ∧ (((s 1).loc : ℝ) - (s 0).loc) / M = r) := by
+  refine ⟨fun h => h.1, fun h j hj => ⟨h.1.fresh fun hh => hj (mem_slots.2 hh), h.2⟩, ?_⟩
+  rintro A s ⟨h1, h2, h3⟩ a b A' z hl
+  refine ⟨h1.hop out hl, ?_⟩
+  have h4 : ∀ a', slot n (s a').loc = slot n (s a).loc := by
+    intro a'; fin_cases a <;> fin_cases a' <;> simp [h2]
+  rw [mv_loc_eq out _ (h4 0), mv_loc_eq out _ (h4 1)]
+  refine ⟨?_, ?_⟩
+  · rw [slot_eq_iff] at h2 ⊢
+    have : (s 0).loc + sg b * z - ((s 1).loc + sg b * z) = (s 0).loc - (s 1).loc := by ring
+    rwa [this]
+  · rw [← h3]; push_cast; ring
+
 /-- Two walkers in the same slot move together. -/
-lemma gap_same (hn : 2 ≤ n) (out : ℤ → Bool) (w : ℕ) {A : Fin n → Finset (Fin M)}
+lemma gap_same (hn : 2 ≤ n) (out : Way) (w : ℕ) {A : Fin n → Finset (Fin M)}
     {s : Fin 2 → Walker} (h : Ok A s) (hs : slot n (s 0).loc = slot n (s 1).loc) :
     E out w gapF A s = (((s 1).loc : ℝ) - (s 0).loc) / M := by
   set r : ℝ := (((s 1).loc : ℝ) - (s 0).loc) / M with hr
-  have hP : Closed (n := n) (M := M) out (fun A (s : Fin 2 → Walker) => Ok A s ∧
-      slot n (s 0).loc = slot n (s 1).loc ∧ (((s 1).loc : ℝ) - (s 0).loc) / M = r) := by
-    refine ⟨fun h => h.1, fun h j hj => ⟨h.1.fresh fun hh => hj (mem_slots.2 hh), h.2⟩, ?_⟩
-    rintro A s ⟨h1, h2, h3⟩ a b A' z hl
-    refine ⟨h1.hop out hl, ?_⟩
-    have h4 : ∀ a', slot n (s a').loc = slot n (s a).loc := by
-      intro a'; fin_cases a <;> fin_cases a' <;> simp [h2]
-    rw [mv_loc_eq out _ (h4 0), mv_loc_eq out _ (h4 1)]
-    refine ⟨?_, ?_⟩
-    · rw [slot_eq_iff] at h2 ⊢
-      have : (s 0).loc + sg b * z - ((s 1).loc + sg b * z) = (s 0).loc - (s 1).loc := by ring
-      rwa [this]
-    · rw [← h3]; push_cast; ring
+  have hP := same_closed (n := n) (M := M) out r
   apply le_antisymm
   · exact E_class_le (B := fun _ _ _ => r) hn hP
       (fun A s h => by unfold gapF; rw [cav_const h.1.ne]; exact h.2.2.le)
-      (fun w A s _ => (T_const out r A s).le) w A s ⟨h, hs, rfl⟩
+      (fun o _ w A s _ => (T_const o r A s).le) w A s ⟨h, hs, rfl⟩
   · have := E_class_le (B := fun _ _ _ => -r) hn hP (F := fun c s => (-1) * gapF c s)
       (fun A s h => by unfold gapF; rw [cav_const h.1.ne, h.2.2]; linarith)
-      (fun w A s _ => (T_const out _ A s).le) w A s ⟨h, hs, rfl⟩
+      (fun o _ w A s _ => (T_const o _ A s).le) w A s ⟨h, hs, rfl⟩
     rw [E_mul] at this
     linarith
 
@@ -161,7 +166,7 @@ lemma D_le_add (S S' : Finset (Fin n)) (A : Fin n → Finset (Fin M)) :
   simp at h2
   linarith
 
-lemma E_gap (out : ℤ → Bool) (w : ℕ) (A : Fin n → Finset (Fin M)) (s : Fin 2 → Walker) :
+lemma E_gap (out : Way) (w : ℕ) (A : Fin n → Finset (Fin M)) (s : Fin 2 → Walker) :
     E out w gapF A s = E out w locF A (s ∘ fun _ => 1) - E out w locF A (s ∘ fun _ => 0) := by
   rw [← E_comp, ← E_comp]
   have h : (gapF : (Fin n → Fin M) → (Fin 2 → Walker) → ℝ) =
@@ -171,7 +176,7 @@ lemma E_gap (out : ℤ → Bool) (w : ℕ) (A : Fin n → Finset (Fin M)) (s : F
   rw [h, E_add, E_mul]; ring
 
 /-- The mean final distance is the present one, up to what is known. -/
-lemma gap_drift (hn : 16 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) (w : ℕ)
+lemma gap_drift (hn : 16 ≤ n) (hnM : n ≤ M) (out : Way) (w : ℕ)
     {A : Fin n → Finset (Fin M)} {s : Fin 2 → Walker} (h : Ok A s) :
     |E out w gapF A s - (((s 1).loc : ℝ) - (s 0).loc) / M| ≤ 2000000 * (3 + DD A s) := by
   rw [E_gap]

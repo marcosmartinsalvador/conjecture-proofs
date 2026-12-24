@@ -43,8 +43,8 @@ lemma farL_alg {Ch C c1 K t l μ E W x1 x2 x3 x4 x5 : ℝ} (hCh : 0 ≤ Ch) (hC 
 
 set_option maxHeartbeats 1000000 in
 /-- The mean contribution of a cell, when all ways are at most of the order `l` at first. -/
-theorem E_farL : ∃ N : ℕ, ∃ C : ℝ, 4 * L0 + 4 ≤ N ∧ 1 ≤ C ∧ ∀ (n M : ℕ) [NeZero n] [NeZero M],
-    N ≤ n → n ≤ M → ∀ (out : ℤ → Bool) (e : Bool) (w : ℕ) (z : ℤ) (l : ℝ)
+theorem E_farL : ∃ N : ℕ, ∃ C : ℝ, N0 ≤ N ∧ 1 ≤ C ∧ ∀ (n M : ℕ) [NeZero n] [NeZero M],
+    N ≤ n → n ≤ M → ∀ (out : Way) (e : Bool) (w : ℕ) (z : ℤ) (l : ℝ)
       (A : Fin n → Finset (Fin M)) (s : Fin 4 → Walker), 1 ≤ l → PC 0 1 e A s →
         (s 2).loc ≤ (s 3).loc → gp M (s ∘ g23) ≤ 8 * l * (1 + DD A s) →
         |((s 1).rest : ℝ) / M - z / M| ≤ 16 * l * (1 + DD A s) →
@@ -64,8 +64,8 @@ theorem E_farL : ∃ N : ℕ, ∃ C : ℝ, 4 * L0 + 4 ≤ N ∧ 1 ≤ C ∧ ∀ 
     nlinarith, ?_⟩
   intro n M _ _ hNn hnM out e w z l A s hl h hs hgp hV
   have hn := hN.trans hNn
-  have hn16 : 16 ≤ n := by unfold L0 at hn; omega
-  have hn3 : 3 ≤ n := by omega
+  have hn16 : 16 ≤ n := by have := N0_ge'; omega
+  have hn3 : 3 ≤ n := by have := N0_ge'; omega
   have hcl := cl_pc (n := n) (M := M) (ι := Fin 4) hn3 out (u := 0) (v := 1) (by decide) e
   have ht1 := one_le_tt n w
   have a4 := wa_ex hn16 hnM out w h
@@ -123,20 +123,20 @@ theorem E_farL : ∃ N : ℕ, ∃ C : ℝ, 4 * L0 + 4 ≤ N ∧ 1 ≤ C ∧ ∀ 
     TT_iter_mul, TT_iter_mul, TT_iter_mul] at h1
   refine h1.trans (mul_le_mul_of_nonneg_left ?_ hκ0)
   beta_reduce
-  have a1 : ((TT 1 1 true out 0 1 e)^[w] fun _ s' => u4 n s' * wa (M := M) k0 s') A s ≤
+  have a1 : (itr (fun o => TT 1 1 true o 0 1 e) out w fun _ s' => u4 n s' * wa (M := M) k0 s') A s ≤
       Ch * t * (1026 * l * E4) := by
     have b1 := TT_iter_other hn3 out (u := (0 : Fin 4)) (v := 1) e g23_ne w
       (fun s' => uu n s' * way (M := M) 1 k0 s') h.ok h.wf
     have b2 := way_uu hn hnM out 1 (h.ok.comp g23) (fun a => h.wf _) hs w
     refine le_trans (le_of_eq b1) (b2.trans ?_)
     gcongr
-  have a2 : ((TT 1 1 true out 0 1 e)^[w] fun _ s' => u4 n s' * (((s' 1).rest : ℝ) / M - r0) ^ 2) A s ≤
+  have a2 : (itr (fun o => TT 1 1 true o 0 1 e) out w fun _ s' => u4 n s' * (((s' 1).rest : ℝ) / M - r0) ^ 2) A s ≤
       C * t * (1026 * l * E4) := (hS n M hNn hnM out e A s h hs w).trans (by gcongr)
-  have a3 : ((TT 1 1 true out 0 1 e)^[w] fun _ s' => u4 n s') A s ≤ 1 := by
+  have a3 : (itr (fun o => TT 1 1 true o 0 1 e) out w fun _ s' => u4 n s') A s ≤ 1 := by
     have := TT_iter_class (κ0 := 1) (κ1 := 1) (by omega : 2 ≤ n) zero_le_one zero_le_one hcl w
       (B := fun _ s' => u4 n s') (B' := fun _ _ => 1) (fun _ s' _ => u4_le s') A s h
     rwa [TT_iter_const] at this
-  have a5 : ((TT 1 1 true out 0 1 e)^[w] fun A' s' => ex (DD A' s')) A s ≤ E4 + Kq 4 := by
+  have a5 : (itr (fun o => TT 1 1 true o 0 1 e) out w fun A' s' => ex (DD A' s')) A s ≤ E4 + Kq 4 := by
     have h4 := TT_iter_exp (θ := 1 / 8) hn3 (tr := true) out (0 : Fin 4) 1 e (by norm_num)
       (by norm_num) w h.ok h.wf
     simp only [Fintype.card_fin] at h4
@@ -148,22 +148,22 @@ theorem E_farL : ∃ N : ℕ, ∃ C : ℝ, 4 * L0 + 4 ≤ N ∧ 1 ≤ C ∧ ∀ 
     nlinarith
   rw [← hc1] at a4
   clear_value W κ E4 t c1
-  generalize ((TT 1 1 true out 0 1 e)^[w] fun _ s' => u4 n s' * wa (M := M) k0 s') A s = x1 at a1 ⊢
-  generalize ((TT 1 1 true out 0 1 e)^[w] fun _ s' =>
+  generalize (itr (fun o => TT 1 1 true o 0 1 e) out w fun _ s' => u4 n s' * wa (M := M) k0 s') A s = x1 at a1 ⊢
+  generalize (itr (fun o => TT 1 1 true o 0 1 e) out w fun _ s' =>
     u4 n s' * (((s' 1).rest : ℝ) / M - r0) ^ 2) A s = x2 at a2 ⊢
-  generalize ((TT 1 1 true out 0 1 e)^[w] fun _ s' => u4 n s') A s = x3 at a3 ⊢
-  generalize ((TT 1 1 true out 0 1 e)^[w] fun A' s' =>
+  generalize (itr (fun o => TT 1 1 true o 0 1 e) out w fun _ s' => u4 n s') A s = x3 at a3 ⊢
+  generalize (itr (fun o => TT 1 1 true o 0 1 e) out w fun A' s' =>
       wa (M := M) k0 s' * ex (DD A' s')) A s = x4 at a4 ⊢
-  generalize ((TT 1 1 true out 0 1 e)^[w] fun A' s' => ex (DD A' s')) A s = x5 at a5 ⊢
+  generalize (itr (fun o => TT 1 1 true o 0 1 e) out w fun A' s' => ex (DD A' s')) A s = x5 at a5 ⊢
   exact farL_alg hCh (by linarith) hc1' (by linarith) ht1 hl hμ hE1 a1 a2 a3 hW0 hWl a4 a5
 
 /-- The mean contribution of the keys nearby, when the gap is at most of the order `l`. -/
-lemma E_nearL (hn : 4 * L0 + 4 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) (w : ℕ) {l : ℝ} (hl : 1 ≤ l)
+lemma E_nearL (hn : N0 ≤ n) (hnM : n ≤ M) (out : Way) (w : ℕ) {l : ℝ} (hl : 1 ≤ l)
     {A : Fin n → Finset (Fin M)} {s : Fin 3 → Walker} (h : Ok A s) (hw : Wf s)
     (hs : (s 1).loc ≤ (s 2).loc) (hgp : gp M s ≤ 8 * l * (1 + DD A s)) :
     E out w (nearF (tt n w + l)) A s ≤
       256 * (129 * Cv16 + 1 + Kr 3) * (2 * l * Real.exp (1 / 16 * DD A s)) := by
-  have hn2 : 2 ≤ n := by omega
+  have hn2 : 2 ≤ n := by have := N0_ge'; omega
   have ht1 := one_le_tt n w
   have hCv := Cv16_pos
   have hKr := Kr_ge 3
@@ -180,7 +180,7 @@ lemma E_nearL (hn : 4 * L0 + 4 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) (w : 
   change _ ≤ 256 * (129 * Cv16 + 1 + Kr 3) * (2 * l * e16 (DD A s))
   have hE := one_le_e16 hd0
   have hE' := one_add_le_e16 hd0
-  have b2 : ((T out)^[w] fun A s' => uu n s' * e16 (DD A s')) A s ≤ e16 (DD A s) + Kr 3 := by
+  have b2 : (itr T out w fun A s' => uu n s' * e16 (DD A s')) A s ≤ e16 (DD A s) + Kr 3 := by
     have c1 := T_iter_mono hn2 out w (B := fun A s' => uu n s' * e16 (DD A s'))
       (B' := fun A s' => e16 (DD A s')) (fun A s _ _ => by
         have := uu_le (n := n) s
@@ -193,7 +193,7 @@ lemma E_nearL (hn : 4 * L0 + 4 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) (w : 
     have : 8 * l * (1 + DD A s) ≤ 8 * l * (16 * e16 (DD A s)) := by gcongr
     unfold Ge; nlinarith
   set E := e16 (DD A s)
-  set x := ((T out)^[w] fun A s' => uu n s' * e16 (DD A s')) A s
+  set x := (itr T out w fun A s' => uu n s' * e16 (DD A s')) A s
   have b3 : t * x ≤ 129 * Cv16 * (l * E) := by
     have : t * x ≤ Cv16 * Ge A s := by
       calc t * x ≤ t * (Cv16 * Ge A s / t) := by gcongr

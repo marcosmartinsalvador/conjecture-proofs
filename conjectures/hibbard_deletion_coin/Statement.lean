@@ -51,12 +51,12 @@ def leftJoin : BinaryTree ℕ → BinaryTree ℕ → BinaryTree ℕ
   | nil, r => r
   | node a b c, r => node (maxKey (node a b c)) (deleteMax (node a b c)) r
 
-/-- The first way to use a coin: Hibbard's rule if `right` is true, and its mirror image if not. -/
+/-- The first rule with two sides: Hibbard's rule if `right` is true, and its mirror image if not. -/
 def fullJoin (right : Bool) (l r : BinaryTree ℕ) : BinaryTree ℕ :=
   if right then rightJoin l r else leftJoin l r
 
-/-- The textbook way to use a coin: if one subtree is empty, the other one takes the place of the
-root, whatever the coin says; the coin counts only if there are two subtrees. -/
+/-- The textbook rule with two sides: if one subtree is empty, the other one takes the place of the
+root; the side counts only if there are two subtrees. -/
 def textbookJoin (right : Bool) : BinaryTree ℕ → BinaryTree ℕ → BinaryTree ℕ
   | nil, r => r
   | node a b c, nil => node a b c
@@ -89,34 +89,43 @@ def insertAll (key : ℕ → ℕ) : ℕ → BinaryTree ℕ
   | i + 1 => (insertAll key i).insert (key i)
 
 /-- The tree after `n` insertions and `t` updates. Update number `t` deletes the key that has
-`pick t` smaller keys in the tree, by the rule `join` with the coin `coin t`, and then inserts the
+`pick t` smaller keys in the tree, by the rule `join` with the side `side t`, and then inserts the
 next new key, `key (n + t)`. -/
 def afterUpdates (join : Bool → BinaryTree ℕ → BinaryTree ℕ → BinaryTree ℕ) (n : ℕ)
-    (key pick : ℕ → ℕ) (coin : ℕ → Bool) : ℕ → BinaryTree ℕ
+    (key pick : ℕ → ℕ) (side : ℕ → Bool) : ℕ → BinaryTree ℕ
   | 0 => insertAll key n
   | t + 1 =>
-    let tree := afterUpdates join n key pick coin t
-    (tree.delete (join (coin t)) (tree.keys.getD (pick t) 0)).insert (key (n + t))
+    let tree := afterUpdates join n key pick side t
+    (tree.delete (join (side t)) (tree.keys.getD (pick t) 0)).insert (key (n + t))
 
-/-- The average depth of a key after `n` random insertions and `T` random updates: the average over
-all orders `σ` of the `n + T` keys, all choices `d` of the key to delete in each update, and all
-outcomes `ε` of the coins. -/
+/-- The average depth of a key after `n` random insertions and `T` random updates, when the sides of
+the deletions are `side 0, side 1, ...`: the average over all orders `σ` of the `n + T` keys and all
+choices `d` of the key to delete in each update. -/
 noncomputable def averageDepth (join : Bool → BinaryTree ℕ → BinaryTree ℕ → BinaryTree ℕ)
-    (n T : ℕ) : ℝ :=
-  (∑ σ : Equiv.Perm (Fin (n + T)), ∑ d : Fin T → Fin n, ∑ ε : Fin T → Bool,
+    (side : ℕ → Bool) (n T : ℕ) : ℝ :=
+  (∑ σ : Equiv.Perm (Fin (n + T)), ∑ d : Fin T → Fin n,
     ((afterUpdates join n (fun i => if h : i < n + T then σ ⟨i, h⟩ else 0)
-      (fun t => if h : t < T then d ⟨t, h⟩ else 0)
-      (fun t => if h : t < T then ε ⟨t, h⟩ else false) T).depthSum 0 : ℝ) / n) /
-  (Fintype.card (Equiv.Perm (Fin (n + T))) * Fintype.card (Fin T → Fin n) *
-    Fintype.card (Fin T → Bool))
+      (fun t => if h : t < T then d ⟨t, h⟩ else 0) side T).depthSum 0 : ℝ) / n) /
+  (Fintype.card (Equiv.Perm (Fin (n + T))) * Fintype.card (Fin T → Fin n))
 
-/-- **Deletions with a fair coin keep a search tree shallow.** Build a tree from `n` random keys,
-and then do any number `T` of updates: delete a random key of the tree, on the side that a fair coin
-says, and insert a new random key. The average depth of a key is always of order `log n`: it lies
-between two constant multiples of `log n`. This holds for both ways to use the coin: for every
-deletion, or, as in the textbooks, only if the deleted key has two subtrees. -/
+/-- The same when a fair coin says the side of each deletion: the average over all outcomes `ε` of
+the `T` coins. -/
+noncomputable def averageDepthCoin (join : Bool → BinaryTree ℕ → BinaryTree ℕ → BinaryTree ℕ)
+    (n T : ℕ) : ℝ :=
+  (∑ ε : Fin T → Bool, averageDepth join (fun t => if h : t < T then ε ⟨t, h⟩ else false) n T) /
+    Fintype.card (Fin T → Bool)
+
+/-- **Symmetric deletions keep a search tree shallow.** Build a tree from `n` random keys, and then
+do any number `T` of updates: delete a random key of the tree and insert a new random key. If the
+deletions take turns between the two sides, whichever side is first, the average depth of a key is
+always of order `log n`: it lies between two constant multiples of `log n`. The same is true if a
+fair coin says the side of each deletion. All this holds for both rules: `fullJoin`, and the
+`textbookJoin`, where the side counts only if the deleted key has two subtrees. -/
 def Claim : Prop :=
   ∃ c C : ℝ, 0 < c ∧ 0 < C ∧
     ∀ join, (join = BinaryTree.fullJoin ∨ join = BinaryTree.textbookJoin) →
       ∀ n T : ℕ, 2 ≤ n →
-        c * Real.log n ≤ averageDepth join n T ∧ averageDepth join n T ≤ C * Real.log n
+        (∀ side : ℕ → Bool, (∀ t, side (t + 1) = !side t) →
+          c * Real.log n ≤ averageDepth join side n T ∧
+            averageDepth join side n T ≤ C * Real.log n) ∧
+        c * Real.log n ≤ averageDepthCoin join n T ∧ averageDepthCoin join n T ≤ C * Real.log n

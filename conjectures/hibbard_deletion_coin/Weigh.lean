@@ -19,14 +19,14 @@ noncomputable def wG (i : ι) (z : ℝ) (A : Fin n → Finset (Fin M)) (s : ι �
 noncomputable def Kwg (r : ℕ) : ℝ := (32 * r) * Real.exp (2 * (32 * r))
 
 set_option maxHeartbeats 1000000 in
-lemma wG_hop (hn : 2 * (Fintype.card ι + 3) ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) (i : ι) (z : ℝ) {u v : ι} {e : Bool}
+lemma wG_hop (hn : 2 * (Fintype.card ι + 3) ≤ n) (hnM : n ≤ M) (out : Way) (i : ι) (z : ℝ) {u v : ι} {e : Bool}
     {A : Fin n → Finset (Fin M)} {s : ι → Walker} (h : Ok A s) (hw : Wf s) (a : ι) :
     rv (s a).loc (s v).loc e A (fun A3 zp zm zv =>
-      (∑ b, (if isC u v e (slot n (s a).loc) b zp zm s then (1 : ℝ) else 1) *
+      ∑ b, out.wt (b == e) * ((if isC u v e (slot n (s a).loc) b zp zm s then (1 : ℝ) else 1) *
         wG i z (update A3 (slot n (s a).loc) univ)
-          (stt true out u v e (slot n (s a).loc) b zp zm zv s)) / 2) ≤
+          (stt true out u v e (slot n (s a).loc) b zp zm zv s))) ≤
       32 * ((((s i).rest : ℝ) / M - z) ^ 2 * fx (1 / 8) A s) + 50000 * fx (1 / 4) A s := by
-  have hn2 : 2 ≤ n := by omega
+  have hn2 : 2 ≤ n := by have := N0_ge'; omega
   have hq : 0 ≤ (((s i).rest : ℝ) / M - z) ^ 2 := sq_nonneg _
   have h1 := rv_exp (θ := 1 / 8) (by norm_num) (by norm_num) hn2 (s := s) (x := (s a).loc)
     (y := (s v).loc) (e := e) h.ne (h.occ a)
@@ -87,11 +87,10 @@ lemma wG_hop (hn : 2 * (Fintype.card ι + 3) ≤ n) (hnM : n ≤ M) (out : ℤ �
           refine mul_le_mul (h7.trans (by linarith)) h10 (fx_pos _ _ _).le (by positivity)
       _ ≤ _ := by rw [hE]; nlinarith [mul_pos hE0 hE0]
   simp only [ite_self, one_mul]
-  rw [Fintype.sum_bool]
-  linarith [key true, key false]
+  exact out.sum_le' e key
 
 /-- One update of the weighted square. -/
-lemma TT_wG (hn : 2 * (Fintype.card ι + 3) ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) (i : ι) (z : ℝ) {u v : ι} {e : Bool}
+lemma TT_wG (hn : 2 * (Fintype.card ι + 3) ≤ n) (hnM : n ≤ M) (out : Way) (i : ι) (z : ℝ) {u v : ι} {e : Bool}
     {A : Fin n → Finset (Fin M)} {s : ι → Walker} (h : Ok A s) (hw : Wf s) :
     TT 1 1 true out u v e (wG i z) A s ≤ (1 - 1 / n) * wG i z A s +
       (Kwg (Fintype.card ι) / n * (((s i).rest : ℝ) / M - z) ^ 2 + 50000 * Fintype.card ι / n * fx (1 / 4) A s) := by
@@ -139,13 +138,13 @@ lemma TT_wG (hn : 2 * (Fintype.card ι + 3) ≤ n) (hnM : n ≤ M) (out : ℤ �
     nlinarith
 
 /-- Many updates of the weighted square, from a bound for the square itself. -/
-lemma wG_iter (hn : 2 * (Fintype.card ι + 3) ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) (i : ι) (z : ℝ)
+lemma wG_iter (hn : 2 * (Fintype.card ι + 3) ≤ n) (hnM : n ≤ M) (out : Way) (i : ι) (z : ℝ)
     {u v : ι} {e : Bool} {A : Fin n → Finset (Fin M)} {s : ι → Walker} (h : Ok A s) (hw : Wf s)
     {X : ℝ} (w : ℕ) (hX : ∀ k ≤ w,
-      ((TT 1 1 true out u v e)^[k] fun _ s => (((s i).rest : ℝ) / M - z) ^ 2) A s ≤ X) :
-    ((TT 1 1 true out u v e)^[w] (wG i z)) A s ≤ wG i z A s + (Kwg (Fintype.card ι) * X +
+      (itr (fun o => TT 1 1 true o u v e) out k fun _ s => (((s i).rest : ℝ) / M - z) ^ 2) A s ≤ X) :
+    (itr (fun o => TT 1 1 true o u v e) out w (wG i z)) A s ≤ wG i z A s + (Kwg (Fintype.card ι) * X +
       50000 * Fintype.card ι * (fx (1 / 4) A s + Kq (Fintype.card ι))) := by
-  have hn3 : 3 ≤ n := by omega
+  have hn3 : 3 ≤ n := by have := N0_ge'; omega
   have hn0 : (0 : ℝ) < n := by exact_mod_cast Nat.pos_of_neZero n
   have hcl := cl_ok (M := M) hn3 true out u v e
   have hKw : 0 ≤ Kwg (Fintype.card ι) := by unfold Kwg; positivity
@@ -157,28 +156,28 @@ lemma wG_iter (hn : 2 * (Fintype.card ι + 3) ≤ n) (hnM : n ≤ M) (out : ℤ 
       50000 * Fintype.card ι * (fx (1 / 4) A s + Kq (Fintype.card ι)) := ⟨_, rfl⟩
   have hY0 : 0 ≤ Y := by rw [hY]; positivity
   rw [← hY]
-  have key : ∀ k ≤ w, ((TT 1 1 true out u v e)^[k] (wG i z)) A s ≤ wG i z A s + Y := by
+  have key : ∀ k ≤ w, (itr (fun o => TT 1 1 true o u v e) out k (wG i z)) A s ≤ wG i z A s + Y := by
     intro k
     induction k with
-    | zero => intro _; simp only [iterate_zero, id]; linarith
+    | zero => intro _; simp only [itr_zero]; linarith
     | succ k ih =>
       intro hk
       have h1 := ih (by omega)
-      rw [iterate_succ_apply]
+      rw [itr_last (fun o => TT 1 1 true o u v e)]
       have h2 := TT_iter_class (κ0 := 1) (κ1 := 1) (by omega) zero_le_one zero_le_one hcl k
-        (fun A s h => TT_wG hn hnM out i z (u := u) (v := v) (e := e) h.1 h.2) A s ⟨h, hw⟩
+        (fun A s h => TT_wG hn hnM (out.at k) i z (u := u) (v := v) (e := e) h.1 h.2) A s ⟨h, hw⟩
       refine h2.trans ?_
       rw [TT_iter_add, TT_iter_add, TT_iter_mul, TT_iter_mul, TT_iter_mul]
       have h3 := hX k (by omega)
       have h4 := TT_iter_exp hn3 (tr := true) out u v e (θ := 1 / 4) (by norm_num) (by norm_num) k
         h hw
-      change ((TT 1 1 true out u v e)^[k] (fx (1 / 4))) A s ≤ (1 - 1 / (n : ℝ)) ^ k * fx (1 / 4) A s + _ at h4
+      change (itr (fun o => TT 1 1 true o u v e) out k (fx (1 / 4))) A s ≤ (1 - 1 / (n : ℝ)) ^ k * fx (1 / 4) A s + _ at h4
       obtain ⟨h7, h8⟩ := one_sub_inv' n
       have h5 : (1 - 1 / (n : ℝ)) ^ k * fx (1 / 4) A s ≤ fx (1 / 4) A s := by
         have := pow_le_one₀ h7 h8 (n := k)
         nlinarith
-      set X' := ((TT 1 1 true out u v e)^[k] fun _ s => (((s i).rest : ℝ) / M - z) ^ 2) A s
-      set Z := ((TT 1 1 true out u v e)^[k] (fx (1 / 4))) A s
+      set X' := (itr (fun o => TT 1 1 true o u v e) out k fun _ s => (((s i).rest : ℝ) / M - z) ^ 2) A s
+      set Z := (itr (fun o => TT 1 1 true o u v e) out k (fx (1 / 4))) A s
       have h6 : Kwg (Fintype.card ι) * X' + 50000 * Fintype.card ι * Z ≤ Y := by
         have k2 := mul_le_mul_of_nonneg_left h3 hKw
         have k3 := mul_le_mul_of_nonneg_left (h4.trans (add_le_add_left h5 _))

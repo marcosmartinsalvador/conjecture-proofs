@@ -10,12 +10,12 @@ open Finset Function
 variable {n M : ℕ} [NeZero n] [NeZero M]
 
 /-- The two walkers that start on the two neighbours of `x`. -/
-def fork (out : ℤ → Bool) (x : Walker) (z2 z1 : ℕ) : Fin 2 → Walker :=
+def fork (out : Way) (x : Walker) (z2 z1 : ℕ) : Fin 2 → Walker :=
   ![x.go out (sg false * z2), x.go out (sg true * z1)]
 
-lemma Q_gap (out : ℤ → Bool) (r : ℕ) (c : Fin n → Fin M) (s : Fin 2 → Walker) :
-    ((Q out)^[r] gapF) c s =
-      ((Q out)^[r] locF) c (fun _ : Unit => s 1) - ((Q out)^[r] locF) c (fun _ : Unit => s 0) := by
+lemma Q_gap (out : Way) (r : ℕ) (c : Fin n → Fin M) (s : Fin 2 → Walker) :
+    (itr Q out r gapF) c s =
+      (itr Q out r locF) c (fun _ : Unit => s 1) - (itr Q out r locF) c (fun _ : Unit => s 0) := by
   have h : (gapF : (Fin n → Fin M) → (Fin 2 → Walker) → ℝ) =
       fun c s => (fun c (s : Fin 2 → Walker) => locF c (s ∘ fun _ => 1)) c s +
         (fun c s => (-1 : ℝ) * (fun c (s : Fin 2 → Walker) => locF c (s ∘ fun _ => 0)) c s) c s := by
@@ -24,53 +24,63 @@ lemma Q_gap (out : ℤ → Bool) (r : ℕ) (c : Fin n → Fin M) (s : Fin 2 → 
   simp only [neg_mul, one_mul, sub_eq_add_neg]
   rfl
 
-/-- The mean final distance after a hop of the first walker to the side `b`. -/
-noncomputable def aft (out : ℤ → Bool) (r : ℕ) (A : Fin n → Finset (Fin M)) (s : Fin 2 → Walker)
+/-- The mean final distance after a hop of the walker `a` to the side `b` and `r` more updates. -/
+noncomputable def aft (out : Way) (r : ℕ) (A : Fin n → Finset (Fin M)) (s : Fin 2 → Walker)
     (a : Fin 2) (b : Bool) : ℝ :=
   hopE (s a).loc b A fun A' z => E out r gapF
     (update A' (slot n (s a).loc) univ) (mv out (slot n (s a).loc) (sg b * z) s)
 
-lemma aft_eq (hn : 2 ≤ n) (out : ℤ → Bool) (r : ℕ) {A : Fin n → Finset (Fin M)}
-    {s : Fin 2 → Walker} (h : Ok A s) (b : Bool) :
-    aft out r A s 0 b = cav A fun c => (∑ v, ((Q out)^[r] gapF)
-      (update c (slot n (s 0).loc) v)
-      (mv out (slot n (s 0).loc) (sg b * dist c (s 0).loc (sg b) (n * M) 1) s)) / M := by
-  rw [cav_hop (s 0).loc b A (fun c z => (∑ v, ((Q out)^[r] gapF)
-      (update c (slot n (s 0).loc) v) (mv out (slot n (s 0).loc) (sg b * (z : ℕ)) s)) / M)]
-  exact hopE_congr hn h.ne (h.occ 0) fun A' z hl => (cav_fresh (hl.ne _) _).symm
+lemma aft_eq (hn : 2 ≤ n) (out : Way) (r : ℕ) {A : Fin n → Finset (Fin M)}
+    {s : Fin 2 → Walker} (h : Ok A s) (a : Fin 2) (b : Bool) :
+    aft out r A s a b = cav A fun c => (∑ v, (itr Q out r gapF)
+      (update c (slot n (s a).loc) v)
+      (mv out (slot n (s a).loc) (sg b * dist c (s a).loc (sg b) (n * M) 1) s)) / M := by
+  rw [cav_hop (s a).loc b A (fun c z => (∑ v, (itr Q out r gapF)
+      (update c (slot n (s a).loc) v) (mv out (slot n (s a).loc) (sg b * (z : ℕ)) s)) / M)]
+  exact hopE_congr hn h.ne (h.occ a) fun A' z hl => (cav_fresh (hl.ne _) _).symm
 
-lemma aft_sub (hn : 2 ≤ n) (out : ℤ → Bool) (r : ℕ) {A : Fin n → Finset (Fin M)}
-    {s : Fin 2 → Walker} (h : Ok A s) (hs : Unmet n s) :
-    aft out r A s 0 false - aft out r A s 0 true =
-      hopE (s 0).loc true A fun A1 z1 => hopE (s 0).loc false A1 fun A2 z2 =>
-        E out r gapF (update A2 (slot n (s 0).loc) univ) (fork out (s 0) z2 z1) := by
-  set x := (s 0).loc with hx
+/-- A walker goes to both sides: the difference is the distance of its two neighbours. -/
+lemma aft_sub (hn : 2 ≤ n) (out : Way) (r : ℕ) {A : Fin n → Finset (Fin M)}
+    {s : Fin 2 → Walker} (h : Ok A s) (hs : Unmet n s) (e : Bool) :
+    aft out r A s (ow e) e - aft out r A s (ow e) (!e) =
+      hopE (s (ow e)).loc true A fun A1 z1 => hopE (s (ow e)).loc false A1 fun A2 z2 =>
+        E out r gapF (update A2 (slot n (s (ow e)).loc) univ)
+          (fork out (s (ow e)) z2 z1) := by
+  set x := (s (ow e)).loc with hx
   set j := slot n x with hj
-  have h1 : aft out r A s 0 false - aft out r A s 0 true = cav A fun c =>
-      (∑ v, ((Q out)^[r] gapF) (update c j v)
-        (fork out (s 0) (dist c x (sg false) (n * M) 1) (dist c x (sg true) (n * M) 1))) / M := by
+  have h1 : aft out r A s (ow e) e - aft out r A s (ow e) (!e) = cav A fun c =>
+      (∑ v, (itr Q out r gapF) (update c j v)
+        (fork out (s (ow e)) (dist c x (sg false) (n * M) 1) (dist c x (sg true) (n * M) 1))) /
+          M := by
     rw [aft_eq hn out r h, aft_eq hn out r h, ← cav_sub]
     refine cav_congr fun c _ => ?_
     rw [← sub_div, ← sum_sub_distrib]
     congr 1
     refine sum_congr rfl fun v _ => ?_
     rw [Q_gap, Q_gap, Q_gap]
-    have e1 : ∀ d, mv out (slot n (s 0).loc) d s 1 = s 1 := fun d => mv_loc_ne out d hs.symm
-    have e2 : ∀ d, mv out (slot n (s 0).loc) d s 0 = (s 0).go out d := fun d => by simp [mv]
-    simp only [e1, e2, fork, Matrix.cons_val_zero, Matrix.cons_val_one, hj, hx]
-    ring
+    cases e
+    · simp only [ow, Bool.false_eq_true, if_false] at hx hj ⊢
+      have e1 : ∀ d, mv out (slot n (s 0).loc) d s 1 = s 1 := fun d => mv_loc_ne out d hs.symm
+      have e2 : ∀ d, mv out (slot n (s 0).loc) d s 0 = (s 0).go out d := fun d => by simp [mv]
+      simp only [e1, e2, fork, Matrix.cons_val_zero, Matrix.cons_val_one, hj, hx, Bool.not_false]
+      ring
+    · simp only [ow, if_true] at hx hj ⊢
+      have e1 : ∀ d, mv out (slot n (s 1).loc) d s 0 = s 0 := fun d => mv_loc_ne out d hs
+      have e2 : ∀ d, mv out (slot n (s 1).loc) d s 1 = (s 1).go out d := fun d => by simp [mv]
+      simp only [e1, e2, fork, Matrix.cons_val_zero, Matrix.cons_val_one, hj, hx, Bool.not_true]
+      ring
   rw [h1]
-  refine (cav_hop x true A (fun c z1 => (∑ v, ((Q out)^[r] gapF) (update c j v)
-        (fork out (s 0) (dist c x (sg false) (n * M) 1) z1)) / M)).trans ?_
-  refine hopE_congr hn h.ne (h.occ 0) fun A1 z1 hl1 => ?_
-  refine (cav_hop x false A1 (fun c z2 => (∑ v, ((Q out)^[r] gapF) (update c j v)
-        (fork out (s 0) z2 z1)) / M)).trans ?_
+  refine (cav_hop x true A (fun c z1 => (∑ v, (itr Q out r gapF) (update c j v)
+        (fork out (s (ow e)) (dist c x (sg false) (n * M) 1) z1)) / M)).trans ?_
+  refine hopE_congr hn h.ne (h.occ (ow e)) fun A1 z1 hl1 => ?_
+  refine (cav_hop x false A1 (fun c z2 => (∑ v, (itr Q out r gapF) (update c j v)
+        (fork out (s (ow e)) z2 z1)) / M)).trans ?_
   refine hopE_congr hn hl1.ne ?_ fun A2 z2 hl2 =>
-    cav_fresh (hl2.ne j) fun c => ((Q out)^[r] gapF) c (fork out (s 0) z2 z1)
-  exact sub_singleton (hl1.sub _) (h.occ 0) (hl1.ne _)
+    cav_fresh (hl2.ne j) fun c => (itr Q out r gapF) c (fork out (s (ow e)) z2 z1)
+  exact sub_singleton (hl1.sub _) (h.occ (ow e)) (hl1.ne _)
 
 /-- The two neighbours are two different keys. -/
-lemma fork_ok (hn : 3 ≤ n) (out : ℤ → Bool) {A A1 A2 : Fin n → Finset (Fin M)} {x : Walker}
+lemma fork_ok (hn : 3 ≤ n) (out : Way) {A A1 A2 : Fin n → Finset (Fin M)} {x : Walker}
     {z1 z2 : ℕ} (hl1 : Leaf x.loc true A A1 z1) (hl2 : Leaf x.loc false A1 A2 z2) :
     Pair (update A2 (slot n x.loc) univ) (fork out x z2 z1) ∧ Unmet n (fork out x z2 z1) := by
   have e0 : (fork out x z2 z1 0).loc = x.loc + sg false * z2 := rfl
@@ -149,40 +159,40 @@ lemma exp_tangent (a v u : ℝ) : Real.exp (-(a * v)) * (1 - a * (u - v)) ≤ Re
   have h2 := Real.exp_pos (-(a * v))
   nlinarith
 
-lemma spread (hn : 4 * L0 + 4 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) {r : ℕ}
+lemma spread (hn : 4 * L0 + 4 ≤ n) (hnM : n ≤ M) (out : Way) {r : ℕ}
     (hr : (1 - 2 / (n : ℝ)) ^ r ≤ c2) {A : Fin n → Finset (Fin M)} {s : Fin 2 → Walker}
-    (h : Ok A s) (hs : Unmet n s) (hD : DD A s ≤ 4) :
-    c2 ≤ aft out r A s 0 false - aft out r A s 0 true := by
+    (h : Ok A s) (hs : Unmet n s) (hD : DD A s ≤ 4) (e : Bool) :
+    c2 ≤ aft out r A s (ow e) e - aft out r A s (ow e) (!e) := by
   have hn2 : 2 ≤ n := by omega
   have hc1 := c1_pos
-  rw [aft_sub hn2 out r h hs]
-  set x := (s 0).loc with hx
+  rw [aft_sub hn2 out r h hs e]
+  set x := (s (ow e)).loc with hx
   set S := slots n s with hS
   set v := D S A + 2 + 4 with hv
   have hE := Real.exp_pos (-(4 * v))
   set C := c1 * Real.exp (-(4 * v)) with hC
   have hC0 : 0 < C := by positivity
   have hown1 : ∀ A1 z1, Leaf x true A A1 z1 → A1 (slot n x) = {lev n M x} :=
-    fun A1 z1 hl1 => sub_singleton (hl1.sub _) (h.occ 0) (hl1.ne _)
+    fun A1 z1 hl1 => sub_singleton (hl1.sub _) (h.occ (ow e)) (hl1.ne _)
   have hin : ∀ A1 z1, Leaf x true A A1 z1 →
       (C * (1 + 4 * v - 16) - c2) + (-(4 * C)) *
         (0 + 1 * (D (insert (slot n (x + sg true * z1)) S) A1 + 1)) ≤
       hopE x false A1 fun A2 z2 =>
-        E out r gapF (update A2 (slot n x) univ) (fork out (s 0) z2 z1) := by
+        E out r gapF (update A2 (slot n x) univ) (fork out (s (ow e)) z2 z1) := by
     intro A1 z1 hl1
     set S1 := insert (slot n (x + sg true * z1)) S with hS1
     have h2 := hopE_lin (α := 0) (β := 1) zero_le_one x false S1 A1
     have h3 : hopE x false A1 (fun A2 z2 => (C * (1 + 4 * v - 16) - c2) + (-(4 * C)) *
         (0 + 1 * D (insert (slot n (x + sg false * z2)) S1) A2)) ≤
         hopE x false A1 fun A2 z2 =>
-          E out r gapF (update A2 (slot n x) univ) (fork out (s 0) z2 z1) := by
+          E out r gapF (update A2 (slot n x) univ) (fork out (s (ow e)) z2 z1) := by
       refine hopE_mono hn2 hl1.ne (hown1 A1 z1 hl1) fun A2 z2 hl2 => ?_
       obtain ⟨h4, h5⟩ := fork_ok (by omega) out hl1 hl2
       have h6 := apart hn hnM out r _ _ h4 h5
       have hjS : slot n x ∈ insert (slot n (x + sg false * z2)) S1 :=
-        mem_insert_of_mem (mem_insert_of_mem (mem_slots.2 ⟨0, rfl⟩))
+        mem_insert_of_mem (mem_insert_of_mem (mem_slots.2 ⟨ow e, rfl⟩))
       have h7 := D_le_add (insert (slot n (x + sg false * z2)) S1)
-        (slots n (fork out (s 0) z2 z1)) (update A2 (slot n x) univ)
+        (slots n (fork out (s (ow e)) z2 z1)) (update A2 (slot n x) univ)
       rw [D_update_mem _ _ hjS] at h7
       set t := D (insert (slot n (x + sg false * z2)) S1) A2
       have h8 : ((insert (slot n (x + sg false * z2)) S1).card : ℝ) ≤ 4 := by
@@ -192,10 +202,10 @@ lemma spread (hn : 4 * L0 + 4 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) {r : �
         simp only [Fintype.card_fin] at a3
         have : (insert (slot n (x + sg false * z2)) S1).card ≤ 4 := by omega
         exact_mod_cast this
-      have h9 : DD (update A2 (slot n x) univ) (fork out (s 0) z2 z1) ≤ t + 4 := by
+      have h9 : DD (update A2 (slot n x) univ) (fork out (s (ow e)) z2 z1) ≤ t + 4 := by
         unfold DD; linarith
       have h10 : Real.exp (-(4 * (t + 4))) ≤ Real.exp (-(4 * DD (update A2 (slot n x) univ)
-        (fork out (s 0) z2 z1))) := by gcongr
+        (fork out (s (ow e)) z2 z1))) := by gcongr
       have h11 := exp_tangent 4 v (t + 4)
       have h12 := mul_le_mul_of_nonneg_left (h11.trans h10) hc1.le
       have h13 : c1 * (Real.exp (-(4 * v)) * (1 - 4 * (t + 4 - v))) =
@@ -206,14 +216,14 @@ lemma spread (hn : 4 * L0 + 4 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) {r : �
     rw [hopE_add, hopE_const, hopE_mul]
     have := mul_le_mul_of_nonneg_left h2 (by positivity : 0 ≤ 4 * C)
     linarith
-  refine le_trans ?_ (hopE_mono hn2 h.ne (h.occ 0) hin)
+  refine le_trans ?_ (hopE_mono hn2 h.ne (h.occ (ow e)) hin)
   have h2 := hopE_lin (α := 1) (β := 1) zero_le_one x true S A
-  have e : (fun (A1 : Fin n → Finset (Fin M)) (z1 : ℕ) => (C * (1 + 4 * v - 16) - c2) + (-(4 * C)) *
+  have e1 : (fun (A1 : Fin n → Finset (Fin M)) (z1 : ℕ) => (C * (1 + 4 * v - 16) - c2) + (-(4 * C)) *
       (0 + 1 * (D (insert (slot n (x + sg true * z1)) S) A1 + 1))) =
       fun A1 z1 => (fun (_ : Fin n → Finset (Fin M)) (_ : ℕ) => C * (1 + 4 * v - 16) - c2) A1 z1 + (fun A1 z1 => (-(4 * C)) *
         (fun A1 z1 => (1 + 1 * D (insert (slot n (x + sg true * z1)) S) A1)) A1 z1) A1 z1 := by
     funext A1 z1; ring
-  rw [e, hopE_add, hopE_const, hopE_mul]
+  rw [e1, hopE_add, hopE_const, hopE_mul]
   have h3 := mul_le_mul_of_nonneg_left h2 (by positivity : 0 ≤ 4 * C)
   have h4 : 2 * c2 ≤ C := by
     unfold c2

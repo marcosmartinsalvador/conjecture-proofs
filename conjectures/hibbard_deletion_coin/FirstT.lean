@@ -42,9 +42,9 @@ lemma gone_oldT (hn : 2 ≤ n) (c : Fin n → Fin M) (l l' : List (Fin n × Bool
     exact card_snd F v
 
 /-- The pairs with a very old age. -/
-theorem oldT_av (hn : 4 * L0 + 4 ≤ n) (hnM : n ≤ M) (t w : ℕ) (hw : n ^ 3 ≤ w) :
-    av (n := n) (M := M) (t + w) (gone true fun x => x < n + t) ≤ Cold * n := by
-  have hn2 : 2 ≤ n := by unfold L0 at hn; omega
+theorem oldT_av (hn : N0 ≤ n) (hnM : n ≤ M) (o : Way) (t w : ℕ) (hw : n ^ 3 ≤ w) :
+    av (n := n) (M := M) o (t + w) (gone true fun x => x < n + t) ≤ Cold * n := by
+  have hn2 : 2 ≤ n := by have := N0_ge'; omega
   have hnp : (0 : ℝ) < n := by exact_mod_cast Nat.pos_of_neZero n
   refine le_trans (av_mono (G := fun c l => (fun c l => n + n * ∑ a, uu n (after c l a
     (mk (outR n M) (pos a (c a))))) (crun c (l.take t)) (l.drop t)) fun c l hl => ?_) ?_
@@ -52,12 +52,12 @@ theorem oldT_av (hn : 4 * L0 + 4 ≤ n) (hnM : n ≤ M) (t w : ℕ) (hw : n ^ 3 
     have h3 := gone_oldT hn2 c (l.take t) (l.drop t)
     rw [List.take_append_drop, h1] at h3
     exact h3
-  · rw [av_drop t w (fun c l => n + n * ∑ a, uu n (after c l a
+  · rw [av_drop o t w (fun c l => n + n * ∑ a, uu n (after c l a
       (mk (outR n M) (pos a (c a))))), av_add, av_const, av_mul]
-    have h1 := phase2_meet hn hnM (outR n M) w
-    have h2 : av w (fun (c : Fin n → Fin M) l => ∑ a, uu n (after c l a
+    have h1 := phase2_meet hn hnM ((o.at t).wi (outR n M)) w
+    have h2 : av (o.at t) w (fun (c : Fin n → Fin M) l => ∑ a, uu n (after c l a
         (mk (outR n M) (pos a (c a))))) = cav (fun _ => univ) (fun c : Fin n → Fin M =>
-        ∑ a, ((Q (outR n M))^[w] (fun _ s => uu n s)) c
+        ∑ a, (itr Q ((o.at t).wi (outR n M)) w (fun _ s => uu n s)) c
           (trip (outR n M) c a (mk (outR n M) (pos a (c a))))) := by
       unfold av
       refine cav_congr fun c _ => ?_
@@ -136,18 +136,18 @@ lemma gone_firstT (hn : 2 ≤ n) {t : ℝ} (ht : 1 ≤ t) {q q' : ℕ} (hq : 1 �
   rw [far4_eq]
 
 /-- The pairs with an age of the keys `q, ..., q' - 1`. -/
-theorem firstT_av : ∃ N : ℕ, ∃ C : ℝ, 4 * L0 + 4 ≤ N ∧ 1 ≤ C ∧
-    ∀ (n M : ℕ) [NeZero n] [NeZero M], N ≤ n → n + 1 ≤ M → ∀ T q q' : ℕ, 1 ≤ q → 2 * q ≤ q' →
+theorem firstT_av : ∃ N : ℕ, ∃ C : ℝ, N0 ≤ N ∧ 1 ≤ C ∧
+    ∀ (n M : ℕ) [NeZero n] [NeZero M], N ≤ n → n + 1 ≤ M → ∀ (o : Way) (T q q' : ℕ), 1 ≤ q → 2 * q ≤ q' →
       q' ≤ 2 * q + 1 → q' ≤ n →
-      av (n := n) (M := M) T (gone true fun x => q ≤ x ∧ x < q') ≤ C * n := by
+      av (n := n) (M := M) o T (gone true fun x => q ≤ x ∧ x < q') ≤ C * n := by
   obtain ⟨N, C, hN, hC, h⟩ := sparse_far
   have hCv := Cv16_pos
   have hK : 0 < Kr 3 := lt_of_lt_of_le one_pos (Kr_ge 3)
   refine ⟨N, 1 + (2 * (256 * (129 * Cv16 + 1 + Kr 3) * 4) + 2 * C), hN, ?_, ?_⟩
   · have : 0 ≤ 2 * (256 * (129 * Cv16 + 1 + Kr 3) * 4) := by positivity
     linarith
-  intro n M _ _ hn hnM T q q' hq h1 h2 h3
-  have hn2 : 2 ≤ n := by unfold L0 at hN; omega
+  intro n M _ _ hn hnM o T q q' hq h1 h2 h3
+  have hn2 : 2 ≤ n := by have := N0_ge'; omega
   set O := slotsIn n 0 q with hO
   set S := slotsIn n q q' with hS
   have cO : O.card = q := by rw [hO, card_slotsIn (by omega)]; omega
@@ -167,22 +167,22 @@ theorem firstT_av : ∃ N : ℕ, ∃ C : ℝ, 4 * L0 + 4 ≤ N ∧ 1 ≤ C ∧
     have h0 : (0 : ℝ) < O.card := by rw [cO]; exact hq0
     gcongr
   have ht : 1 ≤ tt n T + n / O.card := by have := one_le_tt n T; linarith
-  have h4 := sparse_near (hN.trans hn) hnM (outR n M) T hSn hl hlS
+  have h4 := sparse_near (hN.trans hn) hnM (o.wi (outR n M)) T hSn hl hlS
   have h5 : ∀ e : Bool, ∀ k : ℕ, _ := fun e k =>
-    h n M hn hnM (outR n M) e T ((k * M : ℕ) : ℤ) O S hOn hd (by omega) (by omega)
+    h n M hn hnM (o.wi (outR n M)) e T ((k * M : ℕ) : ℤ) O S hOn hd (by omega) (by omega)
   refine (av_mono fun c l _ => gone_firstT hn2 ht hq (by omega) h3 c l).trans ?_
   rw [av_add, av_const]
-  have e1 : av T (fun (c : Fin n → Fin M) l => ∑ a ∈ S,
+  have e1 : av o T (fun (c : Fin n → Fin M) l => ∑ a ∈ S,
       (nearF (tt n T + n / O.card) (crun c l) (wrun (outR n M) c (tripB S (outR n M) c a
         (mk (outR n M) (pos a (c a)))) l) +
       ∑ k ∈ range n, ∑ e : Bool, farF4 (tt n T + n / O.card) ((k * M : ℕ) : ℤ) (crun c l)
         (srun (outR n M) (0 : Fin 4) 1 e c (quadB S (outR n M) c a
           (pairB O (outR n M) e c ((k * M : ℕ) : ℤ))) l))) =
       cav (fun _ => univ) (fun c : Fin n → Fin M => ∑ a ∈ S,
-        ((Q (outR n M))^[T] (nearF (tt n T + n / O.card))) c
+        (itr Q (o.wi (outR n M)) T (nearF (tt n T + n / O.card))) c
           (tripB S (outR n M) c a (mk (outR n M) (pos a (c a))))) +
       ∑ k ∈ range n, ∑ e : Bool, cav (fun _ => univ) (fun c : Fin n → Fin M => ∑ a ∈ S,
-        ((QQ 1 1 true (outR n M) 0 1 e)^[T] (farF4 (tt n T + n / O.card) ((k * M : ℕ) : ℤ))) c
+        (itr (fun o => QQ 1 1 true o 0 1 e) (o.wi (outR n M)) T (farF4 (tt n T + n / O.card) ((k * M : ℕ) : ℤ))) c
           (quadB S (outR n M) c a (pairB O (outR n M) e c ((k * M : ℕ) : ℤ)))) := by
     unfold av
     simp only [← cav_sum]
@@ -196,7 +196,7 @@ theorem firstT_av : ∃ N : ℕ, ∃ C : ℝ, 4 * L0 + 4 ≤ N ∧ 1 ≤ C ∧
     rw [sum_comm]
   rw [e1]
   have h6 : ∑ k ∈ range n, ∑ e : Bool, cav (fun _ => univ) (fun c : Fin n → Fin M => ∑ a ∈ S,
-        ((QQ 1 1 true (outR n M) 0 1 e)^[T] (farF4 (tt n T + n / O.card) ((k * M : ℕ) : ℤ))) c
+        (itr (fun o => QQ 1 1 true o 0 1 e) (o.wi (outR n M)) T (farF4 (tt n T + n / O.card) ((k * M : ℕ) : ℤ))) c
           (quadB S (outR n M) c a (pairB O (outR n M) e c ((k * M : ℕ) : ℤ)))) ≤ n * (2 * C) := by
     calc _ ≤ ∑ _k ∈ range n, 2 * C := by
           refine sum_le_sum fun k _ => ?_
