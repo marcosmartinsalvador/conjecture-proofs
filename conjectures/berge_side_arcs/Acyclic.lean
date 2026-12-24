@@ -39,7 +39,7 @@ theorem reach_on_path {A : V → V → Prop} {p : List V} (hp : p.IsChain A) {z 
     rw [(List.idxOf_inj hz).1 h4]
 
 theorem hrel_acyclic {adj A : V → V → Prop} {k : ℕ} {P : Finset (List V)}
-    (hno : NoCycleTiesTwoLongPaths adj k P)
+    (hno : NoCycleTiesTwoBigPaths adj k P)
     (hA : ∀ u v, A u v → adj u v) (hAac : ∀ v, ¬ TransGen A v v)
     (hPA : ∀ p ∈ P, p.IsChain A) : ∀ v, ¬ TransGen (Hrel adj A k P) v v := by
   intro v0 hv0

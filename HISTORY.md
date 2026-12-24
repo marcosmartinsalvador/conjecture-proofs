@@ -5,6 +5,8 @@ file.
 
 ## 2026-12-24
 
+- **[Berge's strong path partition conjecture](conjectures/berge_side_arcs/): a stronger partial theorem.** It now holds whenever at most one path of the partition has more than k + 1 vertices, so for every k with 2k + 4 > |V|; the version of the same day needed at most one path with k or more vertices, so k > |V|/2. The conjecture itself stays open.
+  Checked in Lean from start to finish (statement sha256 `575cb13b6ab6223d`, proof sha256 `b36fcaf46f85ed83`, 8 files). The page has a new title and a new test program.
 - **New partial result: [Razborov's theorem on short directed cycles, for every length](conjectures/short_cycles_forbidden_patterns/)**, a step towards the conjecture of Caccetta and Häggkvist (1978), which stays open.
   The conjecture holds, for every cycle length, for digraphs with no induced in-pendant, out-pendant or quasi-cycle; in-fan or squared path can take the place of the out-pendant. Razborov (2012) proved it for triangles. This answers a question of Bai (2014) and contains a theorem of Lichiardopol (2013).
   Checked in Lean from start to finish (statement sha256 `c86e25a275735ef2`, proof sha256 `1db37e2db75eeb1e`, 6 files).
