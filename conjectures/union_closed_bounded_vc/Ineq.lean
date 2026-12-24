@@ -1,0 +1,133 @@
+import Mathlib.Analysis.SpecialFunctions.BinaryEntropy
+import Mathlib.Analysis.SpecialFunctions.Sqrt
+
+/-! The loss of the entropy inequality for two answers. -/
+
+namespace UCL
+open Real
+
+/-- the loss -/
+noncomputable def r (u v : ℝ) : ℝ :=
+  (1 - u) * negMulLog v + (1 - v) * negMulLog u - negMulLog (u + v - u * v)
+
+lemma r_symm (u v : ℝ) : r u v = r v u := by
+  unfold r; rw [show v + u - v * u = u + v - u * v by ring]; ring
+
+/-- the exact identity -/
+lemma binEntropy_mul (u v : ℝ) :
+    binEntropy ((1 - u) * (1 - v)) =
+      (1 - u) * binEntropy v + (1 - v) * binEntropy u - r u v := by
+  simp only [binEntropy_eq_negMulLog_add_negMulLog_one_sub, r]
+  rw [negMulLog_mul, show 1 - (1 - u) * (1 - v) = u + v - u * v by ring]
+  ring
+
+lemma r_le_a {u v : ℝ} (hu0 : 0 ≤ u) (hu1 : u ≤ 1) (hv0 : 0 ≤ v) :
+    r u v ≤ (1 - v) * negMulLog u := by
+  have h := concaveOn_negMulLog.2 (Set.mem_Ici.2 zero_le_one) (Set.mem_Ici.2 hv0)
+    hu0 (show 0 ≤ 1 - u by linarith) (by ring)
+  simp only [smul_eq_mul, negMulLog_one, mul_zero, zero_add, mul_one] at h
+  unfold r
+  rw [show u + v - u * v = u + (1 - u) * v by ring]
+  linarith
+
+/-- `-p ln p ≤ 2 √p √(1-p)` -/
+lemma nml_le {p : ℝ} (h0 : 0 ≤ p) (h1 : p ≤ 1) : negMulLog p ≤ 2 * (√p * √(1 - p)) := by
+  rcases h0.eq_or_lt with rfl | hp
+  · simp
+  have hs : 0 < √p := sqrt_pos.2 hp
+  have hs2 : √p * √p = p := mul_self_sqrt h0
+  have hs1 : √p ≤ 1 := sqrt_le_one.2 h1
+  have hl : log p = 2 * log (√p) := by rw [log_sqrt h0]; ring
+  have a := one_sub_inv_le_log_of_pos hs
+  have b : √p * (1 - (√p)⁻¹) = √p - 1 := by field_simp
+  have c : negMulLog p ≤ 2 * (√p * (1 - √p)) := by
+    unfold negMulLog
+    rw [hl]
+    have : √p * √p * (1 - (√p)⁻¹) ≤ √p * √p * log (√p) := by gcongr
+    rw [hs2] at this
+    have e : p * (1 - (√p)⁻¹) = √p * (√p - 1) := by rw [← hs2, mul_assoc]; rw [show √(√p * √p) = √p by rw [hs2], b]
+    nlinarith
+  have d : 1 - √p ≤ √(1 - p) := by
+    apply le_sqrt_of_sq_le
+    nlinarith
+  refine c.trans ?_
+  gcongr
+
+lemma h_le {p : ℝ} (h0 : 0 ≤ p) (h1 : p ≤ 1) : binEntropy p ≤ 4 * (√p * √(1 - p)) := by
+  rw [binEntropy_eq_negMulLog_add_negMulLog_one_sub]
+  have a := nml_le h0 h1
+  have b := nml_le (p := 1 - p) (by linarith) (by linarith)
+  rw [show 1 - (1 - p) = p by ring] at b
+  nlinarith
+
+/-- two parts of a sum -/
+lemma split_le {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) :
+    negMulLog a + negMulLog b - negMulLog (a + b) ≤ 4 * (√a * √b) := by
+  rcases ha.eq_or_lt with rfl | ha
+  · simp
+  rcases hb.eq_or_lt with rfl | hb
+  · simp
+  have hs : 0 < a + b := by positivity
+  have h := h_le (p := a / (a + b)) (by positivity) ((div_le_one hs).2 (by linarith))
+  have e1 : 1 - a / (a + b) = b / (a + b) := by field_simp; ring
+  have e : (a + b) * binEntropy (a / (a + b)) = negMulLog a + negMulLog b - negMulLog (a + b) := by
+    rw [binEntropy_eq_negMulLog_add_negMulLog_one_sub, e1]
+    unfold negMulLog
+    rw [log_div ha.ne' hs.ne', log_div hb.ne' hs.ne']
+    field_simp; ring
+  rw [e1, sqrt_div ha.le, sqrt_div hb.le] at h
+  have hq : √(a + b) * √(a + b) = a + b := mul_self_sqrt hs.le
+  have hq0 : 0 < √(a + b) := sqrt_pos.2 hs
+  rw [← e]
+  calc (a + b) * binEntropy (a / (a + b))
+      ≤ (a + b) * (4 * (√a / √(a + b) * (√b / √(a + b)))) := by gcongr
+    _ = 4 * (√a * √b) * ((a + b) / (√(a + b) * √(a + b))) := by field_simp
+    _ = _ := by rw [hq, div_self hs.ne', mul_one]
+
+lemma r_le_c {u v : ℝ} (hu0 : 0 ≤ u) (hu1 : u ≤ 1) (hv0 : 0 ≤ v) :
+    r u v ≤ 4 * (√u * √v) := by
+  have h1 := split_le hu0 (mul_nonneg (show 0 ≤ 1 - u by linarith) hv0)
+  rw [negMulLog_mul] at h1
+  have h2 := negMulLog_nonneg (x := 1 - u) (by linarith) (by linarith)
+  have h3 := negMulLog_nonneg hu0 hu1
+  have h4 : √((1 - u) * v) ≤ √v := sqrt_le_sqrt (by nlinarith)
+  have h5 : √u * √((1 - u) * v) ≤ √u * √v := by gcongr
+  unfold r
+  rw [show u + v - u * v = u + (1 - u) * v by ring]
+  nlinarith
+
+lemma le_sqrt_self {x : ℝ} (h0 : 0 ≤ x) (h1 : x ≤ 1) : x ≤ √x :=
+  le_sqrt_of_sq_le (by nlinarith)
+
+/-- the bound used: the loss is small when one of the two answers is nearly certain -/
+lemma r_le {u v : ℝ} (hu0 : 0 ≤ u) (hu1 : u ≤ 1) (hv0 : 0 ≤ v) (hv1 : v ≤ 1) :
+    r u v ≤ 4 * (√(min u (1 - u)) * √(min v (1 - v))) := by
+  have key : ∀ {a b : ℝ}, 0 ≤ a → a ≤ 1 → 1 / 2 ≤ b → b ≤ 1 →
+      r a b ≤ 4 * (√(min a (1 - a)) * √(min b (1 - b))) := by
+    intro a b ha0 ha1 hb hb1
+    have h1 := r_le_a ha0 ha1 (show 0 ≤ b by linarith)
+    have h2 := nml_le ha0 ha1
+    rw [min_eq_right (show 1 - b ≤ b by linarith)]
+    have h3 := le_sqrt_self (show 0 ≤ 1 - b by linarith) (by linarith)
+    have h4 : √a * √(1 - a) ≤ √(min a (1 - a)) := by
+      rcases le_total a (1 - a) with h | h
+      · rw [min_eq_left h]
+        have : √(1 - a) ≤ 1 := sqrt_le_one.2 (by linarith)
+        nlinarith [sqrt_nonneg a]
+      · rw [min_eq_right h]
+        have : √a ≤ 1 := sqrt_le_one.2 ha1
+        nlinarith [sqrt_nonneg (1 - a)]
+    have h5 := sqrt_nonneg (min a (1 - a))
+    have h6 := negMulLog_nonneg ha0 ha1
+    calc r a b ≤ (1 - b) * negMulLog a := h1
+      _ ≤ √(1 - b) * (2 * √(min a (1 - a))) := by
+          refine mul_le_mul h3 (h2.trans (by linarith)) h6 (sqrt_nonneg _)
+      _ ≤ _ := by nlinarith [mul_nonneg h5 (sqrt_nonneg (1 - b))]
+  rcases le_total (1 / 2) v with hv | hv
+  · exact key hu0 hu1 hv hv1
+  rcases le_total (1 / 2) u with hu | hu
+  · rw [r_symm, mul_comm (√(min u (1 - u)))]; exact key hv0 hv1 hu hu1
+  · rw [min_eq_left (show u ≤ 1 - u by linarith), min_eq_left (show v ≤ 1 - v by linarith)]
+    exact r_le_c hu0 hu1 hv0
+
+end UCL

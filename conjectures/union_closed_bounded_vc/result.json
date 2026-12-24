@@ -1,0 +1,16 @@
+{
+  "slug": "union_closed_bounded_vc",
+  "title": "Frankl's conjecture for large families of bounded VC dimension",
+  "kind": "partial",
+  "outcome": "Proved for bounded VC dimension and large families",
+  "summary": "For every d there is N₀(d) such that every union-closed family of at least N₀(d) sets with VC dimension at most d has an element in more than half of its sets. The conjecture stays open.",
+  "asked": "Frankl 1979",
+  "source": "P. Frankl, 1979, as stated in H. Bruhn, O. Schaudt, \"The journey of the union-closed sets conjecture\", arXiv:1309.3297 (2013).",
+  "url": "https://arxiv.org/abs/1309.3297",
+  "found_by": "Claude",
+  "lean_by": "Claude",
+  "label": "lean",
+  "checked": "2026-12-24",
+  "rank": 0.12,
+  "new": "fairly sure"
+}

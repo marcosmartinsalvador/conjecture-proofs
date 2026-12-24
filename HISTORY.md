@@ -8,6 +8,13 @@ file.
 - **New partial result: [minimum in- and out-degree n/4 forces a directed cycle of length at most 4](conjectures/semidegree_short_cycles/)**, a step towards the conjecture of Caccetta and Häggkvist (1978), which stays open.
   With all degrees equal it is the case of girth 5 of the conjecture of Behzad, Chartrand and Wall (1970). Behind it is a theorem on the vertices within j + 1 steps of a vertex, for every j, that contains Seymour's second neighbourhood conjecture (OpenAI 2026) as the case j = 1.
   Checked in Lean from start to finish (statement sha256 `4f1e681a939f0a93`, proof sha256 `337789ebe3fdb258`, 9 files).
+- **New partial result: [Berge's strong path partition conjecture for k above half the number of vertices](conjectures/berge_side_arcs/)**, a case of the conjecture of Berge (1982), which stays open in general.
+  Every k-optimal path partition of a digraph on fewer than 2k vertices has k disjoint stable sets that meet each path p min(|p|, k) times. The same holds for every k when no directed cycle has side arcs into two different long paths.
+  Checked in Lean from start to finish (statement sha256 `0d244bf7b0d0bc10`, proof sha256 `af7caafa06555f60`, 8 files).
+- **New partial result: [Frankl's conjecture for large union-closed families of bounded VC dimension](conjectures/union_closed_bounded_vc/)**, a step towards the union-closed sets conjecture (1979), which stays open.
+  For every d there is N₀(d) such that every union-closed family of at least N₀(d) sets with VC dimension at most d has an element in more than half of its sets. In the same way, every large enough lattice of breadth at most d has a join-irreducible element below fewer than half of its elements.
+  It goes beyond [the result of the same day on small VC dimension](conjectures/union_closed_vc_dimension/), whose share only tends to one half; that page keeps its explicit bound and is now listed under this one.
+  Checked in Lean from start to finish (statement sha256 `8d14564df2fa7fed`, proof sha256 `8d48419defb184c9`, 15 files).
 - **Simple symmetric Venn diagrams is archived on Zenodo too** ([10.5281/zenodo.25608250](https://doi.org/10.5281/zenodo.25608250)), with the
   folder as it stood at commit `d5a09e4` and what is needed to re-run the checker. Nothing about the result changed.
 - **New result: [simple symmetric Venn diagrams for every prime](conjectures/simple_symmetric_venn/)**, the open problem of Ruskey and Weston (2005) and of Ruskey, Savage and Wagon (2006). For every prime n there is a Venn diagram of n curves with n-fold rotational symmetry in which at most two curves meet in a point.

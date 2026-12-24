@@ -1,0 +1,16 @@
+{
+  "slug": "berge_side_arcs",
+  "title": "Berge's strong path partition conjecture for k above half the number of vertices",
+  "kind": "partial",
+  "outcome": "Proved for k > |V|/2 and in one more case",
+  "summary": "Every k-optimal path partition of a digraph on fewer than 2k vertices has k disjoint stable sets that meet each path p min(|p|, k) times. The same holds for every k if no directed cycle has side arcs into two different paths with at least k vertices.",
+  "asked": "Berge 1982",
+  "source": "C. Berge, \"k-optimal partitions of a directed graph\", European J. Combin. 3 (1982), 97–101.",
+  "url": "https://doi.org/10.1016/S0195-6698(82)80022-X",
+  "found_by": "Claude",
+  "lean_by": "Claude",
+  "label": "lean",
+  "checked": "2026-12-24",
+  "rank": 4.4,
+  "new": "fairly sure"
+}
