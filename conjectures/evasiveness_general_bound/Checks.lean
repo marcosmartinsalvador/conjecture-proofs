@@ -61,14 +61,14 @@ theorem decidedIn_choose {n : ℕ} (P : SimpleGraph (Fin n) → Prop) :
     DecidedIn (fun x : Pair n → Bool => P (graphOf x)) (n.choose 2) :=
   (decidedIn_iff _ _).mpr (exists_tree_choose P)
 
-/-- On a prime number of points the assumption gives the full conjecture: some tree reaches
-`q(q-1)/2` and none is shallower. -/
-theorem prime_exact {q : ℕ} (hO : OliverKSS) (hq : q.Prime) (P : SimpleGraph (Fin q) → Prop)
+/-- On a prime number of points the full conjecture holds (Rivest and Vuillemin): some tree
+reaches `q(q-1)/2` and none is shallower. -/
+theorem prime_exact {q : ℕ} (hq : q.Prime) (P : SimpleGraph (Fin q) → Prop)
     (hP : IsGood P) :
     (∃ t : DTree (Pair q), Computes t P ∧ t.depth = q.choose 2) ∧
       ∀ t : DTree (Pair q), Computes t P → q.choose 2 ≤ t.depth := by
-  refine ⟨?_, prime_base hO hq P hP⟩
+  refine ⟨?_, prime_base oliverAb hq P hP⟩
   obtain ⟨t, ht, hd⟩ := exists_tree_choose P
-  exact ⟨t, ht, le_antisymm hd (prime_base hO hq P hP t ht)⟩
+  exact ⟨t, ht, le_antisymm hd (prime_base oliverAb hq P hP t ht)⟩
 
 end Evasive

@@ -1,9 +1,9 @@
 # Every nontrivial monotone graph property needs (3/8 − o(1)) n² questions
 
-**Checked in Lean, except for one step from the literature.** Lean accepts the whole proof below,
-its computer step included, from the identity (★) for properties that are not evasive. That identity
-joins (Collapsibility) and (Oliver's theorem) of section 1, which Mathlib does not have; it is a
-hypothesis of the Lean statement. Section 5 says which file holds which step.
+**Checked in Lean, in full.** Lean accepts the whole proof below, its computer step included. The
+identity (★) for properties that are not evasive, which joins (Collapsibility) and (Oliver's theorem)
+of section 1, is proved in Lean for the groups used here, from the open Lean code of Left to Solve
+(GitHub users IvanWest33 and Semyazi, Apache License 2.0). Section 5 says which file holds which step.
 
 ## Statement
 
@@ -176,7 +176,8 @@ since n − Q = o(n). As ε is arbitrary, C_n ≥ (3/8 − o(1)) n². ∎
 
 | Step | Files |
 |---|---|
-| the theorem, with (★) as its hypothesis; facts about the definitions | [`Statement.lean`](Statement.lean); [`Checks.lean`](Checks.lean) |
+| the theorem; facts about the definitions | [`Statement.lean`](Statement.lean); [`Checks.lean`](Checks.lean) |
+| (★), for a normal subgroup that is commutative of exponent p: from the lemma `oliver_eq` of Left to Solve (copied in the files `Oma*.lean`; licence and notice in [`OLIVER_LICENSE.txt`](OLIVER_LICENSE.txt), [`OLIVER_NOTICE.md`](OLIVER_NOTICE.md)) | [`OliverAb.lean`](OliverAb.lean); [`OmaChain.lean`](OmaChain.lean), [`OmaTree.lean`](OmaTree.lean), [`OmaSmith.lean`](OmaSmith.lean), [`OmaRank.lean`](OmaRank.lean), [`OmaCount.lean`](OmaCount.lean), [`OmaOliver.lean`](OmaOliver.lean) |
 | decision trees; restriction, the reduction of Kahn, Saks and Sturtevant, sizes that are prime, the choice of p, section 4 | [`Tree.lean`](Tree.lean); [`Restrict.lean`](Restrict.lean), [`Graphs.lean`](Graphs.lean), [`Chain.lean`](Chain.lean), [`PrimeBase.lean`](PrimeBase.lean), [`PrimeChoice.lean`](PrimeChoice.lean), [`Main.lean`](Main.lean) |
 | the points and classes of section 2, (M) and (Y); (E); (F) | [`World.lean`](World.lean), [`Bits.lean`](Bits.lean); [`Relab.lean`](Relab.lean); [`Fix.lean`](Fix.lean) |
 | (T): the group, its orbits, the number of free pairs, the sum | [`Gamma.lean`](Gamma.lean), [`FreeOrb.lean`](FreeOrb.lean), [`FreeCard.lean`](FreeCard.lean), [`TestSum.lean`](TestSum.lean), [`TestSem.lean`](TestSem.lean), [`TestThm.lean`](TestThm.lean) |

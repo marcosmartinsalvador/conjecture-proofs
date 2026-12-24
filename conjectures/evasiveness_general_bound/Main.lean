@@ -13,7 +13,7 @@ namespace Evasive
 open SimpleGraph
 
 /-- Case 3 at any vertex `c`, on a size given as `K = 4p + 1 + r`. -/
-theorem case3_at (h3 : Case3Bound) (hO : OliverKSS) {K p r : ℕ} (hK : K = 4 * p + 1 + r)
+theorem case3_at (h3 : Case3Bound) (hO : OliverAb) {K p r : ℕ} (hK : K = 4 * p + 1 + r)
     (hp : p.Prime) (hp12 : p % 12 = 11) (hr : 2 ≤ r) (hrp : r + 3 ≤ p)
     (P : SimpleGraph (Fin K) → Prop) (hP : IsGood P) (c : Fin K)
     (hs : P (starGraph c)) (hc : ¬ P (coStarGraph c)) (t : DTree (Pair K)) (ht : Computes t P) :
@@ -72,7 +72,8 @@ theorem case3_arith {m p δ e : ℝ} (hm : 100 ≤ m) (hem : 4 ≤ e * m) (he : 
 
 /-- **`Case3Bound → Claim`.** -/
 theorem main_of_case3 (h3 : Case3Bound) : Claim := by
-  intro hO ε hε
+  intro ε hε
+  have hO : OliverAb := oliverAb
   set e : ℝ := min ε (1 / 8) with he
   have he0 : 0 < e := lt_min hε (by norm_num)
   have he1 : e ≤ 1 / 8 := min_le_right _ _
