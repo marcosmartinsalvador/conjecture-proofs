@@ -1,0 +1,17 @@
+{
+  "slug": "hibbard_deletion_coin",
+  "title": "A coin toss keeps random search trees of order log n deep",
+  "name": "Eppinger's conjecture on symmetric deletion in search trees",
+  "kind": "partial",
+  "outcome": "Proved for a coin toss at every deletion",
+  "summary": "Insert n random keys in a binary search tree, then any number of times delete a random key and insert a new random key. If a fair coin decides at each deletion whether the next larger or the next smaller key fills the gap, the expected average depth of a key stays of order log n.",
+  "asked": "Eppinger 1983",
+  "source": "J. L. Eppinger, \"An empirical study of insertion and deletion in binary search trees\", Communications of the ACM 26 (1983), 663–669, page 669.",
+  "url": "https://doi.org/10.1145/358172.358183",
+  "found_by": "Claude",
+  "lean_by": "Claude",
+  "label": "lean",
+  "checked": "2026-12-24",
+  "rank": 4.1,
+  "new": "fairly sure"
+}
