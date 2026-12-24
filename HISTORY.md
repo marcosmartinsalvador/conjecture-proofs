@@ -8,6 +8,9 @@ file.
 - **New result: [the Oberwolfach problem for tables of 3 and 4](conjectures/oberwolfach_3_4/)**, a partial result. For any numbers of round tables of 3 and 4
   there is a plan in which every two people sit next to each other exactly once, except for 3, 3 and 3, 3, 3, 3. Every n up to 100, all large n without a
   bound and several families were known. Checked in Lean from start to finish (statement sha256 `f1dc145123204472`, proof sha256 `3a3f3e4faeb177de`, 47 files).
+- **New result: [splitting complete graphs into cubes](conjectures/kotzig_cubes/)**, a problem of Kotzig (1979). The edges of the complete graph on n ≥ 2 vertices can be split into d-dimensional cubes exactly when the three
+  necessary counting conditions hold, for every d and n. Open were odd d > 5 with n even; D. Huang had settled many of these d four weeks earlier and is credited on the page. The whole theorem is checked in Lean from start to
+  finish (statement sha256 `a5d01572cafd407a`, proof sha256 `1302b66ae2cfcf7a`, 10 files).
 - **New result: [angles in straight-line drawings of graphs](conjectures/angular_resolution/)**, a question that goes back to Formann, Hagerup, Haralambides, Kaufmann, Leighton,
   Symvonis, Welzl and Woeginger (1990) and is open problem 6 on graph drawing in the Handbook of Discrete and Computational Geometry (2017). Every graph of maximum degree d can be drawn with
   straight edges and all angles at least a constant times log d / d². The bound known before was a constant times 1/d², and some graphs allow no more than log d / d² (both 1990), so the gap is closed.
