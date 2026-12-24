@@ -58,18 +58,18 @@ Choices made in reading the source:
 
 ## Machine check
 
-**The whole proof is checked in Lean.** The checker, run on 24 December 2026 in the repository where the work was done, with the same Lean and Mathlib as here and a newer copy of [`tools/check_lean.sh`](../../tools/check_lean.sh) that checks several files at once
-(`tools/check_lean.sh winter_cycles_six --trusted-ref main --jobs 4`, 55 minutes), printed:
+**The whole proof is checked in Lean.** The checker of this repository, run on 24 December 2026
+(`tools/check_lean.sh winter_cycles_six --trusted-ref main --require-sandbox`, 2 hours 51 minutes), printed:
 
 ```
 ACCEPTED  slug=winter_cycles_six  result : Claim  (Claim as defined in conjectures/winter_cycles_six/Statement.lean)
           axioms: Classical.choice Quot.sound propext   kernel replay: slug files   sandbox: on
           statement sha256: 7a663f58cafbf4e5   proof sha256: 85751edd6bead697   files:Statement Swap Model Check Tree Sym Real Cover W3T W3C0 W3M W4T W4C0 W4M W5T W5C0 W5M W6T W6C0 W6C1 W6C2 W6C3 W6C4 W6C5 W6C6 W6C7 W6C8 W6C9 W6C10 W6C11 W6C12 W6C13 W6C14 W6M Sanity Proof
-          lean: v4.36.0 (611c117bfaf7)   mathlib: fc4f59e577fe   checker: 9885a208779c78e5 (same as main)
+          lean: v4.36.0 (611c117bfaf7)   mathlib: fc4f59e577fe   checker: b28f6f42387a1525 (same as main)
           not checked here: that Claim says what the paper says. That is REVIEW.md.
 ```
 
-The same fingerprints were printed in the repository where the work was done, and `REVIEW.md` in the last line is the review file there. This output
+The same fingerprints were printed by the checker of the repository where the work was done, and `REVIEW.md` in the last line is the review file there. This output
 says that Lean's kernel accepts `result : Claim` with the three standard axioms only. Whether `Claim` says what the source asks is a judgement made by
 reading [`Statement.lean`](Statement.lean) next to the source.
 
