@@ -5,6 +5,9 @@ file.
 
 ## 2026-12-24
 
+- **Extended: [a coin toss in Hibbard's deletion](conjectures/hibbard_deletion_coin/)** now covers the textbook rule too, which was listed as open below: the coin counts only for keys with two subtrees, and an only subtree moves up (Culberson and Munro 1990).
+  The average depth of a key stays of order log n for both rules, after any number of random updates. Still open: that it stays below that of a fresh random tree, and taking turns in place of a coin.
+  Checked in Lean from start to finish (statement sha256 `0957a73f5e058b1f`, proof sha256 `7a04787e02c39618`, 71 files).
 - **[Berge's strong path partition conjecture](conjectures/berge_side_arcs/): a stronger partial theorem.** It now holds whenever at most one path of the partition has more than k + 1 vertices, so for every k with 2k + 4 > |V|; the version of the same day needed at most one path with k or more vertices, so k > |V|/2. The conjecture itself stays open.
   Checked in Lean from start to finish (statement sha256 `575cb13b6ab6223d`, proof sha256 `b36fcaf46f85ed83`, 8 files). The page has a new title and a new test program.
 - **New partial result: [Razborov's theorem on short directed cycles, for every length](conjectures/short_cycles_forbidden_patterns/)**, a step towards the conjecture of Caccetta and Häggkvist (1978), which stays open.
