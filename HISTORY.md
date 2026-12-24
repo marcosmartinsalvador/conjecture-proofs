@@ -8,6 +8,9 @@ file.
 - **Extended: [a coin toss in Hibbard's deletion](conjectures/hibbard_deletion_coin/)** now covers the textbook rule too, which was listed as open below: the coin counts only for keys with two subtrees, and an only subtree moves up (Culberson and Munro 1990).
   The average depth of a key stays of order log n for both rules, after any number of random updates. Still open: that it stays below that of a fresh random tree, and taking turns in place of a coin.
   Checked in Lean from start to finish (statement sha256 `0957a73f5e058b1f`, proof sha256 `7a04787e02c39618`, 71 files).
+- **[Squares of side 1/2, 1/3, 1/4, ... fill a rectangle](conjectures/meir_moser_squares/) is now checked in Lean from start to finish**, the first 8.6 thousand million squares included (statement sha256 `0081a12461495058`, proof sha256 `613d069b530ea49b`, 166 files).
+  The answer itself stays a known result: Letian Cheng was the first to post it. The page is written anew around the Lean proof, which has a shorter start and another rectangle; the proof on paper of the same morning is kept in `first_version/`.
+  GitHub only compiles this proof, because the checker takes too long for it there; `.github/workflows/lean.yml` and the notes in `docs/` say so.
 - **New partial result: [minimum in- and out-degree n/4 forces a directed cycle of length at most 4](conjectures/semidegree_short_cycles/)**, a step towards the conjecture of Caccetta and Häggkvist (1978), which stays open.
   With all degrees equal it is the case of girth 5 of the conjecture of Behzad, Chartrand and Wall (1970). Behind it is a theorem on the vertices within j + 1 steps of a vertex, for every j, that contains Seymour's second neighbourhood conjecture (OpenAI 2026) as the case j = 1.
   Checked in Lean from start to finish (statement sha256 `4f1e681a939f0a93`, proof sha256 `337789ebe3fdb258`, 9 files).
