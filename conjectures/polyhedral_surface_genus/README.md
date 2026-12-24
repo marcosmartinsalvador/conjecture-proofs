@@ -9,7 +9,7 @@ between about n²/36 and n²/12. The proof was found with Claude, which also wro
 
 **Read:** [written proof](PROOF.md) · [idea of the proof](#idea-of-the-proof) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean)
 
-**How to cite.** Marcos Martín Salvador, "Polyhedral surfaces with n vertices can have genus of order n²", conjecture-proofs, 24 December 2026, <https://github.com/marcosmartinsalvador/conjecture-proofs/tree/main/conjectures/polyhedral_surface_genus>. Please cite Pak's paper as well.
+**How to cite.** Marcos Martín Salvador, "Polyhedral surfaces with n vertices can have genus of order n²", conjecture-proofs, 24 December 2026, <https://github.com/marcosmartinsalvador/conjecture-proofs/tree/main/conjectures/polyhedral_surface_genus>.
 
 | | |
 |---|---|
