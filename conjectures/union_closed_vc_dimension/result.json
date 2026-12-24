@@ -1,0 +1,18 @@
+{
+  "slug": "union_closed_vc_dimension",
+  "title": "Union-closed families of small VC dimension",
+  "kind": "partial",
+  "outcome": "Proved up to ε for small VC dimension",
+  "summary": "In a union-closed family of N ≥ 2 sets with VC dimension d, some element lies in at least (1/2 − 5(d/ln N)(1 + ln(ln N/d)))·N of the sets. So for bounded d the share tends to 1/2 as N grows. The conjecture stays open.",
+  "asked": "Frankl 1979",
+  "source": "P. Frankl, 1979, as stated in H. Bruhn, O. Schaudt, \"The journey of the union-closed sets conjecture\", arXiv:1309.3297 (2013).",
+  "url": "https://arxiv.org/abs/1309.3297",
+  "found_by": "Claude",
+  "lean_by": "Claude",
+  "label": "lean",
+  "checked": "2026-12-24",
+  "rank": 4.17,
+  "new": "partly anticipated",
+  "row_of": "union_closed_bounded_vc",
+  "row_text": "an explicit bound that tends to one half, also when the dimension grows slowly with the family"
+}

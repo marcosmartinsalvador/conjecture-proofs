@@ -8,6 +8,25 @@ file.
 - **[Squares of side 1/2, 1/3, 1/4, ... fill a rectangle](conjectures/meir_moser_squares/) is now checked in Lean from start to finish**, the first 8.6 thousand million squares included (statement sha256 `0081a12461495058`, proof sha256 `613d069b530ea49b`, 166 files).
   The answer itself stays a known result: Letian Cheng was the first to post it. The page is written anew around the Lean proof, which has a shorter start and another rectangle; the proof on paper of the same morning is kept in `first_version/`.
   GitHub only compiles this proof, because the checker takes too long for it there; `.github/workflows/lean.yml` and the notes in `docs/` say so.
+- **New partial result: [Frankl's conjecture for large union-closed families of bounded VC dimension](conjectures/union_closed_bounded_vc/)**, a step towards the union-closed sets conjecture (1979), which stays open.
+  For every d there is N₀(d) such that every union-closed family of at least N₀(d) sets with VC dimension at most d has an element in more than half of its sets. In the same way, every large enough lattice of breadth at most d has a join-irreducible element below fewer than half of its elements.
+  It goes beyond [the result of the same day on small VC dimension](conjectures/union_closed_vc_dimension/), whose share only tends to one half; that page keeps its explicit bound and is now listed under this one.
+  Checked in Lean from start to finish (statement sha256 `8d14564df2fa7fed`, proof sha256 `8d48419defb184c9`, 15 files).
+- **Simple symmetric Venn diagrams is archived on Zenodo too** ([10.5281/zenodo.25608250](https://doi.org/10.5281/zenodo.25608250)), with the
+  folder as it stood at commit `d5a09e4` and what is needed to re-run the checker. Nothing about the result changed.
+- **New result: [simple symmetric Venn diagrams for every prime](conjectures/simple_symmetric_venn/)**, the open problem of Ruskey and Weston (2005) and of Ruskey, Savage and Wagon (2006). For every prime n there is a Venn diagram of n curves with n-fold rotational symmetry in which at most two curves meet in a point.
+  Such diagrams were known for the primes up to 23 only, one at a time; symmetric ones with many curves through a point were known for all primes (Griggs, Killian and Savage 2004). With pictures for 7 and 11 curves and a program that builds and checks the diagram for any prime.
+  Checked in Lean from start to finish (statement sha256 `09561ded07aa07e9`, proof sha256 `2d17d78bae390b56`, 15 files).
+- **New partial result: [union-closed families of small VC dimension](conjectures/union_closed_vc_dimension/)**, a step towards Frankl's union-closed sets conjecture (1979), which stays open.
+  In a union-closed family of N sets with VC dimension d, some element lies in at least (1/2 − 5(d/ln N)(1 + ln(ln N/d)))·N of the sets, so the share tends to one half for each fixed d. For d ≤ 2 exactly one half was known (Wu and Peng, December 2026).
+  Checked in Lean from start to finish (statement sha256 `5e8057c5e8c906bd`, proof sha256 `f9447625d2ba9e0e`, 8 files).
+- **New partial result: [short directed cycles when there is no transitive triangle](conjectures/grzesik_transitive_triangle/)**, the case k = 1 of a conjecture of Grzesik (2017) that would imply the conjecture of Caccetta and Häggkvist (1978).
+  An oriented graph on n vertices with no directed cycle of length at most l and no transitive triangle has a vertex of out-degree at most n/(l+1), for every l. The cases k ≥ 2 stay open, except k = 2, l = 3 (Grzesik).
+  Checked in Lean from start to finish (statement sha256 `49f2b1a00472b954`, proof sha256 `19edd03ee8343293`, 7 files).
+- **New result: [a coin toss in Hibbard's deletion](conjectures/hibbard_deletion_coin/)**, a partial result on a conjecture of Eppinger (1983). Insert n random keys in a binary search tree, then any number of times delete a random key and insert a new random key.
+  If a fair coin decides at each deletion between the next larger and the next smaller key, the average depth of a key stays of order log n; with always the next larger key it grows to order √n ([the page on that rule](conjectures/hibbard_deletion/) now links here).
+  Still open: that the depth stays below that of a fresh random tree, taking turns in place of a coin, and the variant with a coin only for two nonempty subtrees.
+  Checked in Lean from start to finish (statement sha256 `5a9ac86abd5dd645`, proof sha256 `50a85554f564ad0a`, 35 files).
 - **Polyhedral surfaces of high genus is archived on Zenodo too** ([10.5281/zenodo.25605824](https://doi.org/10.5281/zenodo.25605824)), with the
   folder as it stood at commit `3bc5529` and what is needed to re-run the checker. Nothing about the result changed.
 - **New page, a known result: [squares of side 1/2, 1/3, 1/4, ... fill a rectangle](conjectures/meir_moser_squares/)**, the question of Meir and Moser (1968). There is a rectangle of area π²/6 − 1 that holds one square of side 1/n for every
