@@ -5,6 +5,9 @@ file.
 
 ## 2026-12-24
 
+- **New partial result: [monotone graph properties need (3/8 − o(1)) n² questions](conjectures/evasiveness_general_bound/)**, a step towards the Aanderaa–Karp–Rosenberg evasiveness conjecture (1973), which stays open.
+  Every nontrivial monotone property of graphs on n vertices needs that many questions "is this pair an edge?" in the worst case; the best general bound before was n²/3 − o(n²) (Scheidweiler and Triesch 2013).
+  Checked in Lean, assuming one published theorem that Mathlib does not have, Oliver's fixed point theorem (1975) in the form of Kahn, Saks and Sturtevant (1984) (statement sha256 `9474f576a23fb7ff`, proof sha256 `0757a97b44d27074`, 26 files). So it is listed as partly machine-checked.
 - **New partial result: [six perfect matchings for cubic graphs on simple surfaces](conjectures/berge_fulkerson_surfaces/)**, a step towards the conjecture of Berge and Fulkerson (1971), which stays open.
   Every connected cubic graph without bridges on the sphere, the projective plane, the torus or the Klein bottle has six perfect matchings that contain every edge exactly twice, and on any other closed surface a smallest counterexample has at most 120·|χ| vertices.
   The sphere, the projective plane and in effect the torus follow from earlier work with the four colour theorem and its extensions; the proof here uses none of it.
