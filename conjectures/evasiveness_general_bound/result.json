@@ -1,0 +1,19 @@
+{
+  "slug": "evasiveness_general_bound",
+  "title": "Monotone graph properties need (3/8 − o(1)) n² questions",
+  "name": "The Aanderaa–Karp–Rosenberg evasiveness conjecture",
+  "kind": "partial",
+  "outcome": "Lower bound (3/8 − o(1)) n², up from n²/3",
+  "summary": "Every nontrivial monotone property of graphs on n vertices has decision-tree complexity at least (3/8 − o(1)) n²: in the worst case that many edge queries are needed. The conjecture asks for all n(n−1)/2.",
+  "asked": "Aanderaa, Karp, Rosenberg 1973",
+  "source": "The Karp conjecture, as stated in C. A. Miller, \"Evasiveness of graph properties and topological fixed-point theorems\", arXiv:1306.0110 (2013).",
+  "url": "https://arxiv.org/abs/1306.0110",
+  "found_by": "Claude",
+  "lean_by": "Claude",
+  "label": "lean-partial",
+  "machine_checked": false,
+  "checked": "2026-12-24",
+  "rank": 0.11,
+  "new": "fairly sure",
+  "lean_part": "the whole proof, computer step included, from one published statement that it assumes: Oliver's fixed point theorem (1975) as Kahn, Saks and Sturtevant (1984) use it"
+}
