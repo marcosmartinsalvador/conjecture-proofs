@@ -11,6 +11,9 @@ authors:
 repository-code: "https://github.com/marcosmartinsalvador/conjecture-proofs"
 identifiers:
   - type: doi
+    value: 10.5281/zenodo.25608250
+    description: "Archived copy of the result on simple symmetric Venn diagrams"
+  - type: doi
     value: 10.5281/zenodo.25605824
     description: "Archived copy of the result on polyhedral surfaces of high genus"
   - type: doi
