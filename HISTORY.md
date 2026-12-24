@@ -8,6 +8,9 @@ file.
 - **New result: [draws by pairing in tic-tac-toe](conjectures/hales_jewett_pairing/)**, the tic-tac-toe conjecture of Hales and Jewett (1963) in its strong form (Golomb and Hales 2002; Beck 2008, Open Problem 34.1). On the board of side n in d dimensions,
   every winning line can be given two cells of its own exactly when there are at least twice as many cells as winning lines, and then the second player can draw. R. Schroeppel had this for n ≥ 3d; new are the boards from about 2.885d up to there.
   Checked in Lean from start to finish (statement sha256 `944c086600c41e1a`, proof sha256 `0a23b7e13e38c675`, 6 files).
+- **New result: [the Oberwolfach problem for tables of 3 and 4](conjectures/oberwolfach_3_4/)**, a partial result. For any numbers of round tables of 3 and 4
+  there is a plan in which every two people sit next to each other exactly once, except for 3, 3 and 3, 3, 3, 3. Every n up to 100, all large n without a
+  bound and several families were known. Checked in Lean from start to finish (statement sha256 `f1dc145123204472`, proof sha256 `3a3f3e4faeb177de`, 47 files).
 - **New result: [the smallest normality measure of a binary sequence](conjectures/normality_measure_minimum/)**, the gap left open by Alon, Kohayakawa, Mauduit,
   Moreira and Rödl (2006). The smallest normality measure of a sequence of N zeros and ones has order log N: the lower bound is theirs, and the upper bound
   C·log N is new; Aistleitner (2013) had c·(log N)². Checked in Lean from start to finish (statement sha256 `56d93c3d412691da`, proof sha256 `d14058a1aa302ee0`, 5 files).
