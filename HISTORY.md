@@ -5,6 +5,9 @@ file.
 
 ## 2026-12-24
 
+- **New result: [the smallest normality measure of a binary sequence](conjectures/normality_measure_minimum/)**, the gap left open by Alon, Kohayakawa, Mauduit,
+  Moreira and Rödl (2006). The smallest normality measure of a sequence of N zeros and ones has order log N: the lower bound is theirs, and the upper bound
+  C·log N is new; Aistleitner (2013) had c·(log N)². Checked in Lean from start to finish (statement sha256 `56d93c3d412691da`, proof sha256 `d14058a1aa302ee0`, 5 files).
 - **New result: [angles in straight-line drawings of graphs](conjectures/angular_resolution/)**, a question that goes back to Formann, Hagerup, Haralambides, Kaufmann, Leighton,
   Symvonis, Welzl and Woeginger (1990) and is open problem 6 on graph drawing in the Handbook of Discrete and Computational Geometry (2017). Every graph of maximum degree d can be drawn with
   straight edges and all angles at least a constant times log d / d². The bound known before was a constant times 1/d², and some graphs allow no more than log d / d² (both 1990), so the gap is closed.
