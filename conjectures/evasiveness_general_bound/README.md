@@ -78,7 +78,7 @@ The files are listed, step by step, at the end of the [written proof](PROOF.md#5
 
 **Fairly sure.** Nobody was found with a general bound above n²/3 − o(n²) for nontrivial monotone graph properties.
 
-**What was searched**, on 24 December 2026: arXiv, zbMATH Open, OpenAlex, Zenodo, Hexagon and GitHub, under the names of the conjecture (evasiveness, elusiveness, Aanderaa–Karp–Rosenberg, the Karp conjecture) and of the quantity (decision-tree, argument, recognition or query complexity of monotone graph properties); the titles and abstracts of papers of May to December 2026 in combinatorics; and the public collections and registries of machine-found proofs listed in [the prior-art note](../../docs/prior-art.md). The nearest pages were opened.
+**What was searched**, on 24 December 2026: arXiv, zbMATH Open, OpenAlex, Zenodo, Hexagon and GitHub, under the names of the conjecture (evasiveness, elusiveness, Aanderaa–Karp–Rosenberg, the Karp conjecture) and of the quantity (decision-tree, argument, recognition or query complexity of monotone graph properties); the titles and abstracts of papers of May to December 2026 in combinatorics; and the public collections and registries of machine-found proofs listed in [the prior-art note](../../docs/prior-art.md). The nearest pages were opened. V. Naik's notes and the Lean files named below were found on the last of these searches; nothing from them is used here.
 
 **Earlier work, credited here.**
 
@@ -89,9 +89,11 @@ The files are listed, step by step, at the end of the [written proof](PROOF.md#5
 | 8n²/25 − o(n²) | R. Korneffel, E. Triesch, Combinatorica 30 | 2010 |
 | n²/3 − o(n²) | T. Scheidweiler, E. Triesch, SIAM J. Discrete Math. 27, 257–265 | 2013 |
 | All n(n−1)/2 questions for special properties: containing a fixed graph, for large n; properties preserved by homomorphisms, for every n; containing a cycle of a given length, for every n | R. Shi, [Hexagon 2612.02780](https://hexagonmath.org/abs/2612.02780); D. Ganz, [Hexagon 2612.05897](https://hexagonmath.org/abs/2612.05897) and [2612.05903](https://hexagonmath.org/abs/2612.05903) | December 2026 |
-| Work on single sizes such as n = 10, and on randomized algorithms; none on the general deterministic bound | several groups, among them P. Wu and Q. Peng (Zenodo) | 2026 |
+| The known general bounds described as one game of restrictions; restricting to four equal complete parts is worth 3n²/8, in the cases that this restriction covers; a bound above n²/3 for all properties is named there as the open problem | V. Naik, public notes, [`restriction-game.md`](https://github.com/vipulnaik/ark-conjecture/blob/master/notes/restriction-game.md) | September 2026 |
+| Work on single sizes such as n = 10, on properties that treat all regular graphs of a degree alike, and on randomized algorithms; none on the general deterministic bound | several groups, among them P. Wu and Q. Peng (Zenodo), V. Naik (the same notes) and the GitHub repository Dugongue/MathProofs | 2026 |
+| In Lean: the conjecture for prime powers and for n = 6, with the equation of Oliver's theorem for the groups needed there | GitHub users IvanWest33 and Semyazi, in [lefttosolve2/open-math-agents](https://github.com/lefttosolve2/open-math-agents) | 2026 |
 
-**Not searched, or not readable:** MathSciNet; Oliver's own paper of 1975, whose theorem is taken from the two texts named in the table; the full text of the paper of Scheidweiler and Triesch, whose bound is taken from its abstract and from later papers; and a GitHub repository of an AI benchmark with a task named after the conjecture, of which only the list of files could be read. If you know of earlier work, please [open an issue](../../README.md#corrections).
+**Not searched, or not readable:** MathSciNet; Oliver's own paper of 1975, whose theorem is taken from the two texts named in the table; the full text of the paper of Scheidweiler and Triesch, whose bound is taken from its abstract and from later papers; and most of the code that a search on GitHub finds, of which only the pages closest to a general bound were opened. If you know of earlier work, please [open an issue](../../README.md#corrections).
 
 ## Files
 
