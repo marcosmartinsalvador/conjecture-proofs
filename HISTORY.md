@@ -5,6 +5,8 @@ file.
 
 ## 2026-12-24
 
+- **Polyhedral surfaces of high genus is archived on Zenodo too** ([10.5281/zenodo.25605824](https://doi.org/10.5281/zenodo.25605824)), with the
+  folder as it stood at commit `3bc5529` and what is needed to re-run the checker. Nothing about the result changed.
 - **New page, a known result: [squares of side 1/2, 1/3, 1/4, ... fill a rectangle](conjectures/meir_moser_squares/)**, the question of Meir and Moser (1968). There is a rectangle of area π²/6 − 1 that holds one square of side 1/n for every
   n ≥ 2 without overlaps. Letian Cheng was the first to post an answer, on the same day; the proof here was found independently. Both use the method that settled the twin question for rectangles 1/n × 1/(n+1) on 12 December 2026.
   A proof on paper with a computed start, not checked in Lean yet.
