@@ -1,0 +1,17 @@
+{
+  "slug": "torus_grid_crossing",
+  "title": "The crossing number of the product of two cycles",
+  "name": "Harary–Kainen–Schwenk's crossing number conjecture for products of cycles",
+  "kind": "full",
+  "outcome": "Proved",
+  "summary": "The crossing number of the Cartesian product of the cycles C_m and C_n is (m−2)n for all 3 ≤ m ≤ n.",
+  "asked": "Harary, Kainen and Schwenk 1973",
+  "source": "F. Harary, P. C. Kainen and A. J. Schwenk, \"Toroidal graphs with arbitrarily high crossing numbers\", Nanta Math. 6 (1973), 58–67, as stated by K. Clancy, M. Haythorpe and A. Newcombe, \"A survey of graphs with known or bounded crossing numbers\", arXiv:1901.05155, Conjecture 3.1.",
+  "url": "https://arxiv.org/abs/1901.05155",
+  "found_by": "Claude",
+  "lean_by": "Claude",
+  "label": "lean",
+  "checked": "2026-12-24",
+  "rank": 0.2,
+  "new": "fairly sure"
+}

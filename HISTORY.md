@@ -5,6 +5,10 @@ file.
 
 ## 2026-12-24
 
+- **New result: [the crossing number of the product of two cycles](conjectures/torus_grid_crossing/)**, the conjecture
+  of Harary, Kainen and Schwenk of 1973, in full. For all 3 ≤ m ≤ n the graph C_m □ C_n can be drawn in the plane with (m−2)n crossings,
+  and with no fewer. It was known for m ≤ 7, and for n ≥ m(m+1). Checked in Lean from start to finish, the drawing and the lower
+  bound (statement sha256 `ab0fafe4b4599c2f`, proof sha256 `280709eebf2b4c65`, 13 files).
 - **Every result page now says how to cite it**: author, title, the day it was first published here, and the DOI if it has one. On the
   pages of known results the line asks to cite the earlier work first. No statement, proof, kind or rank changed.
 - **New result: [the shuffle-exchange conjecture is false](conjectures/shuffle_exchange/).** 2n − 1 rounds of a perfect shuffle and a column of switches do not
