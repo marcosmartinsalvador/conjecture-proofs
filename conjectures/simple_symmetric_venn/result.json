@@ -1,0 +1,17 @@
+{
+  "slug": "simple_symmetric_venn",
+  "title": "Simple symmetric Venn diagrams for every prime number of curves",
+  "name": "Simple symmetric Venn diagrams for every prime number of curves",
+  "kind": "full",
+  "outcome": "Proved: they exist for every prime",
+  "summary": "For every prime n there is a simple Venn diagram of n curves with n-fold rotational symmetry: the curves are the turns of one curve, each of the 2ⁿ regions is connected, and at most two curves meet in a point.",
+  "asked": "Ruskey and Weston 2005; Ruskey, Savage and Wagon 2006",
+  "source": "F. Ruskey and M. Weston, \"A survey of Venn diagrams\", Electronic J. Combin., Dynamic Survey DS5 (June 2005), open problems; F. Ruskey, C. D. Savage and S. Wagon, \"The search for simple symmetric Venn diagrams\", Notices AMS 53 (2006), 1304–1312.",
+  "url": "https://www.combinatorics.org/files/Surveys/ds5/VennOpenEJC.html",
+  "found_by": "Claude",
+  "lean_by": "Claude",
+  "label": "lean",
+  "checked": "2026-12-24",
+  "rank": 0.05,
+  "new": "fairly sure"
+}

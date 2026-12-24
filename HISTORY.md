@@ -5,6 +5,9 @@ file.
 
 ## 2026-12-24
 
+- **New result: [simple symmetric Venn diagrams for every prime](conjectures/simple_symmetric_venn/)**, the open problem of Ruskey and Weston (2005) and of Ruskey, Savage and Wagon (2006). For every prime n there is a Venn diagram of n curves with n-fold rotational symmetry in which at most two curves meet in a point.
+  Such diagrams were known for the primes up to 23 only, one at a time; symmetric ones with many curves through a point were known for all primes (Griggs, Killian and Savage 2004). With pictures for 7 and 11 curves and a program that builds and checks the diagram for any prime.
+  Checked in Lean from start to finish (statement sha256 `09561ded07aa07e9`, proof sha256 `2d17d78bae390b56`, 15 files).
 - **New partial result: [union-closed families of small VC dimension](conjectures/union_closed_vc_dimension/)**, a step towards Frankl's union-closed sets conjecture (1979), which stays open.
   In a union-closed family of N sets with VC dimension d, some element lies in at least (1/2 − 5(d/ln N)(1 + ln(ln N/d)))·N of the sets, so the share tends to one half for each fixed d. For d ≤ 2 exactly one half was known (Wu and Peng, December 2026).
   Checked in Lean from start to finish (statement sha256 `5e8057c5e8c906bd`, proof sha256 `f9447625d2ba9e0e`, 8 files).
