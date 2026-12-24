@@ -41,7 +41,7 @@ proofs to understand them myself. So far:
 
 † Others had a part of it, or the search for earlier work has a gap; [the catalogue](CONTENTS.md) says which.
 
-**More:** [12 partial results](CONTENTS.md#partial-results) · [18 results that someone else had first](CONTENTS.md#known-results)
+**More:** [12 partial results](CONTENTS.md#partial-results) · [19 results that someone else had first](CONTENTS.md#known-results)
 
 <!-- END RESULTS -->
 

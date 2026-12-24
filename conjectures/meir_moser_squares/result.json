@@ -1,0 +1,19 @@
+{
+  "slug": "meir_moser_squares",
+  "title": "Squares of side 1/2, 1/3, 1/4, ... fill a rectangle of the same area",
+  "name": "Meir and Moser's question on packing squares of side 1/n",
+  "kind": "known",
+  "outcome": "Answered: yes",
+  "summary": "There is a rectangle of area π²/6 − 1 that holds one square of side 1/n for every n ≥ 2 without overlaps.",
+  "asked": "Meir and Moser 1968",
+  "source": "A. Meir and L. Moser, \"On packing of squares and cubes\", J. Combin. Theory 5 (1968), 126–134, as quoted by A. Joós, \"Perfect packing of squares\", arXiv:2212.04121, page 1.",
+  "url": "https://arxiv.org/abs/2212.04121",
+  "found_by": "Claude",
+  "lean_by": "Claude",
+  "label": "written",
+  "machine_checked": false,
+  "checked": "2026-12-24",
+  "rank": 0.15,
+  "new": "no",
+  "first_by": "Letian Cheng, [harmonic-squares](https://github.com/LetianCheng-Math/harmonic-squares), 24 December 2026 (a proof on paper, for two other rectangles). The proof here was found independently on the same day."
+}

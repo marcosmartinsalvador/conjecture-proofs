@@ -5,6 +5,9 @@ file.
 
 ## 2026-12-24
 
+- **New page, a known result: [squares of side 1/2, 1/3, 1/4, ... fill a rectangle](conjectures/meir_moser_squares/)**, the question of Meir and Moser (1968). There is a rectangle of area π²/6 − 1 that holds one square of side 1/n for every
+  n ≥ 2 without overlaps. Letian Cheng was the first to post an answer, on the same day; the proof here was found independently. Both use the method that settled the twin question for rectangles 1/n × 1/(n+1) on 12 December 2026.
+  A proof on paper with a computed start, not checked in Lean yet.
 - **New result: [polyhedral surfaces of high genus](conjectures/polyhedral_surface_genus/)**, the question of Ziegler (2004) on the largest genus of a surface of flat triangles in space with n vertices. For every m there is one with 6m vertices and genus (m−1)²,
   so the right order is n²; the record since McMullen, Schulz and Wills (1983) was n log n. The proof starts from an array of triangles of I. Pak (23 December 2026). The exact maximum stays open.
   Checked in Lean from start to finish (statement sha256 `2280227f9da92114`, proof sha256 `2633ba234fffec0c`, 8 files).
