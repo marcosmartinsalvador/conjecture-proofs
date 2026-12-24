@@ -14,7 +14,7 @@
 | Outcome | Lower bound (3/8 − o(1)) n², up from n²/3 |
 | Source | The Karp conjecture, as stated in [C. A. Miller, "Evasiveness of graph properties and topological fixed-point theorems", arXiv:1306.0110](https://arxiv.org/abs/1306.0110) |
 | Machine check | **Everything except Oliver's fixed point theorem.** Lean 4.36.0 with Mathlib v4.36.0 accepts `result : Claim`, where `Claim` ([`Statement.lean`](Statement.lean)) says: if Oliver's theorem holds, in the form used by Kahn, Saks and Sturtevant, then the theorem above holds; about 4,600 lines of Lean in 26 files, 886 of these lines data. See [how it was checked](#how-it-was-checked) |
-| Review | REVIEWLINE |
+| Review | The Lean statement, with the theorem that it assumes, was compared with the sources by a separate session that did not write it (24 December 2026) |
 | New? | Fairly sure. See [is it new?](#is-it-new) |
 
 ## Overview
@@ -85,13 +85,13 @@ The files are listed, step by step, at the end of the [written proof](PROOF.md#5
 | Statement | Who | When |
 |---|---|---|
 | The topological method, the reduction used here, and the conjecture for prime powers | J. Kahn, M. Saks, D. Sturtevant, Combinatorica 4, 297–306 | 1984 |
-| The fixed point theorem | R. Oliver, Comment. Math. Helv. 50, 155–177 | 1975 |
+| The fixed point theorem | R. Oliver, Comment. Math. Helv. 50, 155–177, used here as stated in Miller's survey (Theorem 4.6) and in L. Lovász and N. Young, [arXiv:cs/0205031](https://arxiv.org/abs/cs/0205031) (Theorem 4.7) | 1975 |
 | 8n²/25 − o(n²) | R. Korneffel, E. Triesch, Combinatorica 30 | 2010 |
 | n²/3 − o(n²) | T. Scheidweiler, E. Triesch, SIAM J. Discrete Math. 27, 257–265 | 2013 |
 | All n(n−1)/2 questions for special properties: containing a fixed graph, for large n; properties preserved by homomorphisms, for every n; containing a cycle of a given length, for every n | R. Shi, [Hexagon 2612.02780](https://hexagonmath.org/abs/2612.02780); D. Ganz, [Hexagon 2612.05897](https://hexagonmath.org/abs/2612.05897) and [2612.05903](https://hexagonmath.org/abs/2612.05903) | December 2026 |
 | Work on single sizes such as n = 10, and on randomized algorithms; none on the general deterministic bound | several groups, among them P. Wu and Q. Peng (Zenodo) | 2026 |
 
-**Not searched, or not readable:** MathSciNet; the full text of the paper of Scheidweiler and Triesch, whose bound is taken from its abstract and from later papers; and a GitHub repository of an AI benchmark with a task named after the conjecture, of which only the list of files could be read. If you know of earlier work, please [open an issue](../../README.md#corrections).
+**Not searched, or not readable:** MathSciNet; Oliver's own paper of 1975, whose theorem is taken from the two texts named in the table; the full text of the paper of Scheidweiler and Triesch, whose bound is taken from its abstract and from later papers; and a GitHub repository of an AI benchmark with a task named after the conjecture, of which only the list of files could be read. If you know of earlier work, please [open an issue](../../README.md#corrections).
 
 ## Files
 
