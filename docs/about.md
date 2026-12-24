@@ -66,11 +66,10 @@ Marcos Martín Salvador
    ([results](verification.md#a-second-checker-not-leans-own)). Two proofs are too long
    for that, [the one with four tables](../conjectures/oberwolfach_many/) and [the one on Meir and Moser's squares](../conjectures/meir_moser_squares/).
 
-A result that is not checked in Lean as a whole never has a row among the new ones that are. There are
-two: [the first bound on queue-number against treewidth](../conjectures/queue_treewidth/), which
-later results here, checked as a whole, overtook, and [squares of side 1/2, 1/3, 1/4, ... in a rectangle](../conjectures/meir_moser_squares/),
-which someone else had first. The [catalogue](../CONTENTS.md) says that they are proved on
-paper, and their pages say exactly what is checked.
+A result that is not checked in Lean as a whole never has a row among the others. There is
+one: [the first bound on queue-number against treewidth](../conjectures/queue_treewidth/), which
+later results here, checked as a whole, overtook. The [catalogue](../CONTENTS.md) links to it as proved on
+paper, and its page says exactly which part is checked.
 
 Details, limits, and what the checker's output means: [docs/verification.md](verification.md).
 
