@@ -5,6 +5,9 @@ file.
 
 ## 2026-12-24
 
+- **New result: [simple symmetric Venn diagrams for every prime](conjectures/simple_symmetric_venn/)**, the open problem of Ruskey and Weston (2005) and of Ruskey, Savage and Wagon (2006). For every prime n there is a Venn diagram of n curves with n-fold rotational symmetry in which at most two curves meet in a point.
+  Such diagrams were known for the primes up to 23 only, one at a time; symmetric ones with many curves through a point were known for all primes (Griggs, Killian and Savage 2004). With pictures for 7 and 11 curves and a program that builds and checks the diagram for any prime.
+  Checked in Lean from start to finish (statement sha256 `09561ded07aa07e9`, proof sha256 `2d17d78bae390b56`, 15 files).
 - **New result: [a coin toss in Hibbard's deletion](conjectures/hibbard_deletion_coin/)**, a partial result on a conjecture of Eppinger (1983). Insert n random keys in a binary search tree, then any number of times delete a random key and insert a new random key.
   If a fair coin decides at each deletion between the next larger and the next smaller key, the average depth of a key stays of order log n; with always the next larger key it grows to order √n ([the page on that rule](conjectures/hibbard_deletion/) now links here).
   Still open: that the depth stays below that of a fresh random tree, taking turns in place of a coin, and the variant with a coin only for two nonempty subtrees.
