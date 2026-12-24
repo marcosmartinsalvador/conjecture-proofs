@@ -5,6 +5,9 @@ file.
 
 ## 2026-12-24
 
+- **New partial result: [Berge's strong path partition conjecture for k above half the number of vertices](conjectures/berge_side_arcs/)**, a case of the conjecture of Berge (1982), which stays open in general.
+  Every k-optimal path partition of a digraph on fewer than 2k vertices has k disjoint stable sets that meet each path p min(|p|, k) times. The same holds for every k when no directed cycle has side arcs into two different long paths.
+  Checked in Lean from start to finish (statement sha256 `0d244bf7b0d0bc10`, proof sha256 `af7caafa06555f60`, 8 files).
 - **New partial result: [Frankl's conjecture for large union-closed families of bounded VC dimension](conjectures/union_closed_bounded_vc/)**, a step towards the union-closed sets conjecture (1979), which stays open.
   For every d there is N₀(d) such that every union-closed family of at least N₀(d) sets with VC dimension at most d has an element in more than half of its sets. In the same way, every large enough lattice of breadth at most d has a join-irreducible element below fewer than half of its elements.
   It goes beyond [the result of the same day on small VC dimension](conjectures/union_closed_vc_dimension/), whose share only tends to one half; that page keeps its explicit bound and is now listed under this one.
