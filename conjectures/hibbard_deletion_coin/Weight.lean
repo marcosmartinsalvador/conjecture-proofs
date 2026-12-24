@@ -57,18 +57,18 @@ noncomputable def Cu : ℝ := 256 * Cm * Kr 3 + 2 * (1 + Kr 3)
 lemma Cu_pos : 0 < Cu := by
   have h1 := Cm_pos; have h2 := Kr_ge 3; unfold Cu; positivity
 
-lemma uu_iter_nonneg (hn : 2 ≤ n) (out : ℤ → Bool) (m : ℕ)
+lemma uu_iter_nonneg (hn : 2 ≤ n) (out : Way) (m : ℕ)
     {A : Fin n → Finset (Fin M)} {s : Fin 3 → Walker} (h : Ok A s) (hw : Wf s) :
-    0 ≤ ((T out)^[m] fun _ s => uu n s) A s := by
+    0 ≤ (itr T out m fun _ s => uu n s) A s := by
   have := T_iter_mono hn out m (B := fun _ _ => 0) (B' := fun _ s => uu n s)
     (fun A s _ _ => uu_nonneg s) A s h hw
   rwa [T_iter_const] at this
 
-lemma ex_uu (hn : 4 * L0 + 4 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) (w : ℕ)
+lemma ex_uu (hn : N0 ≤ n) (hnM : n ≤ M) (out : Way) (w : ℕ)
     {A : Fin n → Finset (Fin M)} {s : Fin 3 → Walker} (h : Ok A s) (hw : Wf s)
     (hs : (s 1).loc ≤ (s 2).loc) :
-    ((T out)^[w] fun A s => uu n s * ex (DD A s)) A s ≤ Cu * G0 A s / tt n w := by
-  have hn2 : 2 ≤ n := by omega
+    (itr T out w fun A s => uu n s * ex (DD A s)) A s ≤ Cu * G0 A s / tt n w := by
+  have hn2 : 2 ≤ n := by have := N0_ge'; omega
   have hCm := Cm_pos
   have hK := Kr_ge 3
   obtain ⟨hG1, hG2⟩ := G0_ge (n := n) (A := A) (M := M) hs
@@ -80,20 +80,20 @@ lemma ex_uu (hn : 4 * L0 + 4 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) (w : �
   set q := (1 - 1 / (n : ℝ)) ^ m' with hq
   have hq0 : 0 ≤ q := pow_nonneg (one_sub_inv n).1 _
   have h1 : ∀ (A' : Fin n → Finset (Fin M)) (s' : Fin 3 → Walker), Ok A' s' → Wf s' →
-      ((T out)^[m'] fun A s => uu n s * ex (DD A s)) A' s' ≤
+      (itr T (out.at m) m' fun A s => uu n s * ex (DD A s)) A' s' ≤
         q * ex (DD A' s') + Kr 3 * uu n s' + 0 * 0 + 0 * 0 := by
     intro A' s' h' hw'
-    have h2 := T_iter_uu hn2 out m' (Y := fun A s => ex (DD A s)) (fun _ _ _ => (ex_pos _).le)
+    have h2 := T_iter_uu hn2 (out.at m) m' (Y := fun A s => ex (DD A s)) (fun _ _ _ => (ex_pos _).le)
       h' hw'
-    have h3 := T_iter_exp_decay (θ := 1 / 8) hn2 out (by norm_num) (by norm_num) m' A' s' h' hw'
+    have h3 := T_iter_exp_decay (θ := 1 / 8) hn2 (out.at m) (by norm_num) (by norm_num) m' A' s' h' hw'
     simp only [Fintype.card_fin] at h3
     have h4 := mul_le_mul_of_nonneg_left h3 (uu_nonneg (n := n) s')
     have h5 := uu_le (n := n) s'
     have h6 : 0 ≤ q * ex (DD A' s') := mul_nonneg hq0 (ex_pos _).le
     change _ ≤ uu n s' * (q * ex (DD A' s') + Kr 3) at h4
-    change _ ≤ uu n s' * ((T out)^[m'] fun A s => Real.exp (1 / 8 * DD A s)) A' s' at h2
+    change _ ≤ uu n s' * (itr T (out.at m) m' fun A s => Real.exp (1 / 8 * DD A s)) A' s' at h2
     nlinarith
-  rw [hmm, iterate_add_apply]
+  rw [hmm, itr_add]
   have h2 := T_iter_mono hn2 out m h1 A s h hw
   rw [T_iter_comb out m q (Kr 3) 0 0 (fun A' s' => ex (DD A' s')) (fun _ s' => uu n s')
     (fun _ _ => 0) (fun _ _ => 0)] at h2
@@ -102,8 +102,8 @@ lemma ex_uu (hn : 4 * L0 + 4 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) (w : �
   have h3 := meet3 hn hnM out m h hw hs
   have h4 := T_iter_exp (θ := 1 / 8) hn2 out (by norm_num) (by norm_num) m h hw
   simp only [Fintype.card_fin] at h4
-  change ((T out)^[m] fun A' s' => ex (DD A' s')) A s ≤ ex (DD A s) + Kr 3 at h4
-  have h5 : ((T out)^[m] fun _ s' => uu n s') A s ≤ 256 * Cm * G0 A s / tt n w := by
+  change (itr T out m fun A' s' => ex (DD A' s')) A s ≤ ex (DD A s) + Kr 3 at h4
+  have h5 : (itr T out m fun _ s' => uu n s') A s ≤ 256 * Cm * G0 A s / tt n w := by
     refine h3.trans ?_
     rw [div_le_div_iff₀ htm htw]
     have h6 : Cm * (gp M s + 1 + DD A s) ≤ Cm * (128 * G0 A s) := by gcongr
@@ -117,9 +117,9 @@ lemma ex_uu (hn : 4 * L0 + 4 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) (w : �
     have h7 := decay n m'
     rw [← hq] at h7
     linarith
-  have h7 : q * ((T out)^[m] fun A' s' => ex (DD A' s')) A s ≤
+  have h7 : q * (itr T out m fun A' s' => ex (DD A' s')) A s ≤
       2 / tt n w * ((1 + Kr 3) * G0 A s) := by
-    have h8 : ((T out)^[m] fun A' s' => ex (DD A' s')) A s ≤ (1 + Kr 3) * G0 A s := by
+    have h8 : (itr T out m fun A' s' => ex (DD A' s')) A s ≤ (1 + Kr 3) * G0 A s := by
       refine h4.trans ?_
       nlinarith
     refine (mul_le_mul_of_nonneg_left h8 hq0).trans ?_
@@ -171,13 +171,13 @@ lemma wT_alg {C Cm K Ch q u U E H W G t t' g : ℝ} (hC : 0 < C) (hCm : 0 < Cm) 
   have a6 := mul_le_mul_of_nonneg_left h6 (by positivity : 0 ≤ 2 * C)
   linarith
 
-theorem way_uu_ex (hn : 4 * L0 + 4 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) (a : Fin 3) (w : ℕ)
+theorem way_uu_ex (hn : N0 ≤ n) (hnM : n ≤ M) (out : Way) (a : Fin 3) (w : ℕ)
     {A : Fin n → Finset (Fin M)} {s : Fin 3 → Walker} (h : Ok A s) (hw : Wf s)
     (hs : (s 1).loc ≤ (s 2).loc) :
-    ((T out)^[w] fun A s' => uu n s' * wT a ((s a).rest / M) A s') A s ≤
+    (itr T out w fun A s' => uu n s' * wT a ((s a).rest / M) A s') A s ≤
       Cx * tt n w * G1 A s := by
-  have hn2 : 2 ≤ n := by omega
-  have hn16 : 16 ≤ n := by unfold L0 at hn; omega
+  have hn2 : 2 ≤ n := by have := N0_ge'; omega
+  have hn16 : 16 ≤ n := by have := N0_ge'; omega
   have hnp : (0 : ℝ) < n := by exact_mod_cast Nat.pos_of_neZero n
   have hCm := Cm_pos
   have hK := Kr_ge 3
@@ -194,15 +194,15 @@ theorem way_uu_ex (hn : 4 * L0 + 4 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) (
   set q := (1 - 1 / (n : ℝ)) ^ m' with hq
   have hq0 : 0 ≤ q := pow_nonneg (one_sub_inv n).1 _
   have h1 : ∀ (A' : Fin n → Finset (Fin M)) (s' : Fin 3 → Walker), Ok A' s' → Wf s' →
-      ((T out)^[m'] fun A s => uu n s * wT a r A s) A' s' ≤
+      (itr T (out.at m) m' fun A s => uu n s * wT a r A s) A' s' ≤
         2 * Cw3 * (m' / n) * uu n s' + 2 * Cw3 * Real.exp (1 / 4 * DD A' s') +
         2 * Kr 3 * (uu n s' * way (M := M) a r s') + 2 * q * wT a r A' s' := by
     intro A' s' h' hw'
     have hwn : ∀ (A : Fin n → Finset (Fin M)) (s : Fin 3 → Walker), 0 ≤ wT a r A s :=
       fun A s => mul_nonneg (way_nonneg _ _ _) (ex_pos _).le
-    have h2 := T_iter_uu hn2 out m' (Y := wT a r) (fun A s _ => hwn A s) h' hw'
+    have h2 := T_iter_uu hn2 (out.at m) m' (Y := wT a r) (fun A s _ => hwn A s) h' hw'
     set p : ℝ := (s' a).rest / M with hp
-    have h3 := T_iter_mono hn2 out m' (B := wT a r)
+    have h3 := T_iter_mono hn2 (out.at m) m' (B := wT a r)
       (B' := fun A s'' => (fun A s'' => 2 * wT a p A s'') A s'' +
         (fun A s'' => 2 * (p - r) ^ 2 * (fun A s'' => ex (DD A s'')) A s'') A s'')
       (fun A s'' _ _ => by
@@ -211,17 +211,17 @@ theorem way_uu_ex (hn : 4 * L0 + 4 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) (
         unfold wT
         norm_num at h4 ⊢; linarith) A' s' h' hw'
     rw [T_iter_add, T_iter_mul, T_iter_mul] at h3
-    have h4 := weighted3 hn16 hnM out m' a h' hw'
+    have h4 := weighted3 hn16 hnM (out.at m) m' a h' hw'
     rw [← hp] at h4
-    have h5 := T_iter_exp_decay (θ := 1 / 8) hn2 out (by norm_num) (by norm_num) m' A' s' h' hw'
+    have h5 := T_iter_exp_decay (θ := 1 / 8) hn2 (out.at m) (by norm_num) (by norm_num) m' A' s' h' hw'
     simp only [Fintype.card_fin] at h5
-    change ((T out)^[m'] fun A s => ex (DD A s)) A' s' ≤ q * ex (DD A' s') + Kr 3 at h5
+    change (itr T (out.at m) m' fun A s => ex (DD A s)) A' s' ≤ q * ex (DD A' s') + Kr 3 at h5
     have e1 : way (M := M) a r s' = (p - r) ^ 2 := rfl
     have e2 : wT a r A' s' = (p - r) ^ 2 * ex (DD A' s') := rfl
-    change _ ≤ 2 * ((T out)^[m'] (wT a p)) A' s' +
-      2 * (p - r) ^ 2 * ((T out)^[m'] fun A s => ex (DD A s)) A' s' at h3
+    change _ ≤ 2 * (itr T (out.at m) m' (wT a p)) A' s' +
+      2 * (p - r) ^ 2 * (itr T (out.at m) m' fun A s => ex (DD A s)) A' s' at h3
     have h6 := mul_le_mul_of_nonneg_left h5 (by positivity : 0 ≤ 2 * (p - r) ^ 2)
-    have h7 : ((T out)^[m'] (wT a r)) A' s' ≤ 2 * (Cw3 * (m' / n + Real.exp (1 / 4 * DD A' s'))) +
+    have h7 : (itr T (out.at m) m' (wT a r)) A' s' ≤ 2 * (Cw3 * (m' / n + Real.exp (1 / 4 * DD A' s'))) +
         2 * (p - r) ^ 2 * (q * ex (DD A' s') + Kr 3) := by linarith
     have h8 := mul_le_mul_of_nonneg_left h7 (uu_nonneg (n := n) s')
     have h9 := uu_le (n := n) s'
@@ -232,7 +232,7 @@ theorem way_uu_ex (hn : 4 * L0 + 4 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) (
     have h13 := mul_le_mul_of_nonneg_right h9 h11
     rw [e1, e2]
     linarith
-  rw [hmm, iterate_add_apply]
+  rw [hmm, itr_add]
   have h2 := T_iter_mono hn2 out m h1 A s h hw
   rw [T_iter_comb out m (2 * Cw3 * (m' / n)) (2 * Cw3) (2 * Kr 3) (2 * q)
     (fun _ s' => uu n s') (fun A' s' => Real.exp (1 / 4 * DD A' s'))
@@ -247,14 +247,14 @@ theorem way_uu_ex (hn : 4 * L0 + 4 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) (
   have h6 := weighted3 hn16 hnM out m a h hw
   rw [← hr] at h6
   have hU := uu_iter_nonneg hn2 out m h hw
-  have h7 : (m' : ℝ) / n * ((T out)^[m] fun _ s' => uu n s') A s ≤
+  have h7 : (m' : ℝ) / n * (itr T out m fun _ s' => uu n s') A s ≤
       128 * Cm * tt n m * G1 A s := by
-    have h8 : ((T out)^[m] fun _ s' => uu n s') A s ≤ 128 * Cm * G1 A s / tt n m := by
+    have h8 : (itr T out m fun _ s' => uu n s') A s ≤ 128 * Cm * G1 A s / tt n m := by
       refine h3.trans ?_
       rw [show 128 * Cm * G1 A s = Cm * (128 * G1 A s) by ring]
       have : gp M s + 1 + DD A s ≤ 128 * G1 A s := by linarith
       gcongr
-    calc (m' : ℝ) / n * ((T out)^[m] fun _ s' => uu n s') A s
+    calc (m' : ℝ) / n * (itr T out m fun _ s' => uu n s') A s
         ≤ tt n m ^ 2 * (128 * Cm * G1 A s / tt n m) := mul_le_mul ht4 h8 hU (by positivity)
       _ = _ := by field_simp
   have h8 : Ch * tt n m * G0 A s ≤ Ch * tt n m * G1 A s := by gcongr
@@ -276,13 +276,13 @@ noncomputable def Cz : ℝ := 3 * Cx + 2 * Cu
 lemma Cz_pos : 0 < Cz := by have := Cx_pos; have := Cu_pos; unfold Cz; positivity
 
 /-- **All in one.** -/
-theorem all_in_one (hn : 4 * L0 + 4 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) (w : ℕ) (z : ℝ)
+theorem all_in_one (hn : N0 ≤ n) (hnM : n ≤ M) (out : Way) (w : ℕ) (z : ℝ)
     {A : Fin n → Finset (Fin M)} {s : Fin 3 → Walker} (h : Ok A s) (hw : Wf s)
     (hs : (s 1).loc ≤ (s 2).loc) :
-    ((T out)^[w] fun A s' => uu n s' * ((way (M := M) 0 z s' +
+    (itr T out w fun A s' => uu n s' * ((way (M := M) 0 z s' +
         way (M := M) 1 ((s 1).rest / M) s' + tt n w ^ 2) * ex (DD A s'))) A s ≤
       Cz * (tt n w * G1 A s + way (M := M) 0 z s * G0 A s / tt n w) := by
-  have hn2 : 2 ≤ n := by omega
+  have hn2 : 2 ≤ n := by have := N0_ge'; omega
   have htw := one_le_tt n w
   have hCx := Cx_pos
   have hCu := Cu_pos

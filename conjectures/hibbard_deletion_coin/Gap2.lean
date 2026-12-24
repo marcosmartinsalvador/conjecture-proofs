@@ -9,7 +9,7 @@ open Finset Function
 variable {n M : ℕ} [NeZero n] [NeZero M]
 
 /-- The gap of walkers that have met does not change. -/
-lemma gp_met_closed (out : ℤ → Bool) (r : ℝ) : Closed (n := n) (M := M) out
+lemma gp_met_closed (out : Way) (r : ℝ) : Closed (n := n) (M := M) out
     (fun A (s : Fin 3 → Walker) => Ok A s ∧ slot n (s 1).loc = slot n (s 2).loc ∧ gp M s = r) := by
   refine ⟨fun h => h.1, fun h j hj => ⟨h.1.fresh fun hh => hj (mem_slots.2 hh), h.2⟩, ?_⟩
   rintro A s ⟨h1, h2, h3⟩ a b A' z hl
@@ -27,15 +27,15 @@ lemma gp_met_closed (out : ℤ → Bool) (r : ℝ) : Closed (n := n) (M := M) ou
     rw [← h3]; unfold gp
     rw [mv_loc_ne out _ ha, mv_loc_ne out _ hb]
 
-lemma gp_met (hn : 2 ≤ n) (out : ℤ → Bool) (m : ℕ) {A : Fin n → Finset (Fin M)}
+lemma gp_met (hn : 2 ≤ n) (out : Way) (m : ℕ) {A : Fin n → Finset (Fin M)}
     {s : Fin 3 → Walker} (h : Ok A s) (hs : slot n (s 1).loc = slot n (s 2).loc) :
-    ((T out)^[m] fun _ s' => gp M s' ^ 2) A s ≤ gp M s ^ 2 := by
+    (itr T out m fun _ s' => gp M s' ^ 2) A s ≤ gp M s ^ 2 := by
   have h1 := T_iter_class hn (gp_met_closed (M := M) out (gp M s)) m (B := fun _ s' => gp M s' ^ 2)
     (B' := fun _ _ => gp M s ^ 2) (fun A s' hs' => by rw [hs'.2.2]) A s ⟨h, hs, rfl⟩
   rwa [T_iter_const] at h1
 
 /-- The square of the way of one walker. -/
-lemma loc_sq (hn : 16 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) (w : ℕ) (a : Fin 3)
+lemma loc_sq (hn : 16 ≤ n) (hnM : n ≤ M) (out : Way) (w : ℕ) (a : Fin 3)
     {A : Fin n → Finset (Fin M)} {s : Fin 3 → Walker} (h : Ok A s) :
     E out w (fun _ s' => (((s' a).loc : ℝ) / M - (s a).loc / M) ^ 2) A s ≤
       Cv * (w / n) + 4 * 10 ^ 15 * ex (DD A s) := by
@@ -56,11 +56,11 @@ lemma Cv_nonneg : 0 ≤ Cv := by
 lemma Cg0_pos : 0 < Cg0 := by unfold Cg0; have := Cv_nonneg; positivity
 
 /-- One long step. -/
-lemma gp_step (hn : 16 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) (m : ℕ)
+lemma gp_step (hn : 16 ≤ n) (hnM : n ≤ M) (out : Way) (m : ℕ)
     {A : Fin n → Finset (Fin M)} {s : Fin 3 → Walker} (h : Ok A s) :
-    ((T out)^[m] fun _ s' => gp M s' ^ 2) A s ≤
+    (itr T out m fun _ s' => gp M s' ^ 2) A s ≤
       9 / 8 * gp M s ^ 2 + Cg0 * (m / n) * uu n s + Cg0 * ex (DD A s) := by
-  have hn2 : 2 ≤ n := by omega
+  have hn2 : 2 ≤ n := by have := N0_ge'; omega
   have hC := Cg0_pos
   have hex := ex_pos (DD A s)
   by_cases hm : slot n (s 1).loc = slot n (s 2).loc
@@ -116,12 +116,12 @@ noncomputable def Cg : ℝ := 1000 * (Cg0 + 1) * (128 * Cm + 1 + Kr 3)
 
 set_option maxHeartbeats 1000000 in
 /-- **The second moment of the gap.** -/
-theorem gp_sq (hn : 4 * L0 + 4 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool)
+theorem gp_sq (hn : N0 ≤ n) (hnM : n ≤ M) (out : Way)
     {A : Fin n → Finset (Fin M)} {s : Fin 3 → Walker} (h : Ok A s) (hw : Wf s)
     (hs : (s 1).loc ≤ (s 2).loc) (w : ℕ) :
-    ((T out)^[w] fun _ s' => gp M s' ^ 2) A s ≤ Cg * tt n w * G0 A s + 2 * gp M s ^ 2 := by
-  have hn2 : 2 ≤ n := by omega
-  have hn16 : 16 ≤ n := by unfold L0 at hn; omega
+    (itr T out w fun _ s' => gp M s' ^ 2) A s ≤ Cg * tt n w * G0 A s + 2 * gp M s ^ 2 := by
+  have hn2 : 2 ≤ n := by have := N0_ge'; omega
+  have hn16 : 16 ≤ n := by have := N0_ge'; omega
   have hnp : (0 : ℝ) < n := by exact_mod_cast Nat.pos_of_neZero n
   have hC := Cg0_pos
   have hCm := Cm_pos
@@ -139,7 +139,7 @@ theorem gp_sq (hn : 4 * L0 + 4 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool)
     have hu1 := uu_le (n := n) s
     have hu0 := uu_nonneg (n := n) s
     have hw0 : (0 : ℝ) ≤ w / n := by positivity
-    have hs1 : ((T out)^[w] fun _ s' => gp M s' ^ 2) A s ≤
+    have hs1 : (itr T out w fun _ s' => gp M s' ^ 2) A s ≤
         9 / 8 * gp M s ^ 2 + Cg0 * (w / n) + Cg0 * G0 A s := by
       have h1 : Cg0 * (w / n) * uu n s ≤ Cg0 * (w / n) * 1 := by gcongr
       have h2 : Cg0 * ex (DD A s) ≤ Cg0 * G0 A s := by gcongr
@@ -165,11 +165,11 @@ theorem gp_sq (hn : 4 * L0 + 4 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool)
           ⟨w / 2, w - w / 2, by omega, by omega, by omega⟩
         have ihm := ih m (by omega)
         have htm := tt_pos n m
-        have h2 := T_iter_mono hn2 out m (B := (T out)^[m'] fun _ s' => gp M s' ^ 2)
+        have h2 := T_iter_mono hn2 out m (B := itr T (out.at m) m' fun _ s' => gp M s' ^ 2)
           (B' := fun A' s' => 9 / 8 * gp M s' ^ 2 + Cg0 * (m' / n) * uu n s' +
             Cg0 * ex (DD A' s') + 0 * 0) (fun A' s' h' _ => by
-              rw [mul_zero, add_zero]; exact gp_step hn16 hnM out m' h') A s h hw
-        rw [hmm, iterate_add_apply]
+              rw [mul_zero, add_zero]; exact gp_step hn16 hnM (out.at m) m' h') A s h hw
+        rw [hmm, itr_add]
         rw [T_iter_comb out m (9 / 8) (Cg0 * (m' / n)) Cg0 0
           (fun _ s' => gp M s' ^ 2) (fun _ s' => uu n s')
           (fun A' s' => ex (DD A' s')) (fun _ _ => 0)] at h2
@@ -178,20 +178,20 @@ theorem gp_sq (hn : 4 * L0 + 4 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool)
         have h3 := meet3 hn hnM out m h hw hs
         have h4 := T_iter_exp (θ := 1 / 8) hn2 out (by norm_num) (by norm_num) m h hw
         simp only [Fintype.card_fin] at h4
-        change ((T out)^[m] fun A' s' => ex (DD A' s')) A s ≤ ex (DD A s) + Kr 3 at h4
+        change (itr T out m fun A' s' => ex (DD A' s')) A s ≤ ex (DD A s) + Kr 3 at h4
         have h5 : (m' : ℝ) / n ≤ tt n m ^ 2 := by
           rw [tt_sq, div_add_one hnp.ne']
           have : (m' : ℝ) ≤ m + n := by
             have : m' ≤ m + n := by omega
             exact_mod_cast this
           gcongr
-        have h6 : (m' : ℝ) / n * ((T out)^[m] fun _ s' => uu n s') A s ≤
+        have h6 : (m' : ℝ) / n * (itr T out m fun _ s' => uu n s') A s ≤
             128 * Cm * tt n m * G0 A s := by
-          have h7 : ((T out)^[m] fun _ s' => uu n s') A s ≤ 128 * Cm * G0 A s / tt n m := by
+          have h7 : (itr T out m fun _ s' => uu n s') A s ≤ 128 * Cm * G0 A s / tt n m := by
             refine h3.trans ?_
             rw [show 128 * Cm * G0 A s = Cm * (128 * G0 A s) by ring]
             gcongr
-          calc (m' : ℝ) / n * ((T out)^[m] fun _ s' => uu n s') A s
+          calc (m' : ℝ) / n * (itr T out m fun _ s' => uu n s') A s
               ≤ tt n m ^ 2 * (128 * Cm * G0 A s / tt n m) :=
                 mul_le_mul h5 h7 (by
                   have := T_iter_mono hn2 out m (B := fun _ _ => 0) (B' := fun _ s => uu n s)
@@ -216,8 +216,8 @@ theorem gp_sq (hn : 4 * L0 + 4 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool)
         have k3 : Cg * (tt n m * G0 A s) ≤ Cg * (3 / 4 * X) := by gcongr
         have k4 := mul_le_mul_of_nonneg_left h6 hC.le
         have k5 : Cg0 * (128 * Cm * (tt n m * G0 A s)) ≤ Cg0 * (128 * Cm * (3 / 4 * X)) := by gcongr
-        have k6 : Cg0 * ((T out)^[m] fun A' s' => ex (DD A' s')) A s ≤ Cg0 * ((1 + Kr 3) * X) := by
-          have : ((T out)^[m] fun A' s' => ex (DD A' s')) A s ≤ (1 + Kr 3) * X := by nlinarith
+        have k6 : Cg0 * (itr T out m fun A' s' => ex (DD A' s')) A s ≤ Cg0 * ((1 + Kr 3) * X) := by
+          have : (itr T out m fun A' s' => ex (DD A' s')) A s ≤ (1 + Kr 3) * X := by nlinarith
           gcongr
         have hX0 : 0 ≤ X := by linarith
         have k7 : Cg * X = 1000 * (Cg0 * (128 * Cm * X)) + 1000 * (Cg0 * ((1 + Kr 3) * X)) +
@@ -232,12 +232,12 @@ theorem gp_sq (hn : 4 * L0 + 4 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool)
         linarith [sq_nonneg (gp M s)]
 
 /-- The same for two walkers in any order. -/
-lemma gq_sq (hn : 4 * L0 + 4 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) {e : Bool} (w : ℕ)
+lemma gq_sq (hn : N0 ≤ n) (hnM : n ≤ M) (out : Way) {e : Bool} (w : ℕ)
     {A : Fin n → Finset (Fin M)} {s : Fin 2 → Walker} (h : PC 0 1 e A s) :
     E out w (fun _ s' => gq M e s' ^ 2) A s ≤
       Cg * tt n w * (gq M e s + ex (DD A s)) + 2 * gq M e s ^ 2 := by
   have h1 := gp_sq hn hnM out (h.ok.comp (tri e)) (fun a => h.wf (tri e a)) (tri_le h) w
-  rw [T_iter_eq_E (by omega) out w (fun s => gp M s ^ 2) A _ (h.ok.comp (tri e)), ← E_comp] at h1
+  rw [T_iter_eq_E (by have := N0_ge'; omega) out w (fun s => gp M s ^ 2) A _ (h.ok.comp (tri e)), ← E_comp] at h1
   unfold G0 at h1
   simp only [gp_tri, DD_tri] at h1
   exact h1

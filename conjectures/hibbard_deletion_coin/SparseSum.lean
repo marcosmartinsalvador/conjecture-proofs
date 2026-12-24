@@ -52,7 +52,7 @@ lemma slot_sum (hnM : n ≤ M) {t : ℝ} (ht : 1 ≤ t) (z : ℤ) (i : Fin n) :
     _ = 8 / (t * n) := by field_simp
     _ ≤ _ := by gcongr; norm_num
 
-lemma pairB_pc {O : Finset (Fin n)} {e : Bool} (out : ℤ → Bool) {A A' : Fin n → Finset (Fin M)}
+lemma pairB_pc {O : Finset (Fin n)} {e : Bool} (out : Way) {A A' : Fin n → Finset (Fin M)}
     {p : ℤ} {y : ℕ} (h0 : A (slot n p) = {lev n M p}) (h : LeafB O p e A A' y) :
     PC 0 1 e A' ![mk out p, mk out (p + sg e * y)] := by
   have e1 : sg e * sg e = 1 := by cases e <;> simp [sg]
@@ -70,7 +70,7 @@ lemma pairB_pc {O : Finset (Fin n)} {e : Bool} (out : ℤ → Bool) {A A' : Fin 
     rw [e2]; exact_mod_cast h.le
 
 /-- The state after the hop to the next key of `S`. -/
-lemma quadB_state {O S : Finset (Fin n)} (hOS : Disjoint O S) (out : ℤ → Bool)
+lemma quadB_state {O S : Finset (Fin n)} (hOS : Disjoint O S) (out : Way)
     {A : Fin n → Finset (Fin M)} {a : Fin n} (ha : a ∈ S) {u : Fin M} {s : Fin 2 → Walker}
     (h0 : ∀ i, slot n (s i).loc ∈ O) {e : Bool} (hs : PC 0 1 e A s)
     {A' : Fin n → Finset (Fin M)} {z : ℕ}
@@ -113,7 +113,7 @@ lemma quadB_state {O S : Finset (Fin n)} (hOS : Disjoint O S) (out : ℤ → Boo
 
 /-- The average over the key of `a` and over the next key of `S`, when the pair is known. -/
 lemma sparse_key {n M : ℕ} [NeZero n] [NeZero M] (hnM : n ≤ M) {S : Finset (Fin n)}
-    (hS : S.Nonempty) {out : ℤ → Bool} {A : Fin n → Finset (Fin M)} (hA : ∀ i, (A i).Nonempty)
+    (hS : S.Nonempty) {out : Way} {A : Fin n → Finset (Fin M)} (hA : ∀ i, (A i).Nonempty)
     {a : Fin n} (haS : a ∈ S) (hAa : A a = univ) {s : Fin 2 → Walker} {z : ℤ} {μ K : ℝ}
     (hμ : 1 ≤ μ) (hK : 0 ≤ K) (F : (Fin n → Fin M) → (Fin 4 → Walker) → ℝ)
     (h : ∀ (u : Fin M) A' y, LeafB S (pos a u) true (update A a {u}) A' y →
@@ -166,11 +166,11 @@ lemma sparse_key {n M : ℕ} [NeZero n] [NeZero M] (hnM : n ≤ M) {S : Finset (
 
 set_option maxHeartbeats 1000000 in
 /-- What one cell contributes, when the old stamps are at the keys of `O`. -/
-theorem sparse_far : ∃ N : ℕ, ∃ C : ℝ, 4 * L0 + 4 ≤ N ∧ 1 ≤ C ∧ ∀ (n M : ℕ) [NeZero n] [NeZero M],
-    N ≤ n → n + 1 ≤ M → ∀ (out : ℤ → Bool) (e : Bool) (w : ℕ) (z : ℤ) (O S : Finset (Fin n)),
+theorem sparse_far : ∃ N : ℕ, ∃ C : ℝ, N0 ≤ N ∧ 1 ≤ C ∧ ∀ (n M : ℕ) [NeZero n] [NeZero M],
+    N ≤ n → n + 1 ≤ M → ∀ (out : Way) (e : Bool) (w : ℕ) (z : ℤ) (O S : Finset (Fin n)),
       O.Nonempty → Disjoint O S → O.card ≤ S.card → S.card ≤ 2 * O.card →
       cav (fun _ => univ) (fun c : Fin n → Fin M => ∑ a ∈ S,
-        ((QQ 1 1 true out 0 1 e)^[w] (farF4 (tt n w + n / O.card) z)) c
+        (itr (fun o => QQ 1 1 true o 0 1 e) out w (farF4 (tt n w + n / O.card) z)) c
           (quadB S out c a (pairB O out e c z))) ≤ C := by
   obtain ⟨N, C, hN, hC, hE⟩ := E_farL
   refine ⟨N, 256 * C, hN, by linarith, ?_⟩
@@ -196,11 +196,11 @@ theorem sparse_far : ∃ N : ℕ, ∃ C : ℝ, 4 * L0 + 4 ≤ N ∧ 1 ≤ C ∧ 
   have hK0 : 0 ≤ K := by positivity
   rw [cav_sum]
   have key : ∀ a ∈ S, cav (fun _ => univ) (fun c : Fin n → Fin M =>
-      ((QQ 1 1 true out 0 1 e)^[w] (farF4 μ z)) c (quadB S out c a (pairB O out e c z))) ≤
+      (itr (fun o => QQ 1 1 true o 0 1 e) out w (farF4 μ z)) c (quadB S out c a (pairB O out e c z))) ≤
       16 / (μ * n) * (K * 8) := by
     intro a ha
     set G : (Fin n → Fin M) → (Fin 4 → Walker) → ℝ :=
-      fun c s => ((QQ 1 1 true out 0 1 e)^[w] (farF4 μ z)) c s with hG
+      fun c s => (itr (fun o => QQ 1 1 true o 0 1 e) out w (farF4 μ z)) c s with hG
     unfold pairB firstB
     rw [cav_hopB O (z - 1) true (fun _ => univ) (fun c y => G c (quadB S out c a
       ![mk out (z - 1 + y), mk out (z - 1 + y + sg e * distB O c (z - 1 + y) (sg e) (n * M) 1)]))]
@@ -299,10 +299,10 @@ theorem sparse_far : ∃ N : ℕ, ∃ C : ℝ, 4 * L0 + 4 ≤ N ∧ 1 ≤ C ∧ 
     _ = _ := by field_simp; norm_num
 
 /-- The mean contribution of the keys nearby. -/
-theorem sparse_near (hn : 4 * L0 + 4 ≤ n) (hnM : n + 1 ≤ M) (out : ℤ → Bool) (w : ℕ)
+theorem sparse_near (hn : N0 ≤ n) (hnM : n + 1 ≤ M) (out : Way) (w : ℕ)
     {S : Finset (Fin n)} (hS : S.Nonempty) {l : ℝ} (hl : 1 ≤ l) (hlS : (n : ℝ) / S.card ≤ l) :
     cav (fun _ => univ) (fun c : Fin n → Fin M => ∑ a ∈ S,
-      ((Q out)^[w] (nearF (tt n w + l))) c (tripB S out c a (mk out (pos a (c a))))) ≤
+      (itr Q out w (nearF (tt n w + l))) c (tripB S out c a (mk out (pos a (c a))))) ≤
       S.card * (256 * (129 * Cv16 + 1 + Kr 3) * (4 * l)) := by
   have hnM' : n ≤ M := by omega
   have hM := M_pos' (M := M)
@@ -314,12 +314,12 @@ theorem sparse_near (hn : 4 * L0 + 4 ≤ n) (hnM : n + 1 ≤ M) (out : ℤ → B
   have hK0 : 0 ≤ K := by positivity
   rw [cav_sum]
   have key : ∀ a ∈ S, cav (fun _ => univ) (fun c : Fin n → Fin M =>
-      ((Q out)^[w] (nearF (tt n w + l))) c (tripB S out c a (mk out (pos a (c a))))) ≤
+      (itr Q out w (nearF (tt n w + l))) c (tripB S out c a (mk out (pos a (c a))))) ≤
       K * (4 * l) := by
     intro a ha
     rw [cav_reveal hA a]
     have h1 : ∀ u ∈ (univ : Finset (Fin M)), cav (update (fun _ => univ) a {u})
-        (fun c : Fin n → Fin M => ((Q out)^[w] (nearF (tt n w + l))) c
+        (fun c : Fin n → Fin M => (itr Q out w (nearF (tt n w + l))) c
           (tripB S out c a (mk out (pos a (c a))))) ≤ K * (4 * l) := by
       intro u _
       set A1 : Fin n → Finset (Fin M) := update (fun _ => univ) a {u} with hA1
@@ -328,12 +328,12 @@ theorem sparse_near (hn : 4 * L0 + 4 ≤ n) (hnM : n + 1 ≤ M) (out : ℤ → B
         by_cases hi : i = a
         · subst hi; simp [hA1]
         · simp [hA1, hi]
-      have e1 : cav A1 (fun c : Fin n → Fin M => ((Q out)^[w] (nearF (tt n w + l))) c
+      have e1 : cav A1 (fun c : Fin n → Fin M => (itr Q out w (nearF (tt n w + l))) c
           (tripB S out c a (mk out (pos a (c a))))) =
           hopB S (pos a u) true A1 (fun A' y => cav A' fun c =>
-            ((Q out)^[w] (nearF (tt n w + l))) c
+            (itr Q out w (nearF (tt n w + l))) c
               ![mk out (pos a u), mk out (pos a u), mk out (pos a u + sg true * y)]) := by
-        rw [← cav_hopB S (pos a u) true A1 (fun c y => ((Q out)^[w] (nearF (tt n w + l))) c
+        rw [← cav_hopB S (pos a u) true A1 (fun c y => (itr Q out w (nearF (tt n w + l))) c
           ![mk out (pos a u), mk out (pos a u), mk out (pos a u + sg true * y)])]
         refine cav_congr fun c hc => ?_
         have h1 := hc a
@@ -344,7 +344,7 @@ theorem sparse_near (hn : 4 * L0 + 4 ≤ n) (hnM : n + 1 ≤ M) (out : ℤ → B
       have hDS : D (insert a ∅) A1 = 0 := by
         rw [hA1, D_update_mem _ {u} (mem_insert_self _ _), D_univ_zero]
       have h2 : hopB S (pos a u) true A1 (fun A' y => cav A' fun c =>
-            ((Q out)^[w] (nearF (tt n w + l))) c
+            (itr Q out w (nearF (tt n w + l))) c
               ![mk out (pos a u), mk out (pos a u), mk out (pos a u + sg true * y)]) ≤
           hopB S (pos a u) true A1 (fun A' y => K * (2 * l) *
             Real.exp (1 / 16 * D (insert (slot n (pos a u + sg true * y)) (insert a ∅)) A')) := by

@@ -25,21 +25,20 @@ lemma srun_append (out : ℤ → Bool) (u v : ι) (e : Bool) (c : Fin n → Fin 
   | cons p l ih => simp only [List.cons_append, srun, crun, ih]
 
 /-- The operator is the average over the runs. -/
-lemma QQ_iter_eq_lav (out : ℤ → Bool) (u v : ι) (e : Bool)
+lemma QQ_iter_eq_lav (o : Way) (out : ℤ → Bool) (u v : ι) (e : Bool)
     (F : (Fin n → Fin M) → (ι → Walker) → ℝ) (w : ℕ) :
-    ∀ c s, ((QQ 1 1 true out u v e)^[w] F) c s =
-      lav n M w (fun l => F (crun c l) (srun out u v e c s l)) := by
-  induction w with
+    ∀ c s, (itr (fun o => QQ 1 1 true o u v e) (o.wi out) w F) c s =
+      lav n M o w (fun l => F (crun c l) (srun out u v e c s l)) := by
+  induction w generalizing o with
   | zero => intro c s; rfl
   | succ w ih =>
     intro c s
-    rw [iterate_succ_apply']
+    rw [itr_succ]
     simp only [lav, crun, srun, ← ih]
     unfold QQ
     simp only [ite_self, one_mul]
     congr 1
     refine sum_congr rfl fun j _ => ?_
-    congr 1
     rw [Fintype.sum_bool, Fintype.sum_bool]
     cases e
     · rw [add_comm]; rfl

@@ -1,6 +1,6 @@
 import conjectures.hibbard_deletion_coin.Step
 
-/-! The mirror image: a walker among fresh keys goes to both sides alike. -/
+/-! The mirror image: it exchanges the two sides, and so the chance `p` with `1 - p`. -/
 
 namespace Coin
 
@@ -12,30 +12,29 @@ variable {n M : ℕ} [NeZero n] [NeZero M]
 noncomputable def locF (_ : Fin n → Fin M) (s : Unit → Walker) : ℝ := ((s ()).loc : ℝ) / M
 
 /-- One update, for one walker that is never stopped. -/
-noncomputable def Q1 (f : (Fin n → Fin M) → ℤ → ℝ) (c : Fin n → Fin M) (y : ℤ) : ℝ :=
-  (∑ j, (∑ b : Bool, (∑ v, f (update c j v)
-    (if slot n y = j then y + sg b * next c j b else y)) / M) / 2) / n
+noncomputable def Q1 (o : Way) (f : (Fin n → Fin M) → ℤ → ℝ) (c : Fin n → Fin M) (y : ℤ) : ℝ :=
+  (∑ j, ∑ b : Bool, o.wt b * ((∑ v, f (update c j v)
+    (if slot n y = j then y + sg b * next c j b else y)) / M)) / n
 
-lemma Q_eq_Q1 (out : ℤ → Bool) (f : (Fin n → Fin M) → ℤ → ℝ) :
-    Q out (fun c (s : Unit → Walker) => f c (s ()).loc) = fun c s => Q1 f c (s ()).loc := by
+lemma Q_eq_Q1 (out : Way) (f : (Fin n → Fin M) → ℤ → ℝ) :
+    Q out (fun c (s : Unit → Walker) => f c (s ()).loc) = fun c s => Q1 out f c (s ()).loc := by
   funext c s
   unfold Q Q1
   congr 1
   refine sum_congr rfl fun j _ => ?_
-  congr 1
   refine sum_congr rfl fun b _ => ?_
-  congr 1
+  congr 2
   refine sum_congr rfl fun v _ => ?_
   congr 1
   unfold mv
   split_ifs <;> rfl
 
-lemma Q_iter_eq_Q1 (out : ℤ → Bool) (w : ℕ) (f : (Fin n → Fin M) → ℤ → ℝ) :
-    (Q out)^[w] (fun c (s : Unit → Walker) => f c (s ()).loc) =
-      fun c s => (Q1^[w] f) c (s ()).loc := by
+lemma Q_iter_eq_Q1 (out : Way) (w : ℕ) (f : (Fin n → Fin M) → ℤ → ℝ) :
+    itr Q out w (fun c (s : Unit → Walker) => f c (s ()).loc) =
+      fun c s => (itr Q1 out w f) c (s ()).loc := by
   induction w generalizing f with
   | zero => rfl
-  | succ w ih => rw [iterate_succ_apply, Q_eq_Q1, ih]; rfl
+  | succ w ih => rw [itr_last, Q_eq_Q1, ih]; simp only [itr_last]
 
 /-- The mirror image of a slot. -/
 def rs (x : ℤ) (j : Fin n) : Fin n := slot n (2 * x - (j : ℕ))
@@ -155,19 +154,20 @@ lemma lev_refl_bij (x : ℤ) (j : Fin n) :
   rw [lev_pos, lev_pos] at h4
   exact h4.symm
 
-lemma Q1_refl (x : ℤ) (f : (Fin n → Fin M) → ℤ → ℝ) :
-    Q1 (fun c y => f (refl x c) (2 * x - y)) = fun c y => Q1 f (refl x c) (2 * x - y) := by
+lemma Q1_refl (out : Way) (x : ℤ) (f : (Fin n → Fin M) → ℤ → ℝ) :
+    Q1 out (fun c y => f (refl x c) (2 * x - y)) =
+      fun c y => Q1 out.sw f (refl x c) (2 * x - y) := by
   funext c y
   unfold Q1
   congr 1
   rw [← (rs_bij x).sum_comp]
   refine sum_congr rfl fun j _ => ?_
-  congr 1
   have hb : ∀ g : Bool → ℝ, ∑ b, g b = ∑ b, g (!b) := by
     intro g; simp only [Fintype.sum_bool, Bool.not_true, Bool.not_false]; ring
   rw [hb]
   refine sum_congr rfl fun b _ => ?_
-  congr 1
+  rw [← Way.wt_sw]
+  congr 2
   refine Eq.trans ?_ ((lev_refl_bij (n := n) (M := M) x (rs x j)).sum_comp _)
   refine sum_congr rfl fun v _ => ?_
   have h1 : next c (rs x j) (!b) = next (refl x c) j b := by
@@ -183,12 +183,12 @@ lemma Q1_refl (x : ℤ) (f : (Fin n → Fin M) → ℤ → ℝ) :
   simp only [h2, sg_not]
   split_ifs <;> ring
 
-lemma Q1_iter_refl (x : ℤ) (w : ℕ) (f : (Fin n → Fin M) → ℤ → ℝ) :
-    Q1^[w] (fun c y => f (refl x c) (2 * x - y)) =
-      fun c y => (Q1^[w] f) (refl x c) (2 * x - y) := by
-  induction w generalizing f with
+lemma Q1_iter_refl (out : Way) (x : ℤ) (w : ℕ) (f : (Fin n → Fin M) → ℤ → ℝ) :
+    itr Q1 out w (fun c y => f (refl x c) (2 * x - y)) =
+      fun c y => (itr Q1 out.sw w f) (refl x c) (2 * x - y) := by
+  induction w generalizing out with
   | zero => rfl
-  | succ w ih => rw [iterate_succ_apply, Q1_refl, ih]; rfl
+  | succ w ih => rw [itr_succ, ih, Q1_refl]; simp only [itr_succ]
 
 /-- All slots are fresh, but for the slot of the walker. -/
 def full (x : ℤ) : Fin n → Finset (Fin M) := update (fun _ => univ) (slot n x) {lev n M x}
@@ -216,16 +216,23 @@ lemma cav_full_refl (x : ℤ) (G : (Fin n → Fin M) → ℝ) :
   exact sum_nbij' (refl x) (refl x) hm hm (fun c _ => refl_refl x c) (fun c _ => refl_refl x c)
     fun c _ => rfl
 
-/-- Among fresh keys, a walker has no drift. -/
-lemma E_full (hn : 2 ≤ n) (out : ℤ → Bool) (w : ℕ) (s : Unit → Walker) :
-    E out w (locF (n := n) (M := M)) (full (s ()).loc) s = ((s ()).loc : ℝ) / M := by
+lemma full_ne (x : ℤ) (i : Fin n) : (full (n := n) (M := M) x i).Nonempty := by
+  unfold full
+  by_cases hi : i = slot n x
+  · subst hi; simp
+  · simp [hi]
+
+/-- Among fresh keys, the drift changes its sign when the sides are exchanged. -/
+lemma E_full (hn : 2 ≤ n) (out : Way) (w : ℕ) (s : Unit → Walker) :
+    E out w (locF (n := n) (M := M)) (full (s ()).loc) s +
+      E out.sw w (locF (n := n) (M := M)) (full (s ()).loc) s = 2 * (((s ()).loc : ℝ) / M) := by
   set x := (s ()).loc with hx
   set f : (Fin n → Fin M) → ℤ → ℝ := fun _ y => (y : ℝ) / M with hf
-  have h1 : (Q out)^[w] (locF (n := n) (M := M)) = fun c s => (Q1^[w] f) c (s ()).loc :=
-    Q_iter_eq_Q1 out w f
-  have h2 : ∀ c, (Q1^[w] f) (refl x c) x = 2 * x / M - (Q1^[w] f) c x := by
+  have h1 : ∀ out : Way, itr Q out w (locF (n := n) (M := M)) =
+      fun c s => (itr Q1 out w f) c (s ()).loc := fun out => Q_iter_eq_Q1 out w f
+  have h2 : ∀ c, (itr Q1 out.sw w f) (refl x c) x = 2 * x / M - (itr Q1 out w f) c x := by
     intro c
-    have h3 := congrFun (congrFun (Q1_iter_refl x w f) c) x
+    have h3 := congrFun (congrFun (Q1_iter_refl out x w f) c) x
     rw [show 2 * x - x = x by ring] at h3
     rw [← h3]
     have h4 : (fun (c : Fin n → Fin M) (y : ℤ) => f (refl x c) (2 * x - y)) =
@@ -239,17 +246,11 @@ lemma E_full (hn : 2 ≤ n) (out : ℤ → Bool) (w : ℕ) (s : Unit → Walker)
     simp only at h5 ⊢
     rw [h5]; ring
   unfold E
-  rw [h1]
+  rw [h1, h1]
   simp only [← hx]
-  have h6 := cav_full_refl x (fun c => (Q1^[w] f) c x)
+  have h6 := cav_full_refl x (fun c => (itr Q1 out.sw w f) c x)
   simp only [h2] at h6
-  have hne : ∀ i, (full (n := n) (M := M) x i).Nonempty := by
-    intro i
-    unfold full
-    by_cases hi : i = slot n x
-    · subst hi; simp
-    · simp [hi]
-  rw [cav_sub, cav_const hne, mul_div_assoc] at h6
+  rw [cav_sub, cav_const (full_ne x), mul_div_assoc] at h6
   linarith
 
 end Coin

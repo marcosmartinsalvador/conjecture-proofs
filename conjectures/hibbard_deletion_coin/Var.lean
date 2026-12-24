@@ -76,14 +76,14 @@ lemma refresh {ι : Type*} [Fintype ι] [DecidableEq ι] {G : (Fin n → Fin M) 
   constructor <;> nlinarith
 
 /-- The expected place of `V` after `r` fair updates. -/
-noncomputable def XX (out : ℤ → Bool) (r : ℕ) (A : Fin n → Finset (Fin M)) (s : Fin 2 → Walker) :
+noncomputable def XX (out : Way) (r : ℕ) (A : Fin n → Finset (Fin M)) (s : Fin 2 → Walker) :
     ℝ := E out r (fun _ s => ((s 1).loc : ℝ) / M) A s
 
-lemma XX_zero {A : Fin n → Finset (Fin M)} {s : Fin 2 → Walker} (h : Ok A s) (out : ℤ → Bool) :
+lemma XX_zero {A : Fin n → Finset (Fin M)} {s : Fin 2 → Walker} (h : Ok A s) (out : Way) :
     XX out 0 A s = (s 1).loc / M := by
   unfold XX; rw [E_zero, cav_const h.ne]
 
-lemma XX_near (hn : 16 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) (r : ℕ) {A : Fin n → Finset (Fin M)}
+lemma XX_near (hn : 16 ≤ n) (hnM : n ≤ M) (out : Way) (r : ℕ) {A : Fin n → Finset (Fin M)}
     {s : Fin 2 → Walker} (h : Ok A s) :
     |XX out r A s - (s 1).loc / M| ≤ 1000000 * (2 + DD A s) := by
   have h1 := drift hn hnM out r (h.comp fun _ : Unit => (1 : Fin 2))
@@ -108,7 +108,7 @@ lemma XX_near (hn : 16 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) (r : ℕ) {A 
 
 /-- The way of a walker in one update. -/
 lemma way_g {ι : Type*} [Fintype ι] [DecidableEq ι] {A A3 : Fin n → Finset (Fin M)} (hn : 2 * (Fintype.card ι + 3) ≤ n) (hnM : n ≤ M) (tr : Bool)
-    (out : ℤ → Bool) {u v : ι} (e : Bool) {s : ι → Walker} (hw : Wf s) (a : ι) (b : Bool)
+    (out : Way) {u v : ι} (e : Bool) {s : ι → Walker} (hw : Wf s) (a : ι) (b : Bool)
     {zp zm zv : ℕ} (hl : L3 (s a).loc (s v).loc e A A3 zp zm zv) (i : ι) :
     let s' := stt tr out u v e (slot n (s a).loc) b zp zm zv s
     |((s' i).loc : ℝ) / M - (s i).loc / M| ≤ 1 + 2 * D3 A3 s (s a).loc (s v).loc e zp zm zv ∧
@@ -141,12 +141,12 @@ lemma way_g {ι : Type*} [Fintype ι] [DecidableEq ι] {A A3 : Fin n → Finset 
     rw [h1]; exact ⟨key e zv h4, rfl⟩
 
 /-- The variance of `F` in one update of the true rule. -/
-noncomputable def vr (out : ℤ → Bool) (e : Bool)
+noncomputable def vr (out : Way) (e : Bool)
     (F : (Fin n → Finset (Fin M)) → (Fin 2 → Walker) → ℝ) (A : Fin n → Finset (Fin M))
     (s : Fin 2 → Walker) : ℝ :=
   TT 1 1 true out 0 1 e (fun A s => F A s ^ 2) A s - TT 1 1 true out 0 1 e F A s ^ 2
 
-lemma vr_eq (out : ℤ → Bool) (e : Bool)
+lemma vr_eq (out : Way) (e : Bool)
     (F : (Fin n → Finset (Fin M)) → (Fin 2 → Walker) → ℝ) (A : Fin n → Finset (Fin M))
     (s : Fin 2 → Walker) (q : ℝ) :
     TT 1 1 true out 0 1 e (fun A s => (F A s - q) ^ 2) A s =
@@ -157,7 +157,7 @@ lemma vr_eq (out : ℤ → Bool) (e : Bool)
   rw [h1, TT_add, TT_add, TT_mul, TT_const]
   unfold vr; ring
 
-lemma vr_nonneg (hn : 3 ≤ n) (out : ℤ → Bool) {e : Bool}
+lemma vr_nonneg (hn : 3 ≤ n) (out : Way) {e : Bool}
     (F : (Fin n → Finset (Fin M)) → (Fin 2 → Walker) → ℝ) {A : Fin n → Finset (Fin M)}
     {s : Fin 2 → Walker} (h : PC 0 1 e A s) : 0 ≤ vr out e F A s := by
   have hcl := cl_pc (M := M) hn out (u := (0 : Fin 2)) (v := 1) (by decide) e
@@ -170,20 +170,20 @@ lemma vr_nonneg (hn : 3 ≤ n) (out : ℤ → Bool) {e : Bool}
   linarith
 
 /-- The difference of the later places, against what is known after the update. -/
-lemma XX_step (hn : 16 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) (r : ℕ) {e : Bool} (tr tr' : Bool)
+lemma XX_step (hn : 16 ≤ n) (hnM : n ≤ M) (out o : Way) (r : ℕ) {e : Bool} (tr tr' : Bool)
     {A A3 : Fin n → Finset (Fin M)} {s : Fin 2 → Walker} (h : PC 0 1 e A s) (a : Fin 2) (b : Bool)
     {zp zm zv : ℕ} (hl : L3 (s a).loc (s 1).loc e A A3 zp zm zv) :
-    |XX out r (update A3 (slot n (s a).loc) univ) (stt tr out 0 1 e (slot n (s a).loc) b zp zm zv s)
-      - XX out r A s| ≤ 10 ^ 8 * (1 + D3 A3 s (s a).loc (s 1).loc e zp zm zv) ∧
-    |XX out r (update A3 (slot n (s a).loc) univ) (stt tr out 0 1 e (slot n (s a).loc) b zp zm zv s)
-      - XX out r (update A3 (slot n (s a).loc) univ)
+    |XX o r (update A3 (slot n (s a).loc) univ) (stt tr out 0 1 e (slot n (s a).loc) b zp zm zv s)
+      - XX o r A s| ≤ 10 ^ 8 * (1 + D3 A3 s (s a).loc (s 1).loc e zp zm zv) ∧
+    |XX o r (update A3 (slot n (s a).loc) univ) (stt tr out 0 1 e (slot n (s a).loc) b zp zm zv s)
+      - XX o r (update A3 (slot n (s a).loc) univ)
         (stt tr' out 0 1 e (slot n (s a).loc) b zp zm zv s)| ≤
       10 ^ 8 * (1 + D3 A3 s (s a).loc (s 1).loc e zp zm zv) := by
   have h0 := D3_nonneg A3 s (s a).loc (s 1).loc e zp zm zv
-  have h1 := fun t => XX_near hn hnM out r (h.ok.stt (by omega) t out (u := 0) b hl)
+  have h1 := fun t => XX_near hn hnM o r (h.ok.stt (by omega) t out (u := 0) b hl)
   have h2 := fun t => (way_g (u := 0) (by simp; omega) hnM t out e h.wf a b hl 1).1
   have h3 := fun t => (DD_stt (A3 := A3) h.ok t out 0 1 a e b zp zm zv).2
-  have h4 := XX_near hn hnM out r h.ok
+  have h4 := XX_near hn hnM o r h.ok
   have h5 := DD_le_after h.ok tr out 0 1 a e b zp zm zv hl
   have h1a := h1 tr; have h1b := h1 tr'; have h2a := h2 tr; have h2b := h2 tr'
   have h3a := h3 tr; have h3b := h3 tr'
@@ -197,16 +197,16 @@ noncomputable def Cvr (θ : ℝ) : ℝ := (10 ^ 13 + 10 ^ 18) * (1 + 3 / θ) ^ 3
 
 set_option maxHeartbeats 1000000 in
 /-- **One update changes the expected later place by little.** -/
-lemma vr_XX (hn : 16 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) (r : ℕ) {θ : ℝ} (h0 : 0 < θ)
+lemma vr_XX (hn : 16 ≤ n) (hnM : n ≤ M) (out o : Way) (r : ℕ) {θ : ℝ} (h0 : 0 < θ)
     (h1 : θ ≤ 1 / 2) {e : Bool} {A : Fin n → Finset (Fin M)} {s : Fin 2 → Walker}
-    (h : PC 0 1 e A s) : vr out e (XX out r) A s ≤ Cvr θ * fx θ A s / n := by
+    (h : PC 0 1 e A s) : vr out e (XX o r) A s ≤ Cvr θ * fx θ A s / n := by
   have hn0 : (0 : ℝ) < n := by exact_mod_cast Nat.pos_of_neZero n
-  have hn2 : 2 ≤ n := by omega
+  have hn2 : 2 ≤ n := by have := N0_ge'; omega
   have hD := DD_nonneg A s
-  have h2 := vr_eq out e (XX (n := n) (M := M) out r) A s (XX out r A s)
-  have h3 : vr out e (XX out r) A s ≤
-      TT 1 1 true out 0 1 e (fun A' s' => (XX out r A' s' - XX out r A s) ^ 2) A s := by
-    rw [h2]; linarith [sq_nonneg (TT 1 1 true out 0 1 e (XX out r) A s - XX out r A s)]
+  have h2 := vr_eq out e (XX (n := n) (M := M) o r) A s (XX o r A s)
+  have h3 : vr out e (XX o r) A s ≤
+      TT 1 1 true out 0 1 e (fun A' s' => (XX o r A' s' - XX o r A s) ^ 2) A s := by
+    rw [h2]; linarith [sq_nonneg (TT 1 1 true out 0 1 e (XX o r) A s - XX o r A s)]
   refine h3.trans ?_
   set K : ℝ := (1 + 3 / θ) ^ 3 with hK
   have hK1 : 1 ≤ K := one_le_pow₀ (by have : 0 ≤ 3 / θ := by positivity
@@ -224,13 +224,13 @@ lemma vr_XX (hn : 16 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) (r : ℕ) {θ :
     (w := fun j => cj A j * (25 * 10 ^ 12 * (1 + DD A s) ^ 2)) (x := 8 * 10 ^ 16 * K * fx θ A s)
     ?_ ?_).trans ?_
   · intro j hj
-    have h5 := refresh (G := fun c => ((Q out)^[r] fun _ s => ((s 1).loc : ℝ) / M) c s) (s := s)
+    have h5 := refresh (G := fun c => (itr Q o r fun _ s => ((s 1).loc : ℝ) / M) c s) (s := s)
       (x := (s 1).loc / M) (K := 1000000) (by norm_num)
-      (fun A' hA' => XX_near hn hnM out r hA') h.ok hj
-    change |XX out r (update A j univ) s - XX out r A s| ≤ _ at h5
+      (fun A' hA' => XX_near hn hnM o r hA') h.ok hj
+    change |XX o r (update A j univ) s - XX o r A s| ≤ _ at h5
     have hc0 := cj_nonneg A j
     have hc1 := cj_le_one A j
-    have h6 : (XX out r (update A j univ) s - XX out r A s) ^ 2 ≤
+    have h6 : (XX o r (update A j univ) s - XX o r A s) ^ 2 ≤
         (cj A j * (1000000 * (5 + 2 * DD A s))) ^ 2 := by
       rw [← sq_abs]; exact pow_le_pow_left₀ (abs_nonneg _) h5 2
     rw [one_mul]
@@ -251,11 +251,11 @@ lemma vr_XX (hn : 16 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) (r : ℕ) {θ :
       have := mul_le_mul_of_nonneg_left h5 this
       unfold fx; linarith
     refine le_trans (rv_mono hn2 h.ok.ne (h.ok.occ a) (h.ok.occ 1) fun A3 zp zm zv hl => ?_) h6
-    have h7 := fun b => (XX_step hn hnM out r true true h a b hl).1
+    have h7 := fun b => (XX_step hn hnM out o r true true h a b hl).1
     have hd := D3_nonneg A3 s (s a).loc (s 1).loc e zp zm zv
     have h8 := h4 hd
-    have h9 : ∀ b, (XX out r (update A3 (slot n (s a).loc) univ)
-        (stt true out 0 1 e (slot n (s a).loc) b zp zm zv s) - XX out r A s) ^ 2 ≤
+    have h9 : ∀ b, (XX o r (update A3 (slot n (s a).loc) univ)
+        (stt true out 0 1 e (slot n (s a).loc) b zp zm zv s) - XX o r A s) ^ 2 ≤
         10 ^ 16 * K * Real.exp (θ * D3 A3 s (s a).loc (s 1).loc e zp zm zv) := by
       intro b
       rw [← sq_abs]
@@ -263,8 +263,7 @@ lemma vr_XX (hn : 16 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) (r : ℕ) {θ :
       rw [mul_pow]
       linarith
     simp only [ite_self, one_mul]
-    rw [Fintype.sum_bool]
-    linarith [h9 true, h9 false]
+    exact out.sum_le' e h9
   · rw [← sum_mul]
     have h5 : ∑ i ∈ (slots n s)ᶜ, cj A i = DD A s := rfl
     rw [h5]

@@ -9,46 +9,46 @@ open Finset Function
 variable {n M : ℕ} [NeZero n] [NeZero M]
 
 /-- The average over the first keys and all runs of a given length. -/
-noncomputable def av (T : ℕ) (F : (Fin n → Fin M) → List (Fin n × Bool × Fin M) → ℝ) : ℝ :=
-  cav (fun _ => univ) (fun c => lav n M T (F c))
+noncomputable def av (o : Way) (T : ℕ) (F : (Fin n → Fin M) → List (Fin n × Bool × Fin M) → ℝ) : ℝ :=
+  cav (fun _ => univ) (fun c => lav n M o T (F c))
 
 omit [NeZero n] [NeZero M] in
-lemma av_mono {T : ℕ} {F G : (Fin n → Fin M) → List (Fin n × Bool × Fin M) → ℝ}
-    (h : ∀ c l, l.length = T → F c l ≤ G c l) : av T F ≤ av T G :=
+lemma av_mono {o : Way} {T : ℕ} {F G : (Fin n → Fin M) → List (Fin n × Bool × Fin M) → ℝ}
+    (h : ∀ c l, l.length = T → F c l ≤ G c l) : av o T F ≤ av o T G :=
   cav_mono fun c _ => lav_mono fun l hl => h c l hl
 
 omit [NeZero n] [NeZero M] in
-lemma av_add (T : ℕ) (F G : (Fin n → Fin M) → List (Fin n × Bool × Fin M) → ℝ) :
-    av T (fun c l => F c l + G c l) = av T F + av T G := by
+lemma av_add (o : Way) (T : ℕ) (F G : (Fin n → Fin M) → List (Fin n × Bool × Fin M) → ℝ) :
+    av o T (fun c l => F c l + G c l) = av o T F + av o T G := by
   unfold av
   simp only [lav_add]
   exact cav_add _ _ _
 
 omit [NeZero n] [NeZero M] in
-lemma av_mul (T : ℕ) (a : ℝ) (F : (Fin n → Fin M) → List (Fin n × Bool × Fin M) → ℝ) :
-    av T (fun c l => a * F c l) = a * av T F := by
+lemma av_mul (o : Way) (T : ℕ) (a : ℝ) (F : (Fin n → Fin M) → List (Fin n × Bool × Fin M) → ℝ) :
+    av o T (fun c l => a * F c l) = a * av o T F := by
   unfold av
   simp only [lav_const_mul]
   exact cav_const_mul _ _ _
 
 omit [NeZero n] [NeZero M] in
-lemma av_sum {κ : Type*} (T : ℕ) (s : Finset κ)
+lemma av_sum {κ : Type*} (o : Way) (T : ℕ) (s : Finset κ)
     (F : κ → (Fin n → Fin M) → List (Fin n × Bool × Fin M) → ℝ) :
-    av T (fun c l => ∑ a ∈ s, F a c l) = ∑ a ∈ s, av T (F a) := by
+    av o T (fun c l => ∑ a ∈ s, F a c l) = ∑ a ∈ s, av o T (F a) := by
   unfold av
   simp only [lav_sum]
   exact cav_sum _ _ _
 
-lemma av_const (T : ℕ) (a : ℝ) : av (n := n) (M := M) T (fun _ _ => a) = a := by
+lemma av_const (o : Way) (T : ℕ) (a : ℝ) : av (n := n) (M := M) o T (fun _ _ => a) = a := by
   unfold av
   simp only [lav_const]
   exact cav_const (fun _ => univ_nonempty) a
 
 /-- Only what happens after the first updates matters. -/
-lemma av_drop (t T : ℕ) (F : (Fin n → Fin M) → List (Fin n × Bool × Fin M) → ℝ) :
-    av (t + T) (fun c l => F (crun c (l.take t)) (l.drop t)) = av T F := by
+lemma av_drop (o : Way) (t T : ℕ) (F : (Fin n → Fin M) → List (Fin n × Bool × Fin M) → ℝ) :
+    av o (t + T) (fun c l => F (crun c (l.take t)) (l.drop t)) = av (o.at t) T F := by
   unfold av
-  rw [← stat_append t T F]
+  rw [← stat_append o t T F]
   refine cav_congr fun c _ => ?_
   rw [lav_append]
   refine lav_congr fun l hl => ?_
@@ -114,16 +114,16 @@ lemma Cwin_pos : 0 < Cwin := by
   have h2 := C1_pos
   unfold Cwin; positivity
 
-theorem wset_av (hn : 4 * L0 + 4 ≤ n) (hnM : n ≤ M) (w m : ℕ) (hm : m ≤ w + n) :
-    cav (fun _ => univ) (fun c : Fin n → Fin M => lav n M m (fun l1 => lav n M w (fun l2 =>
+theorem wset_av (hn : N0 ≤ n) (hnM : n ≤ M) (o : Way) (w m : ℕ) (hm : m ≤ w + n) :
+    cav (fun _ => univ) (fun c : Fin n → Fin M => lav n M o m (fun l1 => lav n M (o.at m) w (fun l2 =>
       ((wset c l1 l2).card : ℝ)))) ≤ Cwin * n := by
-  have hn2 : 2 ≤ n := by unfold L0 at hn; omega
+  have hn2 : 2 ≤ n := by have := N0_ge'; omega
   set t := tt n w with ht
-  set near : (Fin n → Fin M) → ℝ := fun c => ∑ a, ((Q (outR n M))^[w] (nearF t)) c
+  set near : (Fin n → Fin M) → ℝ := fun c => ∑ a, (itr Q ((o.at m).wi (outR n M)) w (nearF t)) c
     (trip (outR n M) c a (mk (outR n M) (pos a (c a)))) with hnear
   have h1 : ∀ (c : Fin n → Fin M) (l1 : List (Fin n × Bool × Fin M)),
-      lav n M w (fun l2 => ((wset c l1 l2).card : ℝ)) ≤ n + (near (crun c l1) +
-        ∑ k ∈ range n, cell (outR n M) w ((k * M : ℕ) : ℤ) (crun c l1)
+      lav n M (o.at m) w (fun l2 => ((wset c l1 l2).card : ℝ)) ≤ n + (near (crun c l1) +
+        ∑ k ∈ range n, cell ((o.at m).wi (outR n M)) w ((k * M : ℕ) : ℤ) (crun c l1)
           (wrun (outR n M) c (fun _ => mk (outR n M) (first c ((k * M : ℕ) : ℤ))) l1)) := by
     intro c l1
     refine (lav_mono fun l2 _ => wset_le hn2 (one_le_tt n w) c l1 l2).trans (le_of_eq ?_)
@@ -139,10 +139,10 @@ theorem wset_av (hn : 4 * L0 + 4 ≤ n) (hnM : n ≤ M) (w m : ℕ) (hm : m ≤ 
       unfold cell
       refine sum_congr rfl fun a _ => ?_
       rw [Q_iter_eq_lav]; rfl
-  have h2 : cav (fun _ => univ) (fun c : Fin n → Fin M => lav n M m (fun l1 => lav n M w (fun l2 =>
+  have h2 : cav (fun _ => univ) (fun c : Fin n → Fin M => lav n M o m (fun l1 => lav n M (o.at m) w (fun l2 =>
       ((wset c l1 l2).card : ℝ)))) ≤ cav (fun _ => univ) (fun c : Fin n → Fin M =>
-        n + (lav n M m (fun l1 => near (crun c l1)) + ∑ k ∈ range n,
-          ((Q (outR n M))^[m] (cell (outR n M) w ((k * M : ℕ) : ℤ))) c
+        n + (lav n M o m (fun l1 => near (crun c l1)) + ∑ k ∈ range n,
+          (itr Q (o.wi (outR n M)) m (cell ((o.at m).wi (outR n M)) w ((k * M : ℕ) : ℤ))) c
             (fun _ => mk (outR n M) (first c ((k * M : ℕ) : ℤ))))) := by
     refine cav_mono fun c _ => ?_
     refine (lav_mono fun l1 _ => h1 c l1).trans (le_of_eq ?_)
@@ -154,21 +154,21 @@ theorem wset_av (hn : 4 * L0 + 4 ≤ n) (hnM : n ≤ M) (w m : ℕ) (hm : m ≤ 
     rw [Q_iter_eq_lav]
   refine h2.trans ?_
   rw [cav_add, cav_const (fun _ : Fin n => (univ_nonempty : (univ : Finset (Fin M)).Nonempty)),
-    cav_add, cav_sum, stat m near]
-  have h3 := phase2_near hn hnM (outR n M) w
+    cav_add, cav_sum, stat o m near]
+  have h3 := phase2_near hn hnM ((o.at m).wi (outR n M)) w
   have h4 : ∑ k ∈ range n, cav (fun _ => univ) (fun c : Fin n → Fin M =>
-      ((Q (outR n M))^[m] (cell (outR n M) w ((k * M : ℕ) : ℤ))) c
+      (itr Q (o.wi (outR n M)) m (cell ((o.at m).wi (outR n M)) w ((k * M : ℕ) : ℤ))) c
         (fun _ => mk (outR n M) (first c ((k * M : ℕ) : ℤ)))) ≤ n * (2 * C1) := by
     calc _ ≤ ∑ _k ∈ range n, 2 * C1 :=
-          sum_le_sum fun k _ => E_cell hn hnM (outR n M) w m hm ((k * M : ℕ) : ℤ)
+          sum_le_sum fun k _ => E_cell hn hnM (o.wi (outR n M)) ((o.at m).wi (outR n M)) w m hm ((k * M : ℕ) : ℤ)
       _ = _ := by rw [sum_const, card_range, nsmul_eq_mul]
   calc _ ≤ (n : ℝ) + (n * (256 * Cv16 * 66) + n * (2 * C1)) := by
         gcongr
     _ = _ := by unfold Cwin; ring
 
 /-- The pairs with an age in a window. -/
-theorem window_av (hn : 4 * L0 + 4 ≤ n) (hnM : n ≤ M) (t m w : ℕ) (hm : m ≤ w + n) :
-    av (n := n) (M := M) (t + (m + w)) (gone false fun x => n + t ≤ x ∧ x < n + (t + m)) ≤
+theorem window_av (hn : N0 ≤ n) (hnM : n ≤ M) (o : Way) (t m w : ℕ) (hm : m ≤ w + n) :
+    av (n := n) (M := M) o (t + (m + w)) (gone false fun x => n + t ≤ x ∧ x < n + (t + m)) ≤
       Cwin * n := by
   refine le_trans (av_mono (G := fun c l => (fun c l => ((wset c (l.take m) (l.drop m)).card : ℝ))
     (crun c (l.take t)) (l.drop t)) fun c l hl => ?_) ?_
@@ -178,8 +178,8 @@ theorem window_av (hn : 4 * L0 + 4 ≤ n) (hnM : n ≤ M) (t m w : ℕ) (hm : m 
     have h3 := gone_window c (l.take t) ((l.drop t).take m) ((l.drop t).drop m)
     rw [List.take_append_drop, List.take_append_drop, h1, h2] at h3
     exact h3
-  · rw [av_drop t (m + w) (fun c l => ((wset c (l.take m) (l.drop m)).card : ℝ))]
-    refine le_trans (le_of_eq ?_) (wset_av hn hnM w m hm)
+  · rw [av_drop o t (m + w) (fun c l => ((wset c (l.take m) (l.drop m)).card : ℝ))]
+    refine le_trans (le_of_eq ?_) (wset_av hn hnM (o.at t) w m hm)
     unfold av
     refine cav_congr fun c _ => ?_
     rw [lav_append]
@@ -229,9 +229,9 @@ noncomputable def Cold : ℝ := 1 + 16 * Cm * 66
 lemma Cold_pos : 0 < Cold := by have := Cm_pos; unfold Cold; positivity
 
 /-- The pairs with a very old age. -/
-theorem old_av (hn : 4 * L0 + 4 ≤ n) (hnM : n ≤ M) (t w : ℕ) (hw : n ^ 3 ≤ w) :
-    av (n := n) (M := M) (t + w) (gone false fun x => x < n + t) ≤ Cold * n := by
-  have hn2 : 2 ≤ n := by unfold L0 at hn; omega
+theorem old_av (hn : N0 ≤ n) (hnM : n ≤ M) (o : Way) (t w : ℕ) (hw : n ^ 3 ≤ w) :
+    av (n := n) (M := M) o (t + w) (gone false fun x => x < n + t) ≤ Cold * n := by
+  have hn2 : 2 ≤ n := by have := N0_ge'; omega
   have hnp : (0 : ℝ) < n := by exact_mod_cast Nat.pos_of_neZero n
   refine le_trans (av_mono (G := fun c l => (fun c l => n + n * ∑ a, uu n (after c l a
     (mk (outR n M) (pos a (c a))))) (crun c (l.take t)) (l.drop t)) fun c l hl => ?_) ?_
@@ -239,12 +239,12 @@ theorem old_av (hn : 4 * L0 + 4 ≤ n) (hnM : n ≤ M) (t w : ℕ) (hw : n ^ 3 �
     have h3 := gone_old hn2 c (l.take t) (l.drop t)
     rw [List.take_append_drop, h1] at h3
     exact h3
-  · rw [av_drop t w (fun c l => n + n * ∑ a, uu n (after c l a
+  · rw [av_drop o t w (fun c l => n + n * ∑ a, uu n (after c l a
       (mk (outR n M) (pos a (c a))))), av_add, av_const, av_mul]
-    have h1 := phase2_meet hn hnM (outR n M) w
-    have h2 : av w (fun (c : Fin n → Fin M) l => ∑ a, uu n (after c l a
+    have h1 := phase2_meet hn hnM ((o.at t).wi (outR n M)) w
+    have h2 : av (o.at t) w (fun (c : Fin n → Fin M) l => ∑ a, uu n (after c l a
         (mk (outR n M) (pos a (c a))))) = cav (fun _ => univ) (fun c : Fin n → Fin M =>
-        ∑ a, ((Q (outR n M))^[w] (fun _ s => uu n s)) c
+        ∑ a, (itr Q ((o.at t).wi (outR n M)) w (fun _ s => uu n s)) c
           (trip (outR n M) c a (mk (outR n M) (pos a (c a))))) := by
       unfold av
       refine cav_congr fun c _ => ?_
