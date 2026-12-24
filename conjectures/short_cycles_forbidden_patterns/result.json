@@ -1,0 +1,16 @@
+{
+  "slug": "short_cycles_forbidden_patterns",
+  "title": "Short directed cycles when a few four-point patterns are missing",
+  "kind": "partial",
+  "outcome": "Proved for digraphs without these patterns",
+  "summary": "The Caccetta–Häggkvist conjecture holds, for every cycle length, for digraphs without in-pendant and quasi-cycles (as induced subdigraphs) that also lack one of out-pendant, in-fan and squared path. For triangles and the out-pendant this is Razborov's theorem.",
+  "asked": "Bai 2014",
+  "source": "Y. Bai, \"Arc colorings and cycles in digraphs\", thesis, Université Paris-Sud (2014), question on Theorem 3.2, about the conjecture of L. Caccetta and R. Häggkvist (1978); the case l = 3 is A. A. Razborov, arXiv:1107.2247, Theorem 3.1.",
+  "url": "https://theses.hal.science/tel-01674173",
+  "found_by": "Claude",
+  "lean_by": "Claude",
+  "label": "lean",
+  "checked": "2026-12-24",
+  "rank": 4.16,
+  "new": "fairly sure"
+}
