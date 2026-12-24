@@ -5,6 +5,9 @@ file.
 
 ## 2026-12-24
 
+- **New result: [planar networks have grid layouts of area O(n log n)](conjectures/planar_layout_area/)**, the question of Leighton (1981) and problem 1 of Bhatt and Leighton (1984). Every planar graph with n nodes of degree at most 4 can be laid out on the square grid,
+  wires crossing but never sharing a piece of a line, in area O(n log n). The best bound before was n log² n (Leiserson 1980, Valiant 1981); Leighton's tree of meshes shows that n log n is the right order.
+  Checked in Lean from start to finish (statement sha256 `fbcea4bbe626fc5f`, proof sha256 `9b6d9f88af9b2af8`, 101 files).
 - **Extended: [a coin toss in Hibbard's deletion](conjectures/hibbard_deletion_coin/)** now covers the textbook rule too, which was listed as open below: the coin counts only for keys with two subtrees, and an only subtree moves up (Culberson and Munro 1990).
   The average depth of a key stays of order log n for both rules, after any number of random updates. Still open: that it stays below that of a fresh random tree, and taking turns in place of a coin.
   Checked in Lean from start to finish (statement sha256 `0957a73f5e058b1f`, proof sha256 `7a04787e02c39618`, 71 files).
