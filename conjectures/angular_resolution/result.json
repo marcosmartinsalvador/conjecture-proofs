@@ -1,0 +1,17 @@
+{
+  "slug": "angular_resolution",
+  "title": "Angles in straight-line drawings of graphs",
+  "name": "The angular resolution question of Formann, Leighton, Welzl and others",
+  "kind": "full",
+  "outcome": "Proved",
+  "summary": "Every graph of maximum degree d has a straight-line drawing in which any two edges at a common vertex form an angle of at least a constant times log d / d². For some graphs no larger order is possible.",
+  "asked": "Formann, Leighton, Welzl, Woeginger and others 1990",
+  "source": "M. Formann, T. Hagerup, J. Haralambides, M. Kaufmann, F. T. Leighton, A. Symvonis, E. Welzl and G. Woeginger, \"Drawing graphs in the plane with high resolution\", SIAM J. Comput. 22 (1993), 1035–1052; open problem 6 of E. Di Giacomo, G. Liotta and R. Tamassia, \"Graph drawing\", chapter 55 of the Handbook of Discrete and Computational Geometry, 3rd edition, 2017.",
+  "url": "https://www.csun.edu/~ctoth/Handbook/chap55.pdf",
+  "found_by": "Claude",
+  "lean_by": "Claude",
+  "label": "lean",
+  "checked": "2026-12-24",
+  "rank": 0.35,
+  "new": "fairly sure"
+}
