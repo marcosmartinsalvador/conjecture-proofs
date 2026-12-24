@@ -1,4 +1,5 @@
 import conjectures.evasiveness_general_bound.TestSem
+import conjectures.evasiveness_general_bound.OliverAb
 
 /-!
 # The test theorem: `Hyps.test` for the world
@@ -22,7 +23,7 @@ theorem free_of_mask {D : ℕ} (h : D &&& 0xC0F0F = 0) : ∀ c < 20, D.testBit c
 open Classical in
 /-- **A test.** If a decision tree for `P` is shallower than `6p² − 2p`, the sum of every valid test
 is zero. -/
-theorem test_sum (hO : OliverKSS) [Fact p.Prime] (hp12 : p % 12 = 11) {n : ℕ}
+theorem test_sum (hO : OliverAb) [Fact p.Prime] (hp12 : p % 12 = 11) {n : ℕ}
     (E : Pt p r ≃ Fin n) (P : SimpleGraph (Fin n) → Prop)
     (hmono : ∀ G H : SimpleGraph (Fin n), G ≤ H → P G → P H)
     (hinv : ∀ (G : SimpleGraph (Fin n)) (σ : Fin n ≃ Fin n), P (G.map σ.toEmbedding) ↔ P G)
@@ -123,7 +124,7 @@ theorem test_sum (hO : OliverKSS) [Fact p.Prime] (hp12 : p % 12 = 11) {n : ℕ}
         (lt_of_lt_of_le hdepth (card_FP D hfree hw))
   have hsum := hO (FP p r D) p Fact.out G
     (fun U V hUV hU => Q_mono E P hmono (grU_mono A hUV) hU) hG0 hG1
-    (down D (Gam0 φ hφn)) (down D Tr) hle hnormal (card_down_Tr D) hcyc hGinv (decidedIn_of_tree htree)
+    (down D (Gam0 φ hφn)) (down D Tr) hle hnormal (pow_down_Tr D) (comm_down_Tr D) hcyc hGinv (decidedIn_of_tree htree)
   -- the orbits
   have horb : ∀ a : FP p r D,
       Finset.univ.filter (fun b : FP p r D => ∃ γ ∈ down D (Gam0 φ hφn), γ a = b) =

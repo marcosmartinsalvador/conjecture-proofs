@@ -5,6 +5,8 @@ file.
 
 ## 2026-12-24
 
+- **Now checked in Lean in full: [monotone graph properties need (3/8 − o(1)) n² questions](conjectures/evasiveness_general_bound/).** The one theorem that the claim assumed, Oliver's fixed point theorem (1975) in the form of Kahn, Saks and Sturtevant (1984), is now proved in Lean for the groups the proof uses,
+  with the open Lean code of Left to Solve (GitHub users IvanWest33 and Semyazi, Apache License 2.0), copied with credit and their licence. The claim no longer has a hypothesis (statement sha256 `42c65af9dca62835`, proof sha256 `0757a97b44d27074`, 34 files). The label changes from partly machine-checked to Lean.
 - **New partial result: [two cycles of length k + 1 that share three to six vertices](conjectures/winter_cycles_six/)**, a step towards Kotzig's conjecture of 1974 on graphs with exactly one path of length k between any two vertices, which stays open for k ≥ 21.
   Two cycles of length k + 1 with no common edge and 3 to 6 common vertices give two different paths of length k with the same ends (Winter's conjecture of 2016 for these sizes). Sizes 3 and 4 are Winter's; Kotzig announced 5 and 6 in 1983, and we found no printed proof.
   Checked in Lean from start to finish, a case check of 558,305 cases included (statement sha256 `7a663f58cafbf4e5`, proof sha256 `85751edd6bead697`, 36 files).

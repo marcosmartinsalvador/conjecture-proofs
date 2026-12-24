@@ -66,11 +66,10 @@ Marcos Martín Salvador
    ([results](verification.md#a-second-checker-not-leans-own)). Three proofs are too long
    for that, [the one with four tables](../conjectures/oberwolfach_many/), [the one on Meir and Moser's squares](../conjectures/meir_moser_squares/) and [the one on two cycles](../conjectures/winter_cycles_six/).
 
-A result that is not checked in Lean as a whole never has a row among the others. There are
-two: [the first bound on queue-number against treewidth](../conjectures/queue_treewidth/), which
-later results here, checked as a whole, overtook, and [the bound on monotone graph properties](../conjectures/evasiveness_general_bound/),
-whose Lean proof assumes one published theorem. The [catalogue](../CONTENTS.md) links to both, and their pages say exactly
-which part is checked.
+A result that is not checked in Lean as a whole never has a row among the others. There is
+one: [the first bound on queue-number against treewidth](../conjectures/queue_treewidth/), which
+later results here, checked as a whole, overtook. The [catalogue](../CONTENTS.md) links to it as proved on
+paper, and its page says exactly which part is checked.
 
 Details, limits, and what the checker's output means: [docs/verification.md](verification.md).
 

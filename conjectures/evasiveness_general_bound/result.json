@@ -9,11 +9,9 @@
   "source": "The Karp conjecture, as stated in C. A. Miller, \"Evasiveness of graph properties and topological fixed-point theorems\", arXiv:1306.0110 (2013).",
   "url": "https://arxiv.org/abs/1306.0110",
   "found_by": "Claude",
-  "lean_by": "Claude",
-  "label": "lean-partial",
-  "machine_checked": false,
+  "lean_by": "Claude and Left to Solve",
+  "label": "lean",
   "checked": "2026-12-24",
   "rank": 0.112,
-  "new": "fairly sure",
-  "lean_part": "the whole proof, computer step included, from one published statement that it assumes: Oliver's fixed point theorem (1975) as Kahn, Saks and Sturtevant (1984) use it"
+  "new": "fairly sure"
 }

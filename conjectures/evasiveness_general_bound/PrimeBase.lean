@@ -1,10 +1,11 @@
 import conjectures.evasiveness_general_bound.Chain
+import conjectures.evasiveness_general_bound.OliverAb
 
 /-!
 The base case (Rivest and Vuillemin 1976, Kahn, Saks and Sturtevant 1984): on a prime number `q`
 of vertices every nontrivial increasing invariant property needs all `q(q-1)/2` questions.
-From `OliverKSS` with the affine maps `x ↦ a x + b` of `ZMod q`: the translations are a normal
-subgroup of order `q`, the quotient is cyclic, and the group is transitive on pairs, so the sum
+From `OliverAb` with the affine maps `x ↦ a x + b` of `ZMod q`: the translations are a normal
+subgroup, commutative and of exponent `q`, the quotient is cyclic, and the group is transitive on pairs, so the sum
 has one orbit and equals `1`.
 -/
 
@@ -142,7 +143,7 @@ theorem affGroup_conj_tau {q : ℕ} [Fact q.Prime] (α : Equiv.Perm (ZMod q)) (h
   exact addRight_mem_zpowers a
 
 /-- **The base case.** -/
-theorem prime_base {q : ℕ} (hO : OliverKSS) (hqp : q.Prime) (P : SimpleGraph (Fin q) → Prop)
+theorem prime_base {q : ℕ} (hO : OliverAb) (hqp : q.Prime) (P : SimpleGraph (Fin q) → Prop)
     (hP : IsGood P) (t : DTree (Pair q)) (ht : Computes t P) : q.choose 2 ≤ t.depth := by
   classical
   haveI : Fact q.Prime := ⟨hqp⟩
@@ -178,16 +179,22 @@ theorem prime_base {q : ℕ} (hO : OliverKSS) (hqp : q.Prime) (P : SimpleGraph (
       rw [conj_zpow]
     rw [this]
     exact Subgroup.zpow_mem _ (affGroup_conj_tau α hα) j
-  have hcardP : ∃ m : ℕ, Nat.card Pt = q ^ m := by
-    have hmap : Pt = Subgroup.zpowers (affHom q (tau q)) := MonoidHom.map_zpowers _ _
-    rw [hmap, Nat.card_zpowers]
-    have hpow : affHom q (tau q) ^ q = 1 := by
-      rw [← map_pow, tau_pow, ZMod.natCast_self]
-      have : (Equiv.addRight (0 : ZMod q)) = 1 := by ext x; simp
-      rw [this, map_one]
-    rcases hqp.eq_one_or_self_of_dvd _ (orderOf_dvd_of_pow_eq_one hpow) with h | h
-    · exact ⟨0, by rw [h, pow_zero]⟩
-    · exact ⟨1, by rw [h, pow_one]⟩
+  have hmap : Pt = Subgroup.zpowers (affHom q (tau q)) := MonoidHom.map_zpowers _ _
+  have hpow : affHom q (tau q) ^ q = 1 := by
+    rw [← map_pow, tau_pow, ZMod.natCast_self]
+    have : (Equiv.addRight (0 : ZMod q)) = 1 := by ext x; simp
+    rw [this, map_one]
+  have hexpP : ∀ π ∈ Pt, π ^ q = 1 := by
+    intro π hπ
+    rw [hmap] at hπ
+    obtain ⟨j, rfl⟩ := Subgroup.mem_zpowers_iff.mp hπ
+    rw [← zpow_natCast, ← zpow_mul, mul_comm, zpow_mul, zpow_natCast, hpow, one_zpow]
+  have hcommP : ∀ π ∈ Pt, ∀ π' ∈ Pt, π * π' = π' * π := by
+    intro π hπ π' hπ'
+    rw [hmap] at hπ hπ'
+    obtain ⟨a, rfl⟩ := Subgroup.mem_zpowers_iff.mp hπ
+    obtain ⟨b, rfl⟩ := Subgroup.mem_zpowers_iff.mp hπ'
+    exact (Commute.zpow_zpow_self _ a b).eq
   obtain ⟨gen, hgen⟩ := IsCyclic.exists_generator (α := (ZMod q)ˣ)
   have hcyc : ∃ φ ∈ Γ, ∀ γ ∈ Γ, ∃ k : ℤ, γ * (φ ^ k)⁻¹ ∈ Pt := by
     refine ⟨affHom q (unitPerm gen), ⟨unitPerm gen, ⟨gen, 0, gen.ne_zero, fun x => by
@@ -216,7 +223,7 @@ theorem prime_base {q : ℕ} (hO : OliverKSS) (hqp : q.Prime) (P : SimpleGraph (
     show P (graphOf x) ↔ P (graphFin _)
     congr! 2
     simp [graphFin]
-  have hsum := hO (Pair q) q hqp g hmono hg0 hg1 Γ Pt hPΓ hnormal hcardP hcyc hinv (decidedIn_of_tree htree)
+  have hsum := hO (Pair q) q hqp g hmono hg0 hg1 Γ Pt hPΓ hnormal hexpP hcommP hcyc hinv (decidedIn_of_tree htree)
   -- every orbit is the whole set of pairs
   have horb : ∀ a : Pair q,
       Finset.univ.filter (fun b : Pair q => ∃ γ ∈ Γ, γ a = b) = Finset.univ := by
