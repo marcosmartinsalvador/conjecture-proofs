@@ -6,6 +6,7 @@ have whole-number coordinates between 0 and n^C.
 **The whole proof is checked in Lean**, with C = 2281. This proves a conjecture of Pak and Wilson (2017), the case of triangular faces of Ziegler's Problem 4.16 (1995).
 The best bound before was n^{O(log n)}, by [Igor Pak](https://hexagonmath.org/abs/2612.05654), published one day before this proof was found. His paper shows how to get the polyhedron from a good flat drawing, and
 says exactly what was still missing; this work started from it and supplies that step.
+**Since then**, on 23 December 2026, [Pak](https://hexagonmath.org/abs/2612.06450) has built on this proof and announced a far smaller grid, of side O(n^{13.495}).
 For polyhedra with larger faces the question stays open. The proof and the Lean version were made with Claude.
 
 **Read:** [written proof](PROOF.md) · [idea of the proof](#idea-of-the-proof) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean)
@@ -37,11 +38,12 @@ of corners. Pak and Wilson conjectured that for triangular faces a fixed power o
 | 2017 | a fixed power of n in two of the three directions, up to n^{O(n)} in the third | triangular faces | Pak and Wilson |
 | 2017 | a fixed power of n | stacked: built by gluing tetrahedra on faces | Demaine and Schulz |
 | 21 December 2026 | n^{O(log n)} | triangular faces | [Pak](https://hexagonmath.org/abs/2612.05654) |
-| here | a fixed power of n | triangular faces | |
+| 22 December 2026 | a fixed power of n (n^{2281}) | triangular faces | here |
+| 23 December 2026 | O(n^{13.495}) | triangular faces | [Pak](https://hexagonmath.org/abs/2612.06450), building on this proof |
 
-The table follows the introduction of Pak's paper of 2026.
+Up to 21 December 2026 the table follows the introduction of Pak's first paper of 2026.
 
-**What is not proved.** The power 2281 is what comes out of a proof that never tries to save. It says nothing about the right power. In the tests with up to 121 corners the smallest face of the flat drawing was at least n^{−3.5},
+**What is not proved.** The power 2281 is what comes out of a proof that never tries to save. It says nothing about the right power; [Pak's later paper](#what-came-after) has much better bounds. In the tests with up to 121 corners the smallest face of the flat drawing was at least n^{−3.5},
 so the truth for this method is far smaller. And nothing is said about polyhedra with faces that are not triangles.
 
 ## The statement as printed
@@ -147,11 +149,22 @@ What was not found before is how to choose the weights: the tripods, their masse
 | The conjecture; two of the three directions | I. Pak and S. Wilson, [arXiv:1311.0558](https://arxiv.org/abs/1311.0558) | 2013, 2017 |
 | **n^{O(log n)} for all triangulations** | I. Pak, [hexagon:2612.05654](https://hexagonmath.org/abs/2612.05654) | 21 December 2026 |
 
-**What was searched** on 22 December 2026: arXiv, OpenAlex, zbMATH, Zenodo, [Hexagon](https://hexagonmath.org), GitHub (code, issues, commits and repositories), and the public registries and catalogues of results found by AI, with all of them answering; Google Scholar; and general web searches, by three sessions. The last search was made at 19:48 Spain time, just before this page went up. Pak's paper was then
+**What was searched** on 22 December 2026: arXiv, OpenAlex, zbMATH, Zenodo, [Hexagon](https://hexagonmath.org), GitHub (code, issues, commits and repositories), and the public registries and catalogues of results found by AI, with all of them answering; Google Scholar; and general web searches, by three sessions. The last search was made at 19:48 Spain time, just before this page went up. Pak's paper of 21 December was then
 still in its first version, and it is the closest thing found. [Lecture notes from 2018](https://pillowmath.github.io/Math%20206A/Lec22.pdf) of a course by Pak print a bound n^{10000} in the form of a theorem, but say in a footnote that the proof does not work and that it is a conjecture.
 
 **Not searched, or not readable:** MathSciNet, which does not open from the machines used here; Ziegler's book, whose Problem 4.16 is quoted from Pak's papers; the publisher's copy of the paper of Pak and Wilson (the arXiv version was read, and so was the version with the journal title on [Pak's page](https://math.ucla.edu/~pak/papers/Steinitz7.pdf); both have the conjecture, in the same words, in section 6.1). If you know of earlier work, please
 [open an issue](../../README.md#corrections).
+
+### What came after
+
+I. Pak, "Integer realizations of triangulations on a polynomial grid", [hexagon:2612.06450](https://hexagonmath.org/abs/2612.06450). Its first version was posted on 23 December 2026, the day after this page, and it cites this page. It uses the tripods and the masses from
+here, with its own way to cut the picture, its own estimates of the areas and its own rounding. For polyhedra with triangular faces it gives:
+
+- a cube of side O(n^{13.495}) that is always enough (n^{14.2} in the first version);
+- examples for which the side must be at least of order n^{3/2}. So the right power lies between 1.5 and 13.495.
+
+About who did what it says: "The construction by tripods and recursive assignment of masses originate in the AI-generated proof posted by Marcos Martín Salvador [MS26], building on [Pak26]." Its own note says that ChatGPT-6.3 Astra Pro prepared the
+draft from the proof on this page, and that its new bounds have not been formally verified. They were not checked here either. It also says that polyhedra with larger faces stay open.
 
 ## Files
 
