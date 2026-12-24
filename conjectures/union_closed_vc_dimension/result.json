@@ -13,6 +13,6 @@
   "checked": "2026-12-24",
   "rank": 4.17,
   "new": "partly anticipated",
-  "row_of": "union_closed_bounded_vc",
-  "row_text": "an explicit bound that tends to one half, also when the dimension grows slowly with the family"
+  "row_of": "union_closed_loglog",
+  "row_text": "an explicit bound that tends to one half, as soon as the dimension is small against ln N"
 }
