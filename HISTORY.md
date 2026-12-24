@@ -5,6 +5,9 @@ file.
 
 ## 2026-12-24
 
+- **New partial result: [Berge's strong path partition conjecture for k above half the number of vertices](conjectures/berge_side_arcs/)**, a case of the conjecture of Berge (1982), which stays open in general.
+  Every k-optimal path partition of a digraph on fewer than 2k vertices has k disjoint stable sets that meet each path p min(|p|, k) times. The same holds for every k when no directed cycle has side arcs into two different long paths.
+  Checked in Lean from start to finish (statement sha256 `0d244bf7b0d0bc10`, proof sha256 `af7caafa06555f60`, 8 files).
 - **Simple symmetric Venn diagrams is archived on Zenodo too** ([10.5281/zenodo.25608250](https://doi.org/10.5281/zenodo.25608250)), with the
   folder as it stood at commit `d5a09e4` and what is needed to re-run the checker. Nothing about the result changed.
 - **New result: [simple symmetric Venn diagrams for every prime](conjectures/simple_symmetric_venn/)**, the open problem of Ruskey and Weston (2005) and of Ruskey, Savage and Wagon (2006). For every prime n there is a Venn diagram of n curves with n-fold rotational symmetry in which at most two curves meet in a point.
