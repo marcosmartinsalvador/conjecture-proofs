@@ -5,6 +5,10 @@ file.
 
 ## 2026-12-24
 
+- **New partial result: [six perfect matchings for cubic graphs on simple surfaces](conjectures/berge_fulkerson_surfaces/)**, a step towards the conjecture of Berge and Fulkerson (1971), which stays open.
+  Every connected cubic graph without bridges on the sphere, the projective plane, the torus or the Klein bottle has six perfect matchings that contain every edge exactly twice, and on any other closed surface a smallest counterexample has at most 120·|χ| vertices.
+  The sphere, the projective plane and in effect the torus follow from earlier work with the four colour theorem and its extensions; the proof here uses none of it.
+  Checked in Lean from start to finish (statement sha256 `d7265ed3eba0c0d3`, proof sha256 `a28d0c78e3f48165`, 68 files).
 - **Extended: [a coin toss in Hibbard's deletion](conjectures/hibbard_deletion_coin/)** now covers the textbook rule too, which was listed as open below: the coin counts only for keys with two subtrees, and an only subtree moves up (Culberson and Munro 1990).
   The average depth of a key stays of order log n for both rules, after any number of random updates. Still open: that it stays below that of a fresh random tree, and taking turns in place of a coin.
   Checked in Lean from start to finish (statement sha256 `0957a73f5e058b1f`, proof sha256 `7a04787e02c39618`, 71 files).

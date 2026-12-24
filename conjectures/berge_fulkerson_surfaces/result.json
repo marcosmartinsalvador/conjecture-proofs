@@ -1,0 +1,18 @@
+{
+  "slug": "berge_fulkerson_surfaces",
+  "title": "Six perfect matchings for cubic graphs on simple surfaces",
+  "name": "Berge–Fulkerson conjecture on simple surfaces",
+  "kind": "partial",
+  "outcome": "Proved on four surfaces",
+  "summary": "Every connected cubic graph without bridges on the sphere, projective plane, torus or Klein bottle has six perfect matchings that contain every edge exactly twice; on any other closed surface a smallest counterexample has at most 120·|χ| vertices.",
+  "asked": "Berge and Fulkerson 1971",
+  "source": "D. R. Fulkerson, \"Blocking and anti-blocking pairs of polyhedra\", Math. Programming 1 (1971), 168–194; for the torus, B. Mohar's problem list (2001).",
+  "url": "https://www.sfu.ca/~mohar/Problems/P9BergeFulkersonConjecture.html",
+  "found_by": "Claude",
+  "lean_by": "Claude",
+  "label": "lean",
+  "checked": "2026-12-24",
+  "rank": 0.11,
+  "new": "partly anticipated",
+  "doubt": "The sphere, the projective plane and in effect the torus follow from earlier work; the Klein bottle and the bound for all other surfaces were not found anywhere."
+}
