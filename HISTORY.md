@@ -14,6 +14,9 @@ file.
   There is a constant K such that every union-closed family of VC dimension at most d with at least exp(exp(K(d+1)ln(d+2))) sets has an element in more than half of its sets. In the same way for lattices of breadth at most d.
   It contains [the result of the same day for each fixed d](conjectures/union_closed_bounded_vc/), by another proof: d may now grow with the family, and the bound on the size has two exponentials instead of three. The two earlier pages are now listed under this one.
   Checked in Lean from start to finish (statement sha256 `a6b3a7b0678ad5b9`, proof sha256 `9fdd18163f7f01e9`, 17 files).
+- **New partial result: [Hoffman's packing problem with one longer side](conjectures/hoffman_one_long/)**, a case of the question of Hoffman (1978), which stays open in general.
+  For every n and 0 < a ≤ b, nⁿ boxes with n − 1 sides equal to a and one side equal to b fit in the n-dimensional cube of side (n − 1)a + b. A short rule says where each box goes. For all sides at once a packing was known only for n = 2ⁱ3ʲ.
+  Checked in Lean from start to finish (statement sha256 `d3b7e6db84f58625`, proof sha256 `2e3584ef8e245eab`, 3 files).
 - **[Squares of side 1/2, 1/3, 1/4, ... fill a rectangle](conjectures/meir_moser_squares/) is now checked in Lean from start to finish**, the first 8.6 thousand million squares included (statement sha256 `0081a12461495058`, proof sha256 `613d069b530ea49b`, 166 files).
   The answer itself stays a known result: Letian Cheng was the first to post it. The page is written anew around the Lean proof, which has a shorter start and another rectangle; the proof on paper of the same morning is kept in `first_version/`.
   GitHub only compiles this proof, because the checker takes too long for it there; `.github/workflows/lean.yml` and the notes in `docs/` say so.
