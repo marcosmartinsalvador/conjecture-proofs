@@ -121,7 +121,7 @@ deletions take turns between the two sides, whichever side is first, the average
 always of order `log n`: it lies between two constant multiples of `log n`. The same is true if a
 fair coin says the side of each deletion. All this holds for both rules: `fullJoin`, and the
 `textbookJoin`, where the side counts only if the deleted key has two subtrees. -/
-def Claim : Prop :=
+def StaysShallow : Prop :=
   ∃ c C : ℝ, 0 < c ∧ 0 < C ∧
     ∀ join, (join = BinaryTree.fullJoin ∨ join = BinaryTree.textbookJoin) →
       ∀ n T : ℕ, 2 ≤ n →
@@ -129,3 +129,19 @@ def Claim : Prop :=
           c * Real.log n ≤ averageDepth join side n T ∧
             averageDepth join side n T ≤ C * Real.log n) ∧
         c * Real.log n ≤ averageDepthCoin join n T ∧ averageDepthCoin join n T ≤ C * Real.log n
+
+/-- **Symmetric deletions make a search tree shorter than a fresh random tree, by a constant
+factor.** With the first rule, `fullJoin`, and `n` large: after `n ^ 3` or more updates, the average
+depth of a key is at most 94% of the average depth in the tree of `n` random keys before the first
+update. This holds if the deletions take turns between the two sides, whichever side is first, and
+if a fair coin says the side of each deletion. -/
+def GetsShorter : Prop :=
+  ∃ N : ℕ, ∀ n T : ℕ, N ≤ n → n ^ 3 ≤ T →
+    (∀ side : ℕ → Bool, (∀ t, side (t + 1) = !side t) →
+      averageDepth BinaryTree.fullJoin side n T ≤
+        94 / 100 * averageDepth BinaryTree.fullJoin side n 0) ∧
+    averageDepthCoin BinaryTree.fullJoin n T ≤
+      94 / 100 * averageDepthCoin BinaryTree.fullJoin n 0
+
+/-- **Eppinger's conjecture (1983)**, both halves. -/
+def Claim : Prop := StaysShallow ∧ GetsShorter

@@ -1,5 +1,5 @@
 import conjectures.hibbard_deletion_coin.Statement
-import conjectures.hibbard_deletion_coin.Upper
+import conjectures.hibbard_deletion_coin.Sharp
 
 /-! The proof of the claim. -/
 
@@ -137,7 +137,7 @@ end Coin
 
 /-- Whether the sides take turns or a fair coin chooses them, the average depth stays of order
 `log n`. -/
-theorem result : Claim := by
+theorem stays_shallow : StaysShallow := by
   obtain ⟨C1, h1, h2⟩ := Coin.upper_full
   obtain ⟨C2, h3, h4⟩ := Coin.upper_textbook
   refine ⟨1 / 5, max C1 C2, by norm_num, lt_max_of_lt_left h1, ?_⟩
@@ -162,3 +162,17 @@ theorem result : Claim := by
   rintro join (rfl | rfl) n T hn
   · exact main false n T hn
   · exact main true n T hn
+
+/-- After many updates the average depth is smaller than in a fresh tree by a constant factor. -/
+theorem gets_shorter : GetsShorter := by
+  obtain ⟨N, hN⟩ := Coin.shorter
+  refine ⟨N, fun n T hn hT => ⟨fun side h => ?_, ?_⟩⟩
+  · obtain ⟨h1, h2⟩ := hN (Coin.turn (side 0)) n T hn hT
+    rw [Coin.avg_turn false h] at h2
+    exact h2.trans (mul_le_mul_of_nonneg_left (Coin.fresh_ge _ _ h1) (by norm_num))
+  · obtain ⟨h1, h2⟩ := hN Coin.fair n T hn hT
+    rw [Coin.avg_fair] at h2
+    exact h2.trans (mul_le_mul_of_nonneg_left (Coin.fresh_ge_coin _ h1) (by norm_num))
+
+/-- Eppinger's conjecture. -/
+theorem result : Claim := ⟨stays_shallow, gets_shorter⟩

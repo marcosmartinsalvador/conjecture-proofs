@@ -5,6 +5,9 @@ file.
 
 ## 2026-12-24
 
+- **Now both halves: [Eppinger's conjecture on symmetric deletions in search trees](conjectures/hibbard_deletion_coin/)** (1983). Until now this page had the first half, that the average depth of a key stays of order log n, and the second half was listed as open below.
+  Now this is proved too: after n³ or more random updates the average depth is at most 94% of that of a fresh random tree, for large n, by turns and with a coin, when the side counts at every deletion, as in Eppinger's program. For the textbook rule only the first half is proved.
+  Checked in Lean from start to finish (statement sha256 `42f9929822dece0b`, proof sha256 `3831e2fbe1b40004`, 114 files). The page has a new title.
 - **Now checked in Lean in full: [monotone graph properties need (3/8 − o(1)) n² questions](conjectures/evasiveness_general_bound/).** The one theorem that the claim assumed, Oliver's fixed point theorem (1975) in the form of Kahn, Saks and Sturtevant (1984), is now proved in Lean for the groups the proof uses,
   with the open Lean code of Left to Solve (GitHub users IvanWest33 and Semyazi, Apache License 2.0), copied with credit and their licence. The claim no longer has a hypothesis (statement sha256 `42c65af9dca62835`, proof sha256 `0757a97b44d27074`, 34 files). The label changes from partly machine-checked to Lean.
 - **New partial result: [two cycles of length k + 1 that share three to six vertices](conjectures/winter_cycles_six/)**, a step towards Kotzig's conjecture of 1974 on graphs with exactly one path of length k between any two vertices, which stays open for k ≥ 21.
