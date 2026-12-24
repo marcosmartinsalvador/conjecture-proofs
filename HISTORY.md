@@ -5,6 +5,9 @@ file.
 
 ## 2026-12-24
 
+- **[Squares of side 1/2, 1/3, 1/4, ... fill a rectangle](conjectures/meir_moser_squares/) is now checked in Lean from start to finish**, the first 8.6 thousand million squares included (statement sha256 `0081a12461495058`, proof sha256 `613d069b530ea49b`, 166 files).
+  The answer itself stays a known result: Letian Cheng was the first to post it. The page is written anew around the Lean proof, which has a shorter start and another rectangle; the proof on paper of the same morning is kept in `first_version/`.
+  GitHub only compiles this proof, because the checker takes too long for it there; `.github/workflows/lean.yml` and the notes in `docs/` say so.
 - **Polyhedral surfaces of high genus is archived on Zenodo too** ([10.5281/zenodo.25605824](https://doi.org/10.5281/zenodo.25605824)), with the
   folder as it stood at commit `3bc5529` and what is needed to re-run the checker. Nothing about the result changed.
 - **New page, a known result: [squares of side 1/2, 1/3, 1/4, ... fill a rectangle](conjectures/meir_moser_squares/)**, the question of Meir and Moser (1968). There is a rectangle of area π²/6 − 1 that holds one square of side 1/n for every
