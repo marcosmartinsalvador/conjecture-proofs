@@ -1,0 +1,18 @@
+{
+  "slug": "winter_cycles_six",
+  "title": "Two cycles of length k + 1 that share three to six vertices",
+  "name": "Winter's cycle-intersection conjecture for 3 to 6 common vertices",
+  "kind": "partial",
+  "outcome": "Proved for 3 to 6 common vertices",
+  "summary": "Two cycles of length k + 1 with no common edge and 3 to 6 common vertices give two different paths of length k with the same ends. With Bondy's theorem (not in Lean): two (k+1)-cycles of a graph with exactly one k-path between any two vertices share at least 7 vertices.",
+  "asked": "Winter 2016; Kotzig 1974",
+  "source": "M. Winter, \"Notes on P(k)-graphs and the conjecture of Kotzig\", Master's thesis, TU Chemnitz (2016), Conjecture 3.1.",
+  "url": "https://www.tu-chemnitz.de/mathematik/discrete/master/martin_winter.pdf",
+  "found_by": "Claude",
+  "lean_by": "Claude",
+  "label": "lean",
+  "checked": "2026-12-24",
+  "rank": 9.5,
+  "new": "partly anticipated",
+  "doubt": "Kotzig announced the bound 7 in 1983 (cases 5, 6) and Winter says he proved them; we found no published proof and could not open that paper."
+}

@@ -5,6 +5,9 @@ file.
 
 ## 2026-12-24
 
+- **New partial result: [two cycles of length k + 1 that share three to six vertices](conjectures/winter_cycles_six/)**, a step towards Kotzig's conjecture of 1974 on graphs with exactly one path of length k between any two vertices, which stays open for k ≥ 21.
+  Two cycles of length k + 1 with no common edge and 3 to 6 common vertices give two different paths of length k with the same ends (Winter's conjecture of 2016 for these sizes). Sizes 3 and 4 are Winter's; Kotzig announced 5 and 6 in 1983, and we found no printed proof.
+  Checked in Lean from start to finish, a case check of 558,305 cases included (statement sha256 `7a663f58cafbf4e5`, proof sha256 `85751edd6bead697`, 36 files).
 - **New partial result: [union-closed families of small VC dimension](conjectures/union_closed_vc_dimension/)**, a step towards Frankl's union-closed sets conjecture (1979), which stays open.
   In a union-closed family of N sets with VC dimension d, some element lies in at least (1/2 − 5(d/ln N)(1 + ln(ln N/d)))·N of the sets, so the share tends to one half for each fixed d. For d ≤ 2 exactly one half was known (Wu and Peng, December 2026).
   Checked in Lean from start to finish (statement sha256 `5e8057c5e8c906bd`, proof sha256 `f9447625d2ba9e0e`, 8 files).
