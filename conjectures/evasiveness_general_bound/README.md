@@ -14,7 +14,7 @@
 | Outcome | Lower bound (3/8 − o(1)) n², up from n²/3 |
 | Source | The Karp conjecture, as stated in [C. A. Miller, "Evasiveness of graph properties and topological fixed-point theorems", arXiv:1306.0110](https://arxiv.org/abs/1306.0110) |
 | Machine check | **Yes.** Lean 4.36.0 with Mathlib v4.36.0 accepts `result : Claim`, where `Claim` ([`Statement.lean`](Statement.lean)) is the theorem above, with no assumption; about 8,200 lines of Lean in 34 files, 886 of these lines data and about 3,350 copied from Left to Solve's open code. See [how it was checked](#how-it-was-checked) |
-| Review | The Lean statement was compared with the sources by a separate session that did not write it (24 December 2026) |
+| Review | The Lean statement was compared with the sources by a separate session that did not write it (24 December 2026), and checked again by the same session when the assumption was removed |
 | New? | Fairly sure. See [is it new?](#is-it-new) |
 
 ## Overview
