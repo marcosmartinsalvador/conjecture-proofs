@@ -4,7 +4,7 @@
 between c√n and C√n, with constants 0 < c < C that hold for all n ≥ 2 and T ≥ n². The same is true for the rule in most textbooks, which also moves the right subtree up when the left one is empty.
 
 **The whole theorem is checked in Lean.** Before the updates the depth is only of order log n. Culberson and Munro proved order √n in 1990 when each update puts back the key it deleted, and expected it for new random keys.
-An argument of 1985 for new keys rests on an assumption that is not quite true, as they point out. The proof was found with Claude, which also wrote the Lean version. Whether a coin toss between the next larger and the next smaller key keeps the depth at order log n stays open.
+For new keys Culberson had claimed it in 1985, but the paper of 1990 says that this proof assumes something that is not quite true. The proof was found with Claude, which also wrote the Lean version. Whether a coin toss between the next larger and the next smaller key keeps the depth at order log n stays open.
 
 **Read:** [written proof](PROOF.md) · [idea of the proof](#idea-of-the-proof) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean) · [is it new?](#is-it-new)
 
@@ -26,7 +26,7 @@ average depth is only about 1.39·log₂ n. That is why this simple structure, w
 
 Deleting a key is harder than inserting one: if it has two subtrees, something has to take its place. In 1962 Thomas Hibbard proposed the rule that is still taught: **the next larger key takes its place**. Hibbard also showed that one such deletion leaves a random tree
 random. But this fails as soon as another key is inserted (Knott, 1975). For small trees the rule even seemed to make the trees better. Then long experiments (Eppinger, 1983; Culberson, 1984) showed the opposite: if deletions and insertions go on for a long time, large trees slowly get
-worse and lean to the left. How much worse? Eppinger guessed log³ n; Culberson and Munro, √n. The lecture slides of R. Sedgewick and K. Wayne's textbook *Algorithms* call it a ["surprising consequence"](https://algs4.cs.princeton.edu/lectures/keynote/32BinarySearchTrees.pdf) that the trees are not random and an operation costs √n,
+worse and lean to the left. How much worse? Eppinger guessed log³ n; Culberson and Munro, √n, which is much more when n is large. The lecture slides of R. Sedgewick and K. Wayne's textbook *Algorithms* call it a ["surprising consequence"](https://algs4.cs.princeton.edu/lectures/keynote/32BinarySearchTrees.pdf) that the trees are not random and an operation costs √n,
 and they call a simple and efficient way to delete a longstanding open problem.
 
 **This page proves that √n is right**, up to constant factors, for new random keys and for both forms of the rule. A computer experiment ([`code/simulate.cpp`](code/simulate.cpp)) with 3n² updates, averaged over the second half of them and over 3 to 200 runs, shows the effect:
@@ -65,7 +65,8 @@ And in the conclusion, page 310, where IPL (internal path length) is the sum of 
 - **Random deletions.** In each update all n keys of the tree are equally likely to be deleted, independently of everything else.
 - **Average depth** is the sum of the depths of the n keys divided by n, the root having depth 0, averaged over all orders and all choices.
 - **How long is long?** The paper speaks of "a sufficiently long sequence of updates", and says that experiments settle after about N² updates. Here n² updates are enough, and the bounds hold at every moment after that, with the same constants.
-- The proof gives c = 1/10,000 and C = 12,400,000. No attempt was made to make them good.
+- The proof gives c = 1/10,000 and C = 12,400,000. No attempt was made to make them good. So the theorem says how the depth grows, and not how large it is for a given n.
+- Not covered: keys drawn from a small set, where two keys can be equal.
 
 [`Examples.lean`](Examples.lean) runs these definitions on small trees, one of them a tree where the two rules differ. It would fail if a definition were wrong there.
 
@@ -123,7 +124,7 @@ Before the Lean version, [`code/spine.py`](code/spine.py) tested the facts about
 
 ## Is it new?
 
-**Fairly sure.** No proof for new random keys was found that stands, and no counterexample.
+**Fairly sure.** No complete proof for new random keys was found, and no counterexample. The result was claimed once before, in 1985; see below.
 
 **Earlier work of others, credited here.**
 
@@ -133,10 +134,11 @@ Before the Lean version, [`code/spine.py`](code/spine.py) tested the facts about
 | After one more insertion the tree is no longer random | G. D. Knott, thesis, Stanford | 1975 |
 | Exact analysis for trees of 3 keys; later also 4 keys | A. T. Jonassen and D. E. Knuth; R. A. Baeza-Yates | 1978, 1989 |
 | Long experiments: large trees get worse; guess log³ n | J. L. Eppinger, Comm. ACM 26 | 1983 |
-| **Order √n for new random keys**, from the assumption that all hops of a walker have the same distribution | J. Culberson, STOC 1985 | 1985 |
+| **Order √n for new random keys, claimed**; the proof assumes that all hops of a walker have the same distribution, which is not so | J. Culberson, "The effect of updates in binary search trees", STOC 1985, pages 205–212 | 1985 |
 | **Order √n, both bounds and both rules, if the deleted key itself is put back**; walkers ("tags") on the spine ("backbone"); how to treat the textbook rule | J. Culberson and J. I. Munro, Algorithmica 5 | 1990 |
 
-About the argument of 1985 Culberson and Munro write in 1990 that its assumption is not quite true, that they believe the result, and that "a complete analysis based on this idea has proved elusive" (page 298). The walkers, the spine and the plan for the textbook rule are theirs. New here are the estimates for walkers that move among new keys.
+**The proof of 1985.** Culberson and Munro say in 1990 (page 298) that they believe its result, but that it takes all hops of a walker to have the same distribution, while in truth these distributions differ a little; and that a complete analysis along
+these lines had not been found. So they prove the case in which the deleted key is put back. The walkers, the spine and the plan for the textbook rule are theirs. New here are the estimates for walkers that move among new keys. They give the first complete proof for new random keys that we know of.
 
 **What was searched**, several times on 24 December 2026, the last time just before this page was published:
 
@@ -144,7 +146,7 @@ About the argument of 1985 Culberson and Munro write in 1990 that its assumption
 - GitHub (code, issues and repositories), and the public collections and registries of machine-found proofs listed in [the prior-art note](../../docs/prior-art.md);
 - general web searches.
 
-**Not opened:** W. Panny, "Deletions in random binary search trees: a story of errors" (J. Statist. Plann. Inference, 2010), known here only through papers that cite it; the experimental papers of Culberson and Munro (1989), Evans and Culberson (1994) and Taylor and Durand (2003); Culberson's thesis (1986), which the paper of 1990 cites for the difficulty; MathSciNet.
+**Not opened:** W. Panny, "Deletions in random binary search trees: a story of errors" (J. Statist. Plann. Inference, 2010), known here only through papers that cite it; Culberson's paper of 1985, known here through the paper of 1990; the experimental papers of Culberson and Munro (1989), Evans and Culberson (1994) and Taylor and Durand (2003); Culberson's thesis (1986), which the paper of 1990 cites for the difficulty; MathSciNet.
 If you know of earlier work, please [open an issue](../../README.md#corrections).
 
 ## Files
