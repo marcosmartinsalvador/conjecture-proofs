@@ -13,7 +13,7 @@
   "label": "lean-partial",
   "machine_checked": false,
   "checked": "2026-12-24",
-  "rank": 0.11,
+  "rank": 0.112,
   "new": "fairly sure",
   "lean_part": "the whole proof, computer step included, from one published statement that it assumes: Oliver's fixed point theorem (1975) as Kahn, Saks and Sturtevant (1984) use it"
 }
