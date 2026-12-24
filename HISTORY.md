@@ -5,6 +5,9 @@ file.
 
 ## 2026-12-24
 
+- **New partial result: [short directed cycles when there is no transitive triangle](conjectures/grzesik_transitive_triangle/)**, the case k = 1 of a conjecture of Grzesik (2017) that would imply the conjecture of Caccetta and Häggkvist (1978).
+  An oriented graph on n vertices with no directed cycle of length at most l and no transitive triangle has a vertex of out-degree at most n/(l+1), for every l. The cases k ≥ 2 stay open, except k = 2, l = 3 (Grzesik).
+  Checked in Lean from start to finish (statement sha256 `49f2b1a00472b954`, proof sha256 `19edd03ee8343293`, 7 files).
 - **Polyhedral surfaces of high genus is archived on Zenodo too** ([10.5281/zenodo.25605824](https://doi.org/10.5281/zenodo.25605824)), with the
   folder as it stood at commit `3bc5529` and what is needed to re-run the checker. Nothing about the result changed.
 - **New page, a known result: [squares of side 1/2, 1/3, 1/4, ... fill a rectangle](conjectures/meir_moser_squares/)**, the question of Meir and Moser (1968). There is a rectangle of area π²/6 − 1 that holds one square of side 1/n for every
