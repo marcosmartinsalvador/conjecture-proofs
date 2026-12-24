@@ -73,6 +73,8 @@ The same fingerprints were printed by the checker of the repository where the wo
 says that Lean's kernel accepts `result : Claim` with the three standard axioms only. Whether `Claim` says what the source asks is a judgement made by
 reading [`Statement.lean`](Statement.lean) next to the source.
 
+This run is longer than the time limit of the automatic check on GitHub, so there the proof is only compiled, and the [second checker](../../docs/verification.md#a-second-checker-not-leans-own) has not been run on it.
+
 | File | What it proves |
 |---|---|
 | [`Model.lean`](Model.lean) | the chord model: orders, chords, cycles of H, configurations and when they work |

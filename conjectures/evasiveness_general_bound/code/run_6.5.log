@@ -1,0 +1,4 @@
+52768 classes of world states under S_4
+fixed 11644 implications (monotone + relabellings) 1590674 from 72 maps 7.2 s
+10060 intervals up to S_4, 17188 tests, weight >= 6.5 25.0 s
+RESULT OPTIMAL 282.0 s

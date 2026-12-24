@@ -1,0 +1,20 @@
+import conjectures.berge_fulkerson_surfaces.TabC4
+
+set_option maxRecDepth 1000000
+set_option maxHeartbeats 0
+set_option linter.all false
+
+namespace BFS
+
+noncomputable section
+
+theorem exC4_0 : exr cC4 16 [0x6060404000006060404000006060404000006060404000006060404000006060404000006060404000006060404000006060404000006060404020205050404030205010604030301010606000205060404000301060604000006060404] 0 = true := by decide +kernel
+
+theorem ruC4_16 : run cC4 20 [0x144000086300000469c0000a602100000cc6000004db000010c04500000989000079b60000118063, 0x59000089ac000081ca0000918061] 16 = true := by decide +kernel
+
+def goC4 : St := nx (sp 9 fun x3 x4 => lf cC4 20 [x3, 0, 14, x4])
+theorem goC4_ok : goC4 [0, 0x380001332400113200011804001180000114800003] (fun _ => true) = true := by decide +kernel
+
+end
+
+end BFS
