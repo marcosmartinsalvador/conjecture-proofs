@@ -14,6 +14,8 @@ same number of points (Theorem B). See [machine check](#machine-check).
 
 **Archived copy.** Zenodo, version 1 of 5 December 2026: [doi:10.5281/zenodo.24858461](https://doi.org/10.5281/zenodo.24858461). It predates the point count in Lean (6 December 2026). This page is the current version.
 
+**How to cite.** Marcos Martín Salvador, "Tilted R-polynomials in type A: two conjectures", conjecture-proofs, 29 November 2026, [doi:10.5281/zenodo.24858461](https://doi.org/10.5281/zenodo.24858461).
+
 | | |
 |---|---|
 | Kind | Full resolution (two conjectures) |

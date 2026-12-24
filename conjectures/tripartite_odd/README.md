@@ -14,6 +14,8 @@ Lean version were made with Claude.
 
 **Read:** [written proof](PROOF.md) · [idea of the proof](#idea-of-the-proof) · [machine check](#machine-check) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean) · [is it new?](#is-it-new)
 
+**How to cite.** Marcos Martín Salvador, "Complete tripartite graphs and longer odd cycles", conjecture-proofs, 12 December 2026, <https://github.com/marcosmartinsalvador/conjecture-proofs/tree/main/conjectures/tripartite_odd>.
+
 | | |
 |---|---|
 | Kind | Partial result on a question asked for every odd length greater than 3 |

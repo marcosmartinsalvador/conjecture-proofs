@@ -6,6 +6,8 @@
 
 **Archived copy.** Zenodo, version 1 of 5 December 2026: [doi:10.5281/zenodo.24858441](https://doi.org/10.5281/zenodo.24858441). Its files are from before the correction of 13 December 2026 and still describe the result as new; since 23 December 2026 the description on Zenodo says that an earlier proof exists. This page is the current version.
 
+**How to cite.** Marcos Martín Salvador, "Random equations on a cycle", conjecture-proofs, 27 November 2026, [doi:10.5281/zenodo.24858441](https://doi.org/10.5281/zenodo.24858441). Somebody else had this result first, so please cite their work before this page (see below).
+
 | | |
 |---|---|
 | Kind | Known result |

@@ -14,6 +14,8 @@ hypotheses.
 
 **Read:** [idea of the proof](#idea-of-the-proof) · [the proof in words](PROOF.md) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean) · [machine check](#machine-check) · [is it new?](#is-it-new)
 
+**How to cite.** Marcos Martín Salvador, "Queue-number against treewidth: a cube root in the exponent", conjecture-proofs, 21 December 2026, <https://github.com/marcosmartinsalvador/conjecture-proofs/tree/main/conjectures/queue_delay>.
+
 | | |
 |---|---|
 | Kind | Partial result: a better lower bound on how fast the queue-number grows with the treewidth. The growth rate itself stays open |

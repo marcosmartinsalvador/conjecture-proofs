@@ -10,6 +10,8 @@ open; nothing here settles either of them.
 
 **Archived copy.** Zenodo, version 1 of 5 December 2026: [doi:10.5281/zenodo.24858417](https://doi.org/10.5281/zenodo.24858417). This page is the current version.
 
+**How to cite.** Marcos Martín Salvador, "Good colourings of Schwartz's triangulated spheres", conjecture-proofs, 4 December 2026, [doi:10.5281/zenodo.24858417](https://doi.org/10.5281/zenodo.24858417).
+
 | | |
 |---|---|
 | Kind | Partial result |

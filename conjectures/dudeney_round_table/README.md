@@ -12,6 +12,8 @@ ones. The proof and the Lean version were made with Claude.
 
 **Read:** [written proof](PROOF.md) · [idea of the proof](#idea-of-the-proof) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean) · [a program that prints the plans](plan.py)
 
+**How to cite.** Marcos Martín Salvador, "Dudeney's round table problem", conjecture-proofs, 22 December 2026, <https://github.com/marcosmartinsalvador/conjecture-proofs/tree/main/conjectures/dudeney_round_table>.
+
 | | |
 |---|---|
 | Kind | Full resolution (a proof) |

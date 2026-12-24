@@ -6,6 +6,8 @@
 
 **Read:** [idea of the proof](#idea-of-the-proof) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean) · [who had what first](#is-it-new)
 
+**How to cite.** Marcos Martín Salvador, "A recursively differentiable quasigroup of order 18", conjecture-proofs, 5 December 2026, <https://github.com/marcosmartinsalvador/conjecture-proofs/tree/main/conjectures/cgmn_recursive_mds_q18>. Somebody else had this result first, so please cite their work before this page (see below).
+
 | | |
 |---|---|
 | Kind | Known result: the case q = 18 of the conjecture, published by Alejandro Lizardi on 19 June 2026 |

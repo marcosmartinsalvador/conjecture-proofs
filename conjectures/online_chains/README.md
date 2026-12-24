@@ -14,6 +14,8 @@ proof and the Lean version were made with Claude.
 
 **Archived copy.** Zenodo, version 1 of 23 December 2026: [doi:10.5281/zenodo.25568236](https://doi.org/10.5281/zenodo.25568236). This page is the current version.
 
+**How to cite.** Marcos Martín Salvador, "On-line chain partitioning is polynomial", conjecture-proofs, 22 December 2026, [doi:10.5281/zenodo.25568236](https://doi.org/10.5281/zenodo.25568236).
+
 | | |
 |---|---|
 | Kind | Full resolution (a proof) |

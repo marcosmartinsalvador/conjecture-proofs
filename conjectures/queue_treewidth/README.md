@@ -18,6 +18,8 @@ steps are checked in Lean. No mathematician has read it.
 
 **Read:** [written proof](PROOF.md) · [idea of the proof](#idea-of-the-proof) · [how it was checked](#how-it-was-checked) · [is it new?](#is-it-new) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean)
 
+**How to cite.** Marcos Martín Salvador, "Queue-number against treewidth: a first bound", conjecture-proofs, 19 December 2026, <https://github.com/marcosmartinsalvador/conjecture-proofs/tree/main/conjectures/queue_treewidth>.
+
 | | |
 |---|---|
 | Kind | Partial result on an open problem. The problem itself is answered on [a third page](../queue_quadratic/) |

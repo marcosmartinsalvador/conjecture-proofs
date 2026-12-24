@@ -12,6 +12,8 @@ the Lean proof for 5-cycles, were produced by OpenAI's GPT-6.3 Astra and reviewe
 
 **Read:** [idea of the proof](#idea-of-the-proof) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean)
 
+**How to cite.** Marcos Martín Salvador, "Complete tripartite graphs and 7-cycles", conjecture-proofs, 12 December 2026, <https://github.com/marcosmartinsalvador/conjecture-proofs/tree/main/conjectures/tripartite_c7>.
+
 | | |
 |---|---|
 | Kind | Partial result: the case of length 7 of a question asked for every odd length greater than 3 |

@@ -16,6 +16,8 @@ with Claude.
 
 **Read:** [what is proved](#what-is-proved) · [idea of the proof](#idea-of-the-proof) · [machine check](#machine-check) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean) · [the construction in words](PROOF.md) · [is it new?](#is-it-new)
 
+**How to cite.** Marcos Martín Salvador, "The Oberwolfach problem with four tables", conjecture-proofs, 22 December 2026, <https://github.com/marcosmartinsalvador/conjecture-proofs/tree/main/conjectures/oberwolfach_many>.
+
 | | |
 |---|---|
 | Kind | Full resolution of the four-table case. For five or more tables, [a later page](../oberwolfach_full/) settles two large classes; the rest is open |

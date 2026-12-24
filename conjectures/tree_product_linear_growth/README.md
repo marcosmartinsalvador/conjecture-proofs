@@ -12,6 +12,8 @@ Hendrey, Hickingbotham, Mohar and Wood (2022) is false.
 
 **Archived copy.** Zenodo, version 1 of 5 December 2026: [doi:10.5281/zenodo.24858301](https://doi.org/10.5281/zenodo.24858301). This page is the current version.
 
+**How to cite.** Marcos Martín Salvador, "The Tree Product Conjecture fails for linear growth", conjecture-proofs, 4 December 2026, [doi:10.5281/zenodo.24858301](https://doi.org/10.5281/zenodo.24858301).
+
 | | |
 |---|---|
 | Kind | Full resolution (a disproof) |

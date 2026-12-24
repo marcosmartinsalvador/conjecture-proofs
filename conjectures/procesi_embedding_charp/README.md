@@ -11,6 +11,8 @@ degree 2.
 
 **Read:** [idea of the proof](#idea-of-the-proof) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean) · [remark: what is proved on paper only](#remark)
 
+**How to cite.** Marcos Martín Salvador, "Procesi's embedding problem in characteristic p", conjecture-proofs, 11 December 2026, <https://github.com/marcosmartinsalvador/conjecture-proofs/tree/main/conjectures/procesi_embedding_charp>.
+
 | | |
 |---|---|
 | Kind | Partial result |
