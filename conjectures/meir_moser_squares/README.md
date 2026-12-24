@@ -1,25 +1,25 @@
 # Squares of side 1/2, 1/3, 1/4, ... fill a rectangle of the same area (question of Meir and Moser, 1968)
 
 **Theorem.** There is a rectangle of area π²/6 − 1 = 1/4 + 1/9 + 1/16 + ... that contains one square of side 1/n for every n ≥ 2, with
-no two of the squares overlapping. So the squares cover the rectangle except for a set of area zero. One side of the rectangle is 1.00858.
+no two of the squares overlapping. So the squares cover the rectangle except for a set of area zero.
 
-Meir and Moser asked this in 1968. **Letian Cheng was the first to post an answer**, for two other rectangles, on [24 December 2026](https://github.com/LetianCheng-Math/harmonic-squares). The proof here was found
-independently, by Claude, on the same day. **It is a proof on paper with a computed start; it is not checked in Lean yet**, and that work is going on. A program with whole numbers places the squares up to number
-2³³ − 1, and a written argument places all the others. Both follow, step by step, the paper that settled the twin question, for rectangles 1/n × 1/(n+1), on
+**The whole theorem is checked in Lean**, the first 8.6 thousand million squares included. Meir and Moser asked the question in 1968. **Letian Cheng was the first to post an answer**, a proof on paper for other rectangles, on
+[24 December 2026](https://github.com/LetianCheng-Math/harmonic-squares). The proof here was found independently, by Claude, on the same day. As far as we know it is the first one that is machine-checked. Both follow,
+step by step, the paper that settled the twin question, for rectangles 1/n × 1/(n+1), on
 [12 December 2026](https://github.com/math-project-lean/harmonic-rectangle-packing). Which shapes of rectangle are possible stays open.
 
-**Read:** [written proof](PROOF.md) · [idea of the proof](#idea-of-the-proof) · [how it was checked](#how-it-was-checked) · [the programs](code/README.md) · [who had it first](#who-had-it-first)
+**Read:** [idea of the proof](#idea-of-the-proof) · [written proof](PROOF.md) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean) · [who had it first](#who-had-it-first)
 
 **How to cite.** Marcos Martín Salvador, "Squares of side 1/2, 1/3, 1/4, ... fill a rectangle of the same area", conjecture-proofs, 24 December 2026, <https://github.com/marcosmartinsalvador/conjecture-proofs/tree/main/conjectures/meir_moser_squares>.
 
 | | |
 |---|---|
-| Kind | Known result: Letian Cheng posted an answer first, on 24 December 2026. Here is an independent proof on paper, with a computed start |
+| Kind | Known result: Letian Cheng posted an answer first, on 24 December 2026. Here is an independent proof, whole in Lean |
 | Outcome | Answered: yes |
 | Source | A. Meir and L. Moser, "On packing of squares and cubes", J. Combin. Theory 5 (1968), 126–134, as quoted by [A. Joós, "Perfect packing of squares", arXiv:2212.04121](https://arxiv.org/abs/2212.04121), page 1 |
-| Machine check | None for the proof as a whole. The start is a computation with whole numbers that anybody can run again in about eight minutes. See [how it was checked](#how-it-was-checked) |
-| Review | A separate session that did not write the proof read it line by line, trying to break it, and ran the first version of the start again (24 December 2026). The start was then programmed afresh by another session, and run again in full |
-| New? | No. See [who had it first](#who-had-it-first) |
+| Machine check | Accepted in full by the [Lean checker](../../docs/verification.md); see [Machine check](#machine-check) |
+| Review | A separate session that wrote none of it compared the Lean statement with the source (24 December 2026) |
+| New? | The answer is not: see [who had it first](#who-had-it-first). The complete Lean proof is, as far as we could find |
 
 ## Overview
 
@@ -30,7 +30,7 @@ A square of that area does not work, because its side is 0.803 and the first two
 about a thousand-millionth more area than the sum. Tao (2022) showed that squares with sides 1/n^t fit perfectly for every t between 1/2 and 1, if one starts late enough; t = 1 is the question
 of Meir and Moser.
 
-**This page shows that the answer is yes.** What it does not show: which shapes of rectangle are possible. The proof gives one, 1.00858 wide and 0.63945 high.
+**This page shows that the answer is yes.** What it does not show: which shapes of rectangle are possible. The Lean proof gives one, 0.898117 wide and 0.718096 high.
 
 ## The statement as printed
 
@@ -42,8 +42,14 @@ Tao's paper ([arXiv:2202.03594](https://arxiv.org/abs/2202.03594)) says "into a 
 
 ## What is proved
 
-There are positive numbers a and b with a·b = π²/6 − 1 and, for every n ≥ 2, a square of side 1/n with sides parallel to the axes inside [0, a] × [0, b], such that no two of these squares share
-an interior point. The value of a is 50429/50000.
+`Claim` in [`Statement.lean`](Statement.lean) says: there are real numbers a, b > 0 with a·b = π²/6 − 1 and, for every n ≥ 2, a point (x(n), y(n)) such that
+
+- the square with lower left corner (x(n), y(n)) and side 1/n lies inside [0, a] × [0, b];
+- for any two different m, n ≥ 2 the squares of m and n lie on two sides of a vertical or of a horizontal line. They may touch, but share no interior point.
+
+The sides of the squares are parallel to those of the rectangle. The statement does not speak of the part that is not covered; it has area zero, because the areas of the squares add up to that of the rectangle.
+Some tests of the statement were made in Lean too. [`Sanity.lean`](Sanity.lean): the areas do add up to π²/6 − 1, and the same statement with a = b is false. [`checkers/`](checkers/README.md), by the session that compared the statement with the source: `Claim` is equivalent to the same sentence about sets of points (closed squares inside the closed rectangle, their interiors pairwise disjoint), and to the
+statement `meir_moser_square_packing` that was proposed for [google-deepmind/formal-conjectures](https://github.com/google-deepmind/formal-conjectures/pull/11254).
 
 ## Idea of the proof
 
@@ -51,39 +57,45 @@ an interior point. The value of a is 50429/50000.
 strip: much later, when the squares have become small enough, it is filled in the same way. So nothing is ever lost, provided that there are always enough squares of the right size for the strips that are due.
 
 **The load.** The strips that are due at some moment ask for a certain share of the squares of that moment. This share is the *load*, and it must stay below 1 for ever. In the long run the thin gaps ask for about
-3/4 of the squares; all other effects together stay below the rest. The squares that nobody asks for go into the *reservoir*, one large free box.
+4/5 of the squares; all other effects together stay below the rest. The squares that nobody asks for are cut from a few large free boxes, the *columns*.
 
 **Even spreading.** The load must be below 1 not only on average but in every narrow range of sizes. For this each square's place is first chosen as a fraction, evenly over sixteen neighbouring ranges, and then a
-rounding lemma turns the fractions into true places with a small error everywhere at once.
+rounding lemma turns the fractions into true places with a small error everywhere at once. So: **after a good start, all the other squares fit** (`Extend.lean`).
 
-**The start.** The argument needs a start in which the load is already spread evenly and the reservoir is large. It is found by computer: the first 1,998 squares by a random search with exact sides, and the others up to number 2³³ − 1 in rows
-and in staggered grids. The load is then at most 0.8354, and 0.87 is allowed.
+**The start.** A good start places all squares up to number 2³³ − 1 and leaves only very thin strips, with the load at most 0.85, and one small box. Lean cannot look at eight thousand million squares one by one. The start
+is therefore written with 1.4 million blocks of neighbouring numbers. A small machine, defined in `Check.lean`, puts the blocks into rows and staggered grids and keeps the account of the load for a whole block at a time. It is proved
+in Lean that whatever this machine accepts is a real packing (`SoundStep.lean`), and Lean's kernel runs it on the start, in 102 parts.
 
 The full argument is in [`PROOF.md`](PROOF.md).
 
-## How it was checked
+## Machine check
 
-**There is no machine check of the proof as a whole.** The start consists of more than eight thousand million squares, too many for Lean's kernel to go through one by one. A shorter start, and the written
-part, are being put into Lean; this is not finished.
+**The whole theorem is checked in Lean, with no hypotheses.** The checker
+([`tools/check_lean.sh`](../../tools/check_lean.sh)) was run on 24 December 2026, in the repository where the work was done, on the Lean files that are copied here unchanged, and printed (the list of files is shortened here):
 
-What was done instead:
+```
+ACCEPTED  slug=meir_moser_squares  result : Claim  (Claim as defined in conjectures/meir_moser_squares/Statement.lean)
+          axioms: Classical.choice Quot.sound propext   kernel replay: slug files   sandbox: on
+          statement sha256: 0081a12461495058   proof sha256: 613d069b530ea49b   files:Statement ... Proof (165 files)
+          lean: v4.36.0 (611c117bfaf7)   mathlib: fc4f59e577fe   checker: 9885a208779c78e5 (same as main)
+          not checked here: that Claim says what the paper says. That is REVIEW.md.
+```
 
-- The written part (Sections 1 to 8) was read line by line by a separate session that did not write it, with every constant computed again. It found no gap.
-- The 51 inequalities between numbers are checked with exact fractions by [`code/scalar_bounds.py`](code/scalar_bounds.py).
-- In the start every test "does this square fit?" is made with whole numbers and rounding to the safe side. A small separate program checks the four conditions that the written part needs.
-- The programs were written from a plain description by a session that had seen no other program for this or for the twin question. The whole start was run several times, with the same result to the last digit. An earlier
-  program of ours, written separately, reached a different start that also meets all the conditions; the reviewing session ran that one again.
+The run took 54 minutes on a computer with 4 processors and 16 GB of memory, four files at a time. It used a newer version of the checker than the one in this repository; the new one makes the same tests, but on several files at once. With the one here, which takes one file after the other, expect several hours. (`REVIEW.md` in the last line is the review file of the repository where the work was done.)
+
+The output says that the kernel accepts `result : Claim` with the three standard axioms only. The run of the machine is done by the kernel itself (`decide +kernel`); `native_decide`, which would trust compiled code, is not used and the
+checker refuses it. Whether `Claim` says what the question says is a judgement, made by reading [`Statement.lean`](Statement.lean) against the source; see [how results are checked](../../docs/verification.md).
 
 ## Who had it first
 
-**Letian Cheng**, who posted a proof on 24 December 2026, with the rectangles 1 × (π²/6 − 1) and 1/2 × 2(π²/6 − 1). It uses the same method, that of the paper on the twin question. The proof on this page was
-finished and read by a second session on the same day, before that one was found.
+**Letian Cheng**, who posted a proof on 24 December 2026, with the rectangles 1 × (π²/6 − 1) and 1/2 × 2(π²/6 − 1). It is a proof on paper with a computed start. It uses the same method, that of the paper on the twin question. Part of it is in Lean
+too: two packings of the first 39 squares, and several of the estimates; the theorem on all squares is not. Our first proof, also on paper, was finished and read by a second session on the same day, before Letian Cheng's was found. Nothing here is taken from Letian Cheng's.
 
-**What is new here, compared with the paper on the twin question:** the check that every step also holds for squares, the first 1,998 squares with their exact sides, the way the gaps are chosen and long thin boxes are cut, and the
-programs. The method is that paper's.
+**What is new here, compared with the paper on the twin question:** that every step also holds for squares, with a start for them; the Lean proof; and, to make it possible, simpler forms of several steps (`PROOF.md` says which).
+The method is that paper's.
 
 **What was searched**, on 24 December 2026, the last time just before this page was published: arXiv; OpenAlex, DataCite and Zenodo; GitHub (repositories, code, commits, issues and pull requests); and the public collections of
-machine-found proofs listed in [the prior-art note](../../docs/prior-art.md), among them `hexagonmath.org` and `1337isnot1337/solved-conjectures`; general web searches.
+machine-found proofs listed in [the prior-art note](../../docs/prior-art.md), among them `hexagonmath.org` and `1337isnot1337/solved-conjectures`; general web searches. No other complete Lean proof was found.
 
 **Earlier work of others, credited here.**
 
@@ -103,6 +115,11 @@ A statement of both questions in Lean, without a proof, was proposed for [google
 
 ## Files
 
-- [`PROOF.md`](PROOF.md): the proof, complete.
-- [`code/`](code/README.md): the start. `trace.txt` lists the places of the squares 2 to 1999; the programs replay it, place the squares up to 2³³ − 1, and check the conditions.
+- [`Statement.lean`](Statement.lean), [`Proof.lean`](Proof.lean): the statement, and the theorem `result : Claim`.
+- "After a good start, all the other squares fit": `Geometry`, `Bins`, `Start`, `Frame`, `Rounding`, `Assign`, `Potential`, `Area`, `Theta`, `Cut`, `Window`, `Share`, `Round`, `Fills`, `Gaps`, `StageRows`, `Stage`, `Sums`, `Total`, `Extend`.
+- The machine: `Check`, `Stop`. That it is right: `Moves`, `Sum`, `Grid`, `GridForm`, `Load`, `Table`, `SoundBasic` to `SoundWords`, `SoundGrid1` to `SoundGrid6`, `SoundStep`, `Final`, `Join`.
+- The start: `Seed`, `Begin` (the squares 2 to 1999); `Tab`, `T0` to `T3`, `TabOk` (the table of the blocks); `P0` to `P101` (the parts); `S0` to `S6` (the states between them). These files are data written by programs, about 81 MB in all; GitHub shows only the small ones.
+- [`PROOF.md`](PROOF.md): the same proof, written for people.
+- [`Sanity.lean`](Sanity.lean), [`checkers/`](checkers/README.md): the tests of the statement described above.
+- [`first_version/`](first_version/PROOF.md): the proof on paper that was on this page before the Lean proof was finished, with its programs. It has another start and another rectangle, 1.00858 wide and 0.63945 high.
 - [`result.json`](result.json): the data for the catalogue.

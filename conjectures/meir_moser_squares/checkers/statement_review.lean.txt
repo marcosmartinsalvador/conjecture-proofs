@@ -1,0 +1,77 @@
+/-
+A test of the statement, written by a session that wrote none of the proof. It is not part of the proof. To run it, see README.md in this folder.
+-/
+import conjectures.meir_moser_squares.Statement
+/-- every division and cast is in the reals -/
+example : Claim ↔ ∃ a b : ℝ, 0 < a ∧ 0 < b ∧ a * b = Real.pi ^ 2 / 6 - 1 ∧ ∃ x y : ℕ → ℝ,
+    (∀ n : ℕ, 2 ≤ n → 0 ≤ x n ∧ x n + (1:ℝ) / (n:ℝ) ≤ a ∧ 0 ≤ y n ∧ y n + (1:ℝ) / (n:ℝ) ≤ b) ∧
+    ∀ m n : ℕ, 2 ≤ m → 2 ≤ n → m ≠ n →
+      x m + (1:ℝ) / (m:ℝ) ≤ x n ∨ x n + (1:ℝ) / (n:ℝ) ≤ x m ∨ y m + (1:ℝ) / (m:ℝ) ≤ y n ∨ y n + (1:ℝ) / (n:ℝ) ≤ y m := Iff.rfl
+
+/-- as point sets: closed squares inside the closed rectangle, open squares pairwise disjoint -/
+theorem as_sets : Claim ↔ ∃ a b : ℝ, 0 < a ∧ 0 < b ∧ a * b = Real.pi ^ 2 / 6 - 1 ∧ ∃ x y : ℕ → ℝ,
+    (∀ n : ℕ, 2 ≤ n → Set.Icc (x n) (x n + 1/(n:ℝ)) ×ˢ Set.Icc (y n) (y n + 1/(n:ℝ)) ⊆ Set.Icc 0 a ×ˢ Set.Icc 0 b) ∧
+    ∀ m n : ℕ, 2 ≤ m → 2 ≤ n → m ≠ n →
+      Disjoint (Set.Ioo (x m) (x m + 1/(m:ℝ)) ×ˢ Set.Ioo (y m) (y m + 1/(m:ℝ)))
+               (Set.Ioo (x n) (x n + 1/(n:ℝ)) ×ˢ Set.Ioo (y n) (y n + 1/(n:ℝ))) := by
+  have pos : ∀ n : ℕ, 2 ≤ n → (0:ℝ) < 1/(n:ℝ) := fun n h => by positivity
+  unfold Claim
+  refine exists_congr fun a => exists_congr fun b => and_congr_right fun _ => and_congr_right fun _ => and_congr_right fun _ =>
+    exists_congr fun x => exists_congr fun y => and_congr ?_ ?_
+  · refine forall_congr' fun n => forall_congr' fun hn => ?_
+    have p := pos n hn
+    constructor
+    · rintro ⟨h1, h2, h3, h4⟩ ⟨u, v⟩ ⟨⟨hu, hu'⟩, ⟨hv, hv'⟩⟩
+      exact ⟨⟨h1.trans hu, hu'.trans h2⟩, ⟨h3.trans hv, hv'.trans h4⟩⟩
+    · intro h
+      have h0 := h (a := (x n, y n)) ⟨⟨le_rfl, by linarith⟩, ⟨le_rfl, by linarith⟩⟩
+      have h1 := h (a := (x n + 1/(n:ℝ), y n + 1/(n:ℝ))) ⟨⟨by linarith, le_rfl⟩, ⟨by linarith, le_rfl⟩⟩
+      exact ⟨h0.1.1, h1.1.2, h0.2.1, h1.2.2⟩
+  · refine forall_congr' fun m => forall_congr' fun n => forall_congr' fun hm => forall_congr' fun hn => forall_congr' fun _ => ?_
+    have p := pos m hm
+    have q := pos n hn
+    rw [Set.disjoint_prod, Set.Ioo_disjoint_Ioo, Set.Ioo_disjoint_Ioo]
+    simp only [min_le_iff, le_max_iff]
+    have e1 : ¬ (x m + 1/(m:ℝ) ≤ x m) := by linarith
+    have e2 : ¬ (x n + 1/(n:ℝ) ≤ x n) := by linarith
+    have e3 : ¬ (y m + 1/(m:ℝ) ≤ y m) := by linarith
+    have e4 : ¬ (y n + 1/(n:ℝ) ≤ y n) := by linarith
+    tauto
+
+structure AxisAlignedRect where
+  x : ℝ
+  y : ℝ
+  w : ℝ
+  h : ℝ
+  hw : 0 < w
+  hh : 0 < h
+def AxisAlignedRect.containedIn (r : AxisAlignedRect) (W H : ℝ) : Prop :=
+  0 ≤ r.x ∧ r.x + r.w ≤ W ∧ 0 ≤ r.y ∧ r.y + r.h ≤ H
+def AxisAlignedRect.disjointInt (r₁ r₂ : AxisAlignedRect) : Prop :=
+  r₁.x + r₁.w ≤ r₂.x ∨ r₂.x + r₂.w ≤ r₁.x ∨ r₁.y + r₁.h ≤ r₂.y ∨ r₂.y + r₂.h ≤ r₁.y
+def IsAxisAlignedPacking {ι : Type*} (R : ι → AxisAlignedRect) (W H : ℝ) : Prop :=
+  (∀ i, (R i).containedIn W H) ∧ Pairwise (fun i j => (R i).disjointInt (R j))
+
+/-- the statement of formal-conjectures, pull request 11254, word for word -/
+theorem theirs : Claim ↔ ∃ (W H : ℝ), 0 < W ∧ 0 < H ∧ W * H = Real.pi ^ 2 / 6 - 1 ∧
+      ∃ R : {n : ℕ // 2 ≤ n} → AxisAlignedRect,
+        IsAxisAlignedPacking R W H ∧
+        ∀ n, (R n).w = 1 / (n.1 : ℝ) ∧ (R n).h = 1 / (n.1 : ℝ) := by
+  constructor
+  · rintro ⟨a, b, ha, hb, hab, x, y, h1, h2⟩
+    have pos : ∀ n : ℕ, 2 ≤ n → (0:ℝ) < 1/(n:ℝ) := fun n h => by positivity
+    refine ⟨a, b, ha, hb, hab, fun n => ⟨x n, y n, 1/(n.1:ℝ), 1/(n.1:ℝ), pos _ n.2, pos _ n.2⟩, ⟨fun n => h1 n n.2, ?_⟩, fun n => ⟨rfl, rfl⟩⟩
+    intro m n hmn
+    exact h2 m n m.2 n.2 (fun h => hmn (Subtype.ext h))
+  · rintro ⟨W, H, hW, hH, hWH, R, ⟨h1, h2⟩, h3⟩
+    refine ⟨W, H, hW, hH, hWH, fun n => if h : 2 ≤ n then (R ⟨n, h⟩).x else 0, fun n => if h : 2 ≤ n then (R ⟨n, h⟩).y else 0, ?_, ?_⟩
+    · intro n hn
+      have := h1 ⟨n, hn⟩
+      simp only [AxisAlignedRect.containedIn, h3] at this
+      simpa [hn] using this
+    · intro m n hm hn hmn
+      have := h2 (i := ⟨m, hm⟩) (j := ⟨n, hn⟩) (fun h => hmn (congrArg Subtype.val h))
+      simp only [AxisAlignedRect.disjointInt, h3] at this
+      simpa [hm, hn] using this
+#print axioms as_sets
+#print axioms theirs
