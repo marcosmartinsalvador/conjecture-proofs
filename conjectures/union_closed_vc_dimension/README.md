@@ -3,7 +3,7 @@
 **Theorem.** Let F be a finite family of N ≥ 2 sets, closed under union, and let d be its VC dimension. Then some element lies in at least (1/2 − 5 (d / ln N)(1 + ln(ln N / d))) · N of the sets. So for each fixed d the share tends to one half as N grows.
 
 **The whole proof is checked in Lean.** This is a partial result on Frankl's union-closed sets conjecture (1979), which asks for one half in every family and stays open. Known before: a share of about 40.43% in every family, and exactly one half when d ≤ 2 (Wu and Peng, December 2026).
-The bound speaks about very large families: it beats 40.43% when ln N is above about 360 d. The proof and the Lean version were made with Claude.
+The bound speaks about very large families: it beats 40.43% when ln N is above about 360 d. For a fixed d the [companion page](../union_closed_bounded_vc/) now has more than one half, for all large enough families. The proof and the Lean version were made with Claude.
 
 **Read:** [written proof](PROOF.md) (two pages) · [idea of the proof](#idea-of-the-proof) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean)
 
@@ -27,7 +27,7 @@ The VC dimension measures how rich a collection is. It is the largest number d s
 
 This page proves that simple collections nearly satisfy the conjecture. For every ε > 0 there is a constant c > 0 such that, if d ≤ c · ln N, some element lies in at least (1/2 − ε) N of the sets.
 
-**What is not proved.** The conjecture itself, and exactly one half for a fixed d ≥ 3. The constants are not small: the bound is above zero only when ln N is above about 49 d, and it is better than the known 40.43% only when ln N is above about 360 d. For smaller families the theorem says nothing new.
+**What is not proved.** The conjecture itself. On this page the share stays below one half; the [companion page](../union_closed_bounded_vc/), written on the same day, proves more than one half for each fixed d and all large enough families, with no useful bound on "large enough". What this page adds is an explicit bound, which also says something when d grows with ln N. The constants are not small: the bound is above zero only when ln N is above about 49 d, and it is better than the known 40.43% only when ln N is above about 360 d. For smaller families the theorem says nothing new.
 
 ## The statement as printed
 
@@ -88,7 +88,7 @@ reading [`Statement.lean`](Statement.lean).
 
 ## Is it new?
 
-**Partly anticipated.** For VC dimension at most 2 a sharper theorem was known. For dimension 3 or more, nobody was found with a bound that tends to one half.
+**Partly anticipated.** For VC dimension at most 2 a sharper theorem was known. For dimension 3 or more, nobody else was found with a bound that tends to one half.
 
 **What was searched**, on 24 December 2026, before the proof and after it: arXiv, zbMATH Open, OpenAlex, DataCite, Zenodo and Hexagon, by the names of the conjecture and of the objects (union-closed, intersection-closed, VC dimension, shattered sets, breadth of a lattice);
 the full text of 35 recent papers on the conjecture, for the words VC, Vapnik, shatter, Sauer and breadth; GitHub; the public collections and registries of machine-found proofs listed in [the prior-art note](../../docs/prior-art.md); and general web searches.
