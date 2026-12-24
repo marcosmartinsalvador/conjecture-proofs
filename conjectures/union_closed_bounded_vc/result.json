@@ -12,5 +12,7 @@
   "label": "lean",
   "checked": "2026-12-24",
   "rank": 0.12,
-  "new": "fairly sure"
+  "new": "fairly sure",
+  "row_of": "union_closed_loglog",
+  "row_text": "the same for each fixed d, by another proof"
 }

@@ -1,0 +1,17 @@
+{
+  "slug": "hoffman_one_long",
+  "title": "Hoffman's packing problem with one longer side, in every dimension",
+  "name": "Hoffman's packing problem",
+  "kind": "partial",
+  "outcome": "Proved when one side is longer",
+  "summary": "For every n and 0 < a ≤ b, n^n boxes with n − 1 sides equal to a and one side equal to b can be packed in the n-dimensional cube of side (n − 1)a + b. A short rule says where each box goes.",
+  "asked": "Hoffman 1978",
+  "source": "D. G. Hoffman, \"Packing problems and inequalities\", in The Mathematical Gardner (1981); as stated in the Open Problem Garden, \"Inequality of the means\".",
+  "url": "http://www.openproblemgarden.org/op/inequality_of_the_means",
+  "found_by": "Claude",
+  "lean_by": "Claude",
+  "label": "lean",
+  "checked": "2026-12-24",
+  "rank": 4.3,
+  "new": "fairly sure"
+}

@@ -3,7 +3,7 @@
 **Theorem.** For every d there is a number N₀(d) such that every finite union-closed family of at least N₀(d) sets with VC dimension at most d has an element in more than half of its sets.
 
 **The whole proof is checked in Lean.** This is a partial result on Frankl's union-closed sets conjecture (1979), which asks for one half in every family and stays open. For each d it leaves only the families with fewer than N₀(d) sets. Known before: about 40.43% in every family, and one half when d ≤ 2 (Wu and Peng, December 2026).
-The [companion page](../union_closed_vc_dimension/) has a slightly smaller share, but an explicit bound that also works when d grows with the family. The proof and the Lean version were made with Claude.
+A [newer page](../union_closed_loglog/) contains this theorem, by another proof: there d may grow slowly with the family, and the bound on its size is much smaller. A [third page](../union_closed_vc_dimension/) has a slightly smaller share with an explicit bound. The proof and the Lean version were made with Claude.
 
 **Read:** [written proof](PROOF.md) · [idea of the proof](#idea-of-the-proof) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean)
 
@@ -33,7 +33,7 @@ and up to renaming the elements, and leaving out elements that lie in the same s
 - **Lattices.** For every d, every finite lattice of breadth at most d with enough elements has a join-irreducible element that lies below fewer than half of the elements. Breadth at most d means that among any d+1 elements one lies below the join of some of the others. This holds for example in lattices with no antichain of more than d elements.
 - **Picking out elements.** It is enough that there are no d+1 elements such that each of them is the only one of the d+1 in some set of the collection.
 
-**What is not proved.** The conjecture itself, for any d ≥ 3: the families with fewer than N₀(d) sets remain. The number N₀(d) that the proof gives is exp(8(C+1)·exp(4(C+1))) with C = 2^O(d²), a tower of three exponentials, far too large for a computer search. Some condition on the size is needed for "more than half": in the family of all subsets of d points every element lies in exactly half of the sets.
+**What is not proved.** The conjecture itself, for any d ≥ 3: the families with fewer than N₀(d) sets remain. The number N₀(d) that the proof gives is exp(8(C+1)·exp(4(C+1))) with C = 2^O(d²), a tower of three exponentials; the [newer page](../union_closed_loglog/) has two exponentials in d ln d. Both are far too large for a computer search. Some condition on the size is needed for "more than half": in the family of all subsets of d points every element lies in exactly half of the sets.
 
 ## The statement as printed
 

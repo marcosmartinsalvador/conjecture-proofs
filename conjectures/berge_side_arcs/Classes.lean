@@ -28,9 +28,34 @@ def Later (b : V → ℤ) (k : ℕ) (P : Finset (List V)) (e : ℤ) (v : V) : Pr
 def Cls (b a : V → ℤ) (k : ℕ) (P : Finset (List V)) (e : ℤ) (v : V) : Prop :=
   b v = e ∧ a v < e ∧ Later b k P e v
 
+/-- On a path with at most `k + 1` vertices the labels `b` never go up. -/
+theorem antitone_of_length_le {k : ℕ} {a b : V → ℤ} (hab : ∀ v, b v ≤ a v + 1) :
+    ∀ (x : V) (t : List V), b x = k → (x :: t).IsChain (fun u v => a u = b v) →
+      a ((x :: t).getLast (by simp)) = 0 → (x :: t).length ≤ k + 1 →
+      (x :: t).Pairwise (fun u v => b v ≤ b u) := by
+  intro x t hx hc hl hlen
+  have h1 := tele_eq a b x t hc
+  rw [hx, hl, sub_zero] at h1
+  have h2 : ∀ v ∈ x :: t, a v ≤ b v := by
+    intro v hv
+    obtain ⟨l1, l2, hpe⟩ := List.append_of_mem hv
+    have h3 := (sum_le_length (fun v => b v - a v) (fun v => by have := hab v; omega) l1).1
+    have h4 := (sum_le_length (fun v => b v - a v) (fun v => by have := hab v; omega) l2).1
+    rw [hpe] at h1 hlen
+    simp only [List.map_append, List.map_cons, List.sum_append, List.sum_cons,
+      List.length_append, List.length_cons] at h1 hlen
+    omega
+  have h5 : (x :: t).IsChain (fun u v => b v ≤ b u) := by
+    refine List.isChain_iff_getElem.2 fun i hi => ?_
+    have h6 := List.isChain_iff_getElem.1 hc i hi
+    have h7 := h2 _ (List.getElem_mem (show i < (x :: t).length by omega))
+    omega
+  have : IsTrans V (fun u v => b v ≤ b u) := ⟨fun _ _ _ h1 h2 => h2.trans h1⟩
+  exact h5.pairwise
+
 /-- Along the arcs of `A`, starting in set number `e`, all labels `b` stay below `e`. -/
 theorem step {adj A : V → V → Prop} {k : ℕ} {P : Finset (List V)} {a b : V → ℤ}
-    (hP : IsPathPartition adj P) (hG : Good b a k P)
+    (hP : IsPathPartition adj P) (hG : Good b a k P) (hab : ∀ v, b v ≤ a v + 1)
     (hAb : ∀ u v, A u v → b v ≤ a u) (hAs : ∀ u v, A u v → ¬ Side k P u v)
     {e : ℤ} (hek : e ≤ k) (he : 1 ≤ e) {w v : V} (h : A w v)
     (haw : a w < e) (hLw : Later b k P e w) : b v < e ∧ a v < e ∧ Later b k P e v := by
@@ -42,11 +67,20 @@ theorem step {adj A : V → V → Prop} {k : ℕ} {P : Finset (List V)} {a b : V
     · have := ((hG p hp hne).1 hk).1
       simp only [hpe, List.nil_append, List.head_cons] at this
       omega
-    · have huw : u = w := by
-        by_contra hn
-        exact hAs w v h ⟨p, hp, hk, u, ⟨l0, l2, by simp [hpe]⟩, hn⟩
-      subst huw
-      exact hLw p hp hk l0 (v :: l2) (by simp [hpe]) x (List.mem_cons_of_mem _ hx)
+    · by_cases huw : u = w
+      · subst huw
+        exact hLw p hp hk l0 (v :: l2) (by simp [hpe]) x (List.mem_cons_of_mem _ hx)
+      · -- a side arc of `A` enters a path with at most `k + 1` vertices
+        have hlen : p.length ≤ k + 1 := by
+          by_contra hn
+          exact hAs w v h ⟨p, hp, by omega, u, ⟨l0, l2, by simp [hpe]⟩, huw⟩
+        obtain ⟨h1, h2, h3⟩ := (hG p hp hne).1 hk
+        have h4 : p.Pairwise (fun u v => b v ≤ b u) := by
+          cases p with
+          | nil => exact absurd rfl hne
+          | cons y t => exact antitone_of_length_le hab y t h1 h2 h3 hlen
+        rw [hpe, List.pairwise_append] at h4
+        exact lt_of_le_of_lt (List.rel_of_pairwise_cons h4.2.1 hx) hbv
   refine ⟨hbv, ?_, hL⟩
   obtain ⟨p, ⟨hp, hvp⟩, _⟩ := hP.2 v
   have hne := (hP.1 p hp).1
@@ -68,7 +102,7 @@ theorem step {adj A : V → V → Prop} {k : ℕ} {P : Finset (List V)} {a b : V
 /-- No arc joins two vertices of the same set. -/
 theorem stable {adj A : V → V → Prop} {k : ℕ} {P : Finset (List V)} {a b : V → ℤ}
     (hirr : ∀ v, ¬ adj v v)
-    (hP : IsPathPartition adj P) (hG : Good b a k P)
+    (hP : IsPathPartition adj P) (hG : Good b a k P) (hab : ∀ v, b v ≤ a v + 1)
     (hHb : ∀ u v, Hrel adj A k P u v → b v ≤ a u) (hAs : ∀ u v, A u v → ¬ Side k P u v)
     (hmax : ∀ u v, adj u v → ¬ Side k P u v → ¬ A u v → ReflTransGen A v u)
     {e : ℤ} (hek : e ≤ k) (he : 1 ≤ e) {y z : V} (hy : Cls b a k P e y) (hz : Cls b a k P e z) :
@@ -92,7 +126,7 @@ theorem stable {adj A : V → V → Prop} {k : ℕ} {P : Finset (List V)} {a b :
     induction hw with
     | refl => exact ⟨Or.inl rfl, hz.2.1, hz.2.2⟩
     | tail _ h ih =>
-      have := step hP hG (fun u v h => hHb u v (Or.inl h)) hAs hek he h ih.2.1 ih.2.2
+      have := step hP hG hab (fun u v h => hHb u v (Or.inl h)) hAs hek he h ih.2.1 ih.2.2
       exact ⟨Or.inr this.1, this.2⟩
   rcases (key y hreach).1 with h | h
   · subst h; exact hirr _ hyz

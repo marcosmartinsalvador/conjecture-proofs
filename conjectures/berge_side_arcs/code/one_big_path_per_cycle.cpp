@@ -1,12 +1,15 @@
-// check of the partial theorem: any digraph (2-cycles, chords allowed), any path partition P (short paths of any length), any k.
-// A* = maximal acyclic subgraph of D minus side arcs, containing all arcs of P; H = A* + side arcs u->v with no A*-path v..u.
-// claim: H acyclic unless some cycle has side arcs into two long paths; labels finite => k good sets; labels infeasible => P not k-optimal
+// Test of each step of the proof on random digraphs (opposite arcs and chords allowed), any path partition P, any k from 1 to 4.
+// Long path: at least k vertices. Big path: at least k + 2. Side arc: into a big path, not at its first vertex, not from the vertex just before.
+// A* = maximal acyclic set of arcs without side arcs that contains the arcs of P; H = A* + the side arcs u->v for which A* has no path from v to u.
+// Checked: H has no cycle unless a cycle of D has side arcs into two big paths; the labels exist unless P is not k-optimal;
+// the k sets are disjoint and stable, and meet every path min(|p|, k) times.
+// Compile with g++ -O2. Arguments: seconds, seed, largest number of vertices (at most 15).
 #include <bits/stdc++.h>
 using namespace std; mt19937_64 R; typedef unsigned U; int n,k; 
 int main(int c,char**A){ double secs=atof(A[1]); R.seed(atoi(A[2])); int nmax=atoi(A[3]); long inst=0,cyc=0,cycok=0,good=0,infe=0,opt=0; auto t0=chrono::steady_clock::now();
  while(chrono::duration<double>(chrono::steady_clock::now()-t0).count()<secs){ n=2+R()%(nmax-1); k=1+R()%4; vector<vector<int>> P; int nx[16],pv[16],pid[16]; fill(nx,nx+16,-1);fill(pv,pv+16,-1); int cur=0; while(cur<n){int L=1+R()%(R()%2?n:3); L=min(L,n-cur); vector<int>p; for(int i=0;i<L;i++){pid[cur]=P.size();p.push_back(cur++);} P.push_back(p);} for(auto&p:P)for(size_t i=0;i+1<p.size();i++)nx[p[i]]=p[i+1],pv[p[i+1]]=p[i];
   U D[16]={0}; double de=(R()%1000)/1000.0*0.5; for(int i=0;i<n;i++)for(int j=0;j<n;j++)if(i!=j&&(nx[i]==j||(R()%1000)/1000.0<de))D[i]|=1u<<j; inst++;
-  auto lng=[&](int v){return (int)P[pid[v]].size()>=k;}; auto side=[&](int u,int v){return lng(v)&&pv[v]>=0&&pv[v]!=u;};
+  auto lng=[&](int v){return (int)P[pid[v]].size()>=k;}; auto big=[&](int v){return (int)P[pid[v]].size()>=k+2;}; auto side=[&](int u,int v){return big(v)&&pv[v]>=0&&pv[v]!=u;};
   auto reach=[&](U*h,int s){U r=1u<<s;bool ch=true;while(ch){ch=false;for(int i=0;i<n;i++)if(r>>i&1&&(h[i]&~r)){r|=h[i];ch=true;}}return r;};
   U As[16]; vector<pair<int,int>> e; for(int i=0;i<n;i++){As[i]=nx[i]>=0?1u<<nx[i]:0; for(int j=0;j<n;j++)if(D[i]>>j&1&&nx[i]!=j&&!side(i,j))e.push_back({i,j});} shuffle(e.begin(),e.end(),R); for(auto&q:e)if(!(reach(As,q.second)>>q.first&1))As[q.first]|=1u<<q.second;
   U H[16]; copy(As,As+16,H); for(int i=0;i<n;i++)for(int j=0;j<n;j++)if(D[i]>>j&1&&side(i,j)&&!(reach(As,j)>>i&1))H[i]|=1u<<j;
@@ -20,4 +23,4 @@ int main(int c,char**A){ double secs=atof(A[1]); R.seed(atoi(A[2])); int nmax=at
   if(inf){infe++;continue;}
   int cl[16]; fill(cl,cl+16,0); for(int v=0;v<n;v++)if(!lng(v))cl[v]=b[v]; for(auto&p:P)if((int)p.size()>=k)for(int q=1;q<=k;q++){int l=-1; for(int v:p)if(b[v]>=q)l=v; if(l<0||cl[l]){puts("CLASS FAIL");return 1;} cl[l]=q;} for(auto&p:P)if((int)p.size()<k){U s=0; for(int v:p){ if(cl[v]<1||cl[v]>k||(s>>cl[v]&1)){puts("SHORT FAIL");return 1;} s|=1u<<cl[v];}}
   for(int u=0;u<n;u++)for(int w=0;w<n;w++)if(D[u]>>w&1&&cl[u]&&cl[u]==cl[w]){puts("CONFLICT");return 1;} good++; }
- printf("instances %ld; H has a cycle %ld (all with a cycle of D through two long paths: %ld); labels infeasible %ld (P never optimal); good sets %ld (checked optimal: %ld)\n",inst,cyc,cycok,infe,good,opt); }
+ printf("instances %ld; H has a cycle %ld (all with a cycle of D that has side arcs into two big paths: %ld); labels infeasible %ld (P never optimal); good sets %ld (checked optimal: %ld)\n",inst,cyc,cycok,infe,good,opt); }
