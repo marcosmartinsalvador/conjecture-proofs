@@ -83,7 +83,7 @@ lemma stamp_split (c : Fin n → Fin M) (l l' : List (Fin n × Bool × Fin M)) (
     exact (h3 a u ha).trans_lt (h1 a)
 
 lemma gone_window (c : Fin n → Fin M) (l0 l1 l2 : List (Fin n × Bool × Fin M)) :
-    gone (fun x => n + l0.length ≤ x ∧ x < n + (l0.length + l1.length)) c (l0 ++ (l1 ++ l2)) ≤
+    gone false (fun x => n + l0.length ≤ x ∧ x < n + (l0.length + l1.length)) c (l0 ++ (l1 ++ l2)) ≤
       (wset (crun c l0) l1 l2).card := by
   classical
   unfold gone cnt wset
@@ -168,7 +168,7 @@ theorem wset_av (hn : 4 * L0 + 4 ≤ n) (hnM : n ≤ M) (w m : ℕ) (hm : m ≤ 
 
 /-- The pairs with an age in a window. -/
 theorem window_av (hn : 4 * L0 + 4 ≤ n) (hnM : n ≤ M) (t m w : ℕ) (hm : m ≤ w + n) :
-    av (n := n) (M := M) (t + (m + w)) (gone fun x => n + t ≤ x ∧ x < n + (t + m)) ≤
+    av (n := n) (M := M) (t + (m + w)) (gone false fun x => n + t ≤ x ∧ x < n + (t + m)) ≤
       Cwin * n := by
   refine le_trans (av_mono (G := fun c l => (fun c l => ((wset c (l.take m) (l.drop m)).card : ℝ))
     (crun c (l.take t)) (l.drop t)) fun c l hl => ?_) ?_
@@ -191,11 +191,11 @@ theorem window_av (hn : 4 * L0 + 4 ≤ n) (hnM : n ≤ M) (t m w : ℕ) (hm : m 
 /-! ### The oldest ages -/
 
 lemma gone_old (hn : 2 ≤ n) (c : Fin n → Fin M) (l l' : List (Fin n × Bool × Fin M)) :
-    gone (fun x => x < n + l.length) c (l ++ l') ≤ n + n * ∑ a, uu n (after (crun c l) l' a
+    gone false (fun x => x < n + l.length) c (l ++ l') ≤ n + n * ∑ a, uu n (after (crun c l) l' a
       (mk (outR n M) (pos a (crun c l a)))) := by
   classical
   obtain ⟨F, hF, hmem⟩ : ∃ F : Finset (Fin n × Fin n),
-      gone (fun x => x < n + l.length) c (l ++ l') = F.card ∧
+      gone false (fun x => x < n + l.length) c (l ++ l') = F.card ∧
       ∀ q ∈ F, stamp c (l ++ l') q.2 < n + l.length := by
     refine ⟨_, rfl, fun q hq => ?_⟩
     simp only [mem_filter, mem_univ, true_and] at hq
@@ -230,7 +230,7 @@ lemma Cold_pos : 0 < Cold := by have := Cm_pos; unfold Cold; positivity
 
 /-- The pairs with a very old age. -/
 theorem old_av (hn : 4 * L0 + 4 ≤ n) (hnM : n ≤ M) (t w : ℕ) (hw : n ^ 3 ≤ w) :
-    av (n := n) (M := M) (t + w) (gone fun x => x < n + t) ≤ Cold * n := by
+    av (n := n) (M := M) (t + w) (gone false fun x => x < n + t) ≤ Cold * n := by
   have hn2 : 2 ≤ n := by unfold L0 at hn; omega
   have hnp : (0 : ℝ) < n := by exact_mod_cast Nat.pos_of_neZero n
   refine le_trans (av_mono (G := fun c l => (fun c l => n + n * ∑ a, uu n (after c l a

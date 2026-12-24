@@ -51,14 +51,25 @@ def leftJoin : BinaryTree ℕ → BinaryTree ℕ → BinaryTree ℕ
   | nil, r => r
   | node a b c, r => node (maxKey (node a b c)) (deleteMax (node a b c)) r
 
-/-- Delete the key `x`: go down to it and take it away by Hibbard's rule if `right` is true, and by
-its mirror image if not. -/
-def delete (right : Bool) (x : ℕ) : BinaryTree ℕ → BinaryTree ℕ
+/-- The first way to use a coin: Hibbard's rule if `right` is true, and its mirror image if not. -/
+def fullJoin (right : Bool) (l r : BinaryTree ℕ) : BinaryTree ℕ :=
+  if right then rightJoin l r else leftJoin l r
+
+/-- The textbook way to use a coin: if one subtree is empty, the other one takes the place of the
+root, whatever the coin says; the coin counts only if there are two subtrees. -/
+def textbookJoin (right : Bool) : BinaryTree ℕ → BinaryTree ℕ → BinaryTree ℕ
+  | nil, r => r
+  | node a b c, nil => node a b c
+  | node a b c, node a' b' c' => fullJoin right (node a b c) (node a' b' c')
+
+/-- Delete the key `x`: go down to it and take it away by the rule `join`. -/
+def delete (join : BinaryTree ℕ → BinaryTree ℕ → BinaryTree ℕ) (x : ℕ) :
+    BinaryTree ℕ → BinaryTree ℕ
   | nil => nil
   | node k l r =>
-    if x < k then node k (delete right x l) r
-    else if k < x then node k l (delete right x r)
-    else if right then rightJoin l r else leftJoin l r
+    if x < k then node k (delete join x l) r
+    else if k < x then node k l (delete join x r)
+    else join l r
 
 /-- The keys in increasing order. -/
 def keys : BinaryTree ℕ → List ℕ
@@ -78,29 +89,34 @@ def insertAll (key : ℕ → ℕ) : ℕ → BinaryTree ℕ
   | i + 1 => (insertAll key i).insert (key i)
 
 /-- The tree after `n` insertions and `t` updates. Update number `t` deletes the key that has
-`pick t` smaller keys in the tree, on the side that `coin t` says, and then inserts the next new
-key, `key (n + t)`. -/
-def afterUpdates (n : ℕ) (key pick : ℕ → ℕ) (coin : ℕ → Bool) : ℕ → BinaryTree ℕ
+`pick t` smaller keys in the tree, by the rule `join` with the coin `coin t`, and then inserts the
+next new key, `key (n + t)`. -/
+def afterUpdates (join : Bool → BinaryTree ℕ → BinaryTree ℕ → BinaryTree ℕ) (n : ℕ)
+    (key pick : ℕ → ℕ) (coin : ℕ → Bool) : ℕ → BinaryTree ℕ
   | 0 => insertAll key n
   | t + 1 =>
-    let tree := afterUpdates n key pick coin t
-    (tree.delete (coin t) (tree.keys.getD (pick t) 0)).insert (key (n + t))
+    let tree := afterUpdates join n key pick coin t
+    (tree.delete (join (coin t)) (tree.keys.getD (pick t) 0)).insert (key (n + t))
 
 /-- The average depth of a key after `n` random insertions and `T` random updates: the average over
 all orders `σ` of the `n + T` keys, all choices `d` of the key to delete in each update, and all
 outcomes `ε` of the coins. -/
-noncomputable def averageDepth (n T : ℕ) : ℝ :=
+noncomputable def averageDepth (join : Bool → BinaryTree ℕ → BinaryTree ℕ → BinaryTree ℕ)
+    (n T : ℕ) : ℝ :=
   (∑ σ : Equiv.Perm (Fin (n + T)), ∑ d : Fin T → Fin n, ∑ ε : Fin T → Bool,
-    ((afterUpdates n (fun i => if h : i < n + T then σ ⟨i, h⟩ else 0)
+    ((afterUpdates join n (fun i => if h : i < n + T then σ ⟨i, h⟩ else 0)
       (fun t => if h : t < T then d ⟨t, h⟩ else 0)
       (fun t => if h : t < T then ε ⟨t, h⟩ else false) T).depthSum 0 : ℝ) / n) /
   (Fintype.card (Equiv.Perm (Fin (n + T))) * Fintype.card (Fin T → Fin n) *
     Fintype.card (Fin T → Bool))
 
 /-- **Deletions with a fair coin keep a search tree shallow.** Build a tree from `n` random keys,
-and then do any number `T` of updates: delete a random key of the tree, by Hibbard's rule or by its
-mirror image as a fair coin says, and insert a new random key. The average depth of a key is always
-of order `log n`: it lies between two constant multiples of `log n`. -/
+and then do any number `T` of updates: delete a random key of the tree, on the side that a fair coin
+says, and insert a new random key. The average depth of a key is always of order `log n`: it lies
+between two constant multiples of `log n`. This holds for both ways to use the coin: for every
+deletion, or, as in the textbooks, only if the deleted key has two subtrees. -/
 def Claim : Prop :=
-  ∃ c C : ℝ, 0 < c ∧ 0 < C ∧ ∀ n T : ℕ, 2 ≤ n →
-    c * Real.log n ≤ averageDepth n T ∧ averageDepth n T ≤ C * Real.log n
+  ∃ c C : ℝ, 0 < c ∧ 0 < C ∧
+    ∀ join, (join = BinaryTree.fullJoin ∨ join = BinaryTree.textbookJoin) →
+      ∀ n T : ℕ, 2 ≤ n →
+        c * Real.log n ≤ averageDepth join n T ∧ averageDepth join n T ≤ C * Real.log n

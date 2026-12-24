@@ -85,13 +85,14 @@ lemma keys_leftJoin (l r : BinaryTree ℕ) : (leftJoin l r).keys = l.keys ++ r.k
   | node b a c => rw [leftJoin, keys, keys_maxKey (k := b)]; simp
 
 lemma keys_delete {e : Bool} {x : ℕ} {t : BinaryTree ℕ} (h : Sorted t) :
-    (t.delete e x).keys = t.keys.erase x := by
+    (t.delete (fullJoin e) x).keys = t.keys.erase x := by
   induction t with
   | nil => simp [delete, keys]
   | node k l r ihl ihr =>
     rw [sorted_node] at h
     obtain ⟨h1, h2, h3, h4⟩ := h
-    have hj : (if e then rightJoin l r else leftJoin l r).keys = l.keys ++ r.keys := by
+    have hj : (fullJoin e l r).keys = l.keys ++ r.keys := by
+      unfold fullJoin
       split_ifs
       · exact keys_rightJoin l r
       · exact keys_leftJoin l r
@@ -115,12 +116,12 @@ lemma keys_delete {e : Bool} {x : ℕ} {t : BinaryTree ℕ} (h : Sorted t) :
         rw [ite_eq_right hk', hj, keys, List.erase_append_right _ hl, List.erase_cons_head]
 
 lemma sorted_delete {e : Bool} {x : ℕ} {t : BinaryTree ℕ} (h : Sorted t) :
-    Sorted (t.delete e x) := by
+    Sorted (t.delete (fullJoin e) x) := by
   rw [Sorted, keys_delete h]
   exact h.sublist List.erase_sublist
 
 lemma mem_keys_delete {e : Bool} {x y : ℕ} {t : BinaryTree ℕ} (h : Sorted t) :
-    y ∈ (t.delete e x).keys ↔ y ≠ x ∧ y ∈ t.keys := by
+    y ∈ (t.delete (fullJoin e) x).keys ↔ y ≠ x ∧ y ∈ t.keys := by
   rw [keys_delete h]
   exact List.Nodup.mem_erase_iff (h.imp fun h => h.ne)
 
@@ -189,7 +190,7 @@ def NB (e : Bool) (t : BinaryTree ℕ) (x y : ℕ) : Prop :=
 lemma Heap.delete {β β' : ℕ → ℕ} {e : Bool} {x : ℕ} {t : BinaryTree ℕ} (hs : Sorted t)
     (h : Heap β t) (hx : x ∈ t.keys)
     (h1 : ∀ y ∈ t.keys, y ≠ x → NB e t x y → β' y = min (β y) (β x))
-    (h2 : ∀ y ∈ t.keys, y ≠ x → ¬ NB e t x y → β' y = β y) : Heap β' (t.delete e x) := by
+    (h2 : ∀ y ∈ t.keys, y ≠ x → ¬ NB e t x y → β' y = β y) : Heap β' (t.delete (fullJoin e) x) := by
   classical
   induction t with
   | nil => trivial
@@ -304,7 +305,7 @@ lemma Heap.delete {β β' : ℕ → ℕ} {e : Bool} {x : ℕ} {t : BinaryTree �
         have a1 : ∀ y ∈ l.keys, y ≠ x := fun y hy => (s3 y hy).ne
         have a2 : ∀ y ∈ r.keys, y ≠ x := fun y hy => (s4 y hy).ne'
         cases e
-        · simp only [Bool.false_eq_true, ite_false]
+        · simp only [fullJoin, Bool.false_eq_true, ite_false]
           have hr1 : ∀ y ∈ r.keys, β' y = β y := fun y hy => h2 y (hr0 y hy) (a2 y hy) (by
             unfold NB; simp only [Bool.false_eq_true, ite_false]
             have := s4 y hy; intro h; omega)
@@ -343,7 +344,7 @@ lemma Heap.delete {β β' : ℕ → ℕ} {e : Bool} {x : ℕ} {t : BinaryTree �
               have := hb.2 _ (hl0 _ hm1) (s3 _ hm1)
               have := hm2 y hy
               omega
-        · simp only [ite_true]
+        · simp only [fullJoin, ite_true]
           have hl1 : ∀ y ∈ l.keys, β' y = β y := fun y hy => h2 y (hl0 y hy) (a1 y hy) (by
             unfold NB; simp only [ite_true]
             have := s3 y hy; intro h; omega)
@@ -382,6 +383,174 @@ lemma Heap.delete {β β' : ℕ → ℕ} {e : Bool} {x : ℕ} {t : BinaryTree �
               have := hb.2 _ (hr0 _ hm1) (s4 _ hm1)
               have := hm2 y hy
               omega
+
+/-- The textbook rule is the full rule, perhaps with another coin. Either there are two subtrees, or
+the key whose stamp could change is older. -/
+lemma textbook_full {β : ℕ → ℕ} (e : Bool) {x : ℕ} {t : BinaryTree ℕ} (hs : Sorted t)
+    (h : Heap β t) (hβ : ∀ y ∈ t.keys, ∀ z ∈ t.keys, β y = β z → y = z) (hx : x ∈ t.keys) :
+    ∃ d, t.delete (textbookJoin e) x = t.delete (fullJoin d) x ∧
+      ((d = e ∧ ∃ y ∈ t.keys, NB (!e) t x y ∧ β x < β y) ∨
+        ∀ y ∈ t.keys, NB d t x y → β y ≤ β x) := by
+  induction t with
+  | nil => simp [keys] at hx
+  | node k l r ihl ihr =>
+    rw [sorted_node] at hs
+    obtain ⟨s1, s2, s3, s4⟩ := hs
+    obtain ⟨g1, g2, g3, g4⟩ := h
+    have hk0 : k ∈ (node k l r).keys := by rw [mem_node]; tauto
+    have hl0 : ∀ y ∈ l.keys, y ∈ (node k l r).keys := fun y hy => by rw [mem_node]; tauto
+    have hr0 : ∀ y ∈ r.keys, y ∈ (node k l r).keys := fun y hy => by rw [mem_node]; tauto
+    by_cases hk : x < k
+    · have hxl : x ∈ l.keys := by
+        rw [mem_node] at hx
+        rcases hx with rfl | hx | hx
+        · omega
+        · exact hx
+        · have := s4 x hx; omega
+      obtain ⟨d, h1, h2⟩ := ihl s1 g3 (fun y hy z hz => hβ y (hl0 y hy) z (hl0 z hz)) hxl
+      refine ⟨d, by simp only [BinaryTree.delete, hk, ite_true, h1], ?_⟩
+      rcases h2 with ⟨rfl, y, hy, h2, h3⟩ | h2
+      · refine Or.inl ⟨rfl, y, hl0 y hy, ?_, h3⟩
+        have hy1 := s3 y hy
+        unfold NB at h2 ⊢
+        cases d
+        · simp only [Bool.not_false, ite_true] at h2 ⊢
+          refine ⟨h2.1, fun z hz hxz => ?_⟩
+          rw [mem_node] at hz
+          rcases hz with rfl | hz | hz
+          · omega
+          · exact h2.2 z hz hxz
+          · have := s4 z hz; omega
+        · simp only [Bool.not_true, Bool.false_eq_true, ite_false] at h2 ⊢
+          refine ⟨h2.1, fun z hz hxz => ?_⟩
+          rw [mem_node] at hz
+          rcases hz with rfl | hz | hz
+          · omega
+          · exact h2.2 z hz hxz
+          · have := s4 z hz; omega
+      · right
+        intro y hy hb
+        rw [mem_node] at hy
+        rcases hy with rfl | hy | hy
+        · exact g1 x hxl
+        · refine h2 y hy ?_
+          unfold NB at hb ⊢
+          cases d
+          · simp only [Bool.false_eq_true, ite_false] at hb ⊢
+            exact ⟨hb.1, fun z hz => hb.2 z (hl0 z hz)⟩
+          · simp only [ite_true] at hb ⊢
+            exact ⟨hb.1, fun z hz => hb.2 z (hl0 z hz)⟩
+        · have hy1 := s4 y hy
+          exfalso
+          unfold NB at hb
+          cases d
+          · simp only [Bool.false_eq_true, ite_false] at hb; omega
+          · simp only [ite_true] at hb; have := hb.2 k hk0 hk; omega
+    by_cases hk' : k < x
+    · have hxr : x ∈ r.keys := by
+        rw [mem_node] at hx
+        rcases hx with rfl | hx | hx
+        · omega
+        · have := s3 x hx; omega
+        · exact hx
+      obtain ⟨d, h1, h2⟩ := ihr s2 g4 (fun y hy z hz => hβ y (hr0 y hy) z (hr0 z hz)) hxr
+      refine ⟨d, by simp only [BinaryTree.delete, hk, hk', ite_true, ite_false, h1], ?_⟩
+      rcases h2 with ⟨rfl, y, hy, h2, h3⟩ | h2
+      · refine Or.inl ⟨rfl, y, hr0 y hy, ?_, h3⟩
+        have hy1 := s4 y hy
+        unfold NB at h2 ⊢
+        cases d
+        · simp only [Bool.not_false, ite_true] at h2 ⊢
+          refine ⟨h2.1, fun z hz hxz => ?_⟩
+          rw [mem_node] at hz
+          rcases hz with rfl | hz | hz
+          · omega
+          · have := s3 z hz; omega
+          · exact h2.2 z hz hxz
+        · simp only [Bool.not_true, Bool.false_eq_true, ite_false] at h2 ⊢
+          refine ⟨h2.1, fun z hz hxz => ?_⟩
+          rw [mem_node] at hz
+          rcases hz with rfl | hz | hz
+          · omega
+          · have := s3 z hz; omega
+          · exact h2.2 z hz hxz
+      · right
+        intro y hy hb
+        rw [mem_node] at hy
+        rcases hy with rfl | hy | hy
+        · exact g2 x hxr
+        · have hy1 := s3 y hy
+          exfalso
+          unfold NB at hb
+          cases d
+          · simp only [Bool.false_eq_true, ite_false] at hb; have := hb.2 k hk0 hk'; omega
+          · simp only [ite_true] at hb; omega
+        · refine h2 y hy ?_
+          unfold NB at hb ⊢
+          cases d
+          · simp only [Bool.false_eq_true, ite_false] at hb ⊢
+            exact ⟨hb.1, fun z hz => hb.2 z (hr0 z hz)⟩
+          · simp only [ite_true] at hb ⊢
+            exact ⟨hb.1, fun z hz => hb.2 z (hr0 z hz)⟩
+    obtain rfl : x = k := by omega
+    cases l with
+    | nil =>
+      refine ⟨false, by simp [BinaryTree.delete, textbookJoin, fullJoin, leftJoin], Or.inr ?_⟩
+      intro y hy hb
+      unfold NB at hb
+      simp only [Bool.false_eq_true, ite_false] at hb
+      rw [mem_node] at hy
+      rcases hy with rfl | hy | hy
+      · omega
+      · simp [keys] at hy
+      · have := s4 y hy; omega
+    | node a b c =>
+      cases r with
+      | nil =>
+        refine ⟨true, by simp [BinaryTree.delete, textbookJoin, fullJoin, rightJoin], Or.inr ?_⟩
+        intro y hy hb
+        unfold NB at hb
+        simp only [ite_true] at hb
+        rw [mem_node] at hy
+        rcases hy with rfl | hy | hy
+        · omega
+        · have := s3 y hy; omega
+        · simp [keys] at hy
+      | node a' b' c' =>
+        refine ⟨e, by simp [BinaryTree.delete, textbookJoin], Or.inl ⟨rfl, ?_⟩⟩
+        cases e
+        · have hm := keys_minKey (l := b') (r := c') (k := a')
+          have hm1 : minKey (node a' b' c') ∈ (node a' b' c').keys := by rw [hm]; simp
+          refine ⟨_, hr0 _ hm1, ?_, lt_of_le_of_ne (g2 _ hm1) fun h => ?_⟩
+          · unfold NB; simp only [Bool.not_false, ite_true]
+            refine ⟨s4 _ hm1, fun z hz hzx => ?_⟩
+            rw [mem_node] at hz
+            rcases hz with rfl | hz | hz
+            · omega
+            · have := s3 z hz; omega
+            · rw [hm, List.mem_cons] at hz
+              rcases hz with rfl | hz
+              · exact le_rfl
+              · rw [Sorted, hm, List.pairwise_cons] at s2
+                exact (s2.1 z hz).le
+          · have := hβ _ hk0 _ (hr0 _ hm1) h
+            have := s4 _ hm1; omega
+        · have hm := keys_maxKey (l := b) (r := c) (k := a)
+          have hm1 : maxKey (node a b c) ∈ (node a b c).keys := by rw [hm]; simp
+          refine ⟨_, hl0 _ hm1, ?_, lt_of_le_of_ne (g1 _ hm1) fun h => ?_⟩
+          · unfold NB; simp only [Bool.not_true, Bool.false_eq_true, ite_false]
+            refine ⟨s3 _ hm1, fun z hz hzx => ?_⟩
+            rw [mem_node] at hz
+            rcases hz with rfl | hz | hz
+            · omega
+            · rw [hm, List.mem_append, List.mem_singleton] at hz
+              rcases hz with hz | rfl
+              · rw [Sorted, hm, List.pairwise_append] at s1
+                exact (s1.2.2 z hz _ (by simp)).le
+              · exact le_rfl
+            · have := s4 z hz; omega
+          · have := hβ _ hk0 _ (hl0 _ hm1) h
+            have := s3 _ hm1; omega
 
 /-! ### The sum of the depths -/
 

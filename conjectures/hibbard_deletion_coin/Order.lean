@@ -29,30 +29,30 @@ lemma same_of_rel {r : Bool} {τ : Equiv.Perm (Fin n)} {ρ : ℕ → ℕ → Pro
     · rw [update_of_ne hk, update_of_ne (fun h => hk (τ.injective h))]; exact hc k
 
 lemma one_rel {κ κ' : Fin (n + T) → ℕ} {ρ : ℕ → ℕ → Prop} (hκ : ∀ k, ρ (κ k) (κ' k))
-    (hρ : ∀ x x' y y', ρ x x' → ρ y y' → (x < y ↔ x' < y')) (P : ℕ → Prop) (i : Fin T → Fin n)
-    (ε : Fin T → Bool) : one P κ i ε = one P κ' i ε := by
+    (hρ : ∀ x x' y y', ρ x x' → ρ y y' → (x < y ↔ x' < y')) (x : Bool) (P : ℕ → Prop) (i : Fin T → Fin n)
+    (ε : Fin T → Bool) : one x P κ i ε = one x P κ' i ε := by
   have h : Same false (Equiv.refl (Fin n)) (fst κ) (lst κ i ε) (fst κ') (lst κ' i ε) := by
     refine same_of_rel (ρ := ρ) (by simpa using hρ) _ _ _ _ (fun k => hκ _) ?_
     unfold lst
     rw [List.forall₂_iff_get]
     exact ⟨by simp, fun j h1 h2 => by simpa using hκ _⟩
-  exact h.ord.cnt (h.brun fun _ => rfl) P
+  exact h.ord.cnt (h.runS x fun _ => rfl) P
 
 lemma oneL_rel {κ κ' : Fin (n + T) → ℕ} {ρ : ℕ → ℕ → Prop} (hκ : ∀ k, ρ (κ k) (κ' k))
-    (hρ : ∀ x x' y y', ρ x x' → ρ y y' → (x < y ↔ y' < x')) (P : ℕ → Prop) (i : Fin T → Fin n)
-    (ε : Fin T → Bool) : oneL P κ i ε = one P κ' i (fun j => !ε j) := by
+    (hρ : ∀ x x' y y', ρ x x' → ρ y y' → (x < y ↔ y' < x')) (x : Bool) (P : ℕ → Prop) (i : Fin T → Fin n)
+    (ε : Fin T → Bool) : oneL x P κ i ε = one x P κ' i (fun j => !ε j) := by
   have h : Same true (Equiv.refl (Fin n)) (fst κ) (lst κ i ε) (fst κ')
       (lst κ' i fun j => !ε j) := by
     refine same_of_rel (ρ := ρ) (by simpa using hρ) _ _ _ _ (fun k => hκ _) ?_
     unfold lst
     rw [List.forall₂_iff_get]
     exact ⟨by simp, fun j h1 h2 => by simpa using hκ _⟩
-  exact h.ord.cntL (h.brun fun _ => rfl) P
+  exact h.ord.cntL (h.runS x fun _ => rfl) P
 
-lemma one_map {e : ℕ → ℕ} (he : StrictMono e) (P : ℕ → Prop) (κ : Fin (n + T) → ℕ)
-    (i : Fin T → Fin n) (ε : Fin T → Bool) : one P (fun k => e (κ k)) i ε = one P κ i ε :=
+lemma one_map {e : ℕ → ℕ} (he : StrictMono e) (x : Bool) (P : ℕ → Prop) (κ : Fin (n + T) → ℕ)
+    (i : Fin T → Fin n) (ε : Fin T → Bool) : one x P (fun k => e (κ k)) i ε = one x P κ i ε :=
   (one_rel (ρ := fun x x' => x' = e x) (fun _ => rfl)
-    (by rintro x _ y _ rfl rfl; exact he.lt_iff_lt.symm) P i ε).symm
+    (by rintro x _ y _ rfl rfl; exact he.lt_iff_lt.symm) x P i ε).symm
 
 /-! ### Both sides -/
 
@@ -60,14 +60,14 @@ lemma one_map {e : ℕ → ℕ} (he : StrictMono e) (P : ℕ → Prop) (κ : Fin
 noncomputable def all (n T : ℕ) : ℝ := (n + T).factorial * (n : ℝ) ^ T * 2 ^ T
 
 /-- The sum over all choices of the number of pairs on one side. -/
-noncomputable def total (n T : ℕ) (P : ℕ → Prop) : ℝ :=
+noncomputable def total (x : Bool) (n T : ℕ) (P : ℕ → Prop) : ℝ :=
   ∑ σ : Equiv.Perm (Fin (n + T)), ∑ i : Fin T → Fin n, ∑ ε : Fin T → Bool,
-    (one P (fun k => (σ k : ℕ)) i ε : ℝ)
+    (one x P (fun k => (σ k : ℕ)) i ε : ℝ)
 
 /-- The other side is the same. -/
-lemma total_left (n T : ℕ) (P : ℕ → Prop) :
+lemma total_left (x : Bool) (n T : ℕ) (P : ℕ → Prop) :
     ∑ σ : Equiv.Perm (Fin (n + T)), ∑ i : Fin T → Fin n, ∑ ε : Fin T → Bool,
-      (oneL P (fun k => (σ k : ℕ)) i ε : ℝ) = total n T P := by
+      (oneL x P (fun k => (σ k : ℕ)) i ε : ℝ) = total x n T P := by
   unfold total
   rw [← Equiv.sum_comp (Equiv.mulLeft (Fin.revPerm : Equiv.Perm (Fin (n + T))))]
   refine sum_congr rfl fun σ _ => sum_congr rfl fun i _ => ?_
@@ -85,16 +85,16 @@ lemma total_left (n T : ℕ) (P : ℕ → Prop) :
   · intro x x' y y' h1 h2; omega
 
 /-- A sum of a function of the tree over all choices. -/
-noncomputable def treeSum (n T : ℕ) (Ψ : BinaryTree ℕ → ℝ) : ℝ :=
+noncomputable def treeSum (x : Bool) (n T : ℕ) (Ψ : BinaryTree ℕ → ℝ) : ℝ :=
   ∑ σ : Equiv.Perm (Fin (n + T)), ∑ d : Fin T → Fin n, ∑ ε : Fin T → Bool,
-    Ψ (afterUpdates n (fun i => if h : i < n + T then σ ⟨i, h⟩ else 0)
+    Ψ (afterUpdates (joinOf x) n (fun i => if h : i < n + T then σ ⟨i, h⟩ else 0)
       (fun t => if h : t < T then d ⟨t, h⟩ else 0)
       (fun t => if h : t < T then ε ⟨t, h⟩ else false) T)
 
 lemma all_pos (hn : 0 < n) : 0 < all n T := by unfold all; positivity
 
-lemma average_eq (hn : 0 < n) :
-    averageDepth n T * (all n T * n) = treeSum n T fun t => (t.depthSum 0 : ℝ) := by
+lemma average_eq (x : Bool) (hn : 0 < n) :
+    averageDepth (joinOf x) n T * (all n T * n) = treeSum x n T fun t => (t.depthSum 0 : ℝ) := by
   have hn' : (n : ℝ) ≠ 0 := by positivity
   have h := all_pos (T := T) hn
   have h1 : (Fintype.card (Equiv.Perm (Fin (n + T))) * Fintype.card (Fin T → Fin n) *
@@ -107,32 +107,32 @@ lemma average_eq (hn : 0 < n) :
   simp only [← sum_div]
   field_simp
 
-lemma treeSum_eq (Ψ : BinaryTree ℕ → ℝ) :
-    treeSum n T Ψ = ∑ σ : Equiv.Perm (Fin (n + T)), ∑ ε : Fin T → Bool, ∑ i : Fin T → Fin n,
-      Ψ (trt (insertAll (ext (fst fun k => (σ k : ℕ))) n) (fst fun k => (σ k : ℕ))
+lemma treeSum_eq (x : Bool) (Ψ : BinaryTree ℕ → ℝ) :
+    treeSum x n T Ψ = ∑ σ : Equiv.Perm (Fin (n + T)), ∑ ε : Fin T → Bool, ∑ i : Fin T → Fin n,
+      Ψ (trt x (insertAll (ext (fst fun k => (σ k : ℕ))) n) (fst fun k => (σ k : ℕ))
         (lst (fun k => (σ k : ℕ)) i ε)) := by
   unfold treeSum
   refine sum_congr rfl fun σ _ => ?_
   rw [sum_comm]
   refine sum_congr rfl fun ε _ => ?_
-  exact sum_depth Ψ (κ := fun k => (σ k : ℕ)) (Fin.val_injective.comp σ.injective) ε
+  exact sum_depth x Ψ (κ := fun k => (σ k : ℕ)) (Fin.val_injective.comp σ.injective) ε
 
-lemma treeSum_mono {Ψ Φ : BinaryTree ℕ → ℝ} (h : ∀ t : BinaryTree ℕ, t.keys.length = n → Ψ t ≤ Φ t) :
-    treeSum n T Ψ ≤ treeSum n T Φ := by
+lemma treeSum_mono (x : Bool) {Ψ Φ : BinaryTree ℕ → ℝ} (h : ∀ t : BinaryTree ℕ, t.keys.length = n → Ψ t ≤ Φ t) :
+    treeSum x n T Ψ ≤ treeSum x n T Φ := by
   rw [treeSum_eq, treeSum_eq]
   refine sum_le_sum fun σ _ => sum_le_sum fun ε _ => sum_le_sum fun i _ => h _ ?_
-  exact (inv_end (κ := fun k => (σ k : ℕ)) (Fin.val_injective.comp σ.injective) i ε).2
+  exact (inv_end x (κ := fun k => (σ k : ℕ)) (Fin.val_injective.comp σ.injective) i ε).2
 
-lemma treeSum_const (a : ℝ) : treeSum n T (fun _ => a) = all n T * a := by
+lemma treeSum_const (x : Bool) (a : ℝ) : treeSum x n T (fun _ => a) = all n T * a := by
   unfold treeSum all
   simp only [sum_const, card_univ, Fintype.card_perm, Fintype.card_fun, Fintype.card_fin,
     Fintype.card_bool, nsmul_eq_mul]
   push_cast; ring
 
 /-- The average depth is at most twice the average number of pairs on one side. -/
-lemma average_le (hn : 0 < n) :
-    averageDepth n T * (all n T * n) ≤ 2 * total n T (fun _ => True) := by
-  rw [average_eq hn, treeSum_eq, two_mul]
+lemma average_le (x : Bool) (hn : 0 < n) :
+    averageDepth (joinOf x) n T * (all n T * n) ≤ 2 * total x n T (fun _ => True) := by
+  rw [average_eq x hn, treeSum_eq, two_mul]
   nth_rewrite 2 [← total_left]
   unfold total
   rw [← sum_add_distrib]
@@ -141,7 +141,7 @@ lemma average_le (hn : 0 < n) :
   refine sum_le_sum fun i _ => ?_
   rw [← sum_add_distrib]
   refine sum_le_sum fun ε _ => ?_
-  exact_mod_cast (inv_end (κ := fun k => (σ k : ℕ)) (Fin.val_injective.comp σ.injective) i ε).1
+  exact_mod_cast (inv_end x (κ := fun k => (σ k : ℕ)) (Fin.val_injective.comp σ.injective) i ε).1
 
 /-! ### Random orders and random keys -/
 
@@ -304,8 +304,8 @@ lemma good_grid (c : Fin n → Fin M) (l : List (Fin n × Bool × Fin M)) :
   | cons p l ih => exact ⟨ky_inj c, by rw [← ky_update]; exact ih _⟩
 
 /-- The number of pairs in the grid. -/
-noncomputable def gone (P : ℕ → Prop) (c : Fin n → Fin M) (l : List (Fin n × Bool × Fin M)) : ℝ :=
-  cnt P (ky (crun c l)) (brun n (ky c) (fun k => (k : ℕ)) (l.map gk))
+noncomputable def gone (x : Bool) (P : ℕ → Prop) (c : Fin n → Fin M) (l : List (Fin n × Bool × Fin M)) : ℝ :=
+  cnt P (ky (crun c l)) (runS x n (ky c) (fun k => (k : ℕ)) (l.map gk))
 
 /-- With different levels, the order of the places is the order of the levels. -/
 lemma same_grid : ∀ (l : List (Fin n × Bool × Fin M)) (c : Fin n → Fin M),
@@ -354,8 +354,8 @@ def gfst (K : Fin (n + T) → Fin M) : Fin n → Fin M := fun k => K (Fin.castAd
 def glst (K : Fin (n + T) → Fin M) (i : Fin T → Fin n) (ε : Fin T → Bool) :
     List (Fin n × Bool × Fin M) := List.ofFn fun j => (i j, ε j, K (Fin.natAdd n j))
 
-lemma one_grid {K : Fin (n + T) → Fin M} (hK : Injective K) (P : ℕ → Prop) (i : Fin T → Fin n)
-    (ε : Fin T → Bool) : (one P (fun k => (K k : ℕ)) i ε : ℝ) = gone P (gfst K) (glst K i ε) := by
+lemma one_grid {K : Fin (n + T) → Fin M} (hK : Injective K) (x : Bool) (P : ℕ → Prop) (i : Fin T → Fin n)
+    (ε : Fin T → Bool) : (one x P (fun k => (K k : ℕ)) i ε : ℝ) = gone x P (gfst K) (glst K i ε) := by
   have hg := (fresh_of (n := n) (T := T) (κ := fun k => (K k : ℕ))
     (Fin.val_injective.comp hK)).good i ε
   have e1 : lst (fun k => (K k : ℕ)) i ε =
@@ -365,7 +365,7 @@ lemma one_grid {K : Fin (n + T) → Fin M} (hK : Injective K) (P : ℕ → Prop)
   unfold one gone
   rw [e1, ky_crun]
   congr 1
-  exact h.ord.cnt (h.brun fun _ => rfl) P
+  exact h.ord.cnt (h.runS x fun _ => rfl) P
 
 lemma sum_updates [NeZero n] [NeZero M] (G : List (Fin n × Bool × Fin M) → ℝ) (T : ℕ) :
     ∑ p : Fin T → Fin n × Bool × Fin M, G (List.ofFn p) =
@@ -422,28 +422,28 @@ lemma sum_all [NeZero n] [NeZero M]
   field_simp
 
 /-- Sums over random orders are bounded by averages in the grid. -/
-lemma total_le [NeZero n] [NeZero M] (hM : 2 * (n + T) ^ 2 ≤ M) (P : ℕ → Prop) :
-    total n T P ≤ all n T * (2 * cav (fun _ => univ) (fun c : Fin n → Fin M =>
-      lav n M T (gone P c))) := by
+lemma total_le [NeZero n] [NeZero M] (hM : 2 * (n + T) ^ 2 ≤ M) (x : Bool) (P : ℕ → Prop) :
+    total x n T P ≤ all n T * (2 * cav (fun _ => univ) (fun c : Fin n → Fin M =>
+      lav n M T (gone x P c))) := by
   classical
   have hn : 0 < n := Nat.pos_of_neZero n
   have h1 := sum_perm (N := n + T) (M := M) (fun κ => ∑ i : Fin T → Fin n, ∑ ε : Fin T → Bool,
-    (one P κ i ε : ℝ)) (fun e he κ => by simp only [one_map he])
+    (one x P κ i ε : ℝ)) (fun e he κ => by simp only [one_map he x])
   have h2 := card_distinct (N := n + T) (by omega) hM
   have h3 : ∑ K ∈ distinct (n + T) M, ∑ i : Fin T → Fin n, ∑ ε : Fin T → Bool,
-      (one P (fun k => (K k : ℕ)) i ε : ℝ) ≤ ∑ K : Fin (n + T) → Fin M, ∑ i : Fin T → Fin n,
-        ∑ ε : Fin T → Bool, gone P (gfst K) (glst K i ε) := by
+      (one x P (fun k => (K k : ℕ)) i ε : ℝ) ≤ ∑ K : Fin (n + T) → Fin M, ∑ i : Fin T → Fin n,
+        ∑ ε : Fin T → Bool, gone x P (gfst K) (glst K i ε) := by
     calc _ = ∑ K ∈ distinct (n + T) M, ∑ i : Fin T → Fin n, ∑ ε : Fin T → Bool,
-          gone P (gfst K) (glst K i ε) :=
+          gone x P (gfst K) (glst K i ε) :=
           sum_congr rfl fun K hK => sum_congr rfl fun i _ => sum_congr rfl fun ε _ =>
-            one_grid (mem_distinct.1 hK) P i ε
+            one_grid (mem_distinct.1 hK) x P i ε
       _ ≤ _ := sum_le_sum_of_subset_of_nonneg (subset_univ _) fun K _ _ =>
           sum_nonneg fun i _ => sum_nonneg fun ε _ => by unfold gone; positivity
   rw [sum_all] at h3
-  set E := cav (fun _ => univ) (fun c : Fin n → Fin M => lav n M T (gone P c)) with hE
+  set E := cav (fun _ => univ) (fun c : Fin n → Fin M => lav n M T (gone x P c)) with hE
   have hE0 : 0 ≤ E := by
     refine cav_nonneg fun c _ => ?_
-    have := lav_mono (n := n) (M := M) (w := T) (G := fun _ => 0) (H := gone P c)
+    have := lav_mono (n := n) (M := M) (w := T) (G := fun _ => 0) (H := gone x P c)
       fun l _ => by unfold gone; positivity
     rwa [lav_const] at this
   have hM0 : (0 : ℝ) < M := by exact_mod_cast Nat.pos_of_neZero M
