@@ -19,7 +19,7 @@ lemma uu_le (s : Fin 3 → Walker) : uu n s ≤ 1 := by unfold uu; split_ifs <;>
 /-- The last two walkers. -/
 def two : Fin 2 → Fin 3 := ![1, 2]
 
-lemma met3_closed (out : ℤ → Bool) : Closed (n := n) (M := M) out
+lemma met3_closed (out : Way) : Closed (n := n) (M := M) out
     (fun A (s : Fin 3 → Walker) => (Ok A s ∧ Wf s) ∧ slot n (s 1).loc = slot n (s 2).loc) := by
   refine ⟨fun h => h.1.1, fun h j hj =>
     ⟨⟨h.1.1.fresh fun hh => hj (mem_slots.2 hh), h.1.2⟩, h.2⟩, ?_⟩
@@ -32,22 +32,22 @@ lemma met3_closed (out : ℤ → Bool) : Closed (n := n) (M := M) out
     rwa [this]
   · rw [mv_loc_ne out _ h3, mv_loc_ne out _ (h2 ▸ h3)]; exact h2
 
-lemma T_iter_comb (out : ℤ → Bool) (k : ℕ) (c1 c2 c3 c4 : ℝ)
+lemma T_iter_comb (out : Way) (k : ℕ) (c1 c2 c3 c4 : ℝ)
     (B1 B2 B3 B4 : (Fin n → Finset (Fin M)) → (Fin 3 → Walker) → ℝ)
     (A : Fin n → Finset (Fin M)) (s : Fin 3 → Walker) :
-    ((T out)^[k] fun A s => c1 * B1 A s + c2 * B2 A s + c3 * B3 A s + c4 * B4 A s) A s =
-      c1 * ((T out)^[k] B1) A s + c2 * ((T out)^[k] B2) A s + c3 * ((T out)^[k] B3) A s +
-        c4 * ((T out)^[k] B4) A s := by
+    (itr T out k fun A s => c1 * B1 A s + c2 * B2 A s + c3 * B3 A s + c4 * B4 A s) A s =
+      c1 * (itr T out k B1) A s + c2 * (itr T out k B2) A s + c3 * (itr T out k B3) A s +
+        c4 * (itr T out k B4) A s := by
   rw [T_iter_add out k (fun A s => c1 * B1 A s + c2 * B2 A s + c3 * B3 A s)
       (fun A s => c4 * B4 A s), T_iter_add out k (fun A s => c1 * B1 A s + c2 * B2 A s)
       (fun A s => c3 * B3 A s), T_iter_add out k (fun A s => c1 * B1 A s)
       (fun A s => c2 * B2 A s), T_iter_mul, T_iter_mul, T_iter_mul, T_iter_mul]
 
 /-- Once they have met, nothing counts any more. -/
-lemma T_iter_uu (hn : 2 ≤ n) (out : ℤ → Bool) (k : ℕ)
+lemma T_iter_uu (hn : 2 ≤ n) (out : Way) (k : ℕ)
     {Y : (Fin n → Finset (Fin M)) → (Fin 3 → Walker) → ℝ} (hY : ∀ A s, Ok A s → 0 ≤ Y A s)
     {A : Fin n → Finset (Fin M)} {s : Fin 3 → Walker} (h : Ok A s) (hw : Wf s) :
-    ((T out)^[k] fun A s => uu n s * Y A s) A s ≤ uu n s * ((T out)^[k] Y) A s := by
+    (itr T out k fun A s => uu n s * Y A s) A s ≤ uu n s * (itr T out k Y) A s := by
   by_cases hs : slot n (s 1).loc = slot n (s 2).loc
   · have h1 := T_iter_class hn (met3_closed out) k (B := fun A s => uu n s * Y A s)
       (B' := fun _ _ => 0) (fun A s h => by simp [uu, h.2]) A s ⟨⟨h, hw⟩, hs⟩
@@ -81,18 +81,18 @@ lemma gp_nonneg {s : Fin 3 → Walker} (h : (s 1).loc ≤ (s 2).loc) : 0 ≤ gp 
   have h1 : ((s 1).loc : ℝ) ≤ (s 2).loc := by exact_mod_cast h
   exact div_nonneg (by linarith) (Nat.cast_nonneg M)
 
-lemma T_iter_uu_le (hn : 2 ≤ n) (out : ℤ → Bool) (m : ℕ)
+lemma T_iter_uu_le (hn : 2 ≤ n) (out : Way) (m : ℕ)
     {A : Fin n → Finset (Fin M)} {s : Fin 3 → Walker} (h : Ok A s) (hw : Wf s) :
-    ((T out)^[m] fun _ s => uu n s) A s ≤ 1 := by
+    (itr T out m fun _ s => uu n s) A s ≤ 1 := by
   have := T_iter_mono hn out m (B := fun _ s => uu n s) (B' := fun _ _ => 1)
     (fun A s _ _ => uu_le s) A s h hw
   rwa [T_iter_const] at this
 
-lemma meet3 (hn : 4 * L0 + 4 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) (m : ℕ)
+lemma meet3 (hn : N0 ≤ n) (hnM : n ≤ M) (out : Way) (m : ℕ)
     {A : Fin n → Finset (Fin M)} {s : Fin 3 → Walker} (h : Ok A s) (hw : Wf s)
     (hs : (s 1).loc ≤ (s 2).loc) :
-    ((T out)^[m] fun _ s => uu n s) A s ≤ Cm * (gp M s + 1 + DD A s) / tt n m := by
-  have hn2 : 2 ≤ n := by omega
+    (itr T out m fun _ s => uu n s) A s ≤ Cm * (gp M s + 1 + DD A s) / tt n m := by
+  have hn2 : 2 ≤ n := by have := N0_ge'; omega
   have hnp : (0 : ℝ) < n := by exact_mod_cast Nat.pos_of_neZero n
   have hD := DD_nonneg A s
   have hg := gp_nonneg (M := M) hs
@@ -112,7 +112,7 @@ lemma meet3 (hn : 4 * L0 + 4 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) (m : �
     linarith
   · push Not at hm
     have h1 := meet hn hnM out (w := m) (by omega) (A := A) (s := s ∘ two) ⟨h.comp two, hs⟩
-    have h2 : ((T out)^[m] um) A (s ∘ two) = ((T out)^[m] fun _ s => uu n s) A s := by
+    have h2 : (itr T out m um) A (s ∘ two) = (itr T out m fun _ s => uu n s) A s := by
       rw [T_iter_eq_E hn2 out m (fun s => uu n s) A s h]
       have h3 := T_iter_eq_E (n := n) (M := M) hn2 out m
         (fun s : Fin 2 → Walker => if slot n (s 0).loc = slot n (s 1).loc then (0 : ℝ) else 1)
@@ -133,7 +133,7 @@ lemma meet3 (hn : 4 * L0 + 4 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) (m : �
     have h8 : tt n m ≤ 2 * √((m : ℝ) / n) := by
       have h9 : √((m : ℝ) / n) ^ 2 = m / n := Real.sq_sqrt (by linarith)
       nlinarith
-    have h9 : 0 ≤ ((T out)^[m] fun _ s => uu n s) A s := by
+    have h9 : 0 ≤ (itr T out m fun _ s => uu n s) A s := by
       have := T_iter_mono hn2 out m (B := fun _ _ => 0) (B' := fun _ s => uu n s)
         (fun A s _ _ => uu_nonneg s) A s h hw
       rwa [T_iter_const] at this
@@ -171,9 +171,9 @@ lemma way_split (a : Fin 3) (r q : ℝ) (s : Fin 3 → Walker) {e : ℝ} (he : 0
   have h2 : 0 ≤ (e * (q - r) - (x - q)) ^ 2 / e := by positivity
   linarith
 
-lemma T_iter_way (hn : 16 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) (w : ℕ) (a : Fin 3)
+lemma T_iter_way (hn : 16 ≤ n) (hnM : n ≤ M) (out : Way) (w : ℕ) (a : Fin 3)
     {A : Fin n → Finset (Fin M)} {s : Fin 3 → Walker} (h : Ok A s) (hw : Wf s) :
-    ((T out)^[w] fun _ s' => way (M := M) a ((s a).rest / M) s') A s ≤
+    (itr T out w fun _ s' => way (M := M) a ((s a).rest / M) s') A s ≤
       2 * Cs * (w / n + ex (DD A s)) := by
   rw [T_iter_eq_E (by omega) out w (fun s' => way (M := M) a ((s a).rest / M) s') A s h]
   exact stop_way hn hnM out w a h hw
@@ -202,13 +202,13 @@ lemma way_alg {Cs Cm K H U X G t t' q : ℝ} (hCs : 0 ≤ Cs) (hCm : 0 < Cm) (hK
   linarith
 
 /-- **The way of a walker as long as the other two have not met.** -/
-theorem way_uu (hn : 4 * L0 + 4 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) (a : Fin 3)
+theorem way_uu (hn : N0 ≤ n) (hnM : n ≤ M) (out : Way) (a : Fin 3)
     {A : Fin n → Finset (Fin M)} {s : Fin 3 → Walker} (h : Ok A s) (hw : Wf s)
     (hs : (s 1).loc ≤ (s 2).loc) (w : ℕ) :
-    ((T out)^[w] fun _ s' => uu n s' * way (M := M) a ((s a).rest / M) s') A s ≤
+    (itr T out w fun _ s' => uu n s' * way (M := M) a ((s a).rest / M) s') A s ≤
       Ch * tt n w * G0 A s := by
-  have hn2 : 2 ≤ n := by omega
-  have hn16 : 16 ≤ n := by unfold L0 at hn; omega
+  have hn2 : 2 ≤ n := by have := N0_ge'; omega
+  have hn16 : 16 ≤ n := by have := N0_ge'; omega
   have hnp : (0 : ℝ) < n := by exact_mod_cast Nat.pos_of_neZero n
   have hCs := Cs_nonneg
   have hCm := Cm_pos
@@ -246,22 +246,22 @@ theorem way_uu (hn : 4 * L0 + 4 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) (a :
       have ihm := ih m (by omega)
       have htm := tt_pos n m
       have h1 : ∀ (A' : Fin n → Finset (Fin M)) (s' : Fin 3 → Walker), Ok A' s' → Wf s' →
-          ((T out)^[m'] fun _ s' => uu n s' * way (M := M) a r s') A' s' ≤
+          (itr T (out.at m) m' fun _ s' => uu n s' * way (M := M) a r s') A' s' ≤
           5 / 4 * (uu n s' * way (M := M) a r s') + 10 * Cs * (m' / n) * uu n s' +
             10 * Cs * ex (DD A' s') + 0 * 0 := by
         intro A' s' h' hw'
-        have h2 := T_iter_uu hn2 out m' (Y := fun _ s' => way (M := M) a r s')
+        have h2 := T_iter_uu hn2 (out.at m) m' (Y := fun _ s' => way (M := M) a r s')
           (fun _ _ _ => way_nonneg _ _ _) h' hw'
         set q : ℝ := (s' a).rest / M with hq
-        have h3 := T_iter_mono hn2 out m' (B := fun _ s'' => way (M := M) a r s'')
+        have h3 := T_iter_mono hn2 (out.at m) m' (B := fun _ s'' => way (M := M) a r s'')
           (B' := fun A s'' => (fun _ _ => 5 / 4 * (q - r) ^ 2) A s'' +
             (fun _ s'' => 5 * (fun _ s'' => way (M := M) a q s'') A s'') A s'') (fun A s'' _ _ => by
               have := way_split (M := M) a r q s'' (e := 1 / 4) (by norm_num)
               norm_num at this ⊢; linarith) A' s' h' hw'
         rw [T_iter_add, T_iter_const, T_iter_mul] at h3
-        have h4 := T_iter_way hn16 hnM out m' a h' hw'
+        have h4 := T_iter_way hn16 hnM (out.at m) m' a h' hw'
         rw [← hq] at h4
-        have h5 : ((T out)^[m'] fun _ s'' => way (M := M) a r s'') A' s' ≤
+        have h5 : (itr T (out.at m) m' fun _ s'' => way (M := M) a r s'') A' s' ≤
             5 / 4 * way (M := M) a r s' + 10 * Cs * (m' / n + ex (DD A' s')) := by
           have e1 : way (M := M) a r s' = (q - r) ^ 2 := rfl
           rw [e1]
@@ -273,7 +273,7 @@ theorem way_uu (hn : 4 * L0 + 4 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) (a :
         have h9 : uu n s' * (10 * Cs * ex (DD A' s')) ≤ 1 * (10 * Cs * ex (DD A' s')) := by
           gcongr
         linarith
-      rw [hmm, iterate_add_apply]
+      rw [hmm, itr_add]
       have h2 := T_iter_mono hn2 out m h1 A s h hw
       rw [T_iter_comb out m (5 / 4) (10 * Cs * (m' / n)) (10 * Cs) 0
         (fun _ s' => uu n s' * way (M := M) a r s') (fun _ s' => uu n s')
@@ -283,20 +283,20 @@ theorem way_uu (hn : 4 * L0 + 4 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) (a :
       have h3 := meet3 hn hnM out m h hw hs
       have h4 := T_iter_exp (θ := 1 / 8) hn2 out (by norm_num) (by norm_num) m h hw
       simp only [Fintype.card_fin] at h4
-      change ((T out)^[m] fun A' s' => ex (DD A' s')) A s ≤ ex (DD A s) + Kr 3 at h4
+      change (itr T out m fun A' s' => ex (DD A' s')) A s ≤ ex (DD A s) + Kr 3 at h4
       have h5 : (m' : ℝ) / n ≤ tt n m ^ 2 := by
         rw [tt_sq, div_add_one hnp.ne']
         have : (m' : ℝ) ≤ m + n := by
           have : m' ≤ m + n := by omega
           exact_mod_cast this
         gcongr
-      have h6 : (m' : ℝ) / n * ((T out)^[m] fun _ s' => uu n s') A s ≤
+      have h6 : (m' : ℝ) / n * (itr T out m fun _ s' => uu n s') A s ≤
           128 * Cm * tt n m * G0 A s := by
-        have h7 : ((T out)^[m] fun _ s' => uu n s') A s ≤ 128 * Cm * G0 A s / tt n m := by
+        have h7 : (itr T out m fun _ s' => uu n s') A s ≤ 128 * Cm * G0 A s / tt n m := by
           refine h3.trans ?_
           rw [show 128 * Cm * G0 A s = Cm * (128 * G0 A s) by ring]
           gcongr
-        calc (m' : ℝ) / n * ((T out)^[m] fun _ s' => uu n s') A s
+        calc (m' : ℝ) / n * (itr T out m fun _ s' => uu n s') A s
             ≤ tt n m ^ 2 * (128 * Cm * G0 A s / tt n m) :=
               mul_le_mul h5 h7 (by
                 have := T_iter_mono hn2 out m (B := fun _ _ => 0) (B' := fun _ s => uu n s)

@@ -4,7 +4,7 @@
 between c√n and C√n, with constants 0 < c < C that hold for all n ≥ 2 and T ≥ n². The same is true for the rule in most textbooks, which also moves the right subtree up when the left one is empty.
 
 **The whole theorem is checked in Lean.** Before the updates the depth is only of order log n. Culberson and Munro proved order √n in 1990 when each update puts back the key it deleted, and expected it for new random keys.
-For new keys Culberson had claimed it in 1985, but the paper of 1990 says that this proof assumes something that is not quite true. The proof was found with Claude, which also wrote the Lean version. A coin toss between the next larger and the next smaller key repairs this: then the depth stays of [order log n](../hibbard_deletion_coin/).
+For new keys Culberson had claimed it in 1985, but the paper of 1990 says that this proof assumes something that is not quite true. The proof was found with Claude, which also wrote the Lean version. Taking the next larger and the next smaller key by turns, or tossing a coin, repairs this: then the depth stays of [order log n](../hibbard_deletion_coin/).
 
 **Read:** [written proof](PROOF.md) · [idea of the proof](#idea-of-the-proof) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean) · [is it new?](#is-it-new)
 
@@ -40,7 +40,7 @@ and they call a simple and efficient way to delete a longstanding open problem.
 
 At these sizes the share of log n is still large, so the last column has not settled yet.
 
-A better rule is not the subject of this page. The natural candidate, already in the papers of 1983 and 1990, is to toss a coin between the next larger and the next smaller key. This keeps the depth at order log n: [proved here](../hibbard_deletion_coin/), whether the coin counts at every deletion or only for keys with two subtrees.
+A better rule is not the subject of this page. The natural candidate, already in the papers of 1983 and 1990, is to take the next larger and the next smaller key by turns, or to toss a coin. This keeps the depth at order log n: [proved here](../hibbard_deletion_coin/), whether the side counts at every deletion or only for keys with two subtrees.
 
 ## The statement as printed
 

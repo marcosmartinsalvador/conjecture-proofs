@@ -9,18 +9,18 @@ open Finset Function
 variable {n M : ℕ} [NeZero n] [NeZero M]
 
 /-- **The weighted bound.** -/
-theorem stay_weighted : ∃ N : ℕ, ∃ C : ℝ, 4 * L0 + 4 ≤ N ∧ 1 ≤ C ∧
+theorem stay_weighted : ∃ N : ℕ, ∃ C : ℝ, N0 ≤ N ∧ 1 ≤ C ∧
     ∀ (n M : ℕ) [NeZero n] [NeZero M],
-    N ≤ n → n ≤ M → ∀ (out : ℤ → Bool) (e : Bool) (w : ℕ) (z : ℝ) (A : Fin n → Finset (Fin M))
+    N ≤ n → n ≤ M → ∀ (out : Way) (e : Bool) (w : ℕ) (z : ℝ) (A : Fin n → Finset (Fin M))
       (s : Fin 2 → Walker), PC 0 1 e A s →
-        ((TT 1 1 true out 0 1 e)^[w] (wG 1 z)) A s ≤
+        (itr (fun o => TT 1 1 true o 0 1 e) out w (wG 1 z)) A s ≤
           C * (wG 1 z A s + (w / n + fx (1 / 4) A s)) := by
   obtain ⟨N, C, hN, hC, hS⟩ := stay
   have hKw : 0 ≤ Kwg 2 := by unfold Kwg; positivity
   have hKq := Kq_ge 2
   refine ⟨N, 1 + Kwg 2 * C + 100000 * (1 + Kq 2), hN, by nlinarith, ?_⟩
   intro n M _ _ hNn hnM out e w z A s h
-  have hn : 16 ≤ n := by have : 10 ^ 7 = L0 := rfl; omega
+  have hn : 16 ≤ n := by have := N0_ge'; omega
   have hx1 := one_le_fx (θ := 1 / 8) (by norm_num) A s
   have hy1 := one_le_fx (θ := 1 / 4) (by norm_num) A s
   have hq0 : 0 ≤ (((s 1).rest : ℝ) / M - z) ^ 2 := sq_nonneg _

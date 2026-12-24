@@ -40,7 +40,7 @@ lemma Cs_nonneg : 0 ≤ Cs := by
   have h5 := Kr_ge 1
   unfold Cs; linarith
 
-lemma stop_way (hn : 16 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) (w : ℕ) (a : Fin 3)
+lemma stop_way (hn : 16 ≤ n) (hnM : n ≤ M) (out : Way) (w : ℕ) (a : Fin 3)
     {A : Fin n → Finset (Fin M)} {s : Fin 3 → Walker} (h : Ok A s) (hw : Wf s) :
     E out w (fun _ s' => way (M := M) a ((s a).rest / M) s') A s ≤
       2 * Cs * (w / n + ex (DD A s)) := by
@@ -60,7 +60,7 @@ lemma stop_way (hn : 16 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) (w : ℕ) (a
 noncomputable def wT (a : Fin 3) (r : ℝ) (A : Fin n → Finset (Fin M)) (s : Fin 3 → Walker) : ℝ :=
   way (M := M) a r s * ex (DD A s)
 
-lemma way_hop {s : Fin 3 → Walker} (hw : Wf s) (out : ℤ → Bool) (a i : Fin 3) (r : ℝ) (b : Bool)
+lemma way_hop {s : Fin 3 → Walker} (hw : Wf s) (out : Way) (a i : Fin 3) (r : ℝ) (b : Bool)
     {z : ℕ} {t : ℝ} (ht : 0 ≤ t) (hz : (z : ℝ) / M ≤ 1 + 2 * t) :
     way (M := M) a r (mv out (slot n (s i).loc) (sg b * z) s) ≤
       2 * way (M := M) a r s + 8 * (1 + t) ^ 2 := by
@@ -90,7 +90,7 @@ lemma way_hop {s : Fin 3 → Walker} (hw : Wf s) (out : ℤ → Bool) (a i : Fin
     rw [e]
     nlinarith [sq_nonneg ((s a).rest / M - r), sq_nonneg (1 + t)]
 
-lemma T_wT (hn : 16 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) (a : Fin 3) (r : ℝ)
+lemma T_wT (hn : 16 ≤ n) (hnM : n ≤ M) (out : Way) (a : Fin 3) (r : ℝ)
     {A : Fin n → Finset (Fin M)} {s : Fin 3 → Walker} (h : Ok A s) (hw : Wf s) :
     T out (wT a r) A s ≤ (1 - 1 / n) * wT a r A s +
       (K3 3 2 * way (M := M) a r s + 6144 * Real.exp (1 / 4 * DD A s)) / n := by
@@ -146,9 +146,9 @@ lemma one_sub_inv (n : ℕ) [NeZero n] : (0 : ℝ) ≤ 1 - 1 / n ∧ 1 - 1 / (n 
   linarith
 
 /-- The weighted square of the way after `k` updates. -/
-lemma weighted3 (hn : 16 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) (m : ℕ) (a : Fin 3)
+lemma weighted3 (hn : 16 ≤ n) (hnM : n ≤ M) (out : Way) (m : ℕ) (a : Fin 3)
     {A : Fin n → Finset (Fin M)} {s : Fin 3 → Walker} (h : Ok A s) (hw : Wf s) :
-    ((T out)^[m] (wT a ((s a).rest / M))) A s ≤
+    (itr T out m (wT a ((s a).rest / M))) A s ≤
       Cw3 * (m / n + Real.exp (1 / 4 * DD A s)) := by
   have hn0 : (0 : ℝ) < n := by exact_mod_cast Nat.pos_of_neZero n
   set r : ℝ := (s a).rest / M with hr
@@ -158,24 +158,24 @@ lemma weighted3 (hn : 16 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) (m : ℕ) (
   have hK3 := K3_ge (r := 3) (κ := 2) (by norm_num)
   have hE1 : 1 ≤ Real.exp (1 / 4 * DD A s) := Real.one_le_exp (by positivity)
   have hE2 : ex (DD A s) ≤ Real.exp (1 / 4 * DD A s) := by unfold ex; gcongr; norm_num
-  have key : ∀ k ≤ m, ((T out)^[k] (wT a r)) A s ≤
+  have key : ∀ k ≤ m, (itr T out k (wT a r)) A s ≤
       Cw3 * (m / n + Real.exp (1 / 4 * DD A s)) := by
     intro k
     induction k with
     | zero =>
       intro _
       have : wT a r A s = 0 := by unfold wT way; rw [← hr]; ring
-      simp only [iterate_zero, id, this]
+      simp only [itr_zero, this]
       have := Cw3_pos; positivity
     | succ k ih =>
       intro hk
       have h1 := ih (by omega)
-      rw [iterate_succ_apply]
-      have h2 := T_iter_mono (B := T out (wT a r)) (B' := fun A s =>
+      rw [itr_last]
+      have h2 := T_iter_mono (B := T (out.at k) (wT a r)) (B' := fun A s =>
         (fun A s => (1 - 1 / (n : ℝ)) * wT a r A s) A s +
         (fun A s => (fun A s => K3 3 2 / n * (fun _ s => way (M := M) a r s) A s) A s +
           (fun A s => 6144 / n * (fun A s => Real.exp (1 / 4 * DD A s)) A s) A s) A s)
-        (by omega) out k (fun A s h hw => (T_wT hn hnM out a r h hw).trans (le_of_eq (by ring)))
+        (by omega) out k (fun A s h hw => (T_wT hn hnM (out.at k) a r h hw).trans (le_of_eq (by ring)))
         A s h hw
       refine h2.trans ?_
       rw [T_iter_add, T_iter_add, T_iter_mul, T_iter_mul, T_iter_mul]
@@ -186,9 +186,9 @@ lemma weighted3 (hn : 16 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) (m : ℕ) (
       have h8 := T_iter_exp (θ := 1 / 4) (by omega) out (by norm_num) (by norm_num) k h hw
       simp only [Fintype.card_fin] at h8
       have hkm : (k : ℝ) / n ≤ m / n := by gcongr; omega
-      set X := ((T out)^[k] fun _ s => way (M := M) a r s) A s
-      set Y := ((T out)^[k] fun A s => Real.exp (1 / 4 * DD A s)) A s
-      set W := ((T out)^[k] (wT a r)) A s
+      set X := (itr T out k fun _ s => way (M := M) a r s) A s
+      set Y := (itr T out k fun A s => Real.exp (1 / 4 * DD A s)) A s
+      set W := (itr T out k (wT a r)) A s
       set u := (m : ℝ) / n
       set e := Real.exp (1 / 4 * DD A s)
       have hu : 0 ≤ u := by positivity
@@ -211,27 +211,27 @@ lemma weighted3 (hn : 16 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) (m : ℕ) (
   exact key m le_rfl
 
 /-- What is known is forgotten at a steady rate. -/
-lemma T_iter_exp_decay (hn : 2 ≤ n) {ι : Type*} [Fintype ι] (out : ℤ → Bool) {θ : ℝ}
+lemma T_iter_exp_decay (hn : 2 ≤ n) {ι : Type*} [Fintype ι] (out : Way) {θ : ℝ}
     (h0 : 0 ≤ θ) (h1 : θ ≤ 1 / 2) (k : ℕ) :
     ∀ (A : Fin n → Finset (Fin M)) (s : ι → Walker), Ok A s → Wf s →
-    ((T out)^[k] fun A s => Real.exp (θ * DD A s)) A s ≤
+    (itr T out k fun A s => Real.exp (θ * DD A s)) A s ≤
       (1 - 1 / (n : ℝ)) ^ k * Real.exp (θ * DD A s) + Kr (Fintype.card ι) := by
   have hK := Kr_ge (Fintype.card ι)
   set K := Kr (Fintype.card ι)
   obtain ⟨hq0, hq1⟩ := one_sub_inv n
   have key : ∀ (A : Fin n → Finset (Fin M)) (s : ι → Walker), Ok A s → Wf s →
-      ((T out)^[k] fun A s => Real.exp (θ * DD A s)) A s ≤
+      (itr T out k fun A s => Real.exp (θ * DD A s)) A s ≤
       (1 - 1 / (n : ℝ)) ^ k * Real.exp (θ * DD A s) + K * (1 - (1 - 1 / (n : ℝ)) ^ k) := by
-    induction k with
-    | zero => intro A s _ _; simp
+    induction k generalizing out with
+    | zero => intro A s _ _; simp [itr_zero]
     | succ k ih =>
       intro A s h hw
-      rw [iterate_succ_apply']
+      rw [itr_succ]
       refine (T_mono_succ (B' := fun A s => (fun A s => (1 - 1 / (n : ℝ)) ^ k *
         (fun A s => Real.exp (θ * DD A s)) A s) A s +
         (fun _ _ => K * (1 - (1 - 1 / (n : ℝ)) ^ k)) A s) hn out h
-        (fun j hj => ih _ _ (h.fresh fun hh => hj (mem_slots.2 hh)) hw)
-        fun a b A' z hl => ih _ _ (h.hop out hl) (hw.mv out _ _)).trans ?_
+        (fun j hj => ih _ _ _ (h.fresh fun hh => hj (mem_slots.2 hh)) hw)
+        fun a b A' z hl => ih _ _ _ (h.hop out hl) (hw.mv out _ _)).trans ?_
       rw [T_add, T_const, T_mul]
       have h3 := mul_le_mul_of_nonneg_left (T_exp hn out h0 h1 h) (pow_nonneg hq0 k)
       refine (add_le_add_left h3 _).trans (le_of_eq ?_)
