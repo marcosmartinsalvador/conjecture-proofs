@@ -5,6 +5,9 @@ file.
 
 ## 2026-12-24
 
+- **New partial result: [union-closed families of small VC dimension](conjectures/union_closed_vc_dimension/)**, a step towards Frankl's union-closed sets conjecture (1979), which stays open.
+  In a union-closed family of N sets with VC dimension d, some element lies in at least (1/2 − 5(d/ln N)(1 + ln(ln N/d)))·N of the sets, so the share tends to one half for each fixed d. For d ≤ 2 exactly one half was known (Wu and Peng, December 2026).
+  Checked in Lean from start to finish (statement sha256 `5e8057c5e8c906bd`, proof sha256 `f9447625d2ba9e0e`, 8 files).
 - **New partial result: [short directed cycles when there is no transitive triangle](conjectures/grzesik_transitive_triangle/)**, the case k = 1 of a conjecture of Grzesik (2017) that would imply the conjecture of Caccetta and Häggkvist (1978).
   An oriented graph on n vertices with no directed cycle of length at most l and no transitive triangle has a vertex of out-degree at most n/(l+1), for every l. The cases k ≥ 2 stay open, except k = 2, l = 3 (Grzesik).
   Checked in Lean from start to finish (statement sha256 `49f2b1a00472b954`, proof sha256 `19edd03ee8343293`, 7 files).
