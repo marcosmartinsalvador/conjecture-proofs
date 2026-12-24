@@ -3,7 +3,7 @@
 **Theorem.** For every d there is a number N₀(d) such that every finite union-closed family of at least N₀(d) sets with VC dimension at most d has an element in more than half of its sets.
 
 **The whole proof is checked in Lean.** This is a partial result on Frankl's union-closed sets conjecture (1979), which asks for one half in every family and stays open. For each d it leaves only the families with fewer than N₀(d) sets. Known before: about 40.43% in every family, and one half when d ≤ 2 (Wu and Peng, December 2026).
-A [newer page](../union_closed_loglog/) proves more by another method: there d may grow slowly with the family, and the bound on its size is much smaller. A [third page](../union_closed_vc_dimension/) has a slightly smaller share with an explicit bound. The proof and the Lean version were made with Claude.
+A [newer page](../union_closed_loglog/) contains this theorem, by another proof: there d may grow slowly with the family, and the bound on its size is much smaller. A [third page](../union_closed_vc_dimension/) has a slightly smaller share with an explicit bound. The proof and the Lean version were made with Claude.
 
 **Read:** [written proof](PROOF.md) · [idea of the proof](#idea-of-the-proof) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean)
 

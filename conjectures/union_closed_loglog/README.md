@@ -104,12 +104,14 @@ the titles and abstracts of 132 papers of May to December 2026 on union-closed f
 |---|---|---|
 | VC dimension at most 2: one half for families of every size, with all cases of equality. For any d: some element in about 1/d of the members | P. Wu and Q. Peng, ["Half-Frequency at VC Dimension Two and Entropy Barriers for Conditional Union Sampling in Union-Closed Families"](https://github.com/zxcipo753/union-closed-vc-two-and-pair-record-entropy-barriers) | December 2026 |
 | Lattices of breadth at most 2, of every size | V. Joshi and B. Waphare, "Frankl's Conjecture for a subclass of semimodular lattices", Categ. Gen. Algebr. Struct. Appl. 11, 197–206 | 2019 |
+| More than half when a family that shatters m elements has at most 3·2^(m−1) sets, apart from block cubes. The opposite end: few sets for the VC dimension | A. Ryabinky, [Zenodo 22417186](https://zenodo.org/records/22417186) | September 2026 |
+| A bound that gives more than half when the mean height of the family is below about 3 ln ln N. Small height is a different condition: with small breadth and many sets there are long chains | D. Ganz, [Hexagon 2612.04713](https://hexagonmath.org/abs/2612.04713) | December 2026 |
 | The entropy method | J. Gilmer, [arXiv:2211.09055](https://arxiv.org/abs/2211.09055) | 2022 |
 | About 40.43% for every family | B. Dumitru, [Hexagon 2612.04815](https://hexagonmath.org/abs/2612.04815); K. Wang, [Zenodo 25507433](https://zenodo.org/records/25507433) | December 2026 |
 | One half for families with at least half of all the subsets of the ground set; the opposite end, since a family of VC dimension d on n elements has only about n^d sets | I. Karpas, [arXiv:1708.01434](https://arxiv.org/abs/1708.01434) | 2017 |
 | The form of the conjecture for graphs | H. Bruhn, P. Charbit, O. Schaudt and J. A. Telle, [arXiv:1212.4175](https://arxiv.org/abs/1212.4175) | 2012 |
 
-**Not searched, or not readable:** MathSciNet, which does not open from the machines used here; the full text of the paper of Joshi and Waphare, of which only the abstract was read; and the PDF files behind the nearest Zenodo records, of which the record pages were read. If you know of earlier work, please [open an issue](../../README.md#corrections).
+**Not searched, or not readable:** MathSciNet, which does not open from the machines used here; the full text of the paper of Joshi and Waphare, of which only the abstract was read; and the PDF files behind the nearest Zenodo records and the Hexagon paper on height, of which only the abstracts were read. If you know of earlier work, please [open an issue](../../README.md#corrections).
 
 ## Files
 

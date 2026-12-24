@@ -1,4 +1,4 @@
-# Frankl's conjecture when d ln d is at most a small constant times ln ln N
+# Frankl's conjecture when (d+1) ln(d+2) is at most a small constant times ln ln N
 
 The whole theorem is checked in Lean; this is the proof for a reader. The Lean file for each step is named with it.
 
@@ -70,3 +70,5 @@ L > 32 C + 8 C exp(4(C+1)) + 5. That holds for L >= exp(53 C).
 
 The threshold exp(exp(O(d ln d))) has two sources: C = O(d ln d) in part B, which cannot be below order d (a product of d chains loses that much), and the step
 from C to exp(C) in part C, where a rare part of F has to carry the contradiction.
+
+The steps are tested on small families in `code/verify.py`. There the sums are below 1.4 q ln(q+1), so the constants 34 and 16800 are far from the truth.
