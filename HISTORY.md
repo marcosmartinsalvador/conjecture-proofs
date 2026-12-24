@@ -8,6 +8,10 @@ file.
 - **New partial result: [short directed cycles when there is no transitive triangle](conjectures/grzesik_transitive_triangle/)**, the case k = 1 of a conjecture of Grzesik (2017) that would imply the conjecture of Caccetta and Häggkvist (1978).
   An oriented graph on n vertices with no directed cycle of length at most l and no transitive triangle has a vertex of out-degree at most n/(l+1), for every l. The cases k ≥ 2 stay open, except k = 2, l = 3 (Grzesik).
   Checked in Lean from start to finish (statement sha256 `49f2b1a00472b954`, proof sha256 `19edd03ee8343293`, 7 files).
+- **New result: [a coin toss in Hibbard's deletion](conjectures/hibbard_deletion_coin/)**, a partial result on a conjecture of Eppinger (1983). Insert n random keys in a binary search tree, then any number of times delete a random key and insert a new random key.
+  If a fair coin decides at each deletion between the next larger and the next smaller key, the average depth of a key stays of order log n; with always the next larger key it grows to order √n ([the page on that rule](conjectures/hibbard_deletion/) now links here).
+  Still open: that the depth stays below that of a fresh random tree, taking turns in place of a coin, and the variant with a coin only for two nonempty subtrees.
+  Checked in Lean from start to finish (statement sha256 `5a9ac86abd5dd645`, proof sha256 `50a85554f564ad0a`, 35 files).
 - **Polyhedral surfaces of high genus is archived on Zenodo too** ([10.5281/zenodo.25605824](https://doi.org/10.5281/zenodo.25605824)), with the
   folder as it stood at commit `3bc5529` and what is needed to re-run the checker. Nothing about the result changed.
 - **New page, a known result: [squares of side 1/2, 1/3, 1/4, ... fill a rectangle](conjectures/meir_moser_squares/)**, the question of Meir and Moser (1968). There is a rectangle of area π²/6 − 1 that holds one square of side 1/n for every
