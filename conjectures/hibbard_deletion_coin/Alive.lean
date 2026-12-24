@@ -11,7 +11,7 @@ variable {n M : ℕ} [NeZero n] [NeZero M]
 
 /-- Compare two contact parts, also with different moves at the contact. -/
 lemma TC_mono (hn : 2 ≤ n) {ι : Type*} [Fintype ι] [DecidableEq ι] {tr tr' : Bool}
-    {out : ℤ → Bool} {u v : ι} {e : Bool}
+    {out : Way} {u v : ι} {e : Bool}
     {B B' : (Fin n → Finset (Fin M)) → (ι → Walker) → ℝ} {A : Fin n → Finset (Fin M)}
     {s : ι → Walker} (h : Ok A s)
     (hh : ∀ a b A3 zp zm zv, L3 (s a).loc (s v).loc e A A3 zp zm zv →
@@ -24,7 +24,7 @@ lemma TC_mono (hn : 2 ≤ n) {ι : Type*} [Fintype ι] [DecidableEq ι] {tr tr' 
   split_ifs with hj
   · have h3 := hj.choose_spec
     refine rv_mono hn h.ne (h.occ _) (h.occ v) fun A3 zp zm zv hl => ?_
-    refine div_le_div_of_nonneg_right (sum_le_sum fun b _ => ?_) (by norm_num)
+    refine sum_le_sum fun b _ => mul_le_mul_of_nonneg_left ?_ (out.wt_nonneg _)
     split_ifs with hc
     · rw [one_mul, one_mul]
       have := hh hj.choose b _ _ _ _ hl (by rw [h3]; exact hc)
@@ -32,29 +32,33 @@ lemma TC_mono (hn : 2 ≤ n) {ι : Type*} [Fintype ι] [DecidableEq ι] {tr tr' 
     · rw [zero_mul, zero_mul]
   · rw [zero_mul, zero_mul]
 
-lemma fc_succ (out : ℤ → Bool) (e : Bool) (w : ℕ)
+lemma TT_sum {κ : Type*} (s' : Finset κ) (κ0 κ1 : ℝ) (tr : Bool) (out : Way) (u v : Fin 2)
+    (e : Bool) (B : κ → (Fin n → Finset (Fin M)) → (Fin 2 → Walker) → ℝ) :
+    TT κ0 κ1 tr out u v e (fun A s => ∑ k ∈ s', B k A s) =
+      fun A s => ∑ k ∈ s', TT κ0 κ1 tr out u v e (B k) A s := by
+  classical
+  induction s' using Finset.induction_on with
+  | empty =>
+    funext A s
+    simp only [sum_empty]
+    have := TT_mul κ0 κ1 tr out u v e 0 (fun _ _ => (0 : ℝ)) A s
+    simpa using this
+  | insert a t ha ih =>
+    funext A s
+    simp only [sum_insert ha]
+    rw [TT_add, ih]
+
+lemma fc_succ (out : Way) (e : Bool) (w : ℕ)
     (B : (Fin n → Finset (Fin M)) → (Fin 2 → Walker) → ℝ) :
     fc out e (w + 1) B = fun A s => TT 0 1 true out 0 1 e B A s +
-      TT 1 0 true out 0 1 e (fc out e w B) A s := by
-  induction w with
-  | zero =>
-    funext A s
-    have h0 : fc out e 0 B = fun _ _ => 0 * 0 := by funext A s; simp [fc]
-    rw [h0, TT_mul 1 0 true out 0 1 e 0 (fun _ _ => 0)]
-    simp [fc]
-  | succ w ih =>
-    have h1 : ∀ m, fc out e (m + 1) B = fun A s => fc out e m B A s +
-        ((TT 1 0 true out 0 1 e)^[m] (TT 0 1 true out 0 1 e B)) A s := by
-      intro m; funext A s; unfold fc; rw [sum_range_succ]
-    funext A s
-    have e1 := congrFun (congrFun ih A) s
-    rw [h1 (w + 1)]
-    simp only at e1 ⊢
-    have e2 : TT 1 0 true out 0 1 e (fc out e (w + 1) B) A s = TT 1 0 true out 0 1 e
-        (fun A s => fc out e w B A s +
-          ((TT 1 0 true out 0 1 e)^[w] (TT 0 1 true out 0 1 e B)) A s) A s := by rw [h1 w]
-    rw [e2, TT_add, e1, iterate_succ_apply']
-    ring
+      TT 1 0 true out 0 1 e (fc out.sw e w B) A s := by
+  funext A s
+  have h1 : fc out.sw e w B = fun A s => ∑ k ∈ range w,
+      (itr (fun o => TT 1 0 true o 0 1 e) out.sw k (TT 0 1 true (out.sw.at k) 0 1 e B)) A s := rfl
+  rw [h1, TT_sum]
+  unfold fc
+  rw [sum_range_succ', add_comm]
+  rfl
 
 /-- The two walkers as lower and upper walker. -/
 def duo (e : Bool) : Fin 2 → Fin 2 := tri e ∘ two
@@ -62,7 +66,7 @@ def duo (e : Bool) : Fin 2 → Fin 2 := tri e ∘ two
 lemma duo_surj (e : Bool) : Surjective (duo e) := by cases e <;> decide
 
 /-- The mean gap does not drift. -/
-lemma gq_drift (hn : 16 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) (e : Bool) (w : ℕ)
+lemma gq_drift (hn : 16 ≤ n) (hnM : n ≤ M) (out : Way) (e : Bool) (w : ℕ)
     {A : Fin n → Finset (Fin M)} {s : Fin 2 → Walker} (h : Ok A s) :
     |E out w (fun _ s' => gq M e s') A s - gq M e s| ≤ 2000000 * (3 + DD A s) := by
   have h1 := gap_drift hn hnM out w (h.comp (duo e))
@@ -85,31 +89,32 @@ lemma one_add_le_fx {θ : ℝ} (h0 : 0 < θ) {d : ℝ} (hd : 0 ≤ d) :
   linarith
 
 /-- The fair gap against the gap without a contact. -/
-lemma gap_split (hn : 16 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) {e : Bool} {θ : ℝ} (h0 : 0 < θ)
+lemma gap_split (hn : 16 ≤ n) (hnM : n ≤ M) (out : Way) {e : Bool} {θ : ℝ} (h0 : 0 < θ)
     (r : ℕ) : ∀ (A : Fin n → Finset (Fin M)) (s : Fin 2 → Walker), PC 0 1 e A s →
       E out r (fun _ s' => gq M e s') A s ≤
-        ((TT 1 0 true out 0 1 e)^[r] fun _ s' => gq M e s') A s +
+        (itr (fun o => TT 1 0 true o 0 1 e) out r fun _ s' => gq M e s') A s +
           2 * 10 ^ 7 * (1 + 1 / θ) * fc out e r (fx θ) A s := by
-  have hn2 : 2 ≤ n := by omega
-  have hn3 : 3 ≤ n := by omega
+  have hn2 : 2 ≤ n := by have := N0_ge'; omega
+  have hn3 : 3 ≤ n := by have := N0_ge'; omega
   have hcl := cl_pc (M := M) hn3 out (u := (0 : Fin 2)) (v := 1) (by decide) e
   have hM := M_pos' (M := M)
   set K : ℝ := 2 * 10 ^ 7 * (1 + 1 / θ) with hK
-  induction r with
+  induction r generalizing out with
   | zero =>
     intro A s h
     rw [E_zero, cav_const h.ok.ne]
-    simp [fc]
+    simp [fc, itr_zero]
   | succ r ih =>
     intro A s h
-    rw [← TT_fair hn2 out 0 1 e r _ h.ok, TT_split, ← TT_kill, iterate_succ_apply', fc_succ]
-    have h1 := TT_class hn2 zero_le_one le_rfl hcl ih h
+    rw [← TT_fair hn2 out 0 1 e r _ h.ok, TT_split, ← TT_kill, itr_succ, fc_succ]
+    have h1 := TT_class hn2 zero_le_one le_rfl hcl (ih out.sw hcl) h
     rw [TT_add, TT_mul] at h1
-    have h2 : TT 0 1 false out 0 1 e (E out r fun _ s' => gq M e s') A s ≤
+    have h2 : TT 0 1 false out 0 1 e (E out.sw r fun _ s' => gq M e s') A s ≤
         TT 0 1 true out 0 1 e (fun A s => K * fx θ A s) A s := by
       refine TC_mono hn2 h.ok fun a b A3 zp zm zv hl hc => ?_
       have g1 := (h.gap (by decide) false out b hl).2.2.2.2 hc
-      have g2 := gq_drift hn hnM out e r (h.ok.stt hn3 false out (u := (0 : Fin 2)) (v := 1) b hl)
+      have g2 := gq_drift hn hnM out.sw e r
+        (h.ok.stt hn3 false out (u := (0 : Fin 2)) (v := 1) b hl)
       have g3 := (DD_stt (A3 := A3) h.ok false out 0 1 a e b zp zm zv).2
       have g4 := (DD_stt (A3 := A3) h.ok true out 0 1 a e b zp zm zv).1
       have g5 := hl.len (s := s) hnM (by simp only [Fintype.card_fin]; omega)
@@ -139,12 +144,12 @@ lemma gap_split (hn : 16 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) {e : Bool} 
     linarith
 
 /-- Cauchy and Schwarz for the killed walkers. -/
-lemma kill_cs (hn : 3 ≤ n) (out : ℤ → Bool) {e : Bool} (r : ℕ) {A : Fin n → Finset (Fin M)}
+lemma kill_cs (hn : 3 ≤ n) (out : Way) {e : Bool} (r : ℕ) {A : Fin n → Finset (Fin M)}
     {s : Fin 2 → Walker} (h : PC 0 1 e A s) (l : ℝ) :
-    2 * l * ((TT 1 0 true out 0 1 e)^[r] fun _ s' => gq M e s') A s -
+    2 * l * (itr (fun o => TT 1 0 true o 0 1 e) out r fun _ s' => gq M e s') A s -
       l ^ 2 * E out r (fun _ s' => gq M e s' ^ 2) A s ≤
-      ((TT 1 0 true out 0 1 e)^[r] fun _ _ => 1) A s := by
-  have hn2 : 2 ≤ n := by omega
+      (itr (fun o => TT 1 0 true o 0 1 e) out r fun _ _ => 1) A s := by
+  have hn2 : 2 ≤ n := by have := N0_ge'; omega
   have hcl := cl_pc (M := M) hn out (u := (0 : Fin 2)) (v := 1) (by decide) e
   have h1 := kill_le_E hn out 0 1 e (B := fun _ s' => gq M e s' ^ 2)
     (F := fun _ s' => gq M e s' ^ 2) (fun _ _ => sq_nonneg _)
@@ -158,9 +163,9 @@ lemma kill_cs (hn : 3 ≤ n) (out : ℤ → Bool) {e : Bool} (r : ℕ) {A : Fin 
 
 /-- **Far walkers.** -/
 theorem alive_far : ∃ L : ℕ, ∃ c : ℝ, 1 ≤ L ∧ 0 < c ∧ c ≤ 1 ∧ ∀ (n M : ℕ) [NeZero n] [NeZero M],
-    4 * L0 + 4 ≤ n → n ≤ M → ∀ (out : ℤ → Bool) (e : Bool) (r : ℕ) (A : Fin n → Finset (Fin M))
+    N0 ≤ n → n ≤ M → ∀ (out : Way) (e : Bool) (r : ℕ) (A : Fin n → Finset (Fin M))
       (s : Fin 2 → Walker), PC 0 1 e A s → (L : ℝ) ≤ gq M e s → DD A s ≤ 1 / 2 →
-        c / tt n r ≤ ((TT 1 0 true out 0 1 e)^[r] fun _ _ => 1) A s := by
+        c / tt n r ≤ (itr (fun o => TT 1 0 true o 0 1 e) out r fun _ _ => 1) A s := by
   obtain ⟨C, hC1, hC⟩ := first_contact (θ := 1 / 40) (by norm_num) (by norm_num)
   have hCg : 0 < Cg := by
     unfold Cg; have := Cg0_pos; have := Cm_pos; have := Kr_ge 3; positivity
@@ -174,7 +179,7 @@ theorem alive_far : ∃ L : ℕ, ∃ c : ℝ, 1 ≤ L ∧ 0 < c ∧ c ≤ 1 ∧ 
     exact_mod_cast this
   · rw [div_le_one (by positivity)]; linarith
   intro n M _ _ hn hnM out e r A s h hg hD
-  have hn16 : 16 ≤ n := by unfold L0 at hn; omega
+  have hn16 : 16 ≤ n := by have := N0_ge'; omega
   have hD0 := DD_nonneg A s
   have ht := tt_pos n r
   have ht1 := one_le_tt n r
@@ -183,10 +188,10 @@ theorem alive_far : ∃ L : ℕ, ∃ c : ℝ, 1 ≤ L ∧ 0 < c ∧ c ≤ 1 ∧ 
   have h2 := (hC n M hn hnM out e r A s h).1
   have h3 := (abs_le.1 (gq_drift hn16 hnM out e r h.ok)).1
   have h4 := gq_sq hn hnM out r h
-  have h5 := kill_cs (by omega) out r h (1 / (2 * Q * tt n r * g))
+  have h5 := kill_cs (by have := N0_ge'; omega) out r h (1 / (2 * Q * tt n r * g))
   rw [← hgdef] at h2 h3 h4
   rw [← hK] at h1
-  set ψ := ((TT 1 0 true out 0 1 e)^[r] fun _ s' => gq M e s') A s
+  set ψ := (itr (fun o => TT 1 0 true o 0 1 e) out r fun _ s' => gq M e s') A s
   set E2 := E out r (fun _ s' => gq M e s' ^ 2) A s
   have hfx : fx (1 / 40) A s ≤ 2 := by
     unfold fx

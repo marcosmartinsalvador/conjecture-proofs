@@ -202,11 +202,11 @@ lemma one_names (P : ℕ → Prop) (κ : Fin (n + T) → ℕ) (i : Fin T → Fin
   exact (h.ord.cnt (h.brun fun _ => rfl) P).symm
 
 /-- The pairs whose stamp is from the first keys. -/
-theorem total_first (n T : ℕ) :
-    total false n T (fun x => x < n) ≤ all n T * (n * (1 + Real.log n)) := by
+theorem total_first (o : Way) (n T : ℕ) :
+    total false o n T (fun x => x < n) ≤ all n T * (n * (1 + Real.log n)) := by
   classical
-  have h1 : ∀ τ : Equiv.Perm (Fin n), total false n T (fun x => x < n) =
-      ∑ σ : Equiv.Perm (Fin (n + T)), ∑ i : Fin T → Fin n, ∑ ε : Fin T → Bool,
+  have h1 : ∀ τ : Equiv.Perm (Fin n), total false o n T (fun x => x < n) =
+      ∑ σ : Equiv.Perm (Fin (n + T)), ∑ i : Fin T → Fin n, ∑ ε : Fin T → Bool, o.sq ε *
         (cnt (fun x => x < n) (krun (fst fun k => (σ k : ℕ)) (lst (fun k => (σ k : ℕ)) i ε))
           (brun n (fst fun k => (σ k : ℕ)) (fun k => (τ k : ℕ))
             (lst (fun k => (σ k : ℕ)) i ε)) : ℝ) := by
@@ -215,27 +215,30 @@ theorem total_first (n T : ℕ) :
     symm
     rw [← Equiv.sum_comp (Equiv.mulRight (names T τ))]
     refine sum_congr rfl fun σ _ => ?_
-    exact (sum_congr rfl fun i _ => sum_congr rfl fun ε _ => congrArg Nat.cast
+    exact (sum_congr rfl fun i _ => sum_congr rfl fun ε _ => congrArg (fun q : ℕ => o.sq ε * (q : ℝ))
       (one_names (fun x => x < n) (fun k => (σ k : ℕ)) i ε τ).symm).trans
         (Equiv.sum_comp (Equiv.arrowCongr (Equiv.refl (Fin T)) τ) fun i => ∑ ε : Fin T → Bool,
-          (one false (fun x => x < n) (fun k => (σ k : ℕ)) i ε : ℝ))
-  have h2 : (n.factorial : ℝ) * total false n T (fun x => x < n) ≤
+          o.sq ε * (one false (fun x => x < n) (fun k => (σ k : ℕ)) i ε : ℝ))
+  have h2 : (n.factorial : ℝ) * total false o n T (fun x => x < n) ≤
       n.factorial * (all n T * (n * (1 + Real.log n))) := by
-    have h3 : (n.factorial : ℝ) * total false n T (fun x => x < n) =
-        ∑ _τ : Equiv.Perm (Fin n), total false n T (fun x => x < n) := by
+    have h3 : (n.factorial : ℝ) * total false o n T (fun x => x < n) =
+        ∑ _τ : Equiv.Perm (Fin n), total false o n T (fun x => x < n) := by
       rw [sum_const, card_univ, Fintype.card_perm, Fintype.card_fin, nsmul_eq_mul]
     rw [h3, sum_congr rfl fun τ _ => h1 τ, sum_comm]
-    calc _ ≤ ∑ _σ : Equiv.Perm (Fin (n + T)), ∑ _i : Fin T → Fin n, ∑ _ε : Fin T → Bool,
-          (n.factorial : ℝ) * (n * (1 + Real.log n)) := by
+    calc _ ≤ ∑ _σ : Equiv.Perm (Fin (n + T)), ∑ _i : Fin T → Fin n, ∑ ε : Fin T → Bool,
+          o.sq ε * ((n.factorial : ℝ) * (n * (1 + Real.log n))) := by
           refine sum_le_sum fun σ _ => ?_
           rw [sum_comm]
           refine sum_le_sum fun i _ => ?_
           rw [sum_comm]
-          exact sum_le_sum fun ε _ => first_pairs
-            ((fresh_of (κ := fun k => (σ k : ℕ)) (Fin.val_injective.comp σ.injective)).good i ε)
+          refine sum_le_sum fun ε _ => ?_
+          rw [← mul_sum]
+          exact mul_le_mul_of_nonneg_left (first_pairs
+            ((fresh_of (κ := fun k => (σ k : ℕ)) (Fin.val_injective.comp σ.injective)).good i ε))
+            (o.sq_nonneg ε)
       _ = _ := by
-          simp only [sum_const, card_univ, Fintype.card_perm, Fintype.card_fin, Fintype.card_fun,
-            Fintype.card_bool, nsmul_eq_mul, all]
+          simp only [o.sq_const, sum_const, card_univ, Fintype.card_perm, Fintype.card_fin,
+            Fintype.card_fun, nsmul_eq_mul, all]
           push_cast
           ring
   exact le_of_mul_le_mul_left h2 (by exact_mod_cast n.factorial_pos)

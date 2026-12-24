@@ -1,4 +1,4 @@
-import conjectures.hibbard_deletion_coin.Moments
+import conjectures.hibbard_deletion_coin.Drift
 
 /-! One walker is not too fast. -/
 
@@ -18,7 +18,7 @@ lemma K3_ge {r : ℕ} {κ : ℝ} (hκ : 0 ≤ κ) : 1 ≤ K3 r κ := by
   nlinarith
 
 /-- A bound for one update in terms of what is known. -/
-lemma T_le_exp (hn : 2 ≤ n) (out : ℤ → Bool) {θ θ' : ℝ} (h0 : 0 ≤ θ) (h1 : θ ≤ 1 / 2)
+lemma T_le_exp (hn : 2 ≤ n) (out : Way) {θ θ' : ℝ} (h0 : 0 ≤ θ) (h1 : θ ≤ 1 / 2)
     (h0' : 0 ≤ θ') (h1' : θ' ≤ 1 / 2)
     {B : (Fin n → Finset (Fin M)) → (ι → Walker) → ℝ}
     {A : Fin n → Finset (Fin M)} {s : ι → Walker} (h : Ok A s) {a C κ C' : ℝ} (hC : 0 ≤ C)
@@ -49,9 +49,7 @@ lemma T_le_exp (hn : 2 ≤ n) (out : ℤ → Bool) {θ θ' : ℝ} (h0 : 0 ≤ θ
       have h4 := mul_le_mul_of_nonneg_left (hopE_exp h0' h1' (s i).loc b (slots n s) A) hC'
       unfold DD
       linarith
-    unfold hop2
-    rw [Fintype.sum_bool]
-    linarith [h2 true, h2 false]
+    exact out.sum_le h2
   refine (T_le out hf hop).trans ?_
   have h3 : ∑ j ∈ (slots n s)ᶜ, (a + C * Real.exp (θ * (DD A s - cj A j))) ≤
       ∑ j ∈ (slots n s)ᶜ, (a + C * Real.exp (θ * DD A s) * (1 - θ * cj A j / 2)) := by
@@ -126,7 +124,7 @@ noncomputable def sqF (r : ℝ) (_ : Fin n → Fin M) (s : Unit → Walker) : �
 noncomputable def rsF (r : ℝ) (_ : Fin n → Fin M) (s : Unit → Walker) : ℝ :=
   (((s ()).rest : ℝ) / M - r) ^ 2
 
-lemma sqF_expand (out : ℤ → Bool) (w : ℕ) (r q : ℝ) {A : Fin n → Finset (Fin M)}
+lemma sqF_expand (out : Way) (w : ℕ) (r q : ℝ) {A : Fin n → Finset (Fin M)}
     (hA : ∀ i, (A i).Nonempty) (s : Unit → Walker) :
     E out w (sqF r) A s = E out w (sqF q) A s + 2 * (q - r) * (E out w locF A s - q) +
       (q - r) ^ 2 := by
@@ -137,36 +135,15 @@ lemma sqF_expand (out : ℤ → Bool) (w : ℕ) (r q : ℝ) {A : Fin n → Finse
   rw [h, E_add, E_add, E_mul, E_const out w _ hA]
   ring
 
-/-- The step of a hop, in units of the mean distance. -/
-lemma loc_hop {s : ι → Walker} (out : ℤ → Bool) (i : ι)
-    (b : Bool) (z : ℕ) :
-    (((mv out (slot n (s i).loc) (sg b * z) s) i).loc : ℝ) / M =
-      (s i).loc / M + sg b * (z / M) := by
-  simp only [mv, if_true, Walker.go]
-  push_cast; ring
-
-lemma abs_sg (b : Bool) : |(sg b : ℝ)| = 1 := by cases b <;> simp [sg]
-lemma sg_sq (b : Bool) : (sg b : ℝ) ^ 2 = 1 := by cases b <;> simp [sg]
-
-/-- The length of a hop, bounded by what is known after it. -/
-lemma hop_len {A A' : Fin n → Finset (Fin M)} {s : ι → Walker} (hnM : n ≤ M)
-    (hι : 2 * (Fintype.card ι + 1) ≤ n) {i : ι} {b : Bool} {z : ℕ}
-    (hl : Leaf (s i).loc b A A' z) :
-    (z : ℝ) / M ≤ 1 + 2 * D (insert (slot n ((s i).loc + sg b * z)) (slots n s)) A' := by
-  refine hl.dist_le hnM ?_
-  have h8 := card_insert_le (slot n ((s i).loc + sg b * z)) (slots n s)
-  have h9 := card_slots_le (n := n) s
-  omega
-
 /-- The constants of the speed lemma. -/
 noncomputable def Cv : ℝ := 2 * 10 ^ 15 * K3 1 1
 
 /-- **One walker is not too fast.** -/
-lemma speed (hn : 16 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) (w : ℕ) :
+lemma speed (hn : 16 ≤ n) (hnM : n ≤ M) (out : Way) (w : ℕ) :
     ∀ (A : Fin n → Finset (Fin M)) (s : Unit → Walker), Ok A s →
       E out w (sqF ((s ()).loc / M)) A s ≤ Cv * (w / n) + 2 * 10 ^ 15 * ex (DD A s) := by
   have hn0 : (0 : ℝ) < n := by exact_mod_cast Nat.pos_of_neZero n
-  induction w with
+  induction w generalizing out with
   | zero =>
     intro A s h
     have h1 : E out 0 (sqF ((s ()).loc / M) : (Fin n → Fin M) → _ → ℝ) A s = 0 := by
@@ -178,21 +155,21 @@ lemma speed (hn : 16 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) (w : ℕ) :
   | succ w ih =>
     intro A s h
     rw [E_succ (by omega) out w _ h]
-    have h2 := T_le_exp (B := E out w (sqF ((s ()).loc / M))) (θ := 1 / 8) (θ' := 1 / 8)
+    have h2 := T_le_exp (B := E out.sw w (sqF ((s ()).loc / M))) (θ := 1 / 8) (θ' := 1 / 8)
       (a := Cv * (w / n)) (C := 2 * 10 ^ 15) (κ := 1) (C' := 10 ^ 15) (by omega) out
       (by norm_num) (by norm_num) (by norm_num) (by norm_num) h (by norm_num) le_rfl
       (by norm_num) (fun j hj => by
-        have h3 := ih _ s (h.fresh fun hh => hj (mem_slots.2 hh))
+        have h3 := ih out.sw _ s (h.fresh fun hh => hj (mem_slots.2 hh))
         rw [DD_fresh hj] at h3
         exact h3)
       (fun i b A' z hl => by
         obtain rfl : i = () := rfl
         have h3 := h.hop out hl
-        have h4 := ih _ _ h3
-        have h5 := drift hn hnM out w h3
+        have h4 := ih out.sw _ _ h3
+        have h5 := drift hn hnM out.sw w h3
         have h6 := DD_hop h out hl
         have h7 := hop_len hnM (by simp only [Fintype.card_unit]; omega) hl
-        rw [sqF_expand (A := update A' (slot n (s ()).loc) univ) out w _
+        rw [sqF_expand (A := update A' (slot n (s ()).loc) univ) out.sw w _
           (((mv out (slot n (s ()).loc) (sg b * z) s) ()).loc / M) h3.ne]
         rw [loc_hop] at h4 h5 ⊢
         set t := D (insert (slot n ((s ()).loc + sg b * z)) (slots n s)) A' with ht
@@ -200,7 +177,7 @@ lemma speed (hn : 16 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) (w : ℕ) :
         have h8 := ex_mono h6
         have h9 := sq_le_ex ht0
         have h10 : (0 : ℝ) ≤ z / M := by positivity
-        generalize E out w locF (update A' (slot n (s ()).loc) univ)
+        generalize E out.sw w locF (update A' (slot n (s ()).loc) univ)
           (mv out (slot n (s ()).loc) (sg b * z) s) - ((s ()).loc / M + sg b * (z / M)) = χ at *
         have h11 : |χ| ≤ 1000000 * (1 + t) := h5.trans (by linarith)
         have h12 : χ ^ 2 ≤ (1000000 * (1 + t)) ^ 2 := sq_le_sq' (abs_le.1 h11).1 (abs_le.1 h11).2
@@ -226,11 +203,11 @@ lemma speed (hn : 16 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) (w : ℕ) :
     ring
 
 /-- The bound for the walker that may be stopped, as long as it is not. -/
-noncomputable def gS (out : ℤ → Bool) (w : ℕ) (r : ℝ) (A : Fin n → Finset (Fin M))
+noncomputable def gS (out : Way) (w : ℕ) (r : ℝ) (A : Fin n → Finset (Fin M))
     (s : Unit → Walker) : ℝ :=
   2 * E out w (sqF r) A s + 10 ^ 15 * Kr 1 * (w / n) + 10 ^ 15 * ex (DD A s)
 
-lemma gS_ge (hn : 16 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) (w : ℕ) (r : ℝ)
+lemma gS_ge (hn : 16 ≤ n) (hnM : n ≤ M) (out : Way) (w : ℕ) (r : ℝ)
     {A : Fin n → Finset (Fin M)} {s : Unit → Walker} (h : Ok A s) :
     ((s ()).loc / M - r) ^ 2 ≤ gS out w r A s := by
   unfold gS
@@ -251,12 +228,12 @@ lemma gS_ge (hn : 16 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) (w : ℕ) (r : 
   nlinarith
 
 /-- The walker that may be stopped is not too fast either. -/
-lemma stop_aux (hn : 16 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) (r : ℝ) (w : ℕ) :
+lemma stop_aux (hn : 16 ≤ n) (hnM : n ≤ M) (out : Way) (r : ℝ) (w : ℕ) :
     ∀ (A : Fin n → Finset (Fin M)) (s : Unit → Walker), Ok A s → Wf s →
       E out w (rsF r) A s ≤
         if (s ()).live then gS out w r A s else ((s ()).rest / M - r) ^ 2 := by
   have hn0 : (0 : ℝ) < n := by exact_mod_cast Nat.pos_of_neZero n
-  induction w with
+  induction w generalizing out with
   | zero =>
     intro A s h hw
     have h1 : E out 0 (rsF r : (Fin n → Fin M) → _ → ℝ) A s = ((s ()).rest / M - r) ^ 2 := by
@@ -269,13 +246,13 @@ lemma stop_aux (hn : 16 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) (r : ℝ) (w
     intro A s h hw
     rw [E_succ (by omega) out w _ h]
     split_ifs with hl
-    · have h1 : T out (E out w (rsF r)) A s ≤ T out (gS out w r) A s := by
+    · have h1 : T out (E out.sw w (rsF r)) A s ≤ T out (gS out.sw w r) A s := by
         refine T_mono_succ (by omega) out h (fun j hj => ?_) fun a b A' z hl2 => ?_
-        · have := ih _ s (h.fresh fun hh => hj (mem_slots.2 hh)) hw
+        · have := ih out.sw _ s (h.fresh fun hh => hj (mem_slots.2 hh)) hw
           rwa [if_pos hl] at this
         · obtain rfl : a = () := rfl
           have h3 := h.hop out hl2
-          have h4 := ih _ _ h3 (hw.mv out _ _)
+          have h4 := ih out.sw _ _ h3 (hw.mv out _ _)
           split_ifs at h4 with h5
           · exact h4
           · refine h4.trans ?_
@@ -283,10 +260,10 @@ lemma stop_aux (hn : 16 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) (r : ℝ) (w
                 ((mv out (slot n (s ()).loc) (sg b * z) s) ()).loc := by
               simp [mv, Walker.go, hl]
             rw [h6]
-            exact gS_ge hn hnM out w r h3
+            exact gS_ge hn hnM out.sw w r h3
       refine h1.trans ?_
-      have h2 : gS (n := n) (M := M) out w r = fun A s =>
-          (fun A s => (fun A s => 2 * E out w (sqF r) A s) A s +
+      have h2 : gS (n := n) (M := M) out.sw w r = fun A s =>
+          (fun A s => (fun A s => 2 * E out.sw w (sqF r) A s) A s +
             (fun _ _ => 10 ^ 15 * Kr 1 * ((w : ℝ) / n)) A s) A s +
             (fun A s => 10 ^ 15 * (fun A s => Real.exp (1 / 8 * DD A s)) A s) A s := rfl
       rw [h2, T_add, T_add, T_const, T_mul, T_mul, ← E_succ (by omega) out w _ h]
@@ -300,13 +277,13 @@ lemma stop_aux (hn : 16 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) (r : ℝ) (w
           10 ^ 15 * Kr 1 * ((w : ℝ) / n) + 10 ^ 15 * (Kr 1 / n) := by push_cast; ring
       rw [h5]
       linarith
-    · have h1 : T out (E out w (rsF r)) A s ≤
+    · have h1 : T out (E out.sw w (rsF r)) A s ≤
           T out (fun _ _ => ((s ()).rest / M - r) ^ 2) A s := by
         refine T_mono_succ (by omega) out h (fun j hj => ?_) fun a b A' z hl2 => ?_
-        · have := ih _ s (h.fresh fun hh => hj (mem_slots.2 hh)) hw
+        · have := ih out.sw _ s (h.fresh fun hh => hj (mem_slots.2 hh)) hw
           rwa [if_neg hl] at this
         · obtain rfl : a = () := rfl
-          have h4 := ih _ _ (h.hop out hl2) (hw.mv out _ _)
+          have h4 := ih out.sw _ _ (h.hop out hl2) (hw.mv out _ _)
           have h5 : ((mv out (slot n (s ()).loc) (sg b * z) s) ()).live = false := by
             simp [mv, Walker.go, hl]
           have h6 : ((mv out (slot n (s ()).loc) (sg b * z) s) ()).rest = (s ()).rest := by
@@ -317,7 +294,7 @@ lemma stop_aux (hn : 16 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) (r : ℝ) (w
 /-- The constant for a walker that may be stopped. -/
 noncomputable def Cs : ℝ := 2 * Cv + 10 ^ 15 * Kr 1 + 5 * 10 ^ 15
 
-lemma stop (hn : 16 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) (w : ℕ)
+lemma stop (hn : 16 ≤ n) (hnM : n ≤ M) (out : Way) (w : ℕ)
     {A : Fin n → Finset (Fin M)} {s : Unit → Walker} (h : Ok A s) (hw : Wf s) :
     E out w (rsF ((s ()).rest / M)) A s ≤ Cs * (w / n + ex (DD A s)) := by
   have h1 := stop_aux hn hnM out ((s ()).rest / M) w A s h hw
@@ -343,7 +320,7 @@ lemma stop (hn : 16 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) (w : ℕ)
 noncomputable def wS (r : ℝ) (A : Fin n → Finset (Fin M)) (s : Unit → Walker) : ℝ :=
   ((s ()).rest / M - r) ^ 2 * ex (DD A s)
 
-lemma T_wS (hn : 16 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) (r : ℝ)
+lemma T_wS (hn : 16 ≤ n) (hnM : n ≤ M) (out : Way) (r : ℝ)
     {A : Fin n → Finset (Fin M)} {s : Unit → Walker} (h : Ok A s) (hw : Wf s) :
     T out (wS r) A s ≤ (1 - 1 / n) * wS r A s +
       (K3 1 2 * ((s ()).rest / M - r) ^ 2 + 2048 * Real.exp (1 / 4 * DD A s)) / n := by
@@ -403,9 +380,9 @@ lemma T_wS (hn : 16 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) (r : ℝ)
 noncomputable def Cw : ℝ := K3 1 2 * Cs + 2048 * (1 + Kr 1)
 
 /-- The weighted square of the way after `k` updates. -/
-lemma weighted (hn : 16 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) (m : ℕ)
+lemma weighted (hn : 16 ≤ n) (hnM : n ≤ M) (out : Way) (m : ℕ)
     {A : Fin n → Finset (Fin M)} {s : Unit → Walker} (h : Ok A s) (hw : Wf s) :
-    ((T out)^[m] (wS ((s ()).rest / M))) A s ≤
+    (itr T out m (wS ((s ()).rest / M))) A s ≤
       Cw * (m / n + Real.exp (1 / 4 * DD A s)) := by
   have hn0 : (0 : ℝ) < n := by exact_mod_cast Nat.pos_of_neZero n
   have hn1 : (1 : ℝ) ≤ n := by exact_mod_cast Nat.pos_of_neZero n
@@ -417,23 +394,23 @@ lemma weighted (hn : 16 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) (m : ℕ)
   have hK3 := K3_ge (r := 1) (κ := 2) (by norm_num)
   have hE1 : 1 ≤ Real.exp (1 / 4 * DD A s) := Real.one_le_exp (by positivity)
   have hE2 : ex (DD A s) ≤ Real.exp (1 / 4 * DD A s) := by unfold ex; gcongr; norm_num
-  have key : ∀ k ≤ m, ((T out)^[k] (wS r)) A s ≤ Cw * (m / n + Real.exp (1 / 4 * DD A s)) := by
+  have key : ∀ k ≤ m, (itr T out k (wS r)) A s ≤ Cw * (m / n + Real.exp (1 / 4 * DD A s)) := by
     intro k
     induction k with
     | zero =>
       intro _
       have : wS r A s = 0 := by unfold wS; rw [← hr]; ring
-      simp only [iterate_zero, id, this]
+      simp only [itr_zero, this]
       unfold Cw; positivity
     | succ k ih =>
       intro hk
       have h1 := ih (by omega)
-      rw [iterate_succ_apply]
-      have h2 := T_iter_mono (B := T out (wS r)) (B' := fun A s =>
+      rw [itr_last]
+      have h2 := T_iter_mono (B := T (out.at k) (wS r)) (B' := fun A s =>
         (fun A s => (1 - 1 / (n : ℝ)) * wS r A s) A s +
         (fun A s => (fun A s => K3 1 2 / n * (fun _ s => ((s ()).rest / M - r) ^ 2) A s) A s +
           (fun A s => 2048 / n * (fun A s => Real.exp (1 / 4 * DD A s)) A s) A s) A s)
-        (by omega) out k (fun A s h hw => (T_wS hn hnM out r h hw).trans (le_of_eq (by ring)))
+        (by omega) out k (fun A s h hw => (T_wS hn hnM (out.at k) r h hw).trans (le_of_eq (by ring)))
         A s h hw
       refine h2.trans ?_
       rw [T_iter_add, T_iter_add, T_iter_mul, T_iter_mul, T_iter_mul]
@@ -446,9 +423,9 @@ lemma weighted (hn : 16 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) (m : ℕ)
       have h8 := T_iter_exp (θ := 1 / 4) (by omega) out (by norm_num) (by norm_num) k h hw
       simp only [Fintype.card_unit] at h8
       have hkm : (k : ℝ) / n ≤ m / n := by gcongr; omega
-      set X := ((T out)^[k] fun _ s => ((s ()).rest / M - r : ℝ) ^ 2) A s
-      set Y := ((T out)^[k] fun A s => Real.exp (1 / 4 * DD A s)) A s
-      set W := ((T out)^[k] (wS r)) A s
+      set X := (itr T out k fun _ s => ((s ()).rest / M - r : ℝ) ^ 2) A s
+      set Y := (itr T out k fun A s => Real.exp (1 / 4 * DD A s)) A s
+      set W := (itr T out k (wS r)) A s
       set u := (m : ℝ) / n
       set e := Real.exp (1 / 4 * DD A s)
       have hu : 0 ≤ u := by positivity

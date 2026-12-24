@@ -13,7 +13,7 @@ variable {n M : ℕ} [NeZero n] [NeZero M]
 def quad (out : ℤ → Bool) (c : Fin n → Fin M) (a : Fin n) (s : Fin 2 → Walker) : Fin 4 → Walker :=
   ![s 0, s 1, mk out (pos a (c a)), mk out (pos a (c a) + next c a true)]
 
-lemma quad_avg {A : Fin n → Finset (Fin M)} (hA : ∀ i, (A i).Nonempty) (out : ℤ → Bool)
+lemma quad_avg {A : Fin n → Finset (Fin M)} (hA : ∀ i, (A i).Nonempty) (out : Way)
     (a : Fin n) (s : Fin 2 → Walker) (F : (Fin n → Fin M) → (Fin 4 → Walker) → ℝ)
     {β : Fin M → ℝ}
     (h : ∀ u ∈ A a, hopE (pos a u) true (update A a {u}) (fun A' z => cav A' fun c =>
@@ -32,7 +32,7 @@ lemma quad_avg {A : Fin n → Finset (Fin M)} (hA : ∀ i, (A i).Nonempty) (out 
   simp [sg]
 
 /-- The state after the hop to the next key. -/
-lemma quad_state (hn : 8 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) {A : Fin n → Finset (Fin M)}
+lemma quad_state (hn : 8 ≤ n) (hnM : n ≤ M) (out : Way) {A : Fin n → Finset (Fin M)}
     {a : Fin n} {u : Fin M} (hu : u ∈ A a) {s : Fin 2 → Walker} {e : Bool} (hs : PC 0 1 e A s)
     {A' : Fin n → Finset (Fin M)} {z : ℕ}
     (h : Leaf (pos a u) true (update A a {u}) A' z) :
@@ -95,17 +95,17 @@ lemma H4_le {A : Fin n → Finset (Fin M)} {s : Fin 4 → Walker}
 
 set_option maxHeartbeats 1000000 in
 /-- What a cell contributes, seen from the time when the keys of the window are all there. -/
-theorem phase2_far4 : ∃ N : ℕ, ∃ C : ℝ, 4 * L0 + 4 ≤ N ∧ 1 ≤ C ∧
-    ∀ (n M : ℕ) [NeZero n] [NeZero M], N ≤ n → n ≤ M → ∀ (out : ℤ → Bool) (e : Bool) (w : ℕ)
+theorem phase2_far4 : ∃ N : ℕ, ∃ C : ℝ, N0 ≤ N ∧ 1 ≤ C ∧
+    ∀ (n M : ℕ) [NeZero n] [NeZero M], N ≤ n → n ≤ M → ∀ (out : Way) (e : Bool) (w : ℕ)
       (z : ℤ) (A : Fin n → Finset (Fin M)) (s : Fin 2 → Walker), PC 0 1 e A s →
-        cav A (fun c => ∑ a, ((QQ 1 1 true out 0 1 e)^[w] (farF4 (tt n w) z)) c (quad out c a s)) ≤
+        cav A (fun c => ∑ a, (itr (fun o => QQ 1 1 true o 0 1 e) out w (farF4 (tt n w) z)) c (quad out c a s)) ≤
           C * (Real.exp (1 / 2 * DD A s) +
             (((s 1).rest : ℝ) / M - z / M) ^ 2 * ex (DD A s) / tt n w ^ 2) := by
   obtain ⟨N, C, hN, hC1, hE⟩ := E_far4
   refine ⟨N, 21120 * C, hN, by linarith, ?_⟩
   intro n M _ _ hNn hnM out e w z A s hs
   have hn := hN.trans hNn
-  have hn7 : 8 ≤ n := by unfold L0 at hn; omega
+  have hn7 : 8 ≤ n := by have := N0_ge'; omega
   have hC : 0 < C := by linarith
   have hA := hs.ok.ne
   set d := DD A s with hd
@@ -118,7 +118,7 @@ theorem phase2_far4 : ∃ N : ℕ, ∃ C : ℝ, 4 * L0 + 4 ≤ N ∧ 1 ≤ C ∧
   set R := C * (18 * t * Real.exp (1 / 4 * d) + 66 * W * e16 d / t) with hR
   have hR0 : 0 ≤ R := by have := e16_pos d; positivity
   rw [cav_sum]
-  have h1 : ∀ a, cav A (fun c => ((QQ 1 1 true out 0 1 e)^[w] (farF4 t z)) c (quad out c a s)) ≤
+  have h1 : ∀ a, cav A (fun c => (itr (fun o => QQ 1 1 true o 0 1 e) out w (farF4 t z)) c (quad out c a s)) ≤
       (∑ u ∈ A a, 1 / (((pos a u : ℝ) / M - z / M) ^ 2 + t ^ 2) * R) / ((A a).card : ℝ) := by
     intro a
     refine quad_avg hA out a s _ fun u hu => ?_
@@ -137,7 +137,7 @@ theorem phase2_far4 : ∃ N : ℕ, ∃ C : ℝ, 4 * L0 + 4 ≤ N ∧ 1 ≤ C ∧
       rw [hA1, D_update_mem A {u} (by simp [hS])]
       exact D_anti (by simp [hS]) A
     have h2 : hopE (pos a u) true A1 (fun A' y => cav A' fun c =>
-        ((QQ 1 1 true out 0 1 e)^[w] (farF4 t z)) c
+        (itr (fun o => QQ 1 1 true o 0 1 e) out w (farF4 t z)) c
           ![s 0, s 1, mk out (pos a u), mk out (pos a u + sg true * y)]) ≤
         hopE (pos a u) true A1 (fun A' y =>
           g * C * (9 * t) *

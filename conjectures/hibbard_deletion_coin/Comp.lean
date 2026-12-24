@@ -38,7 +38,7 @@ lemma stt_other (tr : Bool) (out : ℤ → Bool) {u v : ι} (e : Bool) (j : Fin 
   · rw [if_neg h]; rfl
 
 /-- The pair alone. -/
-lemma QQ_pair (out : ℤ → Bool) {u v : ι} (huv : u ≠ v) (e : Bool)
+lemma QQ_pair (out : Way) {u v : ι} (huv : u ≠ v) (e : Bool)
     (F : (Fin n → Fin M) → (Fin 2 → Walker) → ℝ) :
     QQ 1 1 true out u v e (fun c s => F c (s ∘ ![u, v])) =
       fun c s => QQ 1 1 true out 0 1 e F c (s ∘ ![u, v]) := by
@@ -47,16 +47,18 @@ lemma QQ_pair (out : ℤ → Bool) {u v : ι} (huv : u ≠ v) (e : Bool)
   simp only [stt_pair true out huv, ite_self]
   rfl
 
-lemma QQ_iter_pair (out : ℤ → Bool) {u v : ι} (huv : u ≠ v) (e : Bool) (w : ℕ)
+lemma QQ_iter_pair (out : Way) {u v : ι} (huv : u ≠ v) (e : Bool) (w : ℕ)
     (F : (Fin n → Fin M) → (Fin 2 → Walker) → ℝ) :
-    (QQ 1 1 true out u v e)^[w] (fun c s => F c (s ∘ ![u, v])) =
-      fun c s => ((QQ 1 1 true out 0 1 e)^[w] F) c (s ∘ ![u, v]) := by
+    itr (fun o => QQ 1 1 true o u v e) out w (fun c s => F c (s ∘ ![u, v])) =
+      fun c s => (itr (fun o => QQ 1 1 true o 0 1 e) out w F) c (s ∘ ![u, v]) := by
   induction w generalizing F with
   | zero => rfl
-  | succ w ih => rw [iterate_succ_apply, QQ_pair out huv, ih, iterate_succ_apply]
+  | succ w ih =>
+    rw [itr_last (fun o => QQ 1 1 true o u v e), QQ_pair (out.at w) huv, ih,
+      itr_last (fun o => QQ 1 1 true o 0 1 e)]
 
 /-- The others alone. -/
-lemma QQ_other [Fintype κ] (out : ℤ → Bool) {u v : ι} (e : Bool) {g : κ → ι} (hg : ∀ k, g k ≠ u ∧ g k ≠ v)
+lemma QQ_other [Fintype κ] (out : Way) {u v : ι} (e : Bool) {g : κ → ι} (hg : ∀ k, g k ≠ u ∧ g k ≠ v)
     (F : (Fin n → Fin M) → (κ → Walker) → ℝ) :
     QQ 1 1 true out u v e (fun c s => F c (s ∘ g)) = fun c s => Q out F c (s ∘ g) := by
   have h1 := QQ_fair (n := n) (M := M) out u v e (fun c s => F c (s ∘ g))
@@ -67,48 +69,49 @@ lemma QQ_other [Fintype κ] (out : ℤ → Bool) {u v : ι} (e : Bool) {g : κ �
     simp only [stt_other true out e _ _ _ _ _ _ hg, stt_other false out e _ _ _ _ _ _ hg, ite_self]
   rw [h2, h1, Q_comp]
 
-lemma QQ_iter_other [Fintype κ] (out : ℤ → Bool) {u v : ι} (e : Bool) {g : κ → ι}
+lemma QQ_iter_other [Fintype κ] (out : Way) {u v : ι} (e : Bool) {g : κ → ι}
     (hg : ∀ k, g k ≠ u ∧ g k ≠ v) (w : ℕ) (F : (Fin n → Fin M) → (κ → Walker) → ℝ) :
-    (QQ 1 1 true out u v e)^[w] (fun c s => F c (s ∘ g)) =
-      fun c s => ((Q out)^[w] F) c (s ∘ g) := by
+    itr (fun o => QQ 1 1 true o u v e) out w (fun c s => F c (s ∘ g)) =
+      fun c s => (itr Q out w F) c (s ∘ g) := by
   induction w generalizing F with
   | zero => rfl
-  | succ w ih => rw [iterate_succ_apply, QQ_other out e hg, ih, iterate_succ_apply]
+  | succ w ih =>
+    rw [itr_last (fun o => QQ 1 1 true o u v e), QQ_other (out.at w) e hg, ih, itr_last Q]
 
 /-- For a function of the walkers alone the two ways to average agree. -/
-lemma TT_iter_eq_EE (hn : 3 ≤ n) (out : ℤ → Bool) (u v : ι) (e : Bool) (w : ℕ)
+lemma TT_iter_eq_EE (hn : 3 ≤ n) (out : Way) (u v : ι) (e : Bool) (w : ℕ)
     (f : (ι → Walker) → ℝ) :
     ∀ (A : Fin n → Finset (Fin M)) (s : ι → Walker), Ok A s → Wf s →
-      ((TT 1 1 true out u v e)^[w] fun _ s => f s) A s = EE 1 out u v e w (fun _ s => f s) A s := by
+      (itr (fun o => TT 1 1 true o u v e) out w fun _ s => f s) A s = EE 1 out u v e w (fun _ s => f s) A s := by
   have hcl := cl_ok (M := M) hn true out u v e
-  induction w with
+  induction w generalizing out with
   | zero =>
     intro A s h _
-    simp only [iterate_zero, id]
+    simp only [itr_zero]
     unfold EE
-    rw [iterate_zero, id, cav_const h.ne]
+    rw [itr_zero, cav_const h.ne]
   | succ w ih =>
     intro A s h hw
-    rw [EE_succ (by omega) 1 out u v e w _ h, iterate_succ_apply']
+    rw [EE_succ (by omega) 1 out u v e w _ h, itr_succ]
     exact le_antisymm
-      (TT_class (by omega) zero_le_one zero_le_one hcl (fun A s h => (ih A s h.1 h.2).le) ⟨h, hw⟩)
-      (TT_class (by omega) zero_le_one zero_le_one hcl (fun A s h => (ih A s h.1 h.2).ge) ⟨h, hw⟩)
+      (TT_class (by omega) zero_le_one zero_le_one hcl (fun A s h => (ih out.sw hcl A s h.1 h.2).le) ⟨h, hw⟩)
+      (TT_class (by omega) zero_le_one zero_le_one hcl (fun A s h => (ih out.sw hcl A s h.1 h.2).ge) ⟨h, hw⟩)
 
-lemma TT_iter_pair (hn : 3 ≤ n) (out : ℤ → Bool) {u v : ι} (huv : u ≠ v) (e : Bool) (w : ℕ)
+lemma TT_iter_pair (hn : 3 ≤ n) (out : Way) {u v : ι} (huv : u ≠ v) (e : Bool) (w : ℕ)
     (f : (Fin 2 → Walker) → ℝ) {A : Fin n → Finset (Fin M)} {s : ι → Walker} (h : Ok A s)
     (hw : Wf s) :
-    ((TT 1 1 true out u v e)^[w] fun _ s => f (s ∘ ![u, v])) A s =
-      ((TT 1 1 true out 0 1 e)^[w] fun _ s => f s) A (s ∘ ![u, v]) := by
+    (itr (fun o => TT 1 1 true o u v e) out w fun _ s => f (s ∘ ![u, v])) A s =
+      (itr (fun o => TT 1 1 true o 0 1 e) out w fun _ s => f s) A (s ∘ ![u, v]) := by
   rw [TT_iter_eq_EE hn out u v e w (fun s => f (s ∘ ![u, v])) A s h hw,
     TT_iter_eq_EE hn out 0 1 e w f A (s ∘ ![u, v]) (h.comp _) (fun a => hw _)]
   unfold EE
   rw [QQ_iter_pair out huv e w (fun _ s => f s)]
 
-lemma TT_iter_other [Fintype κ] [DecidableEq κ] (hn : 3 ≤ n) (out : ℤ → Bool) {u v : ι} (e : Bool)
+lemma TT_iter_other [Fintype κ] [DecidableEq κ] (hn : 3 ≤ n) (out : Way) {u v : ι} (e : Bool)
     {g : κ → ι} (hg : ∀ k, g k ≠ u ∧ g k ≠ v) (w : ℕ) (f : (κ → Walker) → ℝ)
     {A : Fin n → Finset (Fin M)} {s : ι → Walker} (h : Ok A s) (hw : Wf s) :
-    ((TT 1 1 true out u v e)^[w] fun _ s => f (s ∘ g)) A s =
-      ((T out)^[w] fun _ s => f s) A (s ∘ g) := by
+    (itr (fun o => TT 1 1 true o u v e) out w fun _ s => f (s ∘ g)) A s =
+      (itr T out w fun _ s => f s) A (s ∘ g) := by
   rw [TT_iter_eq_EE hn out u v e w (fun s => f (s ∘ g)) A s h hw,
     T_iter_eq_E (by omega) out w f A (s ∘ g) (h.comp g)]
   unfold EE E

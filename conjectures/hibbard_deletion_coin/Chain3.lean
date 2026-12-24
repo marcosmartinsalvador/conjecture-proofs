@@ -56,7 +56,7 @@ lemma pot_le {x X W K R z : ℝ} (hW : 0 ≤ W) (h : |X - x| ≤ K) :
   have h5 := sq_abs (x - z)
   nlinarith [sq_nonneg (|x - z| - (K + W)), sq_nonneg (K - W)]
 
-lemma Ph_ge (hn : 16 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) (r : ℕ) (z : ℝ) {e : Bool}
+lemma Ph_ge (hn : 16 ≤ n) (hnM : n ≤ M) (out : Way) (r : ℕ) (z : ℝ) {e : Bool}
     {A : Fin n → Finset (Fin M)} {s : Fin 2 → Walker} (h : PC 0 1 e A s) :
     ((s 1).loc / M - z) ^ 2 ≤ 2 * Ph out e (1 / 68) aV z r A s + 10 ^ 17 * fx qV A s := by
   have h1 := XX_near hn hnM out r h.ok
@@ -78,8 +78,8 @@ lemma Ph_ge (hn : 16 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) (r : ℕ) (z : 
 
 set_option maxHeartbeats 1000000 in
 /-- The potential is of the right size. -/
-lemma Ph_le : ∃ N : ℕ, ∃ C : ℝ, 4 * L0 + 4 ≤ N ∧ 1 ≤ C ∧ ∀ (n M : ℕ) [NeZero n] [NeZero M],
-    N ≤ n → n ≤ M → ∀ (out : ℤ → Bool) (e : Bool) (r : ℕ) (z : ℝ) (A : Fin n → Finset (Fin M))
+lemma Ph_le : ∃ N : ℕ, ∃ C : ℝ, N0 ≤ N ∧ 1 ≤ C ∧ ∀ (n M : ℕ) [NeZero n] [NeZero M],
+    N ≤ n → n ≤ M → ∀ (out : Way) (e : Bool) (r : ℕ) (z : ℝ) (A : Fin n → Finset (Fin M))
       (s : Fin 2 → Walker), PC 0 1 e A s →
         Ph out e (1 / 68) aV z r A s ≤ 4 * ((s 1).loc / M - z) ^ 2 + C * (r / n + fx qV A s) := by
   obtain ⟨N1, C1, hN1, hC1, h1⟩ := contacts (θ := 1 / 68) (by norm_num) (by norm_num)
@@ -98,15 +98,15 @@ lemma Ph_le : ∃ N : ℕ, ∃ C : ℝ, 4 * L0 + 4 ≤ N ∧ 1 ≤ C ∧ ∀ (n 
   intro n M _ _ hN hnM out e r z A s h
   have hN1' := (le_max_left _ _).trans hN
   have hN2' := (le_max_right _ _).trans hN
-  have hn : 16 ≤ n := by have : 10 ^ 7 = L0 := rfl; omega
+  have hn : 16 ≤ n := by have := N0_ge'; omega
   have hn0 : (0 : ℝ) < n := by exact_mod_cast Nat.pos_of_neZero n
-  have hn3 : 3 ≤ n := by omega
+  have hn3 : 3 ≤ n := by have := N0_ge'; omega
   have ht := tt_pos n r
   have ht2 := tt_sq n r
   have hW := h1 n M hN1' hnM out e r A s h
   have hW2 := h2 n M hN2' hnM out e r A s h
   have hR := RR_le hn hnM (θ := 1 / 68) (by norm_num) (by norm_num) out (a := aV)
-    (B := C1 * tt n r) r (e := e) (fun r' hr' A s h => (h1 n M hN1' hnM out e r' A s h).trans (by
+    (B := C1 * tt n r) r (e := e) (fun o _ r' hr' A s h => (h1 n M hN1' hnM o e r' A s h).trans (by
       have := tt_mono n hr'
       gcongr)) r le_rfl A s h
   have hS := sum_fx hn3 (tr := true) out 0 1 e (θ := 1 / 68) (R := 1) (by norm_num) (by norm_num)

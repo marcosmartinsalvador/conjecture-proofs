@@ -11,34 +11,40 @@ variable {n M : ℕ} [NeZero n] [NeZero M] {ι : Type*} [Fintype ι] [DecidableE
 
 /-! ### Killed walkers against fair walkers -/
 
-lemma E_nonneg' (hn : 2 ≤ n) (out : ℤ → Bool) (w : ℕ) {F : (Fin n → Fin M) → (ι → Walker) → ℝ}
+lemma E_nonneg' (hn : 2 ≤ n) (out : Way) (w : ℕ) {F : (Fin n → Fin M) → (ι → Walker) → ℝ}
     (hF : ∀ c s, 0 ≤ F c s) (A : Fin n → Finset (Fin M)) (s : ι → Walker) : 0 ≤ E out w F A s := by
-  have h : ∀ w c s, 0 ≤ ((Q out)^[w] F) c s := by
+  have h : ∀ w (out : Way) c s, 0 ≤ (itr Q out w F) c s := by
     intro w
     induction w with
-    | zero => exact hF
+    | zero => exact fun _ => hF
     | succ w ih =>
-      intro c s
-      rw [iterate_succ_apply']
+      intro out c s
+      rw [itr_succ]
       unfold Q
-      refine div_nonneg (sum_nonneg fun j _ => div_nonneg (sum_nonneg fun b _ =>
-        div_nonneg (sum_nonneg fun x _ => ih _ _) ?_) ?_) ?_ <;> positivity
-  exact cav_nonneg fun c _ => h w c s
+      refine div_nonneg (sum_nonneg fun j _ => sum_nonneg fun b _ =>
+        mul_nonneg (out.wt_nonneg _) (div_nonneg (sum_nonneg fun x _ => ih _ _ _) ?_)) ?_ <;>
+        positivity
+  exact cav_nonneg fun c _ => h w out c s
 
 /-- Killing at a contact gives less than fair walking. -/
-lemma kill_le_E (hn : 3 ≤ n) (out : ℤ → Bool) (u v : ι) (e : Bool)
+lemma kill_le_E (hn : 3 ≤ n) (out : Way) (u v : ι) (e : Bool)
     {B : (Fin n → Finset (Fin M)) → (ι → Walker) → ℝ} {F : (Fin n → Fin M) → (ι → Walker) → ℝ}
     (hF : ∀ c s, 0 ≤ F c s) (hB : ∀ A s, Ok A s → B A s ≤ cav A fun c => F c s) (k : ℕ)
     {A : Fin n → Finset (Fin M)} {s : ι → Walker} (h : Ok A s) (hw : Wf s) :
-    ((TT 1 0 true out u v e)^[k] B) A s ≤ E out k F A s := by
-  have hn2 : 2 ≤ n := by omega
+    (itr (fun o => TT 1 0 true o u v e) out k B) A s ≤ E out k F A s := by
+  have hn2 : 2 ≤ n := by have := N0_ge'; omega
   refine (TT_iter_class hn2 zero_le_one le_rfl (cl_ok hn true out u v e) k
     (fun A s hs => hB A s hs.1) A s ⟨h, hw⟩).trans ?_
-  exact TT_iter_le hn2 zero_le_one le_rfl (cl_ok hn true out u v e) (B := fun k => E out k F)
-    (fun r A s hs => by
-      rw [TT_kill, ← TT_fair hn2 out u v e r F hs.1]
-      exact TT_weight hn2 zero_le_one (cl_ok hn false out u v e)
-        (fun A s _ => E_nonneg' hn2 out r hF A s) hs) k A s ⟨h, hw⟩
+  clear hB B
+  induction k generalizing out A s with
+  | zero => exact le_rfl
+  | succ k ih =>
+    rw [itr_succ]
+    refine (TT_class hn2 zero_le_one le_rfl (cl_ok hn true out u v e)
+      (fun A s hs => ih out.sw hs.1 hs.2) ⟨h, hw⟩).trans ?_
+    rw [TT_kill, ← TT_fair hn2 out u v e k F h]
+    exact TT_weight hn2 zero_le_one (cl_ok hn false out u v e)
+      (fun A s _ => E_nonneg' hn2 out.sw k hF A s) ⟨h, hw⟩
 
 /-! ### Two walkers -/
 
@@ -101,12 +107,12 @@ lemma tri_le {e : Bool} {A : Fin n → Finset (Fin M)} {s : Fin 2 → Walker} (h
   cases e <;> simp [tri, sg] at this ⊢ <;> omega
 
 /-- The chance that there was no contact and the two have not met. -/
-lemma alive_le (hn : 4 * L0 + 4 ≤ n) (hnM : n ≤ M) (out : ℤ → Bool) {e : Bool} (k : ℕ)
+lemma alive_le (hn : N0 ≤ n) (hnM : n ≤ M) (out : Way) {e : Bool} (k : ℕ)
     {A : Fin n → Finset (Fin M)} {s : Fin 2 → Walker} (h : PC 0 1 e A s) :
-    ((TT 1 0 true out 0 1 e)^[k] fun _ s => nm n s) A s ≤
+    (itr (fun o => TT 1 0 true o 0 1 e) out k fun _ s => nm n s) A s ≤
       Cm * (gq M e s + 1 + DD A s) / tt n k := by
-  have hn2 : 2 ≤ n := by omega
-  refine (kill_le_E (by omega) out 0 1 e (F := fun _ s => nm n s) (fun _ s => nm_nonneg s)
+  have hn2 : 2 ≤ n := by have := N0_ge'; omega
+  refine (kill_le_E (by have := N0_ge'; omega) out 0 1 e (F := fun _ s => nm n s) (fun _ s => nm_nonneg s)
     (fun A s hs => (cav_const hs.ne _).ge) k h.ok h.wf).trans ?_
   have h1 := meet3 hn hnM out k (h.ok.comp (tri e)) (fun a => h.wf (tri e a)) (tri_le h)
   rw [T_iter_eq_E hn2 out k (fun s => uu n s) A _ (h.ok.comp (tri e)), ← E_comp, DD_tri, gp_tri] at h1

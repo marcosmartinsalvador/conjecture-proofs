@@ -140,19 +140,19 @@ lemma gone_windowT (hn : 2 ≤ n) {t : ℝ} (ht : 1 ≤ t) (c : Fin n → Fin M)
     rw [far4_eq, quadB_univ, pairB_univ]
 
 /-- The average of the bound. -/
-theorem winT_av : ∃ N : ℕ, ∃ C : ℝ, 4 * L0 + 4 ≤ N ∧ 0 < C ∧ ∀ (n M : ℕ) [NeZero n] [NeZero M],
-    N ≤ n → n ≤ M → ∀ w m : ℕ, m ≤ w + n →
-      cav (fun _ => univ) (fun c : Fin n → Fin M => lav n M m (fun l1 => lav n M w (fun l2 =>
+theorem winT_av : ∃ N : ℕ, ∃ C : ℝ, N0 ≤ N ∧ 0 < C ∧ ∀ (n M : ℕ) [NeZero n] [NeZero M],
+    N ≤ n → n ≤ M → ∀ (o : Way) (w m : ℕ), m ≤ w + n →
+      cav (fun _ => univ) (fun c : Fin n → Fin M => lav n M o m (fun l1 => lav n M (o.at m) w (fun l2 =>
         winT (tt n w) c l1 l2))) ≤ C * n := by
   obtain ⟨N, C, hN, hC, h⟩ := E_cell4
   have hCv := Cv16_pos
   refine ⟨N, 1 + (256 * Cv16 * 66 + 2 * C), hN, by positivity, ?_⟩
-  intro n M _ _ hn hnM w m hm
-  set near : (Fin n → Fin M) → ℝ := fun c => ∑ a, ((Q (outR n M))^[w] (nearF (tt n w))) c
+  intro n M _ _ hn hnM o w m hm
+  set near : (Fin n → Fin M) → ℝ := fun c => ∑ a, (itr Q ((o.at m).wi (outR n M)) w (nearF (tt n w))) c
     (trip (outR n M) c a (mk (outR n M) (pos a (c a)))) with hnear
   have h1 : ∀ (c : Fin n → Fin M) (l1 : List (Fin n × Bool × Fin M)),
-      lav n M w (fun l2 => winT (tt n w) c l1 l2) = n + (near (crun c l1) +
-        ∑ k ∈ range n, ∑ e : Bool, cell4 (outR n M) e w ((k * M : ℕ) : ℤ) (crun c l1)
+      lav n M (o.at m) w (fun l2 => winT (tt n w) c l1 l2) = n + (near (crun c l1) +
+        ∑ k ∈ range n, ∑ e : Bool, cell4 ((o.at m).wi (outR n M)) e w ((k * M : ℕ) : ℤ) (crun c l1)
           (srun (outR n M) 0 1 e c (pair (outR n M) e c ((k * M : ℕ) : ℤ)) l1)) := by
     intro c l1
     unfold winT
@@ -170,10 +170,10 @@ theorem winT_av : ∃ N : ℕ, ∃ C : ℝ, 4 * L0 + 4 ≤ N ∧ 0 < C ∧ ∀ (
       unfold cell4
       refine sum_congr rfl fun a _ => ?_
       rw [QQ_iter_eq_lav]
-  have h2 : cav (fun _ => univ) (fun c : Fin n → Fin M => lav n M m (fun l1 => lav n M w (fun l2 =>
+  have h2 : cav (fun _ => univ) (fun c : Fin n → Fin M => lav n M o m (fun l1 => lav n M (o.at m) w (fun l2 =>
       winT (tt n w) c l1 l2))) = cav (fun _ => univ) (fun c : Fin n → Fin M =>
-        n + (lav n M m (fun l1 => near (crun c l1)) + ∑ k ∈ range n, ∑ e : Bool,
-          ((QQ 1 1 true (outR n M) 0 1 e)^[m] (cell4 (outR n M) e w ((k * M : ℕ) : ℤ))) c
+        n + (lav n M o m (fun l1 => near (crun c l1)) + ∑ k ∈ range n, ∑ e : Bool,
+          (itr (fun o => QQ 1 1 true o 0 1 e) (o.wi (outR n M)) m (cell4 ((o.at m).wi (outR n M)) e w ((k * M : ℕ) : ℤ))) c
             (pair (outR n M) e c ((k * M : ℕ) : ℤ)))) := by
     refine cav_congr fun c _ => ?_
     simp only [h1]
@@ -186,30 +186,30 @@ theorem winT_av : ∃ N : ℕ, ∃ C : ℝ, 4 * L0 + 4 ≤ N ∧ 0 < C ∧ ∀ (
     refine sum_congr rfl fun e _ => ?_
     rw [QQ_iter_eq_lav]
   rw [h2, cav_add, cav_const (fun _ : Fin n => (univ_nonempty : (univ : Finset (Fin M)).Nonempty)),
-    cav_add, cav_sum, stat m near]
-  have h3 := phase2_near (hN.trans hn) hnM (outR n M) w
+    cav_add, cav_sum, stat o m near]
+  have h3 := phase2_near (hN.trans hn) hnM ((o.at m).wi (outR n M)) w
   have h4 : ∑ k ∈ range n, cav (fun _ => univ) (fun c : Fin n → Fin M => ∑ e : Bool,
-      ((QQ 1 1 true (outR n M) 0 1 e)^[m] (cell4 (outR n M) e w ((k * M : ℕ) : ℤ))) c
+      (itr (fun o => QQ 1 1 true o 0 1 e) (o.wi (outR n M)) m (cell4 ((o.at m).wi (outR n M)) e w ((k * M : ℕ) : ℤ))) c
         (pair (outR n M) e c ((k * M : ℕ) : ℤ))) ≤ n * (2 * C) := by
     calc _ ≤ ∑ _k ∈ range n, 2 * C := by
           refine sum_le_sum fun k _ => ?_
           rw [cav_sum, Fintype.sum_bool]
-          have a1 := h n M hn hnM (outR n M) true w m hm ((k * M : ℕ) : ℤ)
-          have a2 := h n M hn hnM (outR n M) false w m hm ((k * M : ℕ) : ℤ)
+          have a1 := h n M hn hnM (o.wi (outR n M)) ((o.at m).wi (outR n M)) true w m hm ((k * M : ℕ) : ℤ)
+          have a2 := h n M hn hnM (o.wi (outR n M)) ((o.at m).wi (outR n M)) false w m hm ((k * M : ℕ) : ℤ)
           linarith
       _ = _ := by rw [sum_const, card_range, nsmul_eq_mul]
   calc _ ≤ (n : ℝ) + (n * (256 * Cv16 * 66) + n * (2 * C)) := by gcongr
     _ = _ := by ring
 
 /-- The pairs with an age in a window. -/
-theorem windowT_av : ∃ N : ℕ, ∃ C : ℝ, 4 * L0 + 4 ≤ N ∧ 0 < C ∧
-    ∀ (n M : ℕ) [NeZero n] [NeZero M], N ≤ n → n ≤ M → ∀ t m w : ℕ, m ≤ w + n →
-      av (n := n) (M := M) (t + (m + w)) (gone true fun x => n + t ≤ x ∧ x < n + (t + m)) ≤
+theorem windowT_av : ∃ N : ℕ, ∃ C : ℝ, N0 ≤ N ∧ 0 < C ∧
+    ∀ (n M : ℕ) [NeZero n] [NeZero M], N ≤ n → n ≤ M → ∀ (o : Way) (t m w : ℕ), m ≤ w + n →
+      av (n := n) (M := M) o (t + (m + w)) (gone true fun x => n + t ≤ x ∧ x < n + (t + m)) ≤
         C * n := by
   obtain ⟨N, C, hN, hC, h⟩ := winT_av
   refine ⟨N, C, hN, hC, ?_⟩
-  intro n M _ _ hn hnM t m w hm
-  have hn2 : 2 ≤ n := by unfold L0 at hN; omega
+  intro n M _ _ hn hnM o t m w hm
+  have hn2 : 2 ≤ n := by have := N0_ge'; omega
   refine le_trans (av_mono (G := fun c l => (fun c l => winT (tt n w) c (l.take m) (l.drop m))
     (crun c (l.take t)) (l.drop t)) fun c l hl => ?_) ?_
   · have h1 : (l.take t).length = t := by rw [List.length_take]; omega
@@ -218,8 +218,8 @@ theorem windowT_av : ∃ N : ℕ, ∃ C : ℝ, 4 * L0 + 4 ≤ N ∧ 0 < C ∧
     have h3 := gone_windowT hn2 (one_le_tt n w) c (l.take t) ((l.drop t).take m) ((l.drop t).drop m)
     rw [List.take_append_drop, List.take_append_drop, h1, h2] at h3
     exact h3
-  · rw [av_drop t (m + w) (fun c l => winT (tt n w) c (l.take m) (l.drop m))]
-    refine le_trans (le_of_eq ?_) (h n M hn hnM w m hm)
+  · rw [av_drop o t (m + w) (fun c l => winT (tt n w) c (l.take m) (l.drop m))]
+    refine le_trans (le_of_eq ?_) (h n M hn hnM (o.at t) w m hm)
     unfold av
     refine cav_congr fun c _ => ?_
     rw [lav_append]
