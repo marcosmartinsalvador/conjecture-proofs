@@ -5,6 +5,9 @@ file.
 
 ## 2026-12-24
 
+- **New result: [polyhedral surfaces of high genus](conjectures/polyhedral_surface_genus/)**, the question of Ziegler (2004) on the largest genus of a surface of flat triangles in space with n vertices. For every m there is one with 6m vertices and genus (m−1)²,
+  so the right order is n²; the record since McMullen, Schulz and Wills (1983) was n log n. The proof starts from an array of triangles of I. Pak (23 December 2026). The exact maximum stays open.
+  Checked in Lean from start to finish (statement sha256 `2280227f9da92114`, proof sha256 `2633ba234fffec0c`, 8 files).
 - **New result: [pages of a book for K_{n,n}](conjectures/complete_bipartite_pages/)**, a partial result. For large n, K_{n,n} has a book embedding with at most (2 − √2 + ε)·n
   pages, about 0.586 n; the best bound before was ⌊2n/3⌋ + 1 (Enomoto, Nakamigawa and Ota 1997). The exact number, a question of Bernhart and Kainen (1979), stays open.
   Checked in Lean from start to finish (statement sha256 `9215f098ad12ca3f`, proof sha256 `44828ea807c8b4b2`, 8 files).
