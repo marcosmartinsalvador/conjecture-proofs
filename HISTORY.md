@@ -5,6 +5,9 @@ file.
 
 ## 2026-12-24
 
+- **New result: [pages of a book for K_{n,n}](conjectures/complete_bipartite_pages/)**, a partial result. For large n, K_{n,n} has a book embedding with at most (2 − √2 + ε)·n
+  pages, about 0.586 n; the best bound before was ⌊2n/3⌋ + 1 (Enomoto, Nakamigawa and Ota 1997). The exact number, a question of Bernhart and Kainen (1979), stays open.
+  Checked in Lean from start to finish (statement sha256 `9215f098ad12ca3f`, proof sha256 `44828ea807c8b4b2`, 8 files).
 - **New result: [the Oberwolfach problem for tables of 3 and 4](conjectures/oberwolfach_3_4/)**, a partial result. For any numbers of round tables of 3 and 4
   there is a plan in which every two people sit next to each other exactly once, except for 3, 3 and 3, 3, 3, 3. Every n up to 100, all large n without a
   bound and several families were known. Checked in Lean from start to finish (statement sha256 `f1dc145123204472`, proof sha256 `3a3f3e4faeb177de`, 47 files).

@@ -1,0 +1,16 @@
+{
+  "slug": "complete_bipartite_pages",
+  "title": "Books for K_{n,n}: about 0.586 n pages are enough",
+  "kind": "partial",
+  "outcome": "Better upper bound",
+  "summary": "For every ε > 0 and all large n, the complete bipartite graph K_{n,n} has a book embedding with at most (2 − √2 + ε)·n pages, about 0.586 n. The best bound before was ⌊2n/3⌋ + 1. The exact number, at least n/2, stays open.",
+  "asked": "Bernhart and Kainen 1979",
+  "source": "F. Bernhart and P. C. Kainen, \"The book thickness of a graph\", J. Combin. Theory Ser. B 27 (1979), 320–331; open in Bekos, Kaufmann, Pavlidi and Rieger, arXiv:2306.15395 (2023), section 6.",
+  "url": "https://arxiv.org/abs/2306.15395",
+  "found_by": "Claude",
+  "lean_by": "Claude",
+  "label": "lean",
+  "checked": "2026-12-24",
+  "rank": 6.7,
+  "new": "fairly sure"
+}
