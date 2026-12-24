@@ -26,8 +26,9 @@ needed?
 
 There is a natural drawing. Draw the m cycles of length n as concentric circles, join neighbouring circles by n straight paths,
 and close each path up by one more edge from the outermost circle to the innermost. Each of these n edges has to cross the m − 2 circles in
-between, which makes (m−2)n crossings. In 1973 Harary, Kainen and Schwenk conjectured that no drawing does better if m ≤ n. If the m long cycles do not cross each other, this
-is easy to see. The difficulty is in drawings where they do cross each other, and might save crossings elsewhere.
+between, which makes (m−2)n crossings. In 1973 Harary, Kainen and Schwenk conjectured that no drawing does better if m ≤ n. If the cycles of one of the two
+families do not cross each other, this was proved by Salazar (1999) and by Juárez and Salazar (2001). The difficulty is in drawings where they do cross each
+other, and might save crossings elsewhere.
 
 The cases m = 3, 4, 5, 6 and 7 were settled one at a time between 1978 and 2004, in papers by many authors. In 2004 Glebsky and Salazar proved the
 conjecture for n ≥ m(m+1). The best lower bound known for all large m and n was about 0.8·mn
@@ -135,7 +136,7 @@ How the Lean proof follows [`PROOF.md`](PROOF.md):
 
 **Fairly sure.** No proof for all m and n, no counterexample, and no claim of either that still stands was found anywhere.
 
-**What was searched**, on 22 December 2026 and four times on 24 December 2026, the last time just before this page was published:
+**What was searched**, on 22 December 2026 and several times on 24 December 2026, the last time just before this page was published:
 
 - the works that cite the papers of Harary, Kainen and Schwenk and of Glebsky and Salazar (OpenAlex); arXiv, zbMATH Open and Zenodo, by
   topic and by author;
@@ -160,9 +161,11 @@ with at most one crossing on each edge, and say that in general it is verified o
 | m = 6 | Anderson, Richter and Rodney for C_6 □ C_6; Richter and Salazar for all n | 1996, 2001 |
 | m = 7 | Anderson, Richter and Rodney for C_7 □ C_7; Adamsson and Richter for all n | 1996, 2004 |
 | Every m, for n ≥ m(m+1) | Glebsky and Salazar, J. Graph Theory 47, [arXiv:math/0009230](https://arxiv.org/abs/math/0009230) | 2004 |
+| At least (m−2)n crossings, if the cycles of one of the two families are pairwise disjoint | Salazar, "Drawings of C_m × C_n with one disjoint family", [J. Combin. Theory Ser. B 76, 129–135](https://doi.org/10.1006/jctb.1998.1890); Juárez and Salazar, part II, [J. Combin. Theory Ser. B 82, 161–165](https://doi.org/10.1006/jctb.2000.2015) | 1999, 2001 |
 | At least (0.8 − ε)·mn crossings, for all large m ≤ n | Salazar and Ugalde | 2004 |
+| At least (m−2)n crossings, if every edge has at most one crossing | Felsner, Knauer, Kogo and Miraftab, [Graph Drawing 2026](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.GD.2026.31) | 2026 |
 
-The list for m ≤ 7 follows the survey. The proof here does not use any of these results.
+The list for m ≤ 7 follows the survey; the two papers on disjoint families were seen only in summary. The proof here does not use any of these results.
 
 **Not searched, or not readable:** the paper of 1973 itself, which is known here only through later papers; MathSciNet. A preprint on Zenodo of August 2026 claimed the single case
 C_8 □ C_8 and has been withdrawn. If you know of earlier work, please [open an issue](../../README.md#corrections).
