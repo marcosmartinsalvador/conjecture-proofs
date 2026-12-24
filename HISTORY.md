@@ -5,6 +5,8 @@ file.
 
 ## 2026-12-24
 
+- **[Berge's strong path partition conjecture](conjectures/berge_side_arcs/): a stronger partial theorem.** It now holds whenever at most one path of the partition has more than k + 1 vertices, so for every k with 2k + 4 > |V|; the version of the same day needed at most one path with k or more vertices, so k > |V|/2. The conjecture itself stays open.
+  Checked in Lean from start to finish (statement sha256 `575cb13b6ab6223d`, proof sha256 `b36fcaf46f85ed83`, 8 files). The page has a new title and a new test program.
 - **[Squares of side 1/2, 1/3, 1/4, ... fill a rectangle](conjectures/meir_moser_squares/) is now checked in Lean from start to finish**, the first 8.6 thousand million squares included (statement sha256 `0081a12461495058`, proof sha256 `613d069b530ea49b`, 166 files).
   The answer itself stays a known result: Letian Cheng was the first to post it. The page is written anew around the Lean proof, which has a shorter start and another rectangle; the proof on paper of the same morning is kept in `first_version/`.
   GitHub only compiles this proof, because the checker takes too long for it there; `.github/workflows/lean.yml` and the notes in `docs/` say so.
