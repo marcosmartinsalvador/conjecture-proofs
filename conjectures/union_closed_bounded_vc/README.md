@@ -16,7 +16,7 @@ The [companion page](../union_closed_vc_dimension/) has a slightly smaller share
 | Source | P. Frankl (1979), as stated in [H. Bruhn and O. Schaudt, "The journey of the union-closed sets conjecture", arXiv:1309.3297](https://arxiv.org/abs/1309.3297) |
 | Machine check | **The whole theorem.** Lean 4.36.0 with Mathlib v4.36.0 accepts `result : Claim`, where `Claim` ([`Statement.lean`](Statement.lean)) is the theorem above; about 2,300 lines of Lean in 15 files. See [machine check](#machine-check) |
 | Review | The Lean statement was compared with the theorem and the source by a separate session that did not write it (24 December 2026) |
-| New? | @@GRADE@@ See [is it new?](#is-it-new) |
+| New? | Fairly sure. See [is it new?](#is-it-new) |
 
 ## Overview
 
@@ -95,7 +95,23 @@ reading [`Statement.lean`](Statement.lean).
 
 ## Is it new?
 
-@@NEW@@
+**Fairly sure.** Nobody was found with this theorem, for sets, for lattices of bounded breadth, or for graphs with no large induced matching. For VC dimension at most 2 the conjecture was known for families of every size, and this theorem does not contain that.
+
+**What was searched**, on 24 December 2026: arXiv, zbMATH Open, OpenAlex, DataCite, Zenodo and Hexagon, by the names of the conjecture and of the objects (union-closed, intersection-closed, VC dimension, shattered sets, breadth, width and order dimension of a lattice, induced matchings);
+the titles and abstracts of 132 papers of May to December 2026 on union-closed families or by Frankl; GitHub; the public collections and registries of machine-found proofs listed in [the prior-art note](../../docs/prior-art.md); and general web searches. The nearest pages were opened.
+
+**Earlier work, credited here.**
+
+| Statement | Who | When |
+|---|---|---|
+| VC dimension at most 2: one half for families of every size, with all cases of equality. For any d: some element in about 1/d of the members | P. Wu and Q. Peng, ["Half-Frequency at VC Dimension Two and Entropy Barriers for Conditional Union Sampling in Union-Closed Families"](https://github.com/zxcipo753/union-closed-vc-two-and-pair-record-entropy-barriers) | December 2026 |
+| Lattices of breadth at most 2, of every size | V. Joshi and B. Waphare, "Frankl's Conjecture for a subclass of semimodular lattices", Categ. Gen. Algebr. Struct. Appl. 11, 197–206 | 2019 |
+| The entropy method | J. Gilmer, [arXiv:2211.09055](https://arxiv.org/abs/2211.09055) | 2022 |
+| About 40.43% for every family | B. Dumitru, [Hexagon 2612.04815](https://hexagonmath.org/abs/2612.04815); K. Wang, [Zenodo 25507433](https://zenodo.org/records/25507433) | December 2026 |
+| One half for families with at least half of all the subsets of the ground set; the opposite end, since a family of VC dimension d on n elements has only about n^d sets | I. Karpas, [arXiv:1708.01434](https://arxiv.org/abs/1708.01434) | 2017 |
+| The form of the conjecture for graphs | H. Bruhn, P. Charbit, O. Schaudt and J. A. Telle, [arXiv:1212.4175](https://arxiv.org/abs/1212.4175) | 2012 |
+
+**Not searched, or not readable:** MathSciNet, which does not open from the machines used here; the full text of the paper of Joshi and Waphare, of which only the abstract was read; the PDF files behind the nearest Zenodo records, of which the record pages were read; and three of the code searches on GitHub, which were cut off by its limits. If you know of earlier work, please [open an issue](../../README.md#corrections).
 
 ## Files
 
