@@ -1,0 +1,18 @@
+{
+  "slug": "kotzig_cubes",
+  "title": "Splitting complete graphs into cubes",
+  "name": "Kotzig's problem on splitting complete graphs into cubes",
+  "kind": "full",
+  "outcome": "Proved",
+  "summary": "For d ≥ 1 and n ≥ 2, the edges of the complete graph on n vertices can be split into d-dimensional cubes if and only if n ≥ 2^d, d divides n − 1, and d·2^d divides n(n − 1).",
+  "asked": "Kotzig 1979",
+  "source": "A. Kotzig, \"Selected open problems in graph theory\", in Graph Theory and Related Topics (1979), Problem 15; S. I. El-Zanati and C. Vanden Eynden, \"Decomposing complete graphs into cubes\", Discuss. Math. Graph Theory 26 (2006), 141–147, Problem 1.",
+  "url": "https://doi.org/10.7151/dmgt.1308",
+  "found_by": "Claude",
+  "lean_by": "Claude",
+  "label": "lean",
+  "checked": "2026-12-24",
+  "rank": 2.8,
+  "new": "partly anticipated",
+  "doubt": "D. Huang had d = 7, 9, 21, 27, 2^s − 1 and many other d first (November 2026)."
+}
