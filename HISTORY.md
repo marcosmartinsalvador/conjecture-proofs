@@ -5,6 +5,10 @@ file.
 
 ## 2026-12-24
 
+- **New partial result: [Frankl's conjecture for large union-closed families of bounded VC dimension](conjectures/union_closed_bounded_vc/)**, a step towards the union-closed sets conjecture (1979), which stays open.
+  For every d there is N₀(d) such that every union-closed family of at least N₀(d) sets with VC dimension at most d has an element in more than half of its sets. In the same way, every large enough lattice of breadth at most d has a join-irreducible element below fewer than half of its elements.
+  It goes beyond [the result of the same day on small VC dimension](conjectures/union_closed_vc_dimension/), whose share only tends to one half; that page keeps its explicit bound and is now listed under this one.
+  Checked in Lean from start to finish (statement sha256 `8d14564df2fa7fed`, proof sha256 `8d48419defb184c9`, 15 files).
 - **Simple symmetric Venn diagrams is archived on Zenodo too** ([10.5281/zenodo.25608250](https://doi.org/10.5281/zenodo.25608250)), with the
   folder as it stood at commit `d5a09e4` and what is needed to re-run the checker. Nothing about the result changed.
 - **New result: [simple symmetric Venn diagrams for every prime](conjectures/simple_symmetric_venn/)**, the open problem of Ruskey and Weston (2005) and of Ruskey, Savage and Wagon (2006). For every prime n there is a Venn diagram of n curves with n-fold rotational symmetry in which at most two curves meet in a point.
