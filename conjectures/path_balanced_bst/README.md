@@ -10,6 +10,8 @@ Whether these trees are as good as any other search tree on every sequence stays
 
 **Read:** [written proof](PROOF.md) · [idea of the proof](#idea-of-the-proof) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean)
 
+**How to cite.** Marcos Martín Salvador, "Path-balanced search trees cost O(log n) per look-up", conjecture-proofs, 22 December 2026, <https://github.com/marcosmartinsalvador/conjecture-proofs/tree/main/conjectures/path_balanced_bst>.
+
 | | |
 |---|---|
 | Kind | Full resolution (a proof) |

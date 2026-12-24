@@ -9,6 +9,8 @@ finitely many n are left, and the full question stays open. The proof and the Le
 
 **Read:** [written proof](PROOF.md) · [idea of the proof](#idea-of-the-proof) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean)
 
+**How to cite.** Marcos Martín Salvador, "Symmetric chains in L(m,n) for every m and all large n", conjecture-proofs, 22 December 2026, <https://github.com/marcosmartinsalvador/conjecture-proofs/tree/main/conjectures/stanley_lmn_scd>.
+
 | | |
 |---|---|
 | Kind | Partial result: every m, but only for large n |

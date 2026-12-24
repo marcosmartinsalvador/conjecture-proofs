@@ -13,6 +13,8 @@ the Lean version were made with Claude.
 
 **Read:** [written proof](PROOF.md) · [idea of the proof](#idea-of-the-proof) · [machine check](#machine-check) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean) · [is it new?](#is-it-new)
 
+**How to cite.** Marcos Martín Salvador, "Integer Heffter array sets of widths three and five", conjecture-proofs, 12 December 2026, <https://github.com/marcosmartinsalvador/conjecture-proofs/tree/main/conjectures/heffter_arrays>.
+
 | | |
 |---|---|
 | Kind | Full resolution of Problems 1 and 2 as printed |

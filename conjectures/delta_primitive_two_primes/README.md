@@ -4,6 +4,8 @@
 
 **Read:** [idea of the proof](#idea-of-the-proof) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean)
 
+**How to cite.** Marcos Martín Salvador, "Only 24 and 40 are Δ-primitive among numbers with two prime factors", conjecture-proofs, 27 November 2026, <https://github.com/marcosmartinsalvador/conjecture-proofs/tree/main/conjectures/delta_primitive_two_primes>.
+
 | | |
 |---|---|
 | Kind | Full resolution |

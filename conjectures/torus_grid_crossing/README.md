@@ -9,6 +9,8 @@ one page of counting. It was found with Claude, which also wrote the Lean versio
 
 **Read:** [written proof](PROOF.md) · [idea of the proof](#idea-of-the-proof) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean)
 
+**How to cite.** Marcos Martín Salvador, "The crossing number of the product of two cycles is (m−2)n", conjecture-proofs, 24 December 2026, <https://github.com/marcosmartinsalvador/conjecture-proofs/tree/main/conjectures/torus_grid_crossing>.
+
 | | |
 |---|---|
 | Kind | Full resolution (a proof) |

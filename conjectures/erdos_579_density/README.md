@@ -19,6 +19,8 @@ Astra, then reviewed with Claude; the whole statement is checked in Lean, with n
 
 **Read:** [idea of the proof](#idea-of-the-proof) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean) · [machine check](#machine-check) · [who had what first](#is-it-new)
 
+**How to cite.** Marcos Martín Salvador, "Erdős problem 579: graphs with no octahedron and n²/36 edges", conjecture-proofs, 20 December 2026, <https://github.com/marcosmartinsalvador/conjecture-proofs/tree/main/conjectures/erdos_579_density>. Somebody else had this result first, so please cite their work before this page (see below).
+
 | | |
 |---|---|
 | Kind | Known result. The problem was answered (no) by "Jordan" in October 2026, and a larger density than the one here was published by Tanmay Patil three hours before this page. The exact density stays open |

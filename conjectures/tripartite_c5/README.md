@@ -11,6 +11,8 @@ review and the Lean version were made with Claude.
 
 **Read:** [written proof](PROOF.md) · [idea of the proof](#idea-of-the-proof) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean)
 
+**How to cite.** Marcos Martín Salvador, "The Mahmoodian–Mirzakhani conjecture on 5-cycles", conjecture-proofs, 11 December 2026, <https://github.com/marcosmartinsalvador/conjecture-proofs/tree/main/conjectures/tripartite_c5>.
+
 | | |
 |---|---|
 | Kind | Full resolution (a proof) |

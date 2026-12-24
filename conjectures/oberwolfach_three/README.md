@@ -15,6 +15,8 @@ were produced by OpenAI's GPT-6.3 Astra, then checked and reviewed with Claude.
 
 **Read:** [what is proved](#what-is-proved) · [idea of the proof](#idea-of-the-proof) · [machine check](#machine-check) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean) · [the construction in words](PROOF.md) · [is it new?](#is-it-new)
 
+**How to cite.** Marcos Martín Salvador, "The Oberwolfach problem with three tables", conjecture-proofs, 13 December 2026, <https://github.com/marcosmartinsalvador/conjecture-proofs/tree/main/conjectures/oberwolfach_three>.
+
 | | |
 |---|---|
 | Kind | Full resolution of the three-table case. Four tables are settled on [a later page](../oberwolfach_many/); for five or more, [two large classes](../oberwolfach_full/) are settled and the rest is open |

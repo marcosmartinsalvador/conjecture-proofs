@@ -4,6 +4,8 @@
 
 **Read:** [written proof](PROOF.md) · [idea of the proof](#idea-of-the-proof) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean)
 
+**How to cite.** Marcos Martín Salvador, "Flag layered families can have almost 2m layers", conjecture-proofs, 29 November 2026, <https://github.com/marcosmartinsalvador/conjecture-proofs/tree/main/conjectures/flag_layered_blowup>.
+
 | | |
 |---|---|
 | Kind | Partial result |

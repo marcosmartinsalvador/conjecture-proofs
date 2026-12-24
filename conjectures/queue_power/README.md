@@ -16,6 +16,8 @@ Claude. The whole statement is checked in Lean, with no hypotheses.
 
 **Read:** [idea of the proof](#idea-of-the-proof) · [written proof](PROOF.md) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean) · [machine check](#machine-check) · [is it new?](#is-it-new)
 
+**How to cite.** Marcos Martín Salvador, "Queue-number against treewidth: a bound of order k²/log k", conjecture-proofs, 19 December 2026, <https://github.com/marcosmartinsalvador/conjecture-proofs/tree/main/conjectures/queue_power>.
+
 | | |
 |---|---|
 | Kind | Partial result on an open problem. The problem itself is answered on [a third page](../queue_quadratic/) |

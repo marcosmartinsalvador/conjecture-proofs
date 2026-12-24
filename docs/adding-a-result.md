@@ -113,7 +113,8 @@ Use the same sections as the existing pages, in the same order:
    known before, what stays open, and which model found the proof. Together these stay
    under about 150 words; everything else has a section below. Then a line of links that
    starts with `**Read:**` (idea of the proof, written proof if there is a `PROOF.md`, Lean
-   statement, Lean proof), and the summary table. Its row "Kind" starts with "Full",
+   statement, Lean proof), a line that starts with `**How to cite.**` (Marcos Martín Salvador as the author, the title, "conjecture-proofs",
+   the day the page is published, and the DOI if there is one, otherwise the address of the page), and the summary table. Its row "Kind" starts with "Full",
    "Partial" or "Known", as in `result.json`.
 2. **Overview**: what the question is and what was established, for a reader who
    is not a specialist. For a partial result, say plainly what is not proved.
