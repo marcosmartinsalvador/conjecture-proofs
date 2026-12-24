@@ -2,7 +2,7 @@
 
 **Theorem.** Every nontrivial monotone property of graphs on n vertices has decision-tree complexity at least (3/8 − o(1)) n²: an algorithm that learns the graph only by asking "is this pair an edge?" must, in the worst case, ask that many questions before it knows whether the property holds.
 
-**Checked in Lean, assuming one published theorem:** Oliver's fixed point theorem (1975), in the form of Kahn, Saks and Sturtevant (1984), which is stated inside the claim and not proved in Lean. This is a partial result on the Aanderaa–Karp–Rosenberg conjecture (early 1970s), which asks for all n(n−1)/2 questions and stays open. The best general bound before was n²/3 − o(n²) (Scheidweiler and Triesch, 2013). The proof and the Lean version were made with Claude.
+**Checked in Lean, in full.** Oliver's fixed point theorem (1975), in the form of Kahn, Saks and Sturtevant (1984), is proved in Lean for the groups used here, with the open Lean code of Left to Solve (GitHub users IvanWest33 and Semyazi). This is a partial result on the Aanderaa–Karp–Rosenberg conjecture (early 1970s), which asks for all n(n−1)/2 questions and stays open. The best general bound before was n²/3 − o(n²) (Scheidweiler and Triesch, 2013). The proof and the Lean version were made with Claude, except the Lean proof of Oliver's equation, which is Left to Solve's.
 
 **Read:** [written proof](PROOF.md) · [idea of the proof](#idea-of-the-proof) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean)
 
@@ -13,8 +13,8 @@
 | Kind | Partial result: a lower bound of (3/8 − o(1)) n² for every n, where the conjecture asks for n(n−1)/2 |
 | Outcome | Lower bound (3/8 − o(1)) n², up from n²/3 |
 | Source | The Karp conjecture, as stated in [C. A. Miller, "Evasiveness of graph properties and topological fixed-point theorems", arXiv:1306.0110](https://arxiv.org/abs/1306.0110) |
-| Machine check | **Everything except Oliver's fixed point theorem.** Lean 4.36.0 with Mathlib v4.36.0 accepts `result : Claim`, where `Claim` ([`Statement.lean`](Statement.lean)) says: if Oliver's theorem holds, in the form used by Kahn, Saks and Sturtevant, then the theorem above holds; about 4,600 lines of Lean in 26 files, 886 of these lines data. See [how it was checked](#how-it-was-checked) |
-| Review | The Lean statement, with the theorem that it assumes, was compared with the sources by a separate session that did not write it (24 December 2026) |
+| Machine check | **Yes.** Lean 4.36.0 with Mathlib v4.36.0 accepts `result : Claim`, where `Claim` ([`Statement.lean`](Statement.lean)) is the theorem above, with no assumption; about 8,200 lines of Lean in 34 files, 886 of these lines data and about 3,350 copied from Left to Solve's open code. See [how it was checked](#how-it-was-checked) |
+| Review | The Lean statement was compared with the sources by a separate session that did not write it (24 December 2026), and checked again by the same session when the assumption was removed |
 | New? | Fairly sure. See [is it new?](#is-it-new) |
 
 ## Overview
@@ -37,9 +37,9 @@ The theorem on this page is a lower bound towards this conjecture, not the conje
 
 For a property h of graphs on n vertices (a function of the graph with values 0 and 1 that does not change when the vertices are renamed), D(h) is the least depth of a decision tree that computes h with questions "is {x, y} an edge?". Let C_n be the least D(h) over all monotone h that are not constant. The theorem says: for every ε > 0, C_n ≥ (3/8 − ε) n² for all large n. A property that adding edges can only destroy is covered too, by passing to complements.
 
-`Claim` ([`Statement.lean`](Statement.lean)) says this in Lean: assuming `Evasive.OliverKSS`, for every real ε > 0 there is an N such that for all n ≥ N and every property P of graphs on n vertices that is monotone (in either direction), does not change when the vertices are renamed, and holds for some graph and fails for some graph, if a decision tree of depth at most d computes P, then d ≥ (3/8 − ε) n².
+`Claim` ([`Statement.lean`](Statement.lean)) says this in Lean: for every real ε > 0 there is an N such that for all n ≥ N and every property P of graphs on n vertices that is monotone (in either direction), does not change when the vertices are renamed, and holds for some graph and fails for some graph, if a decision tree of depth at most d computes P, then d ≥ (3/8 − ε) n².
 
-`Evasive.OliverKSS` is the one thing assumed. It joins two published facts, a theorem of Kahn, Saks and Sturtevant (a property that is not evasive has a collapsible complex) and Oliver's theorem (the fixed points of such a complex have Euler characteristic 1), into one statement about sums: let g be a monotone property of the subsets of a finite set D, false for ∅ and true for D, and let a group of permutations of D preserve g and have a normal subgroup of prime power order with a cyclic quotient. If a decision tree computes g with fewer than |D| questions, then the sum of (−1)^{|W|}, over all sets W of orbits whose union does not have g, is 0. "A decision tree of depth at most d computes f" is written out in the same file as `DecidedIn f d`: either f is constant, or some question is asked first and a tree of smaller depth follows each answer. [`Tree.lean`](Tree.lean) proves that this is the same as a tree, as an object with a depth, that computes f. [`Checks.lean`](Checks.lean) proves small facts about the definitions: every graph occurs, and every property has a decision tree with n(n−1)/2 questions.
+"A decision tree of depth at most d computes f" is written out in the same file as `DecidedIn f d`: either f is constant, or some question is asked first and a tree of smaller depth follows each answer. [`Tree.lean`](Tree.lean) proves that this is the same as a tree, as an object with a depth, that computes f. [`Checks.lean`](Checks.lean) proves small facts about the definitions: every graph occurs, and every property has a decision tree with n(n−1)/2 questions.
 
 ## Idea of the proof
 
@@ -53,16 +53,18 @@ For a property h of graphs on n vertices (a function of the graph with values 0 
 
 ## How it was checked
 
-**The proof as a whole is not machine-checked, because it rests on Oliver's fixed point theorem (1975)**, a refereed theorem of algebraic topology that is not in Lean's library Mathlib. It enters as one hypothesis, `Evasive.OliverKSS`, described above. Everything else is checked in Lean: from that hypothesis Lean proves the lower bound for every n, including the reduction of Kahn, Saks and Sturtevant to smaller graphs and the finite step.
+**The whole proof is checked in Lean**, including the reduction of Kahn, Saks and Sturtevant to smaller graphs and the finite step. Oliver's fixed point theorem (1975), a theorem of algebraic topology that is not in Lean's library Mathlib, enters through one identity about sums, proved in [`OliverAb.lean`](OliverAb.lean): let g be a monotone property of the subsets of a finite set D, false for ∅ and true for D, and let a group of permutations of D preserve g and have a commutative normal subgroup of exponent p, a prime, with a cyclic quotient. If a decision tree computes g with fewer than |D| questions, then the sum of (−1)^{|W|}, over all sets W of orbits whose union does not have g, is 0. This is all the proof needs: its groups are translations of (ℤ/p)⁴ and of ℤ/q. The identity comes from the lemma `oliver_eq` of Left to Solve, which proves in Lean that such a complex is acyclic, applies Smith theory and the Hopf trace formula; their files are copied here as `Oma*.lean`, under the Apache License 2.0, with the changes listed in [`OLIVER_NOTICE.md`](OLIVER_NOTICE.md).
+
+Until 24 December 2026 this identity was an assumption stated inside the claim, and this page said so.
 
 The checker in [`tools/check_lean.sh`](../../tools/check_lean.sh), run in this repository on 24 December 2026
-(`tools/check_lean.sh evasiveness_general_bound --trusted-ref main --require-sandbox`), printed:
+(`tools/check_lean.sh evasiveness_general_bound --trusted-ref origin/main --require-sandbox`), printed:
 
 ```
 ACCEPTED  slug=evasiveness_general_bound  result : Claim  (Claim as defined in conjectures/evasiveness_general_bound/Statement.lean)
           axioms: Classical.choice Quot.sound propext   kernel replay: slug files   sandbox: on
-          statement sha256: 9474f576a23fb7ff   proof sha256: 0757a97b44d27074   files:Statement Tree Restrict Case3Def Graphs Chain PrimeBase PrimeChoice Main Finite Bits World Gamma TestSum FreeOrb FreeCard Fix TestSem TestThm Relab Checker Prep CertData CertCheck Case3 Proof
-          lean: v4.36.0 (611c117bfaf7)   mathlib: fc4f59e577fe   checker: b28f6f42387a1525 (same as main)
+          statement sha256: 42c65af9dca62835   proof sha256: 0757a97b44d27074   files:Statement Tree Restrict OmaChain OmaTree OmaSmith OmaRank OmaCount OmaOliver OliverAb Case3Def Graphs Chain PrimeBase PrimeChoice Main Finite Bits World Gamma TestSum FreeOrb FreeCard Fix TestSem TestThm Relab Checker Prep CertData CertCheck Case3 Proof
+          lean: v4.36.0 (611c117bfaf7)   mathlib: fc4f59e577fe   checker: b28f6f42387a1525 (same as origin/main)
           not checked here: that Claim says what the paper says. That is REVIEW.md.
 ```
 
@@ -78,7 +80,7 @@ The files are listed, step by step, at the end of the [written proof](PROOF.md#5
 
 **Fairly sure.** Nobody was found with a general bound above n²/3 − o(n²) for nontrivial monotone graph properties.
 
-**What was searched**, on 24 December 2026: arXiv, zbMATH Open, OpenAlex, Zenodo, Hexagon and GitHub, under the names of the conjecture (evasiveness, elusiveness, Aanderaa–Karp–Rosenberg, the Karp conjecture) and of the quantity (decision-tree, argument, recognition or query complexity of monotone graph properties); the titles and abstracts of papers of May to December 2026 in combinatorics; and the public collections and registries of machine-found proofs listed in [the prior-art note](../../docs/prior-art.md). The nearest pages were opened. V. Naik's notes and the Lean files named below were found on the last of these searches; nothing from them is used here.
+**What was searched**, on 24 December 2026: arXiv, zbMATH Open, OpenAlex, Zenodo, Hexagon and GitHub, under the names of the conjecture (evasiveness, elusiveness, Aanderaa–Karp–Rosenberg, the Karp conjecture) and of the quantity (decision-tree, argument, recognition or query complexity of monotone graph properties); the titles and abstracts of papers of May to December 2026 in combinatorics; and the public collections and registries of machine-found proofs listed in [the prior-art note](../../docs/prior-art.md). The nearest pages were opened. V. Naik's notes and the Lean files of Left to Solve named below were found on the last of these searches. Nothing from Naik's notes is used here; Left to Solve's Lean proof of Oliver's equation is used, with credit.
 
 **Earlier work, credited here.**
 
@@ -91,13 +93,14 @@ The files are listed, step by step, at the end of the [written proof](PROOF.md#5
 | All n(n−1)/2 questions for special properties: containing a fixed graph, for large n; properties preserved by homomorphisms, for every n; containing a cycle of a given length, for every n | R. Shi, [Hexagon 2612.02780](https://hexagonmath.org/abs/2612.02780); D. Ganz, [Hexagon 2612.05897](https://hexagonmath.org/abs/2612.05897) and [2612.05903](https://hexagonmath.org/abs/2612.05903) | December 2026 |
 | The known general bounds described as one game of restrictions; restricting to four equal complete parts is worth 3n²/8, in the cases that this restriction covers; a bound above n²/3 for all properties is named there as the open problem | V. Naik, public notes, [`restriction-game.md`](https://github.com/vipulnaik/ark-conjecture/blob/master/notes/restriction-game.md) | September 2026 |
 | Work on single sizes such as n = 10, on properties that treat all regular graphs of a degree alike, and on randomized algorithms; none on the general deterministic bound | several groups, among them P. Wu and Q. Peng (Zenodo), V. Naik (the same notes) and the GitHub repository Dugongue/MathProofs | 2026 |
-| In Lean: the conjecture for prime powers and for n = 6, with the equation of Oliver's theorem for the groups needed there | GitHub users IvanWest33 and Semyazi, in [lefttosolve2/open-math-agents](https://github.com/lefttosolve2/open-math-agents) | 2026 |
+| In Lean: the conjecture for prime powers and for n = 6, with the equation of Oliver's theorem for the groups needed there. **Their proof of that equation is used here** (files `Oma*.lean`) | GitHub users IvanWest33 and Semyazi, in [lefttosolve2/open-math-agents](https://github.com/lefttosolve2/open-math-agents) | 2026 |
 
-**Not searched, or not readable:** MathSciNet; Oliver's own paper of 1975, whose theorem is taken from the two texts named in the table; the full text of the paper of Scheidweiler and Triesch, whose bound is taken from its abstract and from later papers; and most of the code that a search on GitHub finds, of which only the pages closest to a general bound were opened. If you know of earlier work, please [open an issue](../../README.md#corrections).
+**Not searched, or not readable:** MathSciNet; Oliver's own paper of 1975, whose theorem is taken from the two texts named in the table (and is now proved in Lean for the groups used here); the full text of the paper of Scheidweiler and Triesch, whose bound is taken from its abstract and from later papers; and most of the code that a search on GitHub finds, of which only the pages closest to a general bound were opened. If you know of earlier work, please [open an issue](../../README.md#corrections).
 
 ## Files
 
 - [`Statement.lean`](Statement.lean): the statement. [`Proof.lean`](Proof.lean) and the other `.lean` files: the proof.
+- `Oma*.lean`: Left to Solve's Lean code (IvanWest33, Semyazi), copied under the Apache License 2.0 ([`OLIVER_LICENSE.txt`](OLIVER_LICENSE.txt), [`OLIVER_NOTICE.md`](OLIVER_NOTICE.md)); [`OliverAb.lean`](OliverAb.lean) turns it into the form used here.
 - [`PROOF.md`](PROOF.md): the proof for a reader.
 - [`code/verify_bound.py`](code/verify_bound.py): the solver's version of the finite step; [`code/run_6.log`](code/run_6.log) is its output for the theorem, and the other logs in [`code/`](code/) are the controls.
 - [`result.json`](result.json): the data behind this result's entry in the catalogue.

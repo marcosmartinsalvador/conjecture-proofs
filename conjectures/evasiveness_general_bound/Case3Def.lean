@@ -1,4 +1,5 @@
 import conjectures.evasiveness_general_bound.Tree
+import conjectures.evasiveness_general_bound.OliverAb
 
 /-!
 The interface between the two halves of the Lean proof.
@@ -22,7 +23,7 @@ def coStarGraph {k : ℕ} (c : Fin k) : SimpleGraph (Fin k) :=
 
 /-- Sections 2 and 3 of PROOF.md: the bound `6p² − 2p` for case 3 on `4p + 1 + r` vertices. -/
 def Case3Bound : Prop :=
-  OliverKSS →
+  OliverAb →
   ∀ p r : ℕ, p.Prime → p % 12 = 11 → 2 ≤ r → r + 3 ≤ p →
   ∀ P : SimpleGraph (Fin (4 * p + 1 + r)) → Prop,
     (∀ G H : SimpleGraph (Fin (4 * p + 1 + r)), G ≤ H → P G → P H) →

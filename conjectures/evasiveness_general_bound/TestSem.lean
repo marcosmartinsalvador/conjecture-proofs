@@ -7,7 +7,7 @@ import conjectures.evasiveness_general_bound.Restrict
 
 For a test `(A, B, g)`: the free pairs `D` are those with class in `B \ A`; `U ⊆ D` stands for the
 graph `WG A` plus the pairs of `U`; the group is `Γ₀` acting on `D`. If the decision tree is
-shallower than `6p² − 2p ≤ |D|`, `OliverKSS` gives the sum of the test.
+shallower than `6p² − 2p ≤ |D|`, `OliverAb` gives the sum of the test.
 -/
 
 namespace Evasive.W
@@ -73,25 +73,29 @@ theorem trPt_pow (t : Fin 4 → ZMod p) (n : ℕ) :
     rw [pow_succ, ih, trPt_mul]
     congr 1; ext i; simp only [Pi.add_apply]; push_cast; ring
 
-/-- The group induced by the translations has order a power of `p`. -/
-theorem card_down_Tr [Fact p.Prime] (D : ℕ) :
-    ∃ m : ℕ, Nat.card (down (p := p) (r := r) D Tr) = p ^ m := by
-  classical
-  haveI : Finite (Equiv.Perm (FP p r D)) := inferInstance
-  haveI : Finite (down (p := p) (r := r) D Tr) := inferInstance
-  rw [← IsPGroup.iff_card]
-  rintro ⟨δ, hδ⟩
-  refine ⟨1, ?_⟩
+/-- The group induced by the translations has exponent `p`. -/
+theorem pow_down_Tr [Fact p.Prime] (D : ℕ) :
+    ∀ δ ∈ down (p := p) (r := r) D Tr, δ ^ p = 1 := by
+  intro δ hδ
   obtain ⟨γ, ⟨t, rfl⟩, h⟩ := mem_down.mp hδ
-  apply Subtype.ext
-  show δ ^ p ^ 1 = 1
-  rw [pow_one]
   have h2 := Subgroup.pow_mem _ h p
   rw [Prod.pow_mk, trPt_pow] at h2
   have h3 : trPt (p := p) (r := r) (fun i => ((p : ℕ) : ZMod p) * t i) = 1 := by
     rw [← trPt_zero]; congr 1; ext i; simp
   rw [h3] at h2
   exact ind_unique h2 (Subgroup.one_mem (IndS p r D))
+
+/-- The group induced by the translations is commutative. -/
+theorem comm_down_Tr (D : ℕ) :
+    ∀ δ ∈ down (p := p) (r := r) D Tr, ∀ δ' ∈ down (p := p) (r := r) D Tr, δ * δ' = δ' * δ := by
+  intro δ hδ δ' hδ'
+  obtain ⟨γ, ⟨t, rfl⟩, h⟩ := mem_down.mp hδ
+  obtain ⟨γ', ⟨t', rfl⟩, h'⟩ := mem_down.mp hδ'
+  have e1 := Subgroup.mul_mem _ h h'
+  have e2 := Subgroup.mul_mem _ h' h
+  rw [Prod.mk_mul_mk, trPt_mul] at e1 e2
+  rw [add_comm] at e2
+  exact ind_unique e1 e2
 
 /-! ## The graph of a set of free pairs -/
 
