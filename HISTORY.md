@@ -5,6 +5,8 @@ file.
 
 ## 2026-12-24
 
+- **Simple symmetric Venn diagrams is archived on Zenodo too** ([10.5281/zenodo.25608250](https://doi.org/10.5281/zenodo.25608250)), with the
+  folder as it stood at commit `d5a09e4` and what is needed to re-run the checker. Nothing about the result changed.
 - **New result: [simple symmetric Venn diagrams for every prime](conjectures/simple_symmetric_venn/)**, the open problem of Ruskey and Weston (2005) and of Ruskey, Savage and Wagon (2006). For every prime n there is a Venn diagram of n curves with n-fold rotational symmetry in which at most two curves meet in a point.
   Such diagrams were known for the primes up to 23 only, one at a time; symmetric ones with many curves through a point were known for all primes (Griggs, Killian and Savage 2004). With pictures for 7 and 11 curves and a program that builds and checks the diagram for any prime.
   Checked in Lean from start to finish (statement sha256 `09561ded07aa07e9`, proof sha256 `2d17d78bae390b56`, 15 files).

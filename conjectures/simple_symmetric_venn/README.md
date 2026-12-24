@@ -7,7 +7,9 @@ Simple ones are the question of Ruskey and Weston (2005) and of Ruskey, Savage a
 
 **Read:** [written proof](PROOF.md) · [idea of the proof](#idea-of-the-proof) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean) · [is it new?](#is-it-new)
 
-**How to cite.** Marcos Martín Salvador, "Simple symmetric Venn diagrams exist for every prime number of curves", conjecture-proofs, 24 December 2026, <https://github.com/marcosmartinsalvador/conjecture-proofs/tree/main/conjectures/simple_symmetric_venn>.
+**Archived copy.** Zenodo, version 1 of 24 December 2026: [doi:10.5281/zenodo.25608250](https://doi.org/10.5281/zenodo.25608250). This page is the current version.
+
+**How to cite.** Marcos Martín Salvador, "Simple symmetric Venn diagrams exist for every prime number of curves", conjecture-proofs, 24 December 2026, [doi:10.5281/zenodo.25608250](https://doi.org/10.5281/zenodo.25608250).
 
 | | |
 |---|---|
