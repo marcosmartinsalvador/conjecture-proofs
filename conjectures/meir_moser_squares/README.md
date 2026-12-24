@@ -10,7 +10,7 @@ independently, by Claude, on the same day. **It is a proof on paper with a compu
 
 **Read:** [written proof](PROOF.md) · [idea of the proof](#idea-of-the-proof) · [how it was checked](#how-it-was-checked) · [the programs](code/README.md) · [who had it first](#who-had-it-first)
 
-**How to cite.** Marcos Martín Salvador, "Squares of side 1/2, 1/3, 1/4, ... fill a rectangle of the same area", conjecture-proofs, 24 December 2026, <https://github.com/marcosmartinsalvador/conjecture-proofs/tree/main/conjectures/meir_moser_squares>. Letian Cheng had this result first, so please cite [that work](https://github.com/LetianCheng-Math/harmonic-squares) before this page.
+**How to cite.** Marcos Martín Salvador, "Squares of side 1/2, 1/3, 1/4, ... fill a rectangle of the same area", conjecture-proofs, 24 December 2026, <https://github.com/marcosmartinsalvador/conjecture-proofs/tree/main/conjectures/meir_moser_squares>.
 
 | | |
 |---|---|
