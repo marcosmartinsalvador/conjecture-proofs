@@ -7,6 +7,13 @@ file.
 
 - **[Berge's strong path partition conjecture](conjectures/berge_side_arcs/): a stronger partial theorem.** It now holds whenever at most one path of the partition has more than k + 1 vertices, so for every k with 2k + 4 > |V|; the version of the same day needed at most one path with k or more vertices, so k > |V|/2. The conjecture itself stays open.
   Checked in Lean from start to finish (statement sha256 `575cb13b6ab6223d`, proof sha256 `b36fcaf46f85ed83`, 8 files). The page has a new title and a new test program.
+- **New partial result: [Razborov's theorem on short directed cycles, for every length](conjectures/short_cycles_forbidden_patterns/)**, a step towards the conjecture of Caccetta and Häggkvist (1978), which stays open.
+  The conjecture holds, for every cycle length, for digraphs with no induced in-pendant, out-pendant or quasi-cycle; in-fan or squared path can take the place of the out-pendant. Razborov (2012) proved it for triangles. This answers a question of Bai (2014) and contains a theorem of Lichiardopol (2013).
+  Checked in Lean from start to finish (statement sha256 `c86e25a275735ef2`, proof sha256 `1db37e2db75eeb1e`, 6 files).
+- **New partial result: [Frankl's conjecture for families that are large compared with their VC dimension](conjectures/union_closed_loglog/)**, a step towards the union-closed sets conjecture (1979), which stays open.
+  There is a constant K such that every union-closed family of VC dimension at most d with at least exp(exp(K(d+1)ln(d+2))) sets has an element in more than half of its sets. In the same way for lattices of breadth at most d.
+  It contains [the result of the same day for each fixed d](conjectures/union_closed_bounded_vc/), by another proof: d may now grow with the family, and the bound on the size has two exponentials instead of three. The two earlier pages are now listed under this one.
+  Checked in Lean from start to finish (statement sha256 `a6b3a7b0678ad5b9`, proof sha256 `9fdd18163f7f01e9`, 17 files).
 - **[Squares of side 1/2, 1/3, 1/4, ... fill a rectangle](conjectures/meir_moser_squares/) is now checked in Lean from start to finish**, the first 8.6 thousand million squares included (statement sha256 `0081a12461495058`, proof sha256 `613d069b530ea49b`, 166 files).
   The answer itself stays a known result: Letian Cheng was the first to post it. The page is written anew around the Lean proof, which has a shorter start and another rectangle; the proof on paper of the same morning is kept in `first_version/`.
   GitHub only compiles this proof, because the checker takes too long for it there; `.github/workflows/lean.yml` and the notes in `docs/` say so.

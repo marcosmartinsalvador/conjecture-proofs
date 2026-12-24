@@ -1,0 +1,16 @@
+{
+  "slug": "union_closed_loglog",
+  "title": "Frankl's conjecture for families that are large compared with their VC dimension",
+  "kind": "partial",
+  "outcome": "Proved for (d+1) ln(d+2) ≤ c · ln ln N",
+  "summary": "There is a constant K such that every union-closed family of VC dimension at most d with at least exp(exp(K(d+1)ln(d+2))) sets has an element in more than half of its sets. The conjecture stays open.",
+  "asked": "Frankl 1979",
+  "source": "P. Frankl, 1979, as stated in H. Bruhn, O. Schaudt, \"The journey of the union-closed sets conjecture\", arXiv:1309.3297 (2013).",
+  "url": "https://arxiv.org/abs/1309.3297",
+  "found_by": "Claude",
+  "lean_by": "Claude",
+  "label": "lean",
+  "checked": "2026-12-24",
+  "rank": 0.115,
+  "new": "fairly sure"
+}

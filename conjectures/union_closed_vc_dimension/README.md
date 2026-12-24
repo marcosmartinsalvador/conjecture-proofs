@@ -3,7 +3,7 @@
 **Theorem.** Let F be a finite family of N ≥ 2 sets, closed under union, and let d be its VC dimension. Then some element lies in at least (1/2 − 5 (d / ln N)(1 + ln(ln N / d))) · N of the sets. So for each fixed d the share tends to one half as N grows.
 
 **The whole proof is checked in Lean.** This is a partial result on Frankl's union-closed sets conjecture (1979), which asks for one half in every family and stays open. Known before: a share of about 40.43% in every family, and exactly one half when d ≤ 2 (Wu and Peng, December 2026).
-The bound speaks about very large families: it beats 40.43% when ln N is above about 360 d. For a fixed d the [companion page](../union_closed_bounded_vc/) now has more than one half, for all large enough families. The proof and the Lean version were made with Claude.
+The bound speaks about very large families: it beats 40.43% when ln N is above about 360 d. For a fixed d, and for d that grows much more slowly than here, two companion pages now have more than one half for all large enough families ([fixed d](../union_closed_bounded_vc/), [growing d](../union_closed_loglog/)). The proof and the Lean version were made with Claude.
 
 **Read:** [written proof](PROOF.md) (two pages) · [idea of the proof](#idea-of-the-proof) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean)
 
@@ -27,7 +27,7 @@ The VC dimension measures how rich a collection is. It is the largest number d s
 
 This page proves that simple collections nearly satisfy the conjecture. For every ε > 0 there is a constant c > 0 such that, if d ≤ c · ln N, some element lies in at least (1/2 − ε) N of the sets.
 
-**What is not proved.** The conjecture itself. On this page the share stays below one half; the [companion page](../union_closed_bounded_vc/), written on the same day, proves more than one half for each fixed d and all large enough families, with no useful bound on "large enough". What this page adds is an explicit bound, which also says something when d grows with ln N. The constants are not small: the bound is above zero only when ln N is above about 49 d, and it is better than the known 40.43% only when ln N is above about 360 d. For smaller families the theorem says nothing new.
+**What is not proved.** The conjecture itself. On this page the share stays below one half; the companion pages, written on the same day, prove more than one half for all large enough families, [for each fixed d](../union_closed_bounded_vc/) and [when (d+1) ln(d+2) is at most a small constant times ln ln N](../union_closed_loglog/). What this page adds is an explicit bound, which says something as soon as ln N is above about 49 d. The constants are not small: the bound is above zero only when ln N is above about 49 d, and it is better than the known 40.43% only when ln N is above about 360 d. For smaller families the theorem says nothing new.
 
 ## The statement as printed
 
