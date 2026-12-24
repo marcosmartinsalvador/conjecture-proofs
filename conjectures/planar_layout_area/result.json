@@ -1,0 +1,17 @@
+{
+  "slug": "planar_layout_area",
+  "title": "Planar networks have grid layouts of area O(n log n)",
+  "name": "Leighton's question on the layout area of planar networks",
+  "kind": "full",
+  "outcome": "Proved: O(n log n)",
+  "summary": "Every planar graph with n nodes, all of degree at most 4, can be laid out on the square grid in area O(n log n). Wires run along grid lines and may cross but not overlap. By Leighton's lower bound of 1981 this is the right order.",
+  "asked": "Leighton 1981; Bhatt and Leighton 1984",
+  "source": "S. N. Bhatt and F. T. Leighton, \"A framework for solving VLSI graph layout problems\", J. Comput. System Sci. 28 (1984), 300–343, section 9, problem 1.",
+  "url": "https://doi.org/10.1016/0022-0000(84)90071-0",
+  "found_by": "Claude",
+  "lean_by": "Claude",
+  "label": "lean",
+  "checked": "2026-12-24",
+  "rank": 0.04,
+  "new": "fairly sure"
+}

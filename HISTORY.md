@@ -5,6 +5,9 @@ file.
 
 ## 2026-12-24
 
+- **New result: [planar networks have grid layouts of area O(n log n)](conjectures/planar_layout_area/)**, the question of Leighton (1981) and problem 1 of Bhatt and Leighton (1984). Every planar graph with n nodes of degree at most 4 can be laid out on the square grid,
+  wires crossing but never sharing a piece of a line, in area O(n log n). The best bound before was n log² n (Leiserson 1980, Valiant 1981); Leighton's tree of meshes shows that n log n is the right order.
+  Checked in Lean from start to finish (statement sha256 `fbcea4bbe626fc5f`, proof sha256 `9b6d9f88af9b2af8`, 101 files).
 - **New partial result: [monotone graph properties need (3/8 − o(1)) n² questions](conjectures/evasiveness_general_bound/)**, a step towards the Aanderaa–Karp–Rosenberg evasiveness conjecture (1973), which stays open.
   Every nontrivial monotone property of graphs on n vertices needs that many questions "is this pair an edge?" in the worst case; the best general bound before was n²/3 − o(n²) (Scheidweiler and Triesch 2013).
   Checked in Lean, assuming one published theorem that Mathlib does not have, Oliver's fixed point theorem (1975) in the form of Kahn, Saks and Sturtevant (1984) (statement sha256 `9474f576a23fb7ff`, proof sha256 `0757a97b44d27074`, 26 files). So it is listed as partly machine-checked.
