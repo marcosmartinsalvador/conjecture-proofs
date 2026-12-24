@@ -5,8 +5,8 @@ and `OmaOliver.lean` are a copy of parts 1 to 6 and 8 to 10 of
 `proofs/wpc-evasiveness-conjecture.R1.H1.R1.H1.lean` in the repository
 https://github.com/lefttosolve2/open-math-agents (Left to Solve), licensed under the Apache License,
 Version 2.0 (`OLIVER_LICENSE.txt` in this folder). In that file, parts 1 to 7 are credited to
-@IvanWest33 and parts 8 to 11 to @Semyazi. The copy was taken on 24 December 2026, with the owner's
-permission to reuse it with credit.
+the GitHub user IvanWest33 and parts 8 to 11 to the GitHub user Semyazi. The copy was taken on
+24 December 2026, under that licence.
 
 What we changed: the file was cut into six files at its part boundaries (parts 7 and 11 are not
 used and not copied); each file opens the namespace `OMA.Ev6` again; the line opening the namespace
