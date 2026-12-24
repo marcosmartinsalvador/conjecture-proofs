@@ -1,0 +1,18 @@
+{
+  "slug": "shuffle_exchange",
+  "title": "The shuffle-exchange conjecture is false",
+  "name": "Beneš's shuffle-exchange conjecture",
+  "kind": "full",
+  "outcome": "Disproved",
+  "summary": "2n − 1 rounds of a perfect shuffle and a column of k-way switches do not reach every order of kⁿ packets, for k = 2 and every n ≥ 5, and for every k ≥ 3 and n ≥ 3. In all other cases they do.",
+  "asked": "Beneš 1975",
+  "source": "V. E. Beneš, \"Proving the rearrangeability of connecting networks by group calculations\", Bell System Tech. J. 54 (1975), 421–434, section VI, for the shuffle network of H. S. Stone (1971), as stated by V. Lioubimov, \"Shuffle-Exchange Conjecture\", Open Problem Garden (2009).",
+  "url": "http://www.openproblemgarden.org/op/shuffle_exchange_conjecture",
+  "found_by": "Claude",
+  "lean_by": "Claude",
+  "label": "lean",
+  "checked": "2026-12-24",
+  "rank": 0.4,
+  "new": "partly anticipated",
+  "doubt": "the form for every k was already false: Chojecki (July 2026) has k ≥ 3, n = 3"
+}
