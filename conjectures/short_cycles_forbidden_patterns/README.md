@@ -1,21 +1,21 @@
-# Short directed cycles when a few four-point patterns are missing
+# Razborov's theorem on short directed cycles, for every length
 
-**Theorem.** Let l ≥ 3 and let D be a digraph on n vertices with no directed cycle of length at most l. Suppose that D has no induced in-pendant and no induced quasi-k-cycle for 4 ≤ k ≤ l + 1, and that at least one of out-pendant, in-fan and squared path is not induced in D either.
-Then some vertex of D has out-degree at most (n − 1)/l. The bound is attained.
+**Theorem.** Let l ≥ 3 and let D be a digraph on n vertices with no directed cycle of length at most l. If D has no induced in-pendant, no induced out-pendant and no induced quasi-k-cycle for 4 ≤ k ≤ l + 1, then some vertex of D has out-degree at most (n − 1)/l.
+The same holds with *in-fan* in place of *out-pendant*, and with *squared path* in place of *out-pendant*. The bound is attained.
 
-The patterns are drawn [below](#overview).
+The patterns are listed [below](#overview).
 
-**The whole theorem is checked in Lean.** Caccetta and Häggkvist (1978) conjecture the same bound for every digraph; that stays open. With the out-pendant missing, l = 3 is a theorem of Razborov (2012). For l ≥ 4 Bai (2014) had to exclude one more pattern, the double 3-path, and asked whether it can be removed. It can.
+**The whole theorem is checked in Lean.** Caccetta and Häggkvist (1978) conjecture the same bound for every digraph; that stays open. The case l = 3 with the out-pendant is a theorem of Razborov (2012). For l ≥ 4 Bai (2014) had to exclude one more pattern, the double 3-path, and asked whether it can be removed. It can.
 The proof and the Lean version were made with Claude.
 
 **Read:** [written proof](PROOF.md) (two pages) · [idea of the proof](#idea-of-the-proof) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean)
 
-**How to cite.** Marcos Martín Salvador, "Short directed cycles when a few four-point patterns are missing", conjecture-proofs, 24 December 2026, <https://github.com/marcosmartinsalvador/conjecture-proofs/tree/main/conjectures/short_cycles_forbidden_patterns>.
+**How to cite.** Marcos Martín Salvador, "Razborov's theorem on short directed cycles, for every length", conjecture-proofs, 24 December 2026, <https://github.com/marcosmartinsalvador/conjecture-proofs/tree/main/conjectures/short_cycles_forbidden_patterns>.
 
 | | |
 |---|---|
 | Kind | Partial result on the conjecture of Caccetta and Häggkvist; it answers the question of Bai about his Theorem 3.2 |
-| Outcome | Proved for digraphs without these patterns |
+| Outcome | Proved when a few small patterns are missing |
 | Source | [Y. Bai, *Arc colorings and cycles in digraphs*, thesis, Université Paris-Sud, 2014](https://theses.hal.science/tel-01674173), Theorem 3.2 and Section 7.2; [A. A. Razborov, "On the Caccetta–Häggkvist conjecture with forbidden subgraphs", arXiv:1107.2247](https://arxiv.org/abs/1107.2247), Theorem 3.1 |
 | Machine check | **The whole theorem.** Lean 4.36.0 with Mathlib v4.36.0 accepts `result : Claim`, where `Claim` ([`Statement.lean`](Statement.lean)) is the theorem above; about 870 lines of Lean in 6 files. See [machine check](#machine-check) |
 | Review | The Lean statement was compared with the source by a separate session that did not write it (24 December 2026) |
