@@ -5,6 +5,10 @@ file.
 
 ## 2026-12-24
 
+- **New partial result: [Frankl's conjecture for families that are large compared with their VC dimension](conjectures/union_closed_loglog/)**, a step towards the union-closed sets conjecture (1979), which stays open.
+  There is a constant K such that every union-closed family of VC dimension at most d with at least exp(exp(K(d+1)ln(d+2))) sets has an element in more than half of its sets. In the same way for lattices of breadth at most d.
+  It contains [the result of the same day for each fixed d](conjectures/union_closed_bounded_vc/), by another proof: d may now grow with the family, and the bound on the size has two exponentials instead of three. The two earlier pages are now listed under this one.
+  Checked in Lean from start to finish (statement sha256 `a6b3a7b0678ad5b9`, proof sha256 `9fdd18163f7f01e9`, 17 files).
 - **New partial result: [minimum in- and out-degree n/4 forces a directed cycle of length at most 4](conjectures/semidegree_short_cycles/)**, a step towards the conjecture of Caccetta and Häggkvist (1978), which stays open.
   With all degrees equal it is the case of girth 5 of the conjecture of Behzad, Chartrand and Wall (1970). Behind it is a theorem on the vertices within j + 1 steps of a vertex, for every j, that contains Seymour's second neighbourhood conjecture (OpenAI 2026) as the case j = 1.
   Checked in Lean from start to finish (statement sha256 `4f1e681a939f0a93`, proof sha256 `337789ebe3fdb258`, 9 files).
