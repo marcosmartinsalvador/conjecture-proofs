@@ -5,6 +5,9 @@ file.
 
 ## 2026-12-24
 
+- **New result: [pages of a book for K_{n,n}](conjectures/complete_bipartite_pages/)**, a partial result. For large n, K_{n,n} has a book embedding with at most (2 − √2 + ε)·n
+  pages, about 0.586 n; the best bound before was ⌊2n/3⌋ + 1 (Enomoto, Nakamigawa and Ota 1997). The exact number, a question of Bernhart and Kainen (1979), stays open.
+  Checked in Lean from start to finish (statement sha256 `9215f098ad12ca3f`, proof sha256 `44828ea807c8b4b2`, 8 files).
 - **New result: [draws by pairing in tic-tac-toe](conjectures/hales_jewett_pairing/)**, the tic-tac-toe conjecture of Hales and Jewett (1963) in its strong form (Golomb and Hales 2002; Beck 2008, Open Problem 34.1). On the board of side n in d dimensions,
   every winning line can be given two cells of its own exactly when there are at least twice as many cells as winning lines, and then the second player can draw. R. Schroeppel had this for n ≥ 3d; new are the boards from about 2.885d up to there.
   Checked in Lean from start to finish (statement sha256 `944c086600c41e1a`, proof sha256 `0a23b7e13e38c675`, 6 files).
