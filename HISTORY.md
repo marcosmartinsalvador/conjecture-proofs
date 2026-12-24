@@ -5,6 +5,10 @@ file.
 
 ## 2026-12-24
 
+- **New result: [the crossing number of the product of two cycles](conjectures/torus_grid_crossing/)**, the conjecture
+  of Harary, Kainen and Schwenk of 1973, in full. For all 3 ≤ m ≤ n the graph C_m □ C_n can be drawn in the plane with (m−2)n crossings,
+  and with no fewer. It was known for m ≤ 7, and for n ≥ m(m+1). Checked in Lean from start to finish, the drawing and the lower
+  bound (statement sha256 `ab0fafe4b4599c2f`, proof sha256 `280709eebf2b4c65`, 13 files).
 - **Triangulated polyhedra: a later paper added to [the page](conjectures/steinitz_polynomial_grid/#what-came-after).** I. Pak
   (hexagon:2612.06450, 23 December 2026) builds on this proof and lowers the bound from n^{2281} to O(n^{13.495}); he also gives examples
   that need n^{3/2}. His paper credits this proof for the tripods and their masses. The statement, the proof and the Lean files did not change.
