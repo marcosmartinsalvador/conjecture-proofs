@@ -12,7 +12,9 @@ cannot be lowered. The maps here need that many colours, so the conjecture is tr
 
 **Read:** [idea of the proof](#idea-of-the-proof) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean)
 
-**How to cite.** Marcos Martín Salvador, "Heawood's empire problem on every closed surface", conjecture-proofs, 25 December 2026, https://github.com/marcosmartinsalvador/conjecture-proofs/tree/main/conjectures/heawood_empire.
+**Archived copy.** Zenodo, version 1 of 25 December 2026: [doi:10.5281/zenodo.25628071](https://doi.org/10.5281/zenodo.25628071). This page is the current version.
+
+**How to cite.** Marcos Martín Salvador, "Heawood's empire problem on every closed surface", conjecture-proofs, 25 December 2026, [doi:10.5281/zenodo.25628071](https://doi.org/10.5281/zenodo.25628071).
 
 | | |
 |---|---|

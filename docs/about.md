@@ -81,11 +81,13 @@ somebody else solved a problem first, the page says who.
 **Author.** Marcos Martín Salvador, ORCID
 [0009-0004-0341-8151](https://orcid.org/0009-0004-0341-8151).
 
-**Archived copies.** Ten results have a fixed copy on Zenodo (version 1, of 24 December 2026 for
-the first two, 23 December 2026 for the next three and 5 December 2026 for the others); the pages here are the current versions.
+**Archived copies.** Twelve results have a fixed copy on Zenodo (version 1, of 25 December 2026 for
+the first two, 24 December 2026 for the next two, 23 December 2026 for the next three and 5 December 2026 for the others); the pages here are the current versions.
 
 | Result | Archived copy |
 |---|---|
+| [Pósa's conjecture for every n](../conjectures/posa_square_cycle/) | [doi:10.5281/zenodo.25627983](https://doi.org/10.5281/zenodo.25627983) |
+| [Heawood's empire problem](../conjectures/heawood_empire/) | [doi:10.5281/zenodo.25628071](https://doi.org/10.5281/zenodo.25628071) |
 | [Simple symmetric Venn diagrams](../conjectures/simple_symmetric_venn/) | [doi:10.5281/zenodo.25608250](https://doi.org/10.5281/zenodo.25608250) |
 | [Polyhedral surfaces of high genus](../conjectures/polyhedral_surface_genus/) | [doi:10.5281/zenodo.25605824](https://doi.org/10.5281/zenodo.25605824) |
 | [Triangulated polyhedra on a polynomial grid](../conjectures/steinitz_polynomial_grid/) | [doi:10.5281/zenodo.25568161](https://doi.org/10.5281/zenodo.25568161) |
