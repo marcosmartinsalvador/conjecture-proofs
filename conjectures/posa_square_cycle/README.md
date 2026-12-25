@@ -6,7 +6,9 @@
 
 **Read:** [idea of the proof](#idea-of-the-proof) · [written proof](PROOF.md) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean)
 
-**How to cite.** Marcos Martín Salvador, "Pósa's conjecture on the square of a Hamiltonian cycle, for every n", conjecture-proofs, 25 December 2026, <https://github.com/marcosmartinsalvador/conjecture-proofs/tree/main/conjectures/posa_square_cycle>.
+**Archived copy.** Zenodo, version 1 of 25 December 2026: [doi:10.5281/zenodo.25627983](https://doi.org/10.5281/zenodo.25627983). This page is the current version.
+
+**How to cite.** Marcos Martín Salvador, "Pósa's conjecture on the square of a Hamiltonian cycle, for every n", conjecture-proofs, 25 December 2026, [doi:10.5281/zenodo.25627983](https://doi.org/10.5281/zenodo.25627983).
 
 | | |
 |---|---|
