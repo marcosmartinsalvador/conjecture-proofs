@@ -5,8 +5,8 @@
     python3 scripts/build_index.py --check   change nothing; exit 1 if one of the two is out
                                              of date or one of the checks below fails
 
-The front page, README.md, names the full resolutions and nothing more. The catalogue,
-CONTENTS.md, says what is proved in each result, who asked and who found the proof.
+The front page, README.md, names the first full resolutions by rank (FRONT_MAX of them) and
+nothing more. The catalogue, CONTENTS.md, has all results and says what is proved in each result, who asked and who found the proof.
 
 What is checked, besides the two pages being up to date:
 
@@ -54,6 +54,8 @@ FIELDS = ('slug', 'title', 'kind', 'outcome', 'summary', 'asked', 'source', 'url
 # the longest text the catalogue takes, in characters
 LIMITS = {'title': 80, 'name': 80, 'outcome': 50, 'summary': 330, 'asked': 70, 'doubt': 230,
           'lean_part': 200, 'first_by': 260, 'row_text': 160}
+# how many full resolutions the front page names; the others are in the catalogue only
+FRONT_MAX = 24
 # the last time every result listed as new was searched again for earlier work
 LAST_NEW_SEARCH = '22 December 2026'
 DOUBT_MARK = '⚠'
@@ -258,8 +260,9 @@ def year(r):
 
 
 def front(results):
-    """The front page: the full resolutions by name, in two columns."""
-    full = [r for r in results if r['kind'] == 'full']
+    """The front page: the first full resolutions by name, in two columns."""
+    every = [r for r in results if r['kind'] == 'full']
+    full, rest = every[:FRONT_MAX], every[FRONT_MAX:]
     part = [r for r in results if r['kind'] == 'partial' and 'row_of' not in r]
     known = [r for r in results if r['kind'] == 'known']
     cells = []
@@ -284,7 +287,9 @@ def front(results):
         notes.append(f'{PAPER_MARK} Proved on paper, not checked in Lean as a whole.')
     if notes:
         out += ['', ' '.join(notes)]
-    out += ['', f'**More:** [{plural(len(part), "partial result", "partial results")}]'
+    more = (f'[{plural(len(rest), "more full resolution", "more full resolutions")}]'
+            '(CONTENTS.md#full-resolutions) · ' if rest else '')
+    out += ['', f'**More:** {more}[{plural(len(part), "partial result", "partial results")}]'
             f'(CONTENTS.md#partial-results) · [{plural(len(known), "result", "results")} that '
             'someone else had first](CONTENTS.md#known-results)']
     return '\n'.join(out + ['', END])

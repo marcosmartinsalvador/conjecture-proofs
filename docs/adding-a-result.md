@@ -45,7 +45,7 @@ start with a letter and contain only letters, digits and underscores.
 - `summary` is the theorem and nothing else: no history, no credits, no remarks on how it
   was checked. Those belong on the page. `scripts/build_index.py --check` refuses texts
   that are too long for a row (the limits are at the top of that script).
-- The front page names the full resolutions and nothing more: `name`, or `title` if there is no
+- The front page names the first 24 full resolutions by `rank` and nothing more (`FRONT_MAX` in `scripts/build_index.py`); the others are in the catalogue: `name`, or `title` if there is no
   `name`, with the first year in `asked`. A name says whose problem it is ("Kierstead's on-line chain partitioning question").
   Everything else in `result.json` is shown in the catalogue.
 - `kind`: `full` settles the statement as its source prints it. `partial` settles part
