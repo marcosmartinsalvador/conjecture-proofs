@@ -5,6 +5,9 @@ file.
 
 ## 2026-12-25
 
+- **New result: [Heawood's empire problem on every closed surface](conjectures/heawood_empire/)** (1890). On every closed surface, and for every m ≥ 2, there is a map in which H(χ, m) empires of at most m countries each all border one another, so Heawood's number of colours cannot be lowered.
+  It was known for the globe, the projective plane, the ring and the Klein bottle, and for 6 of the 36 classes of all other surfaces (Jackson and Ringel 1985). That this many colours are always enough is Heawood's own theorem and is not part of the Lean statement.
+  Checked in Lean from start to finish (statement sha256 `d7db4f3b9e0daf29`, proof sha256 `278b0679c7b6c822`, 372 files). GitHub only compiles this proof, because the checker takes too long for it there; `.github/workflows/lean.yml` and the notes in `docs/` say so.
 - **New result: [Pósa's conjecture on the square of a Hamiltonian cycle, for every n](conjectures/posa_square_cycle/)** (1962). Every graph on n ≥ 3 vertices in which every vertex has at least 2n/3 neighbours contains the square of a Hamiltonian cycle.
   It was known for all large n (Komlós, Sárközy and Szemerédi 1996), and for n ≥ 2·10⁸ (Châu, DeBiasio and Kierstead 2011). The proof here is elementary: one argument for n ≥ 33 and a finite check below that.
   Checked in Lean from start to finish (statement sha256 `ef442ca4dafe311b`, proof sha256 `50e1fc0baecf06e7`, 228 files). GitHub only compiles this proof, because the checker takes too long for it there; `.github/workflows/lean.yml` and the notes in `docs/` say so.
