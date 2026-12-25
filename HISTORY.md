@@ -5,6 +5,9 @@ file.
 
 ## 2026-12-25
 
+- **New result: [Chess on an endless board is undecidable](conjectures/infinite_chess_undecidable/)** (Stanley 2010). No algorithm takes a position of finitely many ordinary pieces on Z × Z, with White to move, and tells whether White can force checkmate. This is the first half of a conjecture of Brumleve, Hamkins and Schlicht (2012); the second half, that the question is "not even arithmetic", stays open.
+  With a limit on the number of moves the question can be decided (the same authors, 2012). The plan of the proof is close to a sketch by Itai Bar-Natan (2014); the positions were missing.
+  Checked in Lean from start to finish (statement sha256 `25b45b2e9849f9df`, proof sha256 `6aacf0b5cd10d2b6`, 303 files). GitHub only compiles this proof, because the checker takes too long for it there; `.github/workflows/lean.yml` and the notes in `docs/` say so.
 - **Pósa's conjecture and Heawood's empire problem are archived on Zenodo** ([10.5281/zenodo.25627983](https://doi.org/10.5281/zenodo.25627983) and [10.5281/zenodo.25628071](https://doi.org/10.5281/zenodo.25628071)). Their pages, [the list of archived copies](docs/about.md) and `CITATION.cff` say so.
 - **New result: [Heawood's empire problem on every closed surface](conjectures/heawood_empire/)** (1890). On every closed surface, and for every m ≥ 2, there is a map in which H(χ, m) empires of at most m countries each all border one another, so Heawood's number of colours cannot be lowered.
   It was known for the globe, the projective plane, the ring and the Klein bottle, and for 6 of the 36 classes of all other surfaces (Jackson and Ringel 1985). That this many colours are always enough is Heawood's own theorem and is not part of the Lean statement.

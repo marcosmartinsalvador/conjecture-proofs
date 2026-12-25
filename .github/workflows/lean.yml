@@ -1,7 +1,7 @@
 name: lean
 
 # Runs the checker. A full run replays every proof and takes about half an hour (without
-# the five longest, see the second job), so on
+# the six longest, see the second job), so on
 # a push or pull request only the results whose Lean files changed are checked. A
 # change to the checker, the pinned versions or the setup re-checks everything, and
 # so does a manual run (Actions tab, "Run workflow").
@@ -56,7 +56,7 @@ jobs:
             push)         range="$BEFORE..$SHA" ;;
             *)            range="all" ;;
           esac
-          scripts/changed_results.sh "$range" | { grep -vxE 'oberwolfach_many|meir_moser_squares|winter_cycles_six|posa_square_cycle|heawood_empire' || true; } > /tmp/folders.txt
+          scripts/changed_results.sh "$range" | { grep -vxE 'oberwolfach_many|meir_moser_squares|winter_cycles_six|posa_square_cycle|heawood_empire|infinite_chess_undecidable' || true; } > /tmp/folders.txt
           echo "Results to check:"; cat /tmp/folders.txt
           echo "count=$(wc -l < /tmp/folders.txt | tr -d ' ')" >> "$GITHUB_OUTPUT"
       - name: Install Lean and Mathlib
@@ -81,9 +81,10 @@ jobs:
         if: steps.pick.outputs.count != '0'
         run: xargs scripts/second_checker.sh < /tmp/folders.txt
 
-  # Five proofs hold a lot of data: four tables (about 678,000 lines), Meir and Moser's
+  # Six proofs hold a lot of data: four tables (about 678,000 lines), Meir and Moser's
   # squares (82 MB), two cycles that share up to six vertices (13 MB), Pósa's conjecture
-  # (62 MB) and Heawood's empire problem (8 MB of tables). The checker needs
+  # (62 MB), Heawood's empire problem (8 MB of tables) and chess on an endless board (47 MB).
+  # The checker needs
   # hours for each, more than the time limit of the job above, so it is run by hand and its
   # output is on the result's page. Here Lean compiles the whole
   # proof, several files at a time, and says which axioms `result` rests on. The second checker
@@ -95,7 +96,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        slug: [oberwolfach_many, meir_moser_squares, winter_cycles_six, posa_square_cycle, heawood_empire]
+        slug: [oberwolfach_many, meir_moser_squares, winter_cycles_six, posa_square_cycle, heawood_empire, infinite_chess_undecidable]
     env:
       SLUG: ${{ matrix.slug }}
     steps:
@@ -127,6 +128,7 @@ jobs:
           # up to 13 GB, so that one goes one file at a time
           case "$SLUG" in
             meir_moser_squares|posa_square_cycle) export LEAN_NUM_THREADS=3 ;;
+            infinite_chess_undecidable) export LEAN_NUM_THREADS=2 ;;
             heawood_empire) export LEAN_NUM_THREADS=1 ;;
           esac
           lake build "conjectures.$SLUG.Proof"
