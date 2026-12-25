@@ -25,22 +25,22 @@ proofs to understand them myself. So far:
 
 | Problem | Asked | Problem | Asked |
 |---|:---:|---|:---:|
-| **1.** [Pósa's conjecture on the square of a Hamiltonian cycle](conjectures/posa_square_cycle/) | 1962 | **17.** [Sleator's path-balanced search trees](conjectures/path_balanced_bst/) | 2018 |
-| **2.** [Leighton's question on the layout area of planar networks](conjectures/planar_layout_area/) | 1981 | **18.** [Kotzig's problem on splitting complete graphs into cubes](conjectures/kotzig_cubes/) † | 1979 |
-| **3.** [Simple symmetric Venn diagrams for every prime number of curves](conjectures/simple_symmetric_venn/) | 2005 | **19.** [Beineke–Harary–Moon's thickness formula for complete bipartite graphs](conjectures/bipartite_thickness/) † | 1964 |
-| **4.** [Eppinger's conjecture on symmetric deletions in search trees](conjectures/hibbard_deletion_coin/) | 1983 | **20.** [Oberwolfach problem with four tables](conjectures/oberwolfach_many/) † | 1967 |
-| **5.** [Ziegler's question on polyhedral surfaces of high genus](conjectures/polyhedral_surface_genus/) | 2004 | **21.** [Oberwolfach problem with three tables](conjectures/oberwolfach_three/) † | 1967 |
-| **6.** [Culberson–Munro's conjecture on Hibbard's deletion in search trees](conjectures/hibbard_deletion/) | 1990 | **22.** [Mahmoodian–Mirzakhani's 5-cycle conjecture](conjectures/tripartite_c5/) | 1995 |
-| **7.** [Harary–Kainen–Schwenk's crossing number conjecture for products of cycles](conjectures/torus_grid_crossing/) | 1973 | **23.** [Tree Product Conjecture for linear growth](conjectures/tree_product_linear_growth/) | 2022 |
-| **8.** [Pak–Wilson's polynomial grid conjecture for triangulated polyhedra](conjectures/steinitz_polynomial_grid/) | 2017 | **24.** [Morini–Pellegrini's Heffter array problems](conjectures/heffter_arrays/) † | 2025 |
-| **9.** [The angular resolution question of Formann, Leighton, Welzl and others](conjectures/angular_resolution/) | 1990 | **25.** [Gao–Gao–Gao and He–Yu's tilted R-polynomial conjectures](conjectures/tilted_r_polynomial_comparison/) | 2026 |
-| **10.** [Beneš's shuffle-exchange conjecture](conjectures/shuffle_exchange/) † | 1975 | **26.** [Schvöllner's Δ-primitive numbers with two prime factors](conjectures/delta_primitive_two_primes/) | 2025 |
-| **11.** [Hales–Jewett's tic-tac-toe conjecture](conjectures/hales_jewett_pairing/) † | 1963 | **27.** [Sekhon's refinement conjecture for ultra-Euclidean functions](conjectures/ultra_euclidean_refinement_false/) † | 2026 |
-| **12.** [Kierstead's on-line chain partitioning question](conjectures/online_chains/) | 1981 | **28.** [Sekhon's conjecture on rings with an ultra-Euclidean function](conjectures/ultra_euclidean_ring_not_poly/) † | 2026 |
-| **13.** [Di Battista–Frati's question on drawing trees in linear area](conjectures/tree_drawing_area/) † | 2014 | **29.** [Dimitrov's Conjecture 2](conjectures/dimitrov3_conj2/) | 2026 |
-| **14.** [Dudeney's round table problem](conjectures/dudeney_round_table/) † | 1905 | **30.** [Dimitrov's Conjecture 9](conjectures/dimitrov3_conj9/) | 2026 |
-| **15.** [Heath–Leighton–Rosenberg's stacks and queues question](conjectures/queue_by_stack/) | 1992 | **31.** [Alon–Kohayakawa–Mauduit–Moreira–Rödl's gap for the normality measure](conjectures/normality_measure_minimum/) | 2006 |
-| **16.** [Dujmović–Morin–Wood's queue-number and treewidth question](conjectures/queue_quadratic/) | 2005 |  |  |
+| **1.** [Heawood's empire problem on all closed surfaces](conjectures/heawood_empire/) | 1890 | **17.** [Dujmović–Morin–Wood's queue-number and treewidth question](conjectures/queue_quadratic/) | 2005 |
+| **2.** [Pósa's conjecture on the square of a Hamiltonian cycle](conjectures/posa_square_cycle/) | 1962 | **18.** [Sleator's path-balanced search trees](conjectures/path_balanced_bst/) | 2018 |
+| **3.** [Leighton's question on the layout area of planar networks](conjectures/planar_layout_area/) | 1981 | **19.** [Kotzig's problem on splitting complete graphs into cubes](conjectures/kotzig_cubes/) † | 1979 |
+| **4.** [Simple symmetric Venn diagrams for every prime number of curves](conjectures/simple_symmetric_venn/) | 2005 | **20.** [Beineke–Harary–Moon's thickness formula for complete bipartite graphs](conjectures/bipartite_thickness/) † | 1964 |
+| **5.** [Eppinger's conjecture on symmetric deletions in search trees](conjectures/hibbard_deletion_coin/) | 1983 | **21.** [Oberwolfach problem with four tables](conjectures/oberwolfach_many/) † | 1967 |
+| **6.** [Ziegler's question on polyhedral surfaces of high genus](conjectures/polyhedral_surface_genus/) | 2004 | **22.** [Oberwolfach problem with three tables](conjectures/oberwolfach_three/) † | 1967 |
+| **7.** [Culberson–Munro's conjecture on Hibbard's deletion in search trees](conjectures/hibbard_deletion/) | 1990 | **23.** [Mahmoodian–Mirzakhani's 5-cycle conjecture](conjectures/tripartite_c5/) | 1995 |
+| **8.** [Harary–Kainen–Schwenk's crossing number conjecture for products of cycles](conjectures/torus_grid_crossing/) | 1973 | **24.** [Tree Product Conjecture for linear growth](conjectures/tree_product_linear_growth/) | 2022 |
+| **9.** [Pak–Wilson's polynomial grid conjecture for triangulated polyhedra](conjectures/steinitz_polynomial_grid/) | 2017 | **25.** [Morini–Pellegrini's Heffter array problems](conjectures/heffter_arrays/) † | 2025 |
+| **10.** [The angular resolution question of Formann, Leighton, Welzl and others](conjectures/angular_resolution/) | 1990 | **26.** [Gao–Gao–Gao and He–Yu's tilted R-polynomial conjectures](conjectures/tilted_r_polynomial_comparison/) | 2026 |
+| **11.** [Beneš's shuffle-exchange conjecture](conjectures/shuffle_exchange/) † | 1975 | **27.** [Schvöllner's Δ-primitive numbers with two prime factors](conjectures/delta_primitive_two_primes/) | 2025 |
+| **12.** [Hales–Jewett's tic-tac-toe conjecture](conjectures/hales_jewett_pairing/) † | 1963 | **28.** [Sekhon's refinement conjecture for ultra-Euclidean functions](conjectures/ultra_euclidean_refinement_false/) † | 2026 |
+| **13.** [Kierstead's on-line chain partitioning question](conjectures/online_chains/) | 1981 | **29.** [Sekhon's conjecture on rings with an ultra-Euclidean function](conjectures/ultra_euclidean_ring_not_poly/) † | 2026 |
+| **14.** [Di Battista–Frati's question on drawing trees in linear area](conjectures/tree_drawing_area/) † | 2014 | **30.** [Dimitrov's Conjecture 2](conjectures/dimitrov3_conj2/) | 2026 |
+| **15.** [Dudeney's round table problem](conjectures/dudeney_round_table/) † | 1905 | **31.** [Dimitrov's Conjecture 9](conjectures/dimitrov3_conj9/) | 2026 |
+| **16.** [Heath–Leighton–Rosenberg's stacks and queues question](conjectures/queue_by_stack/) | 1992 | **32.** [Alon–Kohayakawa–Mauduit–Moreira–Rödl's gap for the normality measure](conjectures/normality_measure_minimum/) | 2006 |
 
 † Others had a part of it, or the search for earlier work has a gap; [the catalogue](CONTENTS.md) says which.
 

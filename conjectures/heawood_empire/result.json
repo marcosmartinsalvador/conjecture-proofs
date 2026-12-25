@@ -1,0 +1,17 @@
+{
+  "slug": "heawood_empire",
+  "title": "Heawood's empire problem on every closed surface",
+  "name": "Heawood's empire problem on all closed surfaces",
+  "kind": "full",
+  "outcome": "Proved for every m ≥ 2",
+  "summary": "On every closed surface of Euler characteristic χ, and for every m ≥ 2, there is a map of ⌊(6m+1+√((6m+1)²−24χ))/2⌋ empires, each of at most m countries, in which every two empires share a border. No map on that surface has more. So Heawood's number of colours cannot be lowered.",
+  "asked": "Heawood 1890; Jackson and Ringel 1985",
+  "source": "P. J. Heawood, \"Map-colour theorem\", Quart. J. Math. 24 (1890), 332–338; B. Jackson and G. Ringel, \"Heawood's empire problem\", J. Combin. Theory Ser. B 38 (1985), 168–178.",
+  "url": "https://doi.org/10.1016/0095-8956(85)90082-6",
+  "found_by": "Claude",
+  "lean_by": "Claude",
+  "label": "lean",
+  "checked": "2026-12-25",
+  "rank": 0.02,
+  "new": "fairly sure"
+}
