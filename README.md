@@ -25,8 +25,8 @@ proofs to understand them myself. So far:
 
 | Problem | Asked | Problem | Asked |
 |---|:---:|---|:---:|
-| **1.** [Heawood's empire problem on all closed surfaces](conjectures/heawood_empire/) | 1890 | **17.** [Dujmović–Morin–Wood's queue-number and treewidth question](conjectures/queue_quadratic/) | 2005 |
-| **2.** [Pósa's conjecture on the square of a Hamiltonian cycle](conjectures/posa_square_cycle/) | 1962 | **18.** [Sleator's path-balanced search trees](conjectures/path_balanced_bst/) | 2018 |
+| **1.** [Pósa's conjecture on the square of a Hamiltonian cycle](conjectures/posa_square_cycle/) | 1962 | **17.** [Dujmović–Morin–Wood's queue-number and treewidth question](conjectures/queue_quadratic/) | 2005 |
+| **2.** [Heawood's empire problem on all closed surfaces](conjectures/heawood_empire/) | 1890 | **18.** [Sleator's path-balanced search trees](conjectures/path_balanced_bst/) | 2018 |
 | **3.** [Leighton's question on the layout area of planar networks](conjectures/planar_layout_area/) | 1981 | **19.** [Kotzig's problem on splitting complete graphs into cubes](conjectures/kotzig_cubes/) † | 1979 |
 | **4.** [Simple symmetric Venn diagrams for every prime number of curves](conjectures/simple_symmetric_venn/) | 2005 | **20.** [Beineke–Harary–Moon's thickness formula for complete bipartite graphs](conjectures/bipartite_thickness/) † | 1964 |
 | **5.** [Eppinger's conjecture on symmetric deletions in search trees](conjectures/hibbard_deletion_coin/) | 1983 | **21.** [Oberwolfach problem with four tables](conjectures/oberwolfach_many/) † | 1967 |
