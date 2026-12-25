@@ -139,8 +139,8 @@ Use the same sections as the existing pages, in the same order:
    row. The automatic check fails if it has not, if the page and `result.json` disagree,
    if a fingerprint on the page is not that of the file, or if a link leads nowhere.
    A second automatic check runs the checker on every result whose Lean files changed
-   in the pull request; it must be green before merging. (Five proofs are too long for GitHub,
-   `oberwolfach_many`, `meir_moser_squares`, `winter_cycles_six`, `posa_square_cycle` and `heawood_empire`: there they are only compiled, and the checker is run by hand.)
+   in the pull request; it must be green before merging. (Six proofs are too long for GitHub,
+   `oberwolfach_many`, `meir_moser_squares`, `winter_cycles_six`, `posa_square_cycle`, `heawood_empire` and `infinite_chess_undecidable`: there they are only compiled, and the checker is run by hand.)
 4. A line is added to [HISTORY.md](../HISTORY.md).
 
 ## Changing or withdrawing a result

@@ -116,11 +116,11 @@ of the 41 it re-checked between about 4,500 and 54,000 definitions and theorems,
 a few seconds; the three-table proof, which holds large finite computations, took six and a half
 minutes. For the result that is only partly in Lean, this covers the part that is.
 
-On GitHub it runs whenever a proof is added or changed, after the main checker. There are five exceptions,
+On GitHub it runs whenever a proof is added or changed, after the main checker. There are six exceptions,
 all added later and with a lot of data: [the four-table proof](../conjectures/oberwolfach_many/), about
-678,000 lines, for which the main checker alone needs about seven hours, [the proof on Meir and Moser's squares](../conjectures/meir_moser_squares/), 82 MB, [the proof on two cycles that share up to six vertices](../conjectures/winter_cycles_six/), nearly three hours, [the proof of Pósa's conjecture](../conjectures/posa_square_cycle/), 62 MB, and [the proof on Heawood's empire problem](../conjectures/heawood_empire/), 8 MB of tables.
+678,000 lines, for which the main checker alone needs about seven hours, [the proof on Meir and Moser's squares](../conjectures/meir_moser_squares/), 82 MB, [the proof on two cycles that share up to six vertices](../conjectures/winter_cycles_six/), nearly three hours, [the proof of Pósa's conjecture](../conjectures/posa_square_cycle/), 62 MB, [the proof on Heawood's empire problem](../conjectures/heawood_empire/), 8 MB of tables, and [the proof on endless chess](../conjectures/infinite_chess_undecidable/), 47 MB.
 That is more than the time limit of the check on GitHub, so the main checker was run by hand, its output is on the
-result's page, and GitHub only compiles the proof. nanoda has not been run on these five.
+result's page, and GitHub only compiles the proof. nanoda has not been run on these six.
 
 ## A note on comments in the Lean files
 

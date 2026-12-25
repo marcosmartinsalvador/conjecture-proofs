@@ -1,0 +1,17 @@
+{
+  "slug": "infinite_chess_undecidable",
+  "title": "Chess on an endless board is undecidable",
+  "name": "Stanley's question on infinite chess",
+  "kind": "full",
+  "outcome": "Answered: no algorithm exists",
+  "summary": "No algorithm takes a position of finitely many chess pieces on the endless board Z × Z, with White to move, and tells whether White can force checkmate. With a limit on the number of moves it can be decided (Brumleve, Hamkins and Schlicht 2012).",
+  "asked": "Stanley 2010; Brumleve, Hamkins and Schlicht 2012",
+  "source": "R. Stanley, \"Decidability of chess on an infinite board\", MathOverflow 27967 (2010); D. Brumleve, J. D. Hamkins and P. Schlicht, \"The mate-in-n problem of infinite chess is decidable\", arXiv:1201.5597 (2012), last section.",
+  "url": "https://mathoverflow.net/questions/27967/decidability-of-chess-on-an-infinite-board",
+  "found_by": "Claude",
+  "lean_by": "Claude",
+  "label": "lean",
+  "checked": "2026-12-25",
+  "rank": 0.02,
+  "new": "fairly sure"
+}
