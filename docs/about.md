@@ -63,8 +63,8 @@ Marcos Martín Salvador
    ([how](prior-art.md)).
 5. **A second checker**, nanoda, written in Rust by other people and sharing no code with
    Lean, goes over the same proof again on GitHub
-   ([results](verification.md#a-second-checker-not-leans-own)). Three proofs are too long
-   for that, [the one with four tables](../conjectures/oberwolfach_many/), [the one on Meir and Moser's squares](../conjectures/meir_moser_squares/) and [the one on two cycles](../conjectures/winter_cycles_six/).
+   ([results](verification.md#a-second-checker-not-leans-own)). Four proofs are too long
+   for that, [the one with four tables](../conjectures/oberwolfach_many/), [the one on Meir and Moser's squares](../conjectures/meir_moser_squares/), [the one on two cycles](../conjectures/winter_cycles_six/) and [the one of Pósa's conjecture](../conjectures/posa_square_cycle/).
 
 A result that is not checked in Lean as a whole never has a row among the others. There is
 one: [the first bound on queue-number against treewidth](../conjectures/queue_treewidth/), which
