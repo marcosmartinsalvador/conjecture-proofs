@@ -1,0 +1,17 @@
+{
+  "slug": "posa_square_cycle",
+  "title": "The square of a Hamiltonian cycle, for every number of vertices",
+  "name": "Pósa's conjecture on the square of a Hamiltonian cycle",
+  "kind": "full",
+  "outcome": "Proved",
+  "summary": "Every graph on n ≥ 3 vertices in which every vertex has at least 2n/3 neighbours contains the square of a Hamiltonian cycle: a round order of all vertices in which any two at distance one or two are joined. It was known for n ≥ 2·10⁸.",
+  "asked": "Pósa 1962",
+  "source": "L. Pósa 1962, in P. Erdős, \"Problem 9\", Theory of Graphs and its Applications (Smolenice 1963), 1964, p. 159; as stated by P. Châu, L. DeBiasio and H. A. Kierstead, \"Pósa's conjecture for graphs of order at least 2 × 10⁸\", arXiv:1104.4367, Conjecture 1.",
+  "url": "https://arxiv.org/abs/1104.4367",
+  "found_by": "Claude",
+  "lean_by": "Claude",
+  "label": "lean",
+  "checked": "2026-12-25",
+  "rank": 0.03,
+  "new": "fairly sure"
+}

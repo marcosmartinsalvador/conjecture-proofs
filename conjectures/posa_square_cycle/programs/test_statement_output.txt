@@ -1,0 +1,23 @@
+n =  3:    1 graphs (all), without the square of a Hamiltonian cycle: 0;  one degree lower: 1 of 2
+n =  4:    1 graphs (all), without the square of a Hamiltonian cycle: 0;  one degree lower: 2 of 3
+n =  5:    1 graphs (all), without the square of a Hamiltonian cycle: 0;  one degree lower: 2 of 3
+n =  6:    4 graphs (all), without the square of a Hamiltonian cycle: 0;  one degree lower: 15 of 19
+n =  7:    4 graphs (all), without the square of a Hamiltonian cycle: 0;  one degree lower: 13 of 29
+n =  8:    5 graphs (all), without the square of a Hamiltonian cycle: 0;  one degree lower: 11 of 46
+n =  9:   70 graphs (all), without the square of a Hamiltonian cycle: 0
+n = 10:  106 graphs (all), without the square of a Hamiltonian cycle: 0
+n = 11:  156 graphs (all), without the square of a Hamiltonian cycle: 0
+n = 12:  300 graphs (random), without the square of a Hamiltonian cycle: 0
+n = 13:  300 graphs (random), without the square of a Hamiltonian cycle: 0
+n = 14:  300 graphs (random), without the square of a Hamiltonian cycle: 0
+n = 15:  300 graphs (random), without the square of a Hamiltonian cycle: 0
+n = 16:  300 graphs (random), without the square of a Hamiltonian cycle: 0
+n = 17:  300 graphs (random), without the square of a Hamiltonian cycle: 0
+n = 18:  300 graphs (random), without the square of a Hamiltonian cycle: 0
+n = 19:  300 graphs (random), without the square of a Hamiltonian cycle: 0
+n = 20:  300 graphs (random), without the square of a Hamiltonian cycle: 0
+n = 21:  300 graphs (random), without the square of a Hamiltonian cycle: 0
+n = 22:  300 graphs (random), without the square of a Hamiltonian cycle: 0
+n = 23:  300 graphs (random), without the square of a Hamiltonian cycle: 0
+n = 24:  300 graphs (random), without the square of a Hamiltonian cycle: 0
+counterexamples: 0
