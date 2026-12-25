@@ -13,7 +13,7 @@
   "label": "lean",
   "machine_checked": true,
   "checked": "2026-12-13",
-  "rank": 4,
+  "rank": 10,
   "new": "partly anticipated",
   "doubt": "Known before: every n up to 100, every large enough n (without a bound), and several families."
 }

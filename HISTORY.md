@@ -5,6 +5,7 @@ file.
 
 ## 2026-12-25
 
+- **The front page now names 24 full resolutions**, the first ones in the order of the catalogue. The other nine keep their pages and their rows in [the catalogue](CONTENTS.md#full-resolutions). The Tree Product Conjecture and the Oberwolfach problem with three tables changed places in the order. No result changed.
 - **New result: [Chess on an endless board is undecidable](conjectures/infinite_chess_undecidable/)** (Stanley 2010). No algorithm takes a position of finitely many ordinary pieces on Z × Z, with White to move, and tells whether White can force checkmate. This is the first half of a conjecture of Brumleve, Hamkins and Schlicht (2012); the second half, that the question is "not even arithmetic", stays open.
   With a limit on the number of moves the question can be decided (the same authors, 2012). The plan of the proof is close to a sketch by Itai Bar-Natan (2014); the positions were missing.
   Checked in Lean from start to finish (statement sha256 `25b45b2e9849f9df`, proof sha256 `6aacf0b5cd10d2b6`, 303 files). GitHub only compiles this proof, because the checker takes too long for it there; `.github/workflows/lean.yml` and the notes in `docs/` say so.
