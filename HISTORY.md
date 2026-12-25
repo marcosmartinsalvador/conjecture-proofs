@@ -3,6 +3,11 @@
 What was added, corrected or reclassified, newest first. Nothing is removed from this
 file.
 
+## 2026-12-25
+
+- **Added: [Ethernet's waiting rule is stable at load 1/(200 ln(n + 1))](conjectures/ethernet_backoff_stability/)**, a partial result. With n stations that have queues, binary exponential backoff is stable at every total arrival rate up to 1/(200 ln(n + 1)). Al-Ammal, Goldberg and MacKenzie (2001) had about n^(−0.75) for large n and named improving it as an open problem.
+  Their main question, one constant rate for every n, stays open. Checked in Lean from start to finish (statement sha256 `5cf6606ce21d999c`, proof sha256 `9c6e252d982c9f1f`, 7 files).
+
 ## 2026-12-24
 
 - **Now both halves: [Eppinger's conjecture on symmetric deletions in search trees](conjectures/hibbard_deletion_coin/)** (1983). Until now this page had the first half, that the average depth of a key stays of order log n, and the second half was listed as open below.

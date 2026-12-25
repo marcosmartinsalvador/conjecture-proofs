@@ -1,0 +1,17 @@
+{
+  "slug": "ethernet_backoff_stability",
+  "title": "Ethernet's waiting rule is stable at load 1/(200 ln(n + 1))",
+  "name": "Stability of binary exponential backoff with n queues",
+  "kind": "partial",
+  "outcome": "Stable up to order 1/log n, up from n^(−0.75)",
+  "summary": "Binary exponential backoff with n stations that have queues is stable at every total arrival rate up to 1/(200 ln(n + 1)): the mean time until all queues are empty again is finite. The question asks for one constant rate for all n.",
+  "asked": "Al-Ammal, Goldberg, MacKenzie 2001",
+  "source": "H. Al-Ammal, L. A. Goldberg, P. MacKenzie, \"An improved stability bound for binary exponential backoff\", Theory of Computing Systems 34 (2001), Section 1.",
+  "url": "https://www.cs.ox.ac.uk/people/leslieann.goldberg/papers/backoff.pdf",
+  "found_by": "Claude",
+  "lean_by": "Claude",
+  "label": "lean",
+  "checked": "2026-12-25",
+  "rank": 0.111,
+  "new": "fairly sure"
+}
