@@ -1,0 +1,17 @@
+{
+  "slug": "large_sets_kirkman",
+  "title": "Sylvester's schoolgirls: every size except possibly at most 14,326",
+  "name": "Sylvester's schoolgirl problem for every number of girls",
+  "kind": "partial",
+  "outcome": "All sizes above 5,103,495, and most below",
+  "summary": "For every v ≡ 3 mod 6, except possibly for at most 14,326 values, all at most 5,103,495, there is a large set of Kirkman triple systems of order v: v − 2 timetables for v schoolgirls that together use every group of three exactly once. The question asks for every v ≡ 3 mod 6.",
+  "asked": "Sylvester 1850, for 15 girls; for every v, still open in Wang 2026",
+  "source": "C. Wang, \"A new recursive construction for large sets of Kirkman triple systems\", arXiv:2607.21521 (July 2026), pages 1 and 11.",
+  "url": "https://arxiv.org/abs/2607.21521",
+  "found_by": "Claude",
+  "lean_by": "Claude",
+  "label": "lean",
+  "checked": "2026-12-26",
+  "rank": 0.1105,
+  "new": "fairly sure"
+}
