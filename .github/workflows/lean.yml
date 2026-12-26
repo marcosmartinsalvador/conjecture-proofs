@@ -1,6 +1,6 @@
 name: lean
 
-# Runs the checker. A full run replays every proof and takes about half an hour (without
+# Runs the checker. A full run replays every proof and takes about an hour and a half (without
 # the six longest, see the second job), so on
 # a push or pull request only the results whose Lean files changed are checked. A
 # change to the checker, the pinned versions or the setup re-checks everything, and
@@ -38,7 +38,7 @@ jobs:
   lean:
     name: Changed proofs are accepted by the checker
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
         with:
@@ -79,7 +79,8 @@ jobs:
           exit "$failed"
       - name: Check again with a checker that is not Lean's own
         if: steps.pick.outputs.count != '0'
-        run: xargs scripts/second_checker.sh < /tmp/folders.txt
+        # two files at a time: some files of large_sets_kirkman need about 5 GB of memory each
+        run: LEAN_NUM_THREADS=2 xargs scripts/second_checker.sh < /tmp/folders.txt
 
   # Six proofs hold a lot of data: four tables (about 678,000 lines), Meir and Moser's
   # squares (82 MB), two cycles that share up to six vertices (13 MB), Pósa's conjecture
