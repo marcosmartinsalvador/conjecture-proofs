@@ -5,6 +5,7 @@ file.
 
 ## 2026-12-26
 
+- **Chess on an endless board: Bolan and Tsevas had a proof earlier.** Their [preprint](https://github.com/mjtb49/ChessMinskyWebsite), public since today, has a different construction and also proves the second half of the conjecture. [The page](conjectures/infinite_chess_undecidable/) says so now.
 - **Chess on an endless board is archived on Zenodo** ([10.5281/zenodo.25661266](https://doi.org/10.5281/zenodo.25661266)). Its page, [the list of archived copies](docs/about.md) and `CITATION.cff` say so.
 - **New partial result: [Sylvester's schoolgirls, every size except possibly at most 14,326](conjectures/large_sets_kirkman/)** (1850). For every v ≡ 3 mod 6, except possibly for at most 14,326 values, all at most 5,103,495, there is a large set of Kirkman triple systems: v − 2 timetables for v schoolgirls that together use every group of three exactly once.
   That all large v work was known without a number (Keevash 2018), and so was every v below 200. The question for every v stays open.

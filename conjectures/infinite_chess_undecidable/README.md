@@ -3,7 +3,11 @@
 **Theorem.** There is no algorithm that takes a position of finitely many ordinary chess pieces on the endless board Z × Z, with White to move, and tells whether White can force checkmate.
 
 **The whole theorem is checked in Lean.** Richard Stanley asked in 2010 whether such an algorithm exists. Brumleve, Hamkins and Schlicht proved in 2012 that "mate in at most n moves" can be decided for every given n, and conjectured that the question without a limit on the number of moves is undecidable "and indeed, not even arithmetic".
-The theorem proves the first half of that sentence. The second half, that the question is not even arithmetic, stays open. The proof was found with Claude, which also wrote the Lean version.
+The theorem proves the first half of that sentence.
+
+**Matthew Bolan and Andreas Tsevas proved this earlier, independently and with a different construction.** They also prove the second half, that the question is not even arithmetic, which is not proved here. See [is it new?](#is-it-new)
+
+The proof was found with Claude, which also wrote the Lean version.
 
 **Read:** [idea of the proof](#idea-of-the-proof) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean)
 
@@ -18,13 +22,13 @@ The theorem proves the first half of that sentence. The second half, that the qu
 | Source | R. Stanley, "Decidability of chess on an infinite board", [MathOverflow 27967](https://mathoverflow.net/questions/27967/decidability-of-chess-on-an-infinite-board) (2010); D. Brumleve, J. D. Hamkins and P. Schlicht, "The mate-in-n problem of infinite chess is decidable", [arXiv:1201.5597](https://arxiv.org/abs/1201.5597) (2012), last section |
 | Machine check | **The whole theorem.** Lean 4.36.0 with Mathlib v4.36.0 accepts `result : Claim`, where `Claim` ([`Statement.lean`](Statement.lean)) is the theorem above. See [machine check](#machine-check) |
 | Review | The Lean statement was compared with the sources by a separate session that did not write it (25 December 2026). That session had made some of the pieces of the position |
-| New? | Fairly sure. See [is it new?](#is-it-new) |
+| New? | Found independently, but Bolan and Tsevas had a proof earlier. See [is it new?](#is-it-new) |
 
 ## Overview
 
 Put finitely many chess pieces on a board without edges. White is to move. Can White force checkmate, whatever Black does?
 
-If White has to do it in at most n moves, a computer can always answer, for every position and every n. This is the theorem of Brumleve, Hamkins and Schlicht, and it is not obvious, since a queen on an endless board has endlessly many moves. But if there is no limit on the number of moves, nobody knew whether a method exists that always gives the right answer.
+If White has to do it in at most n moves, a computer can always answer, for every position and every n. This is the theorem of Brumleve, Hamkins and Schlicht, and it is not obvious, since a queen on an endless board has endlessly many moves. But if there is no limit on the number of moves, no published work said whether a method exists that always gives the right answer.
 
 **This page shows that there is none.** Every computer program can be turned into a chess position such that White can force mate exactly if the program stops. By Turing's theorem no algorithm tells which programs stop, so none tells who wins.
 
@@ -61,7 +65,7 @@ The rules are those of Brumleve, Hamkins and Schlicht:
 
 `WhiteWins` is defined by exactly this: White has a legal move after which Black is in check or can move, and White wins after every legal answer.
 
-**What is not proved.** The conjecture that the question is "not even arithmetic" is stronger and stays open. In the positions built here White wins in a way that leaves Black a single answer to every check, and such wins alone cannot be that complicated. Stanley's words in brackets, whether White can prevent Black from checkmating him, are a second question; with White to move it is not answered here. Nothing is said about chess with promotion or with other pieces.
+**What is not proved.** The conjecture that the question is "not even arithmetic" is stronger, and this page does not prove it; [Bolan and Tsevas](https://github.com/mjtb49/ChessMinskyWebsite) do. In the positions built here White wins in a way that leaves Black a single answer to every check, and such wins alone cannot be that complicated. Stanley's words in brackets, whether White can prevent Black from checkmating him, are a second question; with White to move it is not answered here. Nothing is said about chess with promotion or with other pieces.
 
 [`Examples.lean`](Examples.lean) proves two small facts that would fail if the rules were written down wrongly: a position with a mate in one is a win for White, and with two bare kings White never wins.
 
@@ -105,17 +109,23 @@ One file after the other, as the checker here works, it takes about two and a ha
 
 ## Is it new?
 
-**Fairly sure.** What was known before, and where ideas of this proof were seen first:
+**Found independently, but not the first proof.** Matthew Bolan and Andreas Tsevas proved the same theorem before us, with a different construction, and they prove more: deciding who wins is Π¹₁-complete, so it is not even arithmetic, which is the second half of the conjecture.
+Their preprint, "A Counter Machine in Infinite Chess with Finitely Many Pieces", is [public since 26 December 2026](https://github.com/mjtb49/ChessMinskyWebsite). They write there that they began in the summer of 2023, that a version of the construction was complete by February 2024, and that Bolan gave a talk on it at the University of Toronto.
+We did not know of it when this page was published on 25 December 2026; Bolan told us on 26 December, in answer to an email.
+
+The two constructions are different. In theirs a white queen runs through pipes made of pawns, three far black queens hold the numbers, and the kings hardly move. Here Black's king walks through corridors, and two far white queens hold the numbers. As far as we know, this page has the first proof that is checked in Lean.
+
+What else was known before, and where ideas of this proof were seen first:
 
 - That mate in n can be decided is the theorem of Brumleve, Hamkins and Schlicht (2012).
-- **The plan is close to one that Itai Bar-Natan sketched in 2014** on [MathOverflow 63423](https://mathoverflow.net/questions/63423/checkmate-in-omega-moves), with the colours exchanged: mate in one is threatened, so the other side has to give check for ever; the king is driven along a trail; two far queens are the two counters, and going from lines to diagonals doubles and halves them. He said that the positions were missing. They are what is new here, with the proof that nothing leaks.
+- **The plan is close to one that Itai Bar-Natan sketched in 2014** on [MathOverflow 63423](https://mathoverflow.net/questions/63423/checkmate-in-omega-moves), with the colours exchanged: mate in one is threatened, so the other side has to give check for ever; the king is driven along a trail; two far queens are the two counters, and going from lines to diagonals doubles and halves them. He said that the positions were missing. They are worked out here, with the proof that nothing leaks.
 - The idea to use far pieces as the counters of a machine is older still. Tsuyoshi Ito (2010) pointed, in a comment on Stanley's question, to an argument in a chess forum that makes undecidability probable. domotorp (2011) described a machine with two counters in an answer there, and said that the configurations of pieces it needs were missing.
   Andreas Tsevas (2023, on the page of Bar-Natan's sketch) worked out a finite position with a very long win (game value ω²).
 - M. Bolan and A. Tsevas, "Universality of infinite chess" ([arXiv:2602.14277](https://arxiv.org/abs/2602.14277), 2026), show that positions with **infinitely** many pieces can be as complicated as any open game. Finite positions are not covered.
 - B. Ling, [Turing-Complete-Chess](https://github.com/bling05/Turing-Complete-Chess) (December 2026), lets a chess king compute on an endless board, but White has a mate in one there, so the question who wins stays easy.
 - J. Farebrother, [inf-chess-tc](https://github.com/joefarebrother/inf-chess-tc) (2024), has an informal argument for chess in three dimensions with many kings.
 
-No proof for finite positions was found on 24 and 25 December 2026 in arXiv, OpenAlex, zbMATH, Zenodo, GitHub, Hexagon, MathOverflow, a general web search and the catalogues of results found with AI.
+Before publishing, we found no proof for finite positions on 24 and 25 December 2026 in arXiv, OpenAlex, zbMATH, Zenodo, GitHub, Hexagon, MathOverflow, a general web search and the catalogues of results found with AI.
 
 ## Files
 
