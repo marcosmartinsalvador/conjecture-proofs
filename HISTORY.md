@@ -5,6 +5,7 @@ file.
 
 ## 2026-12-26
 
+- **Chess on an endless board is archived on Zenodo** ([10.5281/zenodo.25661266](https://doi.org/10.5281/zenodo.25661266)). Its page, [the list of archived copies](docs/about.md) and `CITATION.cff` say so.
 - **New partial result: [Sylvester's schoolgirls, every size except possibly at most 14,326](conjectures/large_sets_kirkman/)** (1850). For every v ≡ 3 mod 6, except possibly for at most 14,326 values, all at most 5,103,495, there is a large set of Kirkman triple systems: v − 2 timetables for v schoolgirls that together use every group of three exactly once.
   That all large v work was known without a number (Keevash 2018), and so was every v below 200. The question for every v stays open.
   Checked in Lean from start to finish (statement sha256 `e9d800973ff6fbca`, proof sha256 `cccf89c830f3970e`, 77 files). The second checker, nanoda, accepted it too. The time limit of the check on GitHub is now four hours, because this proof alone needs about an hour.
