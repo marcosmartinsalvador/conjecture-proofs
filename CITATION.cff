@@ -11,6 +11,9 @@ authors:
 repository-code: "https://github.com/marcosmartinsalvador/conjecture-proofs"
 identifiers:
   - type: doi
+    value: 10.5281/zenodo.25661266
+    description: "Archived copy of the result on chess on an endless board"
+  - type: doi
     value: 10.5281/zenodo.25627983
     description: "Archived copy of the result on Pósa's conjecture"
   - type: doi

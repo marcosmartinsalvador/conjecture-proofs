@@ -7,7 +7,9 @@ The theorem proves the first half of that sentence. The second half, that the qu
 
 **Read:** [idea of the proof](#idea-of-the-proof) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean)
 
-**How to cite.** Marcos Martín Salvador, "Chess on an endless board is undecidable", conjecture-proofs, 25 December 2026, https://github.com/marcosmartinsalvador/conjecture-proofs/tree/main/conjectures/infinite_chess_undecidable.
+**Archived copy.** Zenodo, version 1 of 25 December 2026: [doi:10.5281/zenodo.25661266](https://doi.org/10.5281/zenodo.25661266). This page is the current version.
+
+**How to cite.** Marcos Martín Salvador, "Chess on an endless board is undecidable", conjecture-proofs, 25 December 2026, [doi:10.5281/zenodo.25661266](https://doi.org/10.5281/zenodo.25661266).
 
 | | |
 |---|---|
