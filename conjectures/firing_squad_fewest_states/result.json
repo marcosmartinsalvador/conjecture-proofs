@@ -1,0 +1,17 @@
+{
+  "slug": "firing_squad_fewest_states",
+  "title": "The firing squad needs at least five states, at any speed",
+  "kind": "partial",
+  "outcome": "Four states are never enough",
+  "summary": "No cellular automaton with four states, the firing state included, solves the firing squad synchronization problem for all lines of n ≥ 2 cells, however long it takes. With Mazoyer's six states (1987), the smallest number of states is 5 or 6.",
+  "asked": "Myhill 1957; Balzer 1967",
+  "source": "T. Correa, B. Gustavo, L. Lemos and A. Settle, \"An Overview of Recent Solutions to and Lower Bounds for the Firing Synchronization Problem\", arXiv:1701.01045 (2017), Section 4.1.",
+  "url": "https://arxiv.org/abs/1701.01045",
+  "found_by": "Claude",
+  "lean_by": "Claude",
+  "label": "written",
+  "machine_checked": false,
+  "checked": "2026-12-28",
+  "rank": 4.25,
+  "new": "fairly sure"
+}
