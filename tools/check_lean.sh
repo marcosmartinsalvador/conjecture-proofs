@@ -157,6 +157,10 @@ if find "$DIR" -mindepth 2 -name '*.lean' | grep -q .; then
   rejected "conjectures/$SLUG has .lean files in subfolders; keep them directly in conjectures/$SLUG"
 fi
 chmod -R a+rX "$WORK/src"
+# the fingerprints printed at the end are of this copy: it is what gets checked, whatever
+# happens to the files in the repository while the checker runs
+SRC_SHA_STATEMENT="$(sha256sum "$SRC/Statement.lean" | cut -c1-16)"
+SRC_SHA_PROOF="$(sha256sum "$SRC/Proof.lean" | cut -c1-16)"
 
 # --- 2. text that has no business here (fires inside comments and strings too)
 L='(^|[^A-Za-z0-9_'"'"'])'; R='($|[^A-Za-z0-9_'"'"'])'
@@ -393,10 +397,13 @@ unsafe def run (slug : String) : IO UInt32 := do
       | .opaqueInfo _ => problems := problems.push s!"Statement.lean declares an opaque (or partial) constant: {n}"
       | .quotInfo _   => problems := problems.push s!"Statement.lean declares a quotient primitive: {n}"
       | _ => pure ()
-      -- Lean itself adds an unsafe twin `f._unsafe_rec` for a recursive `f`; it is never
+      -- Lean itself adds an unsafe twin `f._unsafe_rec` for a recursive `f`, and
+      -- `T.ctorIdx._impl` for an inductive type `T` that carries data; neither is ever
       -- part of a statement (the kernel does not let a safe constant mention an unsafe one)
       let compilerTwin := match n with
         | .str p "_unsafe_rec" => (kenv.find? p).any (!·.isUnsafe)
+        | .str p@(.str t "ctorIdx") "_impl" =>
+          (kenv.find? t).any (· matches .inductInfo _) && (kenv.find? p).any (!·.isUnsafe)
         | _ => false
       if (ci.isUnsafe || ci.isPartial) && !compilerTwin then
         problems := problems.push s!"Statement.lean declares an unsafe or partial constant: {n}"
@@ -493,7 +500,7 @@ fi
 
 echo "ACCEPTED  slug=${SLUG}  result : Claim  (Claim as defined in conjectures/${SLUG}/Statement.lean)"
 echo "          axioms: ${AX5:-none}   kernel replay: ${REPLAY}   sandbox: ${SANDBOX}"
-echo "          statement sha256: $(sha256sum "$DIR/Statement.lean" | cut -c1-16)   proof sha256: $(sha256sum "$DIR/Proof.lean" | cut -c1-16)   files:${BUILT}"
+echo "          statement sha256: ${SRC_SHA_STATEMENT}   proof sha256: ${SRC_SHA_PROOF}   files:${BUILT}"
 echo "          lean: ${PIN_TOOLCHAIN#*:} (${PIN_LEAN_GITHASH:0:12})   mathlib: ${PIN_MATHLIB_REV:0:12}   checker: $(sha256sum < "$SELF" | cut -c1-16)${REF:+ (same as $REF)}"
 echo "          not checked here: that Claim says what the paper says. That is REVIEW.md."
 if [[ $SANDBOX == off ]]; then
