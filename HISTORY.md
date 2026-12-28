@@ -5,6 +5,8 @@ file.
 
 ## 2026-12-28
 
+- **New: [the Lean proof of the paper with David R. Wood](conjectures/queue_paper/)** on queue-number, stack-number and treewidth. It follows the paper step by step, with the known results it uses. It is not counted as a separate result: the two questions have their own pages, [queue-number and stack-number](conjectures/queue_by_stack/) and [queue-number and treewidth](conjectures/queue_quadratic/).
+  Checked in Lean from start to finish (statement sha256 `33ef8842a0b928d7`, proof sha256 `3eef3c5bcabe5b79`, 17 files).
 - **New partial result: [the firing squad needs at least five states, at any speed](conjectures/firing_squad_fewest_states/)** (Myhill 1957). No cellular automaton with four states, the firing state included, makes every line of n ≥ 2 cells fire at once, however long it takes. Before, four states were excluded only for the shortest time (Balzer 1967, Sanders 1994).
   With Mazoyer's six states the smallest number is 5 or 6; five stay open. **Proved on paper with a complete computer search of 1.92 million million cases, not checked in Lean.** It is now the only result here with no Lean proof at all.
 

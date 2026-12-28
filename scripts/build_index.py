@@ -32,6 +32,9 @@ stated reason to doubt that it was first. The full account is on the result's pa
 "row_of" and "row_text" are optional and go together. They are for a partial result on a
 question that another result here answers better: it gets no row of its own, and the row of
 the result named in "row_of" links to its page with the words in "row_text".
+
+A folder named in PAPERS is the Lean proof of a paper, not a result of its own. It has no
+result.json and no row, but the same files and fingerprints are checked.
 """
 import hashlib
 import json
@@ -47,6 +50,9 @@ REQUIRED = ('README.md', 'result.json', 'Statement.lean', 'Proof.lean')
 REQUIRED_ON_PAPER = ('README.md', 'result.json', 'PROOF.md')
 # a result proved on paper of which one part is checked in Lean ("lean_part")
 REQUIRED_LEAN_PART = REQUIRED_ON_PAPER + ('Statement.lean', 'Proof.lean')
+# Lean proofs that follow a paper step by step; its results are counted under their own folders
+PAPERS = ('queue_paper',)
+PAPER_FILES = ('README.md', 'Statement.lean', 'Proof.lean')
 KINDS = {'full': 'Full', 'partial': 'Partial', 'known': 'Known'}   # how the page's row starts
 LABELS = ('lean', 'lean-partial', 'written')
 FIELDS = ('slug', 'title', 'kind', 'outcome', 'summary', 'asked', 'source', 'url',
@@ -72,6 +78,9 @@ def load():
         d = os.path.join(base, slug)
         if not os.path.isdir(d):
             continue
+        if slug in PAPERS:
+            problems += [f'{slug}: {x}' for x in check_paper(d)]
+            continue
         p = os.path.join(d, 'result.json')
         if not os.path.isfile(p):
             problems.append(f'{slug}: missing result.json')
@@ -89,6 +98,18 @@ def load():
             problems.append(f'{r.get("slug")}: "row_of" must name a result, not a known one, '
                             'that has a row of its own')
     return results, problems
+
+
+def check_paper(d):
+    bad = [f'missing {f}' for f in PAPER_FILES if not os.path.isfile(os.path.join(d, f))]
+    if bad:
+        return bad
+    text = open(os.path.join(d, 'README.md'), encoding='utf-8').read()
+    for f in ('Statement.lean', 'Proof.lean'):
+        mark = hashlib.sha256(open(os.path.join(d, f), 'rb').read()).hexdigest()[:16]
+        if mark not in text:
+            bad.append(f'README.md does not quote the fingerprint of {f}, {mark}')
+    return bad
 
 
 def check_result(r, slug, d):
