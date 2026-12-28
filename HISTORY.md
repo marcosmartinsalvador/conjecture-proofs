@@ -3,6 +3,11 @@
 What was added, corrected or reclassified, newest first. Nothing is removed from this
 file.
 
+## 2026-12-28
+
+- **New partial result: [the firing squad needs at least five states, at any speed](conjectures/firing_squad_fewest_states/)** (Myhill 1957). No cellular automaton with four states, the firing state included, makes every line of n ≥ 2 cells fire at once, however long it takes. Before, four states were excluded only for the shortest time (Balzer 1967, Sanders 1994).
+  With Mazoyer's six states the smallest number is 5 or 6; five stay open. **Proved on paper with a complete computer search of 1.92 million million cases, not checked in Lean.** It is now the only result here with no Lean proof at all.
+
 ## 2026-12-26
 
 - **Chess on an endless board: Bolan and Tsevas had a proof earlier.** Their [preprint](https://github.com/mjtb49/ChessMinskyWebsite), public since today, has a different construction and also proves the second half of the conjecture. [The page](conjectures/infinite_chess_undecidable/) says so now.
