@@ -26,9 +26,11 @@ answered in full.
 
 ## What is certain here, and what is not
 
-- **The proofs.** Lean has checked every proof from start to finish, except one:
+- **The proofs.** Lean has checked every proof from start to finish, except two:
   [a first bound on queue-number](conjectures/queue_treewidth/), proved on paper with
-  three steps in Lean. If Lean accepts a proof, the statement written in Lean is true.
+  three steps in Lean, and [the firing squad](conjectures/firing_squad_fewest_states/),
+  proved by a complete computer search with nothing in Lean. If Lean accepts a proof, the
+  statement written in Lean is true.
 - **The statements.** That each Lean statement says what its source says was checked by AI
   sessions that read the two side by side. The Lean statements are short, and each page
   prints the source's own words, so you can compare them yourself.
