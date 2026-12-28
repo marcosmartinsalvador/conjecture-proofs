@@ -125,6 +125,64 @@ theorem result : Claim := by
 EOF
 expect 0 "accepts a statement with its own structure, recursive defs and instance" rich
 
+# inductive types that carry data: Lean adds an unsafe helper T.ctorIdx._impl to each
+put datatypes Statement <<'EOF'
+import Mathlib
+
+inductive NumTree where
+  | leaf : NumTree
+  | node : ℕ → NumTree → NumTree → NumTree
+
+inductive NumRose where
+  | node : ℕ → List NumRose → NumRose
+
+mutual
+inductive Ev where
+  | zero : Ev
+  | succ : Od → Ev
+inductive Od where
+  | succ : Ev → Od
+end
+
+inductive MyShape where
+  | dot
+  | box (a b : ℕ)
+deriving DecidableEq
+
+def NumTree.size : NumTree → ℕ
+  | .leaf => 0
+  | .node _ a b => a.size + b.size + 1
+
+def Claim : Prop := (NumTree.node 3 .leaf .leaf).size = 1 ∧ MyShape.dot ≠ MyShape.box 1 2
+EOF
+put datatypes Proof <<'EOF'
+import conjectures.datatypes.Statement
+
+theorem result : Claim := ⟨rfl, by decide⟩
+EOF
+expect 0 "accepts a statement with its own inductive types that carry data" datatypes
+
+# the fingerprints are of the files that were checked, not of what the folder holds by the
+# time the checker is done: change both files once the checker has made its copy
+true_stmt edited
+put edited Proof <<'EOF'
+import conjectures.edited.Statement
+
+theorem result : Claim := rfl
+EOF
+S0="$(sha256sum "$T/conjectures/edited/Statement.lean" | cut -c1-16)"
+P0="$(sha256sum "$T/conjectures/edited/Proof.lean" | cut -c1-16)"
+RACE="$(mktemp -d)"; chmod 755 "$RACE"; trap 'rm -rf "$T" "$RACE"' EXIT
+TMPDIR="$RACE" "$T/tools/check_lean.sh" edited >"$T/out.txt" 2>&1 & pid=$!
+while kill -0 $pid 2>/dev/null && ! compgen -G "$RACE/*/sandbox_inner.sh" >/dev/null; do sleep 0.05; done
+false_stmt edited
+echo "-- edited during the run" >> "$T/conjectures/edited/Proof.lean"
+wait $pid; got=$?
+if [[ $got -eq 0 ]]; then echo "ok    a file edited during the run does not change the verdict on the copy"
+else echo "FAIL  a file edited during the run changed the verdict (exit $got)"; sed 's/^/        /' "$T/out.txt" | head -12; fail=1; fi
+says "statement sha256: $S0   proof sha256: $P0 " "...and the report gives the fingerprints of the files that were checked"
+expect 1 "...and the edited files are judged on their own in the next run" edited
+
 # ============================================================ unfinished proofs
 false_stmt c_sorry
 put c_sorry Proof <<'EOF'
@@ -282,6 +340,35 @@ import conjectures.c_stmt_unsafe.Statement
 theorem result : Claim := rfl
 EOF
 both "rejects an unsafe definition in Statement.lean" c_stmt_unsafe
+
+put c_stmt_unsafe2 Statement <<'EOF'
+import Mathlib.Order.Basic
+
+def Fake : Type := Nat
+def Fake.ctorIdx (n : Fake) : Nat := n
+unsafe def Fake.ctorIdx._impl (n : Fake) : Nat := n
+def Claim : Prop := (2 : Nat) + 2 = 4
+EOF
+put c_stmt_unsafe2 Proof <<'EOF'
+import conjectures.c_stmt_unsafe2.Statement
+
+theorem result : Claim := rfl
+EOF
+both "rejects an unsafe definition named like the helper Lean adds to an inductive type" c_stmt_unsafe2
+
+put c_stmt_unsafe3 Statement <<'EOF'
+import Mathlib.Order.Basic
+
+inductive Two where
+  | a | b
+def Claim : Prop := Two.ctorIdx._impl .a = 0
+EOF
+put c_stmt_unsafe3 Proof <<'EOF'
+import conjectures.c_stmt_unsafe3.Statement
+
+theorem result : Claim := rfl
+EOF
+both "rejects a Claim that mentions that helper" c_stmt_unsafe3
 
 true_stmt c_stmt_local
 put c_stmt_local Defs <<'EOF'
