@@ -7,7 +7,8 @@ The paper has two main theorems. Theorem 1.1: queue-number is not bounded by sta
 Theorem 1.3: queue-number is not bounded by any polynomial in treewidth.
 
 **Everything that has a number in Sections 1, 2 and 4 is proved, and so are the known results that
-the proofs use** (Lemma 1.4, Theorems 1.5 and 1.6, and Theorem 4 of the paper's reference [22]). The lemmas of Section 3 are
+the proofs use** (Lemma 1.4, Theorems 1.5 and 1.6, and the equivalence before
+Corollary 1.2, which is Theorem 4 of Katheder, Kaufmann, Pupyrev and Ueckerdt). The lemmas of Section 3 are
 steps of the proof. [What is left out](GUIDE.md#not-in-the-lean) is background that no proof uses. Nothing is assumed: only Lean's three standard axioms are used. 4,400 lines, 17 files.
 
 **Read:** [every statement and definition](Statement.lean) · [paper to Lean, number by number](GUIDE.md) · [the last step](Proof.lean)
@@ -27,7 +28,8 @@ ACCEPTED  slug=queue_paper  result : Claim  (Claim as defined in conjectures/que
 ```
 
 A separate Claude session, which did not write the Lean, compared `Statement.lean` with the paper,
-statement by statement, and found that they say the same (27 December 2026).
+statement by statement, and found that they say the same (27 December 2026). The statements in the version of
+28 December 2026 are the same.
 
 The checker of this repository, [`tools/check_lean.sh`](../../tools/check_lean.sh), runs again on GitHub whenever
 these files change. To run it yourself, in a copy of this repository:

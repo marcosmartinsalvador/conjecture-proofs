@@ -1,12 +1,12 @@
 # Paper to Lean, number by number
 
-Numbers are those of the version of 26 December 2026. How to check the proof and what it covers:
+Numbers are those of the version of 28 December 2026. How to check the proof and what it covers:
 [README.md](README.md).
 
 | Paper | Lean name | File |
 |---|---|---|
 | Theorem 1.1 | `theorem_1_1` (choice of D: `choose_D`; the subdivision is bipartite: `Subdivision.isBipartite`) | `Theorem11` |
-| [22, Theorem 4], used for Corollary 1.2 | `mixed_equivalence` | `Mixed` |
+| The equivalence before Corollary 1.2 (Katheder, Kaufmann, Pupyrev and Ueckerdt, Theorem 4) | `mixed_equivalence` | `Mixed` |
 | Corollary 1.2 | `corollary_1_2` | `Theorem11` |
 | Theorem 1.3 | `theorem_1_3` | `Theorem13` |
 | Inequality (1); no polynomial bound | `inequality_1`; `not_polynomial` | `Theorem13` |
@@ -36,7 +36,7 @@ Numbers are those of the version of 26 December 2026. How to check the proof and
 | Proposition 4.1 | `proposition_4_1` | `Section4` |
 | Proposition 4.2, and the Θ statement | `proposition_4_2`, `treewidth_GD_isTheta` | `Section4` |
 | Treewidth of complete bipartite graphs, used for Proposition 4.2 | `le_treewidth_of_complete_bipartite` | `Section4` |
-| Last display, lower bound | `Q_ge_two_pow` | `Section4` |
+| Bounds on Q(k) at the start of Section 4, lower bound | `Q_ge_two_pow` | `Section4` |
 
 ## Where the Lean is written differently
 
@@ -46,11 +46,11 @@ Numbers are those of the version of 26 December 2026. How to check the proof and
   occur at the node, as in the paper.
 - Lemma 3.6 is proved by going along the history from its first pair, instead of by contradiction.
 - "Fix a depth-first traversal" is the lexicographic order of the lists of steps from the root.
-- The paper cites Lemma 1.4, Theorems 1.5 and 1.6 and [22, Theorem 4] without proof. They have full
+- The paper cites Lemma 1.4, Theorems 1.5 and 1.6 and the equivalence before Corollary 1.2 without proof. They have full
   proofs here, written for this project, not copied from the sources step by step.
 
 ## Not in the Lean
 
 Background that no proof uses: the upper bound on Q(k) by Wiechert (it appears in the introduction
-and in the last display), the older lower bound k + 1, the four equivalent statements of [13], the
-remark that three stacks are needed, and the open question at the end.
+and at the start of Section 4), the older lower bound k + 1, the four equivalent statements of Dujmović and Wood, the
+remark that three stacks are needed, and the open question in Section 4.
