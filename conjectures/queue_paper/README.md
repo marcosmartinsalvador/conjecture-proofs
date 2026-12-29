@@ -1,5 +1,8 @@
 # Lean proof of the paper on queue-number, stack-number and treewidth
 
+**This proof now has its own repository: [marcosmartinsalvador/queue_paper](https://github.com/marcosmartinsalvador/queue_paper).**
+That is the copy the paper links to and the one that is kept up to date.
+
 This Lean proof follows the paper by Marcos Martín Salvador and David R. Wood step by step. It was
 produced with Claude Opus 5.6.
 
