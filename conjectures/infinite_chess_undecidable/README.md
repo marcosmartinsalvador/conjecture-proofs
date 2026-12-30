@@ -65,7 +65,7 @@ The rules are those of Brumleve, Hamkins and Schlicht:
 
 `WhiteWins` is defined by exactly this: White has a legal move after which Black is in check or can move, and White wins after every legal answer.
 
-**What is not proved.** The conjecture that the question is "not even arithmetic" is stronger, and this page does not prove it; [Bolan and Tsevas](https://github.com/mjtb49/ChessMinskyWebsite) do. In the positions built here White wins in a way that leaves Black a single answer to every check, and such wins alone cannot be that complicated. Stanley's words in brackets, whether White can prevent Black from checkmating him, are a second question; with White to move it is not answered here. Nothing is said about chess with promotion or with other pieces.
+**What is not proved.** The conjecture that the question is "not even arithmetic" is stronger, and this page does not prove it; [Bolan and Tsevas](https://arxiv.org/abs/2612.44167) do. In the positions built here White wins in a way that leaves Black a single answer to every check, and such wins alone cannot be that complicated. Stanley's words in brackets, whether White can prevent Black from checkmating him, are a second question; with White to move it is not answered here. Nothing is said about chess with promotion or with other pieces.
 
 [`Examples.lean`](Examples.lean) proves two small facts that would fail if the rules were written down wrongly: a position with a mate in one is a win for White, and with two bare kings White never wins.
 
@@ -110,7 +110,7 @@ One file after the other, as the checker here works, it takes about two and a ha
 ## Is it new?
 
 **Found independently, but not the first proof.** Matthew Bolan and Andreas Tsevas proved the same theorem before us, with a different construction, and they prove more: deciding who wins is Π¹₁-complete, so it is not even arithmetic, which is the second half of the conjecture.
-Their preprint, "A Counter Machine in Infinite Chess with Finitely Many Pieces", is [public since 26 December 2026](https://github.com/mjtb49/ChessMinskyWebsite). They write there that they began in the summer of 2023, that a version of the construction was complete by February 2024, and that Bolan gave a talk on it at the University of Toronto.
+Their preprint, "A Counter Machine in Infinite Chess with Finitely Many Pieces", is [on arXiv](https://arxiv.org/abs/2612.44167) since 28 December 2026, and was first [public on GitHub](https://github.com/mjtb49/ChessMinskyWebsite) on 26 December. They write there that they began in the summer of 2023, that a version of the construction was complete by February 2024, and that Bolan gave a talk on it at the University of Toronto.
 We did not know of it when this page was published on 25 December 2026; Bolan told us on 26 December, in answer to an email.
 
 The two constructions are different. In theirs a white queen runs through pipes made of pawns, three far black queens hold the numbers, and the kings hardly move. Here Black's king walks through corridors, and two far white queens hold the numbers. As far as we know, this page has the first proof that is checked in Lean.
