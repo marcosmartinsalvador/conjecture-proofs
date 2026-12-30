@@ -5,7 +5,7 @@
   "kind": "full",
   "outcome": "Answered: yes",
   "summary": "There is a constant K such that every acyclic job shop, with total work at most C on each machine and at most D in each job, has a preemptive schedule of length at most K · (C + D).",
-  "asked": "Feige, Scheideler 1998; Rothvoß 2012; after Leighton, Maggs, Rao 1988",
+  "asked": "Feige, Scheideler 1998; Rothvoß 2012",
   "source": "T. Rothvoß, \"A simpler proof for O(congestion + dilation) packet routing\", arXiv:1206.3718 (2012), Section 1.1; U. Feige and C. Scheideler, Combinatorica 22 (2002), 361–399.",
   "url": "https://arxiv.org/abs/1206.3718",
   "found_by": "Claude",

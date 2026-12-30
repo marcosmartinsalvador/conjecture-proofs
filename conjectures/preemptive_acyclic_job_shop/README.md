@@ -77,6 +77,10 @@ ACCEPTED  slug=preemptive_acyclic_job_shop  result : Claim  (Claim as defined in
 
 **The nearest work is two days old and shares the main idea.** Jiaxuan Ma, Mengyuan Hu, Yong Chen, Guohui Lin and An Zhang ([arXiv:2612.46012](https://arxiv.org/abs/2612.46012), 29 December 2026, for flow shops; a [newer manuscript](https://github.com/jiaxuanma0311-prog/shop-scheduling-lean) of 30 December for all acyclic job shops) study schedules *without* interruptions. They prove O(max(C, D) · log m) for m machines and show that, unless P = NP, no polynomial-time algorithm guarantees better. They too shift blocks of operations, one time scale after another, by vector balancing. The two proofs were found independently. They do not treat interruptions, where the logarithm disappears.
 
+**An old remark.** Goldberg, Paterson, Srinivasan and Sweedyk (SODA 1997, page 3 of the [authors' version](https://www.cs.ox.ac.uk/people/leslieann.goldberg/papers/scheduling.pdf)) say in passing that the result of Leighton, Maggs and Rao gives this theorem. They give no proof, and it does not follow directly: when an operation is cut into single steps, its job uses the same machine many times, which that result does not allow. The later papers of Feige and Scheideler and of Rothvoß treat the question as open.
+
+**What this does not answer.** Leighton, Maggs and Rao asked about job shops in which a job may come back to a machine. That wider question is not settled here.
+
 **What was searched**, on 24, 30 and 31 December 2026: arXiv, zbMATH Open, OpenAlex, DataCite, Hexagon and GitHub, under the names of the problem (preemptive or acyclic job shop, packet or message routing, congestion and dilation, applications of the Komlós theorem), the works that cite Leighton, Maggs and Rao, Feige and Scheideler, and Rothvoß, and the public collections and registries of machine-found proofs listed in [the prior-art note](../../docs/prior-art.md).
 
 **Earlier work, credited here.**
