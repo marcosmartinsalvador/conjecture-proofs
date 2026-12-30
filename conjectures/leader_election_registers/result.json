@@ -1,0 +1,17 @@
+{
+  "slug": "leader_election_registers",
+  "title": "Electing a leader from registers takes more and more steps",
+  "name": "The step complexity of leader election from registers",
+  "kind": "partial",
+  "outcome": "Lower bound that grows with N; none was known",
+  "summary": "For every b, once N is large enough, every randomized leader election for N processes from read/write registers has a strong adaptive adversary against which the expected largest number of steps of a process is at least b. Whether the known O(log N) is best possible stays open.",
+  "asked": "Giakkoupis, Woelfel 2019; Alistarh, Ellen 2026",
+  "source": "G. Giakkoupis and P. Woelfel, \"Efficient randomized test-and-set implementations\", Distributed Computing 2019, arXiv:1902.04002, Conclusion.",
+  "url": "https://arxiv.org/abs/1902.04002",
+  "found_by": "Claude",
+  "lean_by": "Claude",
+  "label": "lean",
+  "checked": "2026-12-30",
+  "rank": 0.113,
+  "new": "fairly sure"
+}

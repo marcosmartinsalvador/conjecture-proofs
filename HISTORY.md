@@ -3,6 +3,12 @@
 What was added, corrected or reclassified, newest first. Nothing is removed from this
 file.
 
+## 2026-12-30
+
+- **New partial result: [electing a leader from registers takes more and more steps](conjectures/leader_election_registers/)** (Giakkoupis and Woelfel 2019; Alistarh and Ellen 2026). Against a strong adaptive adversary, no constant bounds the expected max-step complexity of leader election from read/write registers, whatever the algorithm.
+  No lower bound that grows with the number of processes was known. The theorem has no rate, and whether the tournament's O(log N) of 1992 is best possible stays open.
+  Checked in Lean from start to finish (statement sha256 `631da6251943f847`, proof sha256 `1eaba356350bd341`, 18 files).
+
 ## 2026-12-28
 
 - **New: [the Lean proof of the paper with David R. Wood](conjectures/queue_paper/)** on queue-number, stack-number and treewidth. It follows the paper step by step, with the known results it uses. It is not counted as a separate result: the two questions have their own pages, [queue-number and stack-number](conjectures/queue_by_stack/) and [queue-number and treewidth](conjectures/queue_quadratic/).
