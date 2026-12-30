@@ -25,22 +25,22 @@ proofs to understand them myself. So far:
 
 | Problem | Asked | Problem | Asked |
 |---|:---:|---|:---:|
-| **1.** [Stanley's question on infinite chess](conjectures/infinite_chess_undecidable/) | 2010 | **13.** [Hales–Jewett's tic-tac-toe conjecture](conjectures/hales_jewett_pairing/) † | 1963 |
-| **2.** [Pósa's conjecture on the square of a Hamiltonian cycle](conjectures/posa_square_cycle/) | 1962 | **14.** [Kierstead's on-line chain partitioning question](conjectures/online_chains/) | 1981 |
-| **3.** [Heawood's empire problem on all closed surfaces](conjectures/heawood_empire/) | 1890 | **15.** [Di Battista–Frati's question on drawing trees in linear area](conjectures/tree_drawing_area/) † | 2014 |
-| **4.** [Leighton's question on the layout area of planar networks](conjectures/planar_layout_area/) | 1981 | **16.** [Dudeney's round table problem](conjectures/dudeney_round_table/) † | 1905 |
-| **5.** [Simple symmetric Venn diagrams for every prime number of curves](conjectures/simple_symmetric_venn/) | 2005 | **17.** [Heath–Leighton–Rosenberg's stacks and queues question](conjectures/queue_by_stack/) | 1992 |
-| **6.** [Eppinger's conjecture on symmetric deletions in search trees](conjectures/hibbard_deletion_coin/) | 1983 | **18.** [Dujmović–Morin–Wood's queue-number and treewidth question](conjectures/queue_quadratic/) | 2005 |
-| **7.** [Ziegler's question on polyhedral surfaces of high genus](conjectures/polyhedral_surface_genus/) | 2004 | **19.** [Sleator's path-balanced search trees](conjectures/path_balanced_bst/) | 2018 |
-| **8.** [Culberson–Munro's conjecture on Hibbard's deletion in search trees](conjectures/hibbard_deletion/) | 1990 | **20.** [Kotzig's problem on splitting complete graphs into cubes](conjectures/kotzig_cubes/) † | 1979 |
-| **9.** [Harary–Kainen–Schwenk's crossing number conjecture for products of cycles](conjectures/torus_grid_crossing/) | 1973 | **21.** [Beineke–Harary–Moon's thickness formula for complete bipartite graphs](conjectures/bipartite_thickness/) † | 1964 |
-| **10.** [Pak–Wilson's polynomial grid conjecture for triangulated polyhedra](conjectures/steinitz_polynomial_grid/) | 2017 | **22.** [Oberwolfach problem with four tables](conjectures/oberwolfach_many/) † | 1967 |
-| **11.** [The angular resolution question of Formann, Leighton, Welzl and others](conjectures/angular_resolution/) | 1990 | **23.** [Tree Product Conjecture for linear growth](conjectures/tree_product_linear_growth/) | 2022 |
-| **12.** [Beneš's shuffle-exchange conjecture](conjectures/shuffle_exchange/) † | 1975 | **24.** [Mahmoodian–Mirzakhani's 5-cycle conjecture](conjectures/tripartite_c5/) | 1995 |
+| **1.** [Stanley's question on infinite chess](conjectures/infinite_chess_undecidable/) | 2010 | **13.** [Beneš's shuffle-exchange conjecture](conjectures/shuffle_exchange/) † | 1975 |
+| **2.** [Pósa's conjecture on the square of a Hamiltonian cycle](conjectures/posa_square_cycle/) | 1962 | **14.** [Hales–Jewett's tic-tac-toe conjecture](conjectures/hales_jewett_pairing/) † | 1963 |
+| **3.** [Heawood's empire problem on all closed surfaces](conjectures/heawood_empire/) | 1890 | **15.** [Kierstead's on-line chain partitioning question](conjectures/online_chains/) | 1981 |
+| **4.** [Leighton's question on the layout area of planar networks](conjectures/planar_layout_area/) | 1981 | **16.** [Di Battista–Frati's question on drawing trees in linear area](conjectures/tree_drawing_area/) † | 2014 |
+| **5.** [Simple symmetric Venn diagrams for every prime number of curves](conjectures/simple_symmetric_venn/) | 2005 | **17.** [Dudeney's round table problem](conjectures/dudeney_round_table/) † | 1905 |
+| **6.** [Eppinger's conjecture on symmetric deletions in search trees](conjectures/hibbard_deletion_coin/) | 1983 | **18.** [Heath–Leighton–Rosenberg's stacks and queues question](conjectures/queue_by_stack/) | 1992 |
+| **7.** [The O(congestion + dilation) question for job shops with pauses](conjectures/preemptive_acyclic_job_shop/) | 1998 | **19.** [Dujmović–Morin–Wood's queue-number and treewidth question](conjectures/queue_quadratic/) | 2005 |
+| **8.** [Ziegler's question on polyhedral surfaces of high genus](conjectures/polyhedral_surface_genus/) | 2004 | **20.** [Sleator's path-balanced search trees](conjectures/path_balanced_bst/) | 2018 |
+| **9.** [Culberson–Munro's conjecture on Hibbard's deletion in search trees](conjectures/hibbard_deletion/) | 1990 | **21.** [Kotzig's problem on splitting complete graphs into cubes](conjectures/kotzig_cubes/) † | 1979 |
+| **10.** [Harary–Kainen–Schwenk's crossing number conjecture for products of cycles](conjectures/torus_grid_crossing/) | 1973 | **22.** [Beineke–Harary–Moon's thickness formula for complete bipartite graphs](conjectures/bipartite_thickness/) † | 1964 |
+| **11.** [Pak–Wilson's polynomial grid conjecture for triangulated polyhedra](conjectures/steinitz_polynomial_grid/) | 2017 | **23.** [Oberwolfach problem with four tables](conjectures/oberwolfach_many/) † | 1967 |
+| **12.** [The angular resolution question of Formann, Leighton, Welzl and others](conjectures/angular_resolution/) | 1990 | **24.** [Tree Product Conjecture for linear growth](conjectures/tree_product_linear_growth/) | 2022 |
 
 † Others had a part of it, or the search for earlier work has a gap; [the catalogue](CONTENTS.md) says which.
 
-**More:** [9 more full resolutions](CONTENTS.md#full-resolutions) · [25 partial results](CONTENTS.md#partial-results) · [19 results that someone else had first](CONTENTS.md#known-results)
+**More:** [10 more full resolutions](CONTENTS.md#full-resolutions) · [25 partial results](CONTENTS.md#partial-results) · [19 results that someone else had first](CONTENTS.md#known-results)
 
 <!-- END RESULTS -->
 

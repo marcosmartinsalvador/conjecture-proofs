@@ -1,0 +1,17 @@
+{
+  "slug": "preemptive_acyclic_job_shop",
+  "title": "Job shops with pauses always have schedules of length O(congestion + dilation)",
+  "name": "The O(congestion + dilation) question for job shops with pauses",
+  "kind": "full",
+  "outcome": "Answered: yes",
+  "summary": "There is a constant K such that every acyclic job shop, with total work at most C on each machine and at most D in each job, has a preemptive schedule of length at most K · (C + D).",
+  "asked": "Feige, Scheideler 1998; Rothvoß 2012; after Leighton, Maggs, Rao 1988",
+  "source": "T. Rothvoß, \"A simpler proof for O(congestion + dilation) packet routing\", arXiv:1206.3718 (2012), Section 1.1; U. Feige and C. Scheideler, Combinatorica 22 (2002), 361–399.",
+  "url": "https://arxiv.org/abs/1206.3718",
+  "found_by": "Claude",
+  "lean_by": "Claude",
+  "label": "lean",
+  "checked": "2026-12-31",
+  "rank": 0.08,
+  "new": "fairly sure"
+}
