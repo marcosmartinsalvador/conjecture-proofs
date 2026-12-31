@@ -25,7 +25,7 @@ If the robot follows a fixed plan, somebody who knows the plan can place the box
 
 This page excludes the second possibility. There is a plan with coins whose detour grows more slowly than n^0.1, than n^0.01, and than any other fixed power of n.
 
-**What is not proved.** That the detour can be as small as log n, or as a power of log n. And only the wall is treated, not reaching a given point.
+**What is not proved.** The exact answer. [A second page](../robot_wall_lower_bound/) shows that log n is too little; whether a power of log n is enough stays open. And only the wall is treated, not reaching a given point.
 
 ## The statement as printed
 
