@@ -1,0 +1,17 @@
+{
+  "slug": "round_selection",
+  "title": "How many comparisons find the median of n things in k rounds",
+  "name": "Finding the median in a fixed number of rounds",
+  "kind": "full",
+  "outcome": "Settled up to a constant for each fixed k",
+  "summary": "n things have an unknown order, and all comparisons of a round are asked at once. For every fixed k, the fewest comparisons that always find the middle one in k rounds, without coins, are of the order n^(1+1/M)·(log n)^(1−1/M) with M = 2^k − 1. Both old bounds, of 1987 and 1988, are improved for k ≥ 3.",
+  "asked": "Häggkvist, Hell 1980; Pippenger 1987; Alon, Azar 1988",
+  "source": "N. Alon and Y. Azar, \"Sorting, approximate sorting, and searching in rounds\", SIAM J. Discrete Math. 1 (1988) 269–280, Theorem 1.4.",
+  "url": "https://doi.org/10.1137/0401028",
+  "found_by": "Claude",
+  "lean_by": "Claude",
+  "label": "lean",
+  "checked": "2026-12-31",
+  "rank": 0.057,
+  "new": "fairly sure"
+}
