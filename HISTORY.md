@@ -3,6 +3,12 @@
 What was added, corrected or reclassified, newest first. Nothing is removed from this
 file.
 
+## 2026-12-31
+
+- **New partial result: [at least n/2 ordinary lines, for every n ≥ 5000](conjectures/dirac_motzkin_explicit/)** (Dirac 1951, Motzkin 1951). Every set of n ≥ 5000 points in the plane, not all on one line, has at least n/2 lines that pass through exactly two of the points.
+  Green and Tao proved this in 2013 for all n above a constant that they did not compute; the number is what is new. The sizes 26 to 4999 stay open.
+  Checked in Lean from start to finish (statement sha256 `84c3c535b1a601a3`, proof sha256 `332c7b343aae0f8a`, 31 files).
+
 ## 2026-12-30
 
 - **New partial result: [electing a leader from registers takes more and more steps](conjectures/leader_election_registers/)** (Giakkoupis and Woelfel 2019; Alistarh and Ellen 2026). Against a strong adaptive adversary, no constant bounds the expected max-step complexity of leader election from read/write registers, whatever the algorithm.
