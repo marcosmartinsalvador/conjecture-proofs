@@ -1,0 +1,17 @@
+{
+  "slug": "two_round_sorting",
+  "title": "Sorting in two rounds takes about n^(3/2)·√(log n) comparisons",
+  "name": "Sorting in two rounds",
+  "kind": "full",
+  "outcome": "Settled up to a constant factor",
+  "summary": "n things have an unknown order, and all comparisons of a round are asked at once. The fewest comparisons that always sort them in two rounds, without coins, are of the order n^(3/2)·√(log n). The lower bound is from 1986; the upper bound is new. Three or more rounds stay open.",
+  "asked": "Häggkvist, Hell 1981; Alon, Azar, Vishkin 1986",
+  "source": "N. Alon, Y. Azar and U. Vishkin, \"Tight complexity bounds for parallel comparison sorting\", FOCS 1986, Theorem 3.3.",
+  "url": "https://doi.org/10.1109/SFCS.1986.57",
+  "found_by": "Claude",
+  "lean_by": "Claude",
+  "label": "lean",
+  "checked": "2026-12-31",
+  "rank": 0.13,
+  "new": "fairly sure"
+}

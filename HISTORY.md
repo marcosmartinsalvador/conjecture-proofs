@@ -3,6 +3,11 @@
 What was added, corrected or reclassified, newest first. Nothing is removed from this
 file.
 
+## 2026-12-31
+
+- **New full resolution: [sorting in two rounds takes about n^(3/2)·√(log n) comparisons](conjectures/two_round_sorting/)** (Häggkvist and Hell 1981; Alon, Azar and Vishkin 1986). All comparisons of a round are asked at once, without coins. The lower bound is from 1986, the upper bound is new; so the order is known for two rounds.
+  Checked in Lean from start to finish (statement sha256 `46d37e1af4fec11f`, proof sha256 `463eef0b5d541774`, 13 files). Three or more rounds stay open.
+
 ## 2026-12-30
 
 - **New partial result: [electing a leader from registers takes more and more steps](conjectures/leader_election_registers/)** (Giakkoupis and Woelfel 2019; Alistarh and Ellen 2026). Against a strong adaptive adversary, no constant bounds the expected max-step complexity of leader election from read/write registers, whatever the algorithm.
