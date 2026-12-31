@@ -3,6 +3,11 @@
 What was added, corrected or reclassified, newest first. Nothing is removed from this
 file.
 
+## 2026-12-31
+
+- **New result: [finding the median in k rounds takes about n^(1+1/M)·(log n)^(1−1/M) comparisons, M = 2^k − 1](conjectures/round_selection/)** (Pippenger 1987; Alon and Azar 1988). For every fixed number k of rounds this is needed and enough, up to a constant factor, in the worst case and without coins. The two known bounds differed by a power of log n.
+  Checked in Lean from start to finish (statement sha256 `b61c36c939f5b6fa`, proof sha256 `2dad58445b6acb4d`, 22 files).
+
 ## 2026-12-30
 
 - **New partial result: [electing a leader from registers takes more and more steps](conjectures/leader_election_registers/)** (Giakkoupis and Woelfel 2019; Alistarh and Ellen 2026). Against a strong adaptive adversary, no constant bounds the expected max-step complexity of leader election from read/write registers, whatever the algorithm.
