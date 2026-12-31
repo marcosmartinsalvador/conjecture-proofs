@@ -1,0 +1,16 @@
+{
+  "slug": "product_dimension",
+  "title": "The dimension of a product of two orders can be almost as small as one factor's",
+  "kind": "partial",
+  "outcome": "The trivial bound is sharp up to 1 + ε",
+  "summary": "For every ε > 0 there are finite orders P, Q, both of dimension as large as wanted, with dim(P × Q) ≤ (1 + ε) · min(dim P, dim Q). So the trivial lower bound max(dim P, dim Q) cannot be improved by a constant factor.",
+  "asked": "Kelly, Trotter 1982; Dong, Wang 2026",
+  "source": "Z. Dong and K. Wang, \"The Kelly–Trotter conjecture and dimension of poset products\", arXiv:2609.31441 (25 September 2026), page 2.",
+  "url": "https://arxiv.org/abs/2609.31441",
+  "found_by": "Claude",
+  "lean_by": "Claude",
+  "label": "lean",
+  "checked": "2026-12-31",
+  "rank": 4.22,
+  "new": "fairly sure"
+}

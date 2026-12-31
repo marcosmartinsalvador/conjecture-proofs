@@ -1,0 +1,17 @@
+{
+  "slug": "permutation_discrepancy",
+  "title": "Balancing k orders at once needs more than √k + log n",
+  "name": "The discrepancy of k permutations",
+  "kind": "partial",
+  "outcome": "Lower bound √(k log(n/k)), above √k + log n",
+  "summary": "For all 3 ≤ k ≤ n some k orders of n things force, in every colouring with +1 and −1, an initial sum of at least c·√(k(1 + log(n/k))) in one of the orders. So the known bound O(√k·log n) cannot be improved to O(√k + log n). The exact order stays open.",
+  "asked": "Spencer, Srinivasan, Tetali 2001; Bansal, Nikolov 2026",
+  "source": "N. Bansal and A. Nikolov, \"Discrepancy Theory: An Algorithmic and Geometric Perspective\", arXiv:2608.00140 (July 2026), section 3.4.",
+  "url": "https://arxiv.org/abs/2608.00140",
+  "found_by": "Claude",
+  "lean_by": "Claude",
+  "label": "lean",
+  "checked": "2026-12-31",
+  "rank": 0.114,
+  "new": "fairly sure"
+}

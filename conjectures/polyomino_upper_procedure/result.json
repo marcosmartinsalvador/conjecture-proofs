@@ -1,0 +1,17 @@
+{
+  "slug": "polyomino_upper_procedure",
+  "title": "The Klarner–Rivest upper bounds for polyominoes stay above the growth constant",
+  "name": "Klarner and Rivest's conjecture on upper bounds for polyominoes",
+  "kind": "full",
+  "outcome": "Disproved",
+  "summary": "Klarner and Rivest's upper bounds λ₁, λ₂, … for the growth constant θ of polyominoes do not converge to θ: there is a number c > θ with λ_i ≥ c for all large i.",
+  "asked": "Klarner and Rivest 1973",
+  "source": "D. A. Klarner and R. L. Rivest, \"A procedure for improving the upper bound for the number of n-ominoes\", Canad. J. Math. 25 (1973), 585–602, page 599.",
+  "url": "https://doi.org/10.4153/CJM-1973-060-4",
+  "found_by": "Claude",
+  "lean_by": "Claude",
+  "label": "lean",
+  "checked": "2026-12-31",
+  "rank": 0.25,
+  "new": "fairly sure"
+}
