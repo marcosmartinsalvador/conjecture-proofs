@@ -3,6 +3,12 @@
 What was added, corrected or reclassified, newest first. Nothing is removed from this
 file.
 
+## 2026-12-31
+
+- **New partial result: [a blind robot crosses unknown ground with an n^o(1) detour](conjectures/robot_wall_problem/)** (Berman, Blum, Fiat, Karloff, Rosén and Saks 1996). A robot that tosses coins and feels boxes only by bumping into them reaches a wall at distance n with an expected walk of at most exp(C·√(log n · log log n)) times the shortest route. Before, O(n^(4/9) log n).
+  So no lower bound nᶜ with c > 0 holds, one of the two possibilities named in 1996. Whether a power of log n is enough stays open.
+  Checked in Lean from start to finish (statement sha256 `7df5f354f278ff25`, proof sha256 `a4f54b7b7b0eaa0d`, 13 files).
+
 ## 2026-12-30
 
 - **New partial result: [electing a leader from registers takes more and more steps](conjectures/leader_election_registers/)** (Giakkoupis and Woelfel 2019; Alistarh and Ellen 2026). Against a strong adaptive adversary, no constant bounds the expected max-step complexity of leader election from read/write registers, whatever the algorithm.

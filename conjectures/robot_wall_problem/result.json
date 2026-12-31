@@ -1,0 +1,17 @@
+{
+  "slug": "robot_wall_problem",
+  "title": "A blind robot crosses unknown ground with an n^o(1) detour",
+  "name": "The randomized wall problem for blind robots",
+  "kind": "partial",
+  "outcome": "Upper bound exp(O(√(log n · log log n)))",
+  "summary": "A blind robot that tosses coins reaches a wall at distance n, past unknown boxes with sides at least 1, with an expected walk of at most exp(C·√(log n · log log n)) times the shortest route. So no lower bound n^c with c > 0 holds. Whether a power of log n is enough stays open.",
+  "asked": "Berman, Blum, Fiat, Karloff, Rosén, Saks 1996",
+  "source": "P. Berman, A. Blum, A. Fiat, H. Karloff, A. Rosén and M. Saks, \"Randomized robot navigation algorithms\", SODA 1996, pp. 75-84, last section.",
+  "url": "https://zbmath.org/871902",
+  "found_by": "Claude",
+  "lean_by": "Claude",
+  "label": "lean",
+  "checked": "2026-12-31",
+  "rank": 0.1125,
+  "new": "fairly sure"
+}
