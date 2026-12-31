@@ -3,6 +3,12 @@
 What was added, corrected or reclassified, newest first. Nothing is removed from this
 file.
 
+## 2026-12-31
+
+- **New partial result: [balancing k orders at once needs more than √k + log n](conjectures/permutation_discrepancy/)** (Spencer, Srinivasan and Tetali 2001; Bansal and Nikolov 2026). For all 3 ≤ k ≤ n some k orders of n things force, in every colouring with +1 and −1, an initial sum of order √(k(1 + log(n/k))) in one of the orders.
+  So the known bound O(√k·log n) cannot be improved to O(√k + log n), which the survey of Bansal and Nikolov left open. The exact order stays open.
+  Checked in Lean from start to finish (statement sha256 `1c79d96a641acbd1`, proof sha256 `9f1d04a5b167d71c`, 6 files).
+
 ## 2026-12-30
 
 - **New partial result: [electing a leader from registers takes more and more steps](conjectures/leader_election_registers/)** (Giakkoupis and Woelfel 2019; Alistarh and Ellen 2026). Against a strong adaptive adversary, no constant bounds the expected max-step complexity of leader election from read/write registers, whatever the algorithm.
