@@ -3,6 +3,11 @@
 What was added, corrected or reclassified, newest first. Nothing is removed from this
 file.
 
+## 2026-12-31
+
+- **New partial result: [the dimension of a product of two orders can be almost as small as one factor's](conjectures/product_dimension/)** (Kelly and Trotter 1982; Dong and Wang 2026). For every ε > 0 there are orders of large dimension with dim(P × Q) ≤ (1 + ε) · min(dim P, dim Q). It follows up on Dong and Wang, who were first to disprove the conjecture of Kelly and Trotter.
+  Checked in Lean from start to finish (statement sha256 `9f4729bfd3e0f955`, proof sha256 `a956e46b46570065`, 7 files).
+
 ## 2026-12-30
 
 - **New partial result: [electing a leader from registers takes more and more steps](conjectures/leader_election_registers/)** (Giakkoupis and Woelfel 2019; Alistarh and Ellen 2026). Against a strong adaptive adversary, no constant bounds the expected max-step complexity of leader election from read/write registers, whatever the algorithm.
