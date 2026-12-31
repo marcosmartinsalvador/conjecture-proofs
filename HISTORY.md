@@ -3,6 +3,11 @@
 What was added, corrected or reclassified, newest first. Nothing is removed from this
 file.
 
+## 2026-12-31
+
+- **New result: [the Klarner–Rivest upper bounds for polyominoes stay above the growth constant](conjectures/polyomino_upper_procedure/)** (Klarner and Rivest 1973; Chvátal, Klarner and Knuth 1972). They conjectured that the upper bounds λ_i from their twigs converge to the growth constant θ of polyominoes. They do not: from some i on, all of them are above one number that is larger than θ.
+  The theorem gives no useful value for the gap. Checked in Lean from start to finish (statement sha256 `e31c9df1061d5825`, proof sha256 `55c1599dfac19ea6`, 10 files).
+
 ## 2026-12-30
 
 - **New partial result: [electing a leader from registers takes more and more steps](conjectures/leader_election_registers/)** (Giakkoupis and Woelfel 2019; Alistarh and Ellen 2026). Against a strong adaptive adversary, no constant bounds the expected max-step complexity of leader election from read/write registers, whatever the algorithm.
