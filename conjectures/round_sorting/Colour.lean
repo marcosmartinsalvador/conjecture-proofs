@@ -1,10 +1,10 @@
-import conjectures.two_round_sorting.Next
+import conjectures.round_sorting.Next
 
 /-!
 Colourings with few repeats, by counting.
 -/
 
-namespace TwoRound
+namespace Rounds
 
 open Finset
 
@@ -299,4 +299,4 @@ theorem colour_exists (E : ℕ) (hn : 0 < n) (hN : 0 < N) (h : 8 * n * 2 ^ r * E
   simp only [hX, hY, mem_union, mem_filter, mem_univ, true_and, not_or, not_not] at hf
   exact ⟨col f, hf⟩
 
-end TwoRound
+end Rounds

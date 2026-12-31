@@ -4,7 +4,7 @@ import Mathlib
 Words in partial injective maps `s j`. `W i u x` counts the words of length `i` that lead from `u` to `x`.
 -/
 
-namespace TwoRound
+namespace Rounds
 
 open Finset
 
@@ -152,4 +152,4 @@ lemma A_sum {s : Fin r → Fin n → Option (Fin n)} (hs : Inj s) {Λ : ℤ} (h�
     rw [pow_succ]
     nlinarith
 
-end TwoRound
+end Rounds

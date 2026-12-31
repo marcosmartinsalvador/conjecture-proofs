@@ -1,11 +1,11 @@
-import conjectures.two_round_sorting.Second
+import conjectures.round_sorting.Second
 
 /-!
 One order. `f` leads forward, `g` leads backward. A pair of places `p` reaches the pairs in `R f g l p`.
 If no short list of pairs reaches much outside `T`, then few pairs reach nothing in `T`.
 -/
 
-namespace TwoRound
+namespace Rounds
 
 open Finset
 
@@ -304,4 +304,4 @@ theorem core {f g : Fin r → Fin n → Option (Fin n)} (hf : Inj f) (hg : Inj g
   have : 32 * l * Λ = 16 * l * Λ + 16 * l * Λ := by ring
   omega
 
-end TwoRound
+end Rounds

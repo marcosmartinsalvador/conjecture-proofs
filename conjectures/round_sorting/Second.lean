@@ -1,10 +1,10 @@
-import conjectures.two_round_sorting.Kernel
+import conjectures.round_sorting.Kernel
 
 /-!
 Words spread: the number of pairs of words of length `i` from `u` with the same end is at most `(24 r) ^ i`.
 -/
 
-namespace TwoRound
+namespace Rounds
 
 open Finset
 
@@ -196,4 +196,4 @@ lemma W_sq {s : Fin r → Fin n → Option (Fin n)} (hs : Inj s) {E : ℕ} (hE :
       _ ≤ 24 * r * (24 * r) ^ i := by gcongr; exact ih h1
       _ = _ := by rw [pow_succ]; ring
 
-end TwoRound
+end Rounds

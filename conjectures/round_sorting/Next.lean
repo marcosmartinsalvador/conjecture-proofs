@@ -1,11 +1,11 @@
-import conjectures.two_round_sorting.Second
+import conjectures.round_sorting.Second
 
 /-!
 Colourings of the places `0, 1, …, n - 1`. `up c j x` is the next place after `x` with the same colour in `c j`,
 `dn c j x` the last one before.
 -/
 
-namespace TwoRound
+namespace Rounds
 
 open Finset
 
@@ -269,4 +269,4 @@ lemma dn_path {c : Fin r → Fin n → Fin N} (i : ℕ) (u x : Fin n) (h : W (dn
       exact .head ⟨h2.1, j, h2.2.1⟩ (ih y h)
     · exact absurd rfl h
 
-end TwoRound
+end Rounds

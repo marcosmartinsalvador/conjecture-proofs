@@ -5,8 +5,8 @@ file.
 
 ## 2026-12-31
 
-- **New full resolution: [sorting in two rounds takes about n^(3/2)·√(log n) comparisons](conjectures/two_round_sorting/)** (Häggkvist and Hell 1981; Alon, Azar and Vishkin 1986). All comparisons of a round are asked at once, without coins. The lower bound is from 1986, the upper bound is new; so the order is known for two rounds.
-  Checked in Lean from start to finish (statement sha256 `46d37e1af4fec11f`, proof sha256 `463eef0b5d541774`, 13 files). Three or more rounds stay open.
+- **New full resolution: [sorting in k rounds takes about n^(1+1/k)·(log n)^(1−1/k) comparisons](conjectures/round_sorting/), for every fixed k** (Häggkvist and Hell 1981; Alon, Azar and Vishkin 1986; Bollobás 1988). All comparisons of a round are asked at once, without coins.
+  Both bounds are new for three or more rounds; for two rounds the lower bound is from 1986. Checked in Lean from start to finish (statement sha256 `2ce13fa5fa8b87cb`, proof sha256 `d1ec5e7dee4f2b4e`, 19 files).
 
 ## 2026-12-30
 
