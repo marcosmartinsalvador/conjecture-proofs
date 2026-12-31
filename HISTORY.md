@@ -3,6 +3,12 @@
 What was added, corrected or reclassified, newest first. Nothing is removed from this
 file.
 
+## 2026-12-31
+
+- **New result: [sorting with nothing but perfect shuffles takes about log² n / log log n steps](conjectures/shuffle_sorting/)** (Knuth, *The Art of Computer Programming*, volume 3, exercise 5.3.4-47). If every step of a sorting network for n = 2^d items is one perfect shuffle followed by boxes on neighbouring registers, the fewest steps are, up to a constant factor, log² n / log log n.
+  That so many are needed is a theorem of Plaxton and Suel (1992), who asked to close the gap. New is that so many are enough; the best network known had about (log² n)/2 steps (Batcher 1968). The constant is very large.
+  Checked in Lean from start to finish (statement sha256 `71b51969203c4917`, proof sha256 `30000169081caf45`, 29 files).
+
 ## 2026-12-30
 
 - **New partial result: [electing a leader from registers takes more and more steps](conjectures/leader_election_registers/)** (Giakkoupis and Woelfel 2019; Alistarh and Ellen 2026). Against a strong adaptive adversary, no constant bounds the expected max-step complexity of leader election from read/write registers, whatever the algorithm.
