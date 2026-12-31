@@ -1,6 +1,6 @@
 # Sorting in k rounds takes about n^(1+1/k)·(log n)^(1−1/k) comparisons
 
-**Theorem.** For every fixed k ≥ 1 there are constants c, C > 0 such that for every n ≥ 2 some method sorts n things in k rounds with at most C·n^(1+1/k)·(log n)^(1−1/k) comparisons, and no method always uses fewer than c·n^(1+1/k)·(log n)^(1−1/k).
+**Theorem.** Count comparisons in the worst case and without coins. For every fixed k ≥ 1 there are constants c, C > 0 such that for every n ≥ 2 some method sorts n things in k rounds with at most C·n^(1+1/k)·(log n)^(1−1/k) comparisons, and no method always uses fewer than c·n^(1+1/k)·(log n)^(1−1/k).
 
 **Checked in Lean, in full.** For three or more rounds both halves are better than the bounds known before, from 1986 and 1988, and they meet. For two rounds the lower half was known (Alon, Azar and Vishkin 1986) and the upper half is new. So for every fixed number of rounds the question is settled, up to a constant factor. The proof and the Lean version were made with Claude.
 
@@ -32,6 +32,7 @@ Häggkvist and Hell asked in 1981 how much sorting costs in a fixed number of ro
 | **Needed and enough, new** | **order n^(1+1/k)·(log n)^(1−1/k)** | **n^(4/3)·(log n)^(2/3)** |
 
 A survey of 2000 by Gasarch, Golub and Kruskal lists both old bounds and says: "The tables yield many open questions about closing these gaps." Trevisan (version of September 2025) still gives them as the best known.
+(The paper of 1986 also calls order n^(1+1/k)·log n "known" for fixed k. The survey says that this "is not known to be true". The new bound is below both.)
 
 **What is not covered.**
 
@@ -103,6 +104,7 @@ and registries of machine-found proofs listed in [the prior-art note](../../docs
 | Two rounds with order n^(3/2)·log n | B. Bollobás, A. Thomason, "Parallel sorting" | 1983 |
 | At least order n^(1+1/k)·(log n)^(1/k); order n^(1+1/k) is enough with coins; the best bounds for two rounds | N. Alon, Y. Azar, U. Vishkin | 1986 |
 | The upper bound for every fixed number of rounds | B. Bollobás, "Sorting in rounds"; see also N. Alon, Y. Azar, "Sorting, approximate sorting, and searching in rounds" | 1988 |
+| Order m^(1+1/r) in r rounds for a *random* order and with errors allowed: another question | "Adaptive Diacrimetry", [Zenodo 25731490](https://doi.org/10.5281/zenodo.25731490) | 2026 |
 | The old bounds as the best known | C. Trevisan, [arXiv:2310.09483](https://arxiv.org/abs/2310.09483) | 2025 |
 
 **Not searched, or not readable:** MathSciNet; the two papers of 1988 (their bounds are quoted from the survey of 2000 and from Trevisan); some queries that Zenodo refused for their number (DataCite, which covers Zenodo, was asked instead). If you know of earlier work, please [open an issue](../../README.md#corrections).
