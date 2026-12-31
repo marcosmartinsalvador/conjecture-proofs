@@ -1,0 +1,17 @@
+{
+  "slug": "robot_wall_lower_bound",
+  "title": "A blind robot needs more than (log n)^c for every c < 2",
+  "name": "The randomized wall problem for blind robots, lower bound",
+  "kind": "partial",
+  "outcome": "Lower bound (log n)^(2−o(1))",
+  "summary": "For every c < 2 and every C, no blind robot that tosses coins reaches a wall at distance n within C·(log n)^c times the shortest route when n is large, even if it learns the whole of every box it touches. So O(log n) is not enough. Whether a power of log n is enough stays open.",
+  "asked": "Berman, Blum, Fiat, Karloff, Rosén, Saks 1996",
+  "source": "P. Berman, A. Blum, A. Fiat, H. Karloff, A. Rosén and M. Saks, \"Randomized robot navigation algorithms\", SODA 1996, pp. 75-84, Introduction.",
+  "url": "https://zbmath.org/871902",
+  "found_by": "Claude",
+  "lean_by": "Claude",
+  "label": "lean",
+  "checked": "2026-12-31",
+  "rank": 0.1126,
+  "new": "fairly sure"
+}

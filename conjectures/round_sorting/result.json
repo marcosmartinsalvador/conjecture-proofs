@@ -1,0 +1,17 @@
+{
+  "slug": "round_sorting",
+  "title": "Sorting in k rounds takes about n^(1+1/k)·(log n)^(1−1/k) comparisons",
+  "name": "Sorting in a fixed number of rounds",
+  "kind": "full",
+  "outcome": "Settled up to a constant for each fixed k",
+  "summary": "n things have an unknown order, and all comparisons of a round are asked at once. For every fixed k, the fewest comparisons that always sort them in k rounds, without coins, are of the order n^(1+1/k)·(log n)^(1−1/k). Both old bounds, of 1986 and 1988, are improved for k ≥ 3.",
+  "asked": "Häggkvist, Hell 1981; Alon, Azar, Vishkin 1986",
+  "source": "N. Alon, Y. Azar and U. Vishkin, \"Tight complexity bounds for parallel comparison sorting\", FOCS 1986, Theorems 3.3 and 3.4.",
+  "url": "https://doi.org/10.1109/SFCS.1986.57",
+  "found_by": "Claude",
+  "lean_by": "Claude",
+  "label": "lean",
+  "checked": "2026-12-31",
+  "rank": 0.055,
+  "new": "fairly sure"
+}

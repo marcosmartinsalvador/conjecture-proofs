@@ -1,0 +1,17 @@
+{
+  "slug": "boyer_moore_automaton",
+  "title": "The Boyer-Moore automaton can have exponentially many states",
+  "name": "Knuth–Morris–Pratt's question on the Boyer-Moore automaton",
+  "kind": "full",
+  "outcome": "Answered: yes",
+  "summary": "For every m ≥ 25 there is a pattern of m letters over a two-letter alphabet whose Boyer-Moore automaton has at least 2^(⌊(m − 25)/16⌋ + 1) states. So the largest number of states grows exponentially in m.",
+  "asked": "Knuth, Morris and Pratt 1977",
+  "source": "D. E. Knuth, J. H. Morris and V. R. Pratt, \"Fast pattern matching in strings\", SIAM J. Comput. 6 (1977), 323–350, page 346.",
+  "url": "https://doi.org/10.1137/0206024",
+  "found_by": "Claude",
+  "lean_by": "Claude",
+  "label": "lean",
+  "checked": "2026-12-31",
+  "rank": 0.55,
+  "new": "fairly sure"
+}

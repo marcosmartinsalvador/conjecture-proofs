@@ -3,6 +3,32 @@
 What was added, corrected or reclassified, newest first. Nothing is removed from this
 file.
 
+## 2026-12-31
+
+- **New result: [sorting with nothing but perfect shuffles takes about log² n / log log n steps](conjectures/shuffle_sorting/)** (Knuth, *The Art of Computer Programming*, volume 3, exercise 5.3.4-47). If every step of a sorting network for n = 2^d items is one perfect shuffle followed by boxes on neighbouring registers, the fewest steps are, up to a constant factor, log² n / log log n.
+  That so many are needed is a theorem of Plaxton and Suel (1992), who asked to close the gap. New is that so many are enough; the best network known had about (log² n)/2 steps (Batcher 1968). The constant is very large.
+  Checked in Lean from start to finish (statement sha256 `71b51969203c4917`, proof sha256 `30000169081caf45`, 29 files).
+- **New full resolution: [sorting in k rounds takes about n^(1+1/k)·(log n)^(1−1/k) comparisons](conjectures/round_sorting/), for every fixed k** (Häggkvist and Hell 1981; Alon, Azar and Vishkin 1986; Bollobás 1988). All comparisons of a round are asked at once, without coins.
+  Both bounds are new for three or more rounds; for two rounds the lower bound is from 1986. Checked in Lean from start to finish (statement sha256 `2ce13fa5fa8b87cb`, proof sha256 `d1ec5e7dee4f2b4e`, 19 files).
+- **New result: [finding the median in k rounds takes about n^(1+1/M)·(log n)^(1−1/M) comparisons, M = 2^k − 1](conjectures/round_selection/)** (Pippenger 1987; Alon and Azar 1988). For every fixed number k of rounds this is needed and enough, up to a constant factor, in the worst case and without coins. The two known bounds differed by a power of log n.
+  Checked in Lean from start to finish (statement sha256 `b61c36c939f5b6fa`, proof sha256 `2dad58445b6acb4d`, 22 files).
+- **New result: [the Klarner–Rivest upper bounds for polyominoes stay above the growth constant](conjectures/polyomino_upper_procedure/)** (Klarner and Rivest 1973; Chvátal, Klarner and Knuth 1972). They conjectured that the upper bounds λ_i from their twigs converge to the growth constant θ of polyominoes. They do not: from some i on, all of them are above one number that is larger than θ.
+  The theorem gives no useful value for the gap. Checked in Lean from start to finish (statement sha256 `e31c9df1061d5825`, proof sha256 `55c1599dfac19ea6`, 10 files).
+- **New result: [the Boyer-Moore automaton can have exponentially many states](conjectures/boyer_moore_automaton/)** (Knuth, Morris and Pratt 1977). For every m ≥ 25 some pattern of m letters over two letters gives at least 2^(⌊(m − 25)/16⌋ + 1) states. The paper of 1977 left open whether the largest number of states is exponential in m; later authors called it unknown whether it is polynomial.
+  Checked in Lean from start to finish (statement sha256 `85320a2ca06e58db`, proof sha256 `5a8dd2faa94ea511`, 5 files).
+- **New partial result: [a blind robot crosses unknown ground with an n^o(1) detour](conjectures/robot_wall_problem/)** (Berman, Blum, Fiat, Karloff, Rosén and Saks 1996). A robot that tosses coins and feels boxes only by bumping into them reaches a wall at distance n with an expected walk of at most exp(C·√(log n · log log n)) times the shortest route. Before, O(n^(4/9) log n).
+  So no lower bound nᶜ with c > 0 holds, one of the two possibilities named in 1996. Whether a power of log n is enough stays open.
+  Checked in Lean from start to finish (statement sha256 `7df5f354f278ff25`, proof sha256 `a4f54b7b7b0eaa0d`, 13 files).
+- **New partial result: [a blind robot needs more than (log n)^c for every c < 2](conjectures/robot_wall_lower_bound/)** (Berman, Blum, Fiat, Karloff, Rosén and Saks 1996). For every c < 2 and every C, no robot that tosses coins and feels boxes only by touching them reaches a wall at distance n within C·(log n)ᶜ times the shortest route when n is large. Before, order log log n.
+  So O(log n), the other possibility named in 1996, does not hold either. Whether a power of log n is enough stays open.
+  Checked in Lean from start to finish (statement sha256 `5a2dfa2a4e94390d`, proof sha256 `0d2981eef287ffe5`, 30 files).
+- **New partial result: [balancing k orders at once needs more than √k + log n](conjectures/permutation_discrepancy/)** (Spencer, Srinivasan and Tetali 2001; Bansal and Nikolov 2026). For all 3 ≤ k ≤ n some k orders of n things force, in every colouring with +1 and −1, an initial sum of order √(k(1 + log(n/k))) in one of the orders.
+  So the known bound O(√k·log n) cannot be improved to O(√k + log n), which the survey of Bansal and Nikolov left open. The exact order stays open.
+  Checked in Lean from start to finish (statement sha256 `1c79d96a641acbd1`, proof sha256 `9f1d04a5b167d71c`, 6 files).
+- **New partial result: [the dimension of a product of two orders can be almost as small as one factor's](conjectures/product_dimension/)** (Kelly and Trotter 1982; Dong and Wang 2026). For every ε > 0 there are orders of large dimension with dim(P × Q) ≤ (1 + ε) · min(dim P, dim Q). It follows up on Dong and Wang, who were first to disprove the conjecture of Kelly and Trotter.
+  Checked in Lean from start to finish (statement sha256 `9f4729bfd3e0f955`, proof sha256 `a956e46b46570065`, 7 files).
+- **The Tree Product Conjecture stays on the front page.** It moves up to the last of the 24 places there. The results that no longer fit keep their pages and their rows in [the catalogue](CONTENTS.md#full-resolutions). No result changed.
+
 ## 2026-12-30
 
 - **New partial result: [electing a leader from registers takes more and more steps](conjectures/leader_election_registers/)** (Giakkoupis and Woelfel 2019; Alistarh and Ellen 2026). Against a strong adaptive adversary, no constant bounds the expected max-step complexity of leader election from read/write registers, whatever the algorithm.
