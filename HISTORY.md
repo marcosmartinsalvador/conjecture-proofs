@@ -5,6 +5,9 @@ file.
 
 ## 2026-12-31
 
+- **New partial result: [a blind robot needs more than (log n)^c for every c < 2](conjectures/robot_wall_lower_bound/)** (Berman, Blum, Fiat, Karloff, Rosén and Saks 1996). For every c < 2 and every C, no robot that tosses coins and feels boxes only by touching them reaches a wall at distance n within C·(log n)ᶜ times the shortest route when n is large. Before, order log log n.
+  So O(log n), the other possibility named in 1996, does not hold either. Whether a power of log n is enough stays open.
+  Checked in Lean from start to finish (statement sha256 `5a2dfa2a4e94390d`, proof sha256 `0d2981eef287ffe5`, 30 files).
 - **New partial result: [a blind robot crosses unknown ground with an n^o(1) detour](conjectures/robot_wall_problem/)** (Berman, Blum, Fiat, Karloff, Rosén and Saks 1996). A robot that tosses coins and feels boxes only by bumping into them reaches a wall at distance n with an expected walk of at most exp(C·√(log n · log log n)) times the shortest route. Before, O(n^(4/9) log n).
   So no lower bound nᶜ with c > 0 holds, one of the two possibilities named in 1996. Whether a power of log n is enough stays open.
   Checked in Lean from start to finish (statement sha256 `7df5f354f278ff25`, proof sha256 `a4f54b7b7b0eaa0d`, 13 files).
