@@ -1,0 +1,17 @@
+{
+  "slug": "shuffle_sorting",
+  "title": "Sorting with perfect shuffles takes Θ(log² n / log log n) steps",
+  "name": "Knuth's question on sorting with perfect shuffles",
+  "kind": "full",
+  "outcome": "Proved: Θ(log² n / log log n) steps",
+  "summary": "Sort n = 2^d items with a network in which every step is one perfect shuffle followed by boxes on neighbouring registers. The fewest steps are Θ(log² n / log log n). The upper bound is new, so Batcher's network of 1968 is not the best possible one; the lower bound is due to Plaxton and Suel (1992).",
+  "asked": "Knuth 1973; Plaxton and Suel 1992",
+  "source": "D. E. Knuth, \"The Art of Computer Programming\", volume 3, exercise 5.3.4-47; C. G. Plaxton and T. Suel, \"A lower bound for sorting networks based on the shuffle permutation\", Math. Systems Theory 27 (1994), 491–508.",
+  "url": "https://doi.org/10.1007/BF01184936",
+  "found_by": "Claude",
+  "lean_by": "Claude",
+  "label": "lean",
+  "checked": "2026-12-31",
+  "rank": 0.038,
+  "new": "fairly sure"
+}
