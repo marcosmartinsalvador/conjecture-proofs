@@ -3,6 +3,11 @@
 What was added, corrected or reclassified, newest first. Nothing is removed from this
 file.
 
+## 2026-12-31
+
+- **New result: [the Boyer-Moore automaton can have exponentially many states](conjectures/boyer_moore_automaton/)** (Knuth, Morris and Pratt 1977). For every m ≥ 25 some pattern of m letters over two letters gives at least 2^(⌊(m − 25)/16⌋ + 1) states. The paper of 1977 left open whether the largest number of states is exponential in m; later authors called it unknown whether it is polynomial.
+  Checked in Lean from start to finish (statement sha256 `85320a2ca06e58db`, proof sha256 `5a8dd2faa94ea511`, 5 files).
+
 ## 2026-12-30
 
 - **New partial result: [electing a leader from registers takes more and more steps](conjectures/leader_election_registers/)** (Giakkoupis and Woelfel 2019; Alistarh and Ellen 2026). Against a strong adaptive adversary, no constant bounds the expected max-step complexity of leader election from read/write registers, whatever the algorithm.
