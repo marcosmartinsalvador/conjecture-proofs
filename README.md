@@ -35,8 +35,8 @@ proofs to understand them myself. So far:
 | **8.** [Sorting in a fixed number of rounds](conjectures/round_sorting/) | 1981 | **20.** [Knuth–Morris–Pratt's question on the Boyer-Moore automaton](conjectures/boyer_moore_automaton/) | 1977 |
 | **9.** [Finding the median in a fixed number of rounds](conjectures/round_selection/) | 1980 | **21.** [The O(congestion + dilation) question for job shops with pauses](conjectures/preemptive_acyclic_job_shop/) | 1998 |
 | **10.** [Eppinger's conjecture on symmetric deletions in search trees](conjectures/hibbard_deletion_coin/) | 1983 | **22.** [Di Battista–Frati's question on drawing trees in linear area](conjectures/tree_drawing_area/) † | 2014 |
-| **11.** [Ziegler's question on polyhedral surfaces of high genus](conjectures/polyhedral_surface_genus/) | 2004 | **23.** [Dudeney's round table problem](conjectures/dudeney_round_table/) † | 1905 |
-| **12.** [Culberson–Munro's conjecture on Hibbard's deletion in search trees](conjectures/hibbard_deletion/) | 1990 | **24.** [Heath–Leighton–Rosenberg's stacks and queues question](conjectures/queue_by_stack/) | 1992 |
+| **11.** [Ziegler's question on polyhedral surfaces of high genus](conjectures/polyhedral_surface_genus/) | 2004 | **23.** [Heath–Leighton–Rosenberg's stacks and queues question](conjectures/queue_by_stack/) | 1992 |
+| **12.** [Culberson–Munro's conjecture on Hibbard's deletion in search trees](conjectures/hibbard_deletion/) | 1990 | **24.** [Tree Product Conjecture for linear growth](conjectures/tree_product_linear_growth/) | 2022 |
 
 † Others had a part of it, or the search for earlier work has a gap; [the catalogue](CONTENTS.md) says which. ‡ Proved on paper, not checked in Lean as a whole.
 
