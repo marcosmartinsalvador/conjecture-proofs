@@ -3,6 +3,11 @@
 What was added, corrected or reclassified, newest first. Nothing is removed from this
 file.
 
+## 2027-01-01
+
+- **New full resolution: [about n²/6 triangles fit on n points in space if any two share at most a corner](conjectures/almost_disjoint_triangles/)** (Kalai 1995; Pak 2026). For every n the largest number lies between n(n − 3)/6 and n(n − 1)/6. So the best constant, asked for by Pak on 23 December 2026, is 1/6; he had 1/12 with a proof.
+  Checked in Lean from start to finish (statement sha256 `b5154849aad7d243`, proof sha256 `d7b6be678ff69642`, 7 files).
+
 ## 2026-12-31
 
 - **New result: [sorting with nothing but perfect shuffles takes about log² n / log log n steps](conjectures/shuffle_sorting/)** (Knuth, *The Art of Computer Programming*, volume 3, exercise 5.3.4-47). If every step of a sorting network for n = 2^d items is one perfect shuffle followed by boxes on neighbouring registers, the fewest steps are, up to a constant factor, log² n / log log n.
