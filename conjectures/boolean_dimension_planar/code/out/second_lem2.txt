@@ -1,0 +1,1 @@
+{'maps': 81547, 'stars': 40118, 'pairs |S|>=3 not settled by the trees': 18939, 'b in an inner cell of 0 trees': 18476, 'some element of S outside the four': 17345, 'four = S': 1594, 'b in an inner cell of 1 trees': 463} BAD {}

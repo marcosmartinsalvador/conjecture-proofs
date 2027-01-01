@@ -1,0 +1,1 @@
+{'W0': 4457, 'W1': 546, 'W2': 528, 'W3': 19058, 'best score': 536, 'depth difference +1': 703, 'depth difference +2': 2248, 'depth difference -1': 937, 'depth difference -2': 1434, 'edges inside W3': 5322, 'forests': 1536, 'pieces': 111366, 'tests with an edge inside W3': 1536, 'trees in the forests': 3447} BAD {}

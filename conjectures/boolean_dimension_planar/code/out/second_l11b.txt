@@ -1,0 +1,1 @@
+{'W0': 635696, 'W1': 183408, 'W2': 186170, 'W3': 1230, 'families': 20138, 'forests': 129160, 'free S': 60414, 'layers 1': 162349, 'layers 10': 19, 'layers 11': 7, 'layers 2': 12318, 'layers 3': 9285, 'layers 4': 6623, 'layers 5': 4750, 'layers 6': 2408, 'layers 7': 910, 'layers 8': 304, 'layers 9': 83, 'most colours': 14, 'pieces': 2387652, 'trees in the forests': 184234} BAD {}
