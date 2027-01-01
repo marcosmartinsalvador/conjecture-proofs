@@ -3,6 +3,20 @@
 What was added, corrected or reclassified, newest first. Nothing is removed from this
 file.
 
+## 2027-01-01
+
+- **New full resolution: [about n²/6 triangles fit on n points in space if any two share at most a corner](conjectures/almost_disjoint_triangles/)** (Kalai 1995; Pak 2026). For every n the largest number lies between n(n − 3)/6 and n(n − 1)/6. So the best constant, asked for by Pak on 23 December 2026, is 1/6; he had 1/12 with a proof.
+  Checked in Lean from start to finish (statement sha256 `b5154849aad7d243`, proof sha256 `d7b6be678ff69642`, 7 files).
+- **New: [job shops with pauses always have schedules of length O(congestion + dilation)](conjectures/preemptive_acyclic_job_shop/)** (Feige and Scheideler 1998; Rothvoß 2012). With C the largest load of a machine and D the longest job, a constant times C + D is always enough if work may be interrupted and no job uses a machine twice.
+  Before, the bound was O(C + D · log log p), p the longest operation. The proof rests on the Komlós theorem of September 2026, which is proved here in Lean too.
+  Checked in Lean from start to finish (statement sha256 `60688ab0809c2903`, proof sha256 `6f6c78cb622e365f`, 13 files).
+- **New partial result: [closed surfaces of flat triangles with n vertices and genus about n²/24](conjectures/polyhedral_genus_half/)** (Ziegler 2004). For every m ≥ 2 there is one in R³, without self-intersections, with 12m vertices and genus 6m(m−1) + 1. Before, [about n²/36](conjectures/polyhedral_surface_genus/).
+  Counting allows about n²/12, and the exact maximum stays open. Checked in Lean from start to finish (statement sha256 `a24d5c2481895b29`, proof sha256 `10a9dc31671130e4`, 15 files).
+- **New partial result: [at least n/2 ordinary lines, for every n ≥ 5000](conjectures/dirac_motzkin_explicit/)** (Dirac 1951, Motzkin 1951). Every set of n ≥ 5000 points in the plane, not all on one line, has at least n/2 lines that pass through exactly two of the points.
+  Green and Tao proved this in 2013 for all n above a constant that they did not compute; the number is what is new. The sizes 26 to 4999 stay open.
+  Checked in Lean from start to finish (statement sha256 `84c3c535b1a601a3`, proof sha256 `332c7b343aae0f8a`, 31 files).
+- **Order of the catalogue.** The job shop result is twentieth among the full resolutions. The Tree Product Conjecture moves up one place and stays on the front page; the queue-number and treewidth question keeps its page and its row in [the catalogue](CONTENTS.md#full-resolutions), and no longer has a place there. No result changed.
+
 ## 2026-12-31
 
 - **New result: [sorting with nothing but perfect shuffles takes about log² n / log log n steps](conjectures/shuffle_sorting/)** (Knuth, *The Art of Computer Programming*, volume 3, exercise 5.3.4-47). If every step of a sorting network for n = 2^d items is one perfect shuffle followed by boxes on neighbouring registers, the fewest steps are, up to a constant factor, log² n / log log n.

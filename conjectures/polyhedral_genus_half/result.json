@@ -1,0 +1,18 @@
+{
+  "slug": "polyhedral_genus_half",
+  "title": "Closed surfaces of flat triangles with n vertices and genus about n²/24",
+  "kind": "partial",
+  "outcome": "Lower bound",
+  "summary": "For every m ≥ 2 there is a closed surface of flat triangles in R³, without self-intersections, with 12m vertices and genus 6m(m−1) + 1. That is about n²/24 for n vertices; counting allows about n²/12.",
+  "asked": "Ziegler 2004",
+  "source": "G. M. Ziegler, \"Polyhedral surfaces of high genus\", arXiv:math/0412093 (2004), abstract and introduction.",
+  "url": "https://arxiv.org/abs/math/0412093",
+  "found_by": "Claude",
+  "lean_by": "Claude",
+  "label": "lean",
+  "checked": "2027-01-01",
+  "rank": 0.1012,
+  "new": "fairly sure",
+  "row_of": "polyhedral_surface_genus",
+  "row_text": "genus about n²/24, a better constant for the exact maximum, which stays open"
+}

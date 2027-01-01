@@ -1,0 +1,17 @@
+{
+  "slug": "almost_disjoint_triangles",
+  "title": "About n²/6 triangles on n points in space, any two sharing at most a corner",
+  "name": "Kalai's question on almost disjoint triangles in space",
+  "kind": "full",
+  "outcome": "Answered: the best constant is 1/6",
+  "summary": "Let T(n) be the largest number of triangles with corners among n points of space such that any two are disjoint or meet only in one common corner. Then n(n−3)/6 ≤ T(n) ≤ n(n−1)/6 for every n, so T(n)/n² tends to 1/6.",
+  "asked": "Kalai 1995; Pak 2026",
+  "source": "I. Pak, \"Quadratically many almost disjoint triangles in three dimensions\", hexagon:2612.06757 (23 December 2026), the question after Theorem 1.1; G. Károlyi and J. Solymosi, \"Almost disjoint triangles in 3-space\", Discrete Comput. Geom. 28 (2002), 577–583.",
+  "url": "https://hexagonmath.org/abs/2612.06757",
+  "found_by": "Claude",
+  "lean_by": "Claude",
+  "label": "lean",
+  "checked": "2027-01-01",
+  "rank": 2.3,
+  "new": "fairly sure"
+}

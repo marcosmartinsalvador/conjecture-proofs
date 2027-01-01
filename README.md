@@ -32,15 +32,15 @@ proofs to understand them myself. So far:
 | **5.** [Leighton's question on the layout area of planar networks](conjectures/planar_layout_area/) | 1981 | **17.** [Hales–Jewett's tic-tac-toe conjecture](conjectures/hales_jewett_pairing/) † | 1963 |
 | **6.** [Simple symmetric Venn diagrams for every prime number of curves](conjectures/simple_symmetric_venn/) | 2005 | **18.** [Kierstead's on-line chain partitioning question](conjectures/online_chains/) | 1981 |
 | **7.** [Sorting in a fixed number of rounds](conjectures/round_sorting/) | 1981 | **19.** [Knuth–Morris–Pratt's question on the Boyer-Moore automaton](conjectures/boyer_moore_automaton/) | 1977 |
-| **8.** [Finding the median in a fixed number of rounds](conjectures/round_selection/) | 1980 | **20.** [Di Battista–Frati's question on drawing trees in linear area](conjectures/tree_drawing_area/) † | 2014 |
-| **9.** [Eppinger's conjecture on symmetric deletions in search trees](conjectures/hibbard_deletion_coin/) | 1983 | **21.** [Dudeney's round table problem](conjectures/dudeney_round_table/) † | 1905 |
-| **10.** [Ziegler's question on polyhedral surfaces of high genus](conjectures/polyhedral_surface_genus/) | 2004 | **22.** [Heath–Leighton–Rosenberg's stacks and queues question](conjectures/queue_by_stack/) | 1992 |
-| **11.** [Culberson–Munro's conjecture on Hibbard's deletion in search trees](conjectures/hibbard_deletion/) | 1990 | **23.** [Dujmović–Morin–Wood's queue-number and treewidth question](conjectures/queue_quadratic/) | 2005 |
+| **8.** [Finding the median in a fixed number of rounds](conjectures/round_selection/) | 1980 | **20.** [The O(congestion + dilation) question for job shops with pauses](conjectures/preemptive_acyclic_job_shop/) | 1998 |
+| **9.** [Eppinger's conjecture on symmetric deletions in search trees](conjectures/hibbard_deletion_coin/) | 1983 | **21.** [Di Battista–Frati's question on drawing trees in linear area](conjectures/tree_drawing_area/) † | 2014 |
+| **10.** [Ziegler's question on polyhedral surfaces of high genus](conjectures/polyhedral_surface_genus/) | 2004 | **22.** [Dudeney's round table problem](conjectures/dudeney_round_table/) † | 1905 |
+| **11.** [Culberson–Munro's conjecture on Hibbard's deletion in search trees](conjectures/hibbard_deletion/) | 1990 | **23.** [Heath–Leighton–Rosenberg's stacks and queues question](conjectures/queue_by_stack/) | 1992 |
 | **12.** [Harary–Kainen–Schwenk's crossing number conjecture for products of cycles](conjectures/torus_grid_crossing/) | 1973 | **24.** [Tree Product Conjecture for linear growth](conjectures/tree_product_linear_growth/) | 2022 |
 
 † Others had a part of it, or the search for earlier work has a gap; [the catalogue](CONTENTS.md) says which.
 
-**More:** [14 more full resolutions](CONTENTS.md#full-resolutions) · [29 partial results](CONTENTS.md#partial-results) · [19 results that someone else had first](CONTENTS.md#known-results)
+**More:** [16 more full resolutions](CONTENTS.md#full-resolutions) · [30 partial results](CONTENTS.md#partial-results) · [19 results that someone else had first](CONTENTS.md#known-results)
 
 <!-- END RESULTS -->
 
