@@ -1,0 +1,17 @@
+{
+  "slug": "dirac_motzkin_explicit",
+  "title": "At least n/2 ordinary lines, for every n ≥ 5000",
+  "name": "The Dirac–Motzkin conjecture",
+  "kind": "partial",
+  "outcome": "Proved for n ≥ 5000",
+  "summary": "Every set of n ≥ 5000 points in the plane, not all on one line, has at least n/2 lines that pass through exactly two of the points. The sizes 26 to 4999 stay open.",
+  "asked": "Dirac 1951, Motzkin 1951; for large n, Green and Tao 2013",
+  "source": "B. Green and T. Tao, \"On sets defining few ordinary lines\", Discrete & Computational Geometry 50 (2013), arXiv:1208.4714, Theorem 1.2.",
+  "url": "https://arxiv.org/abs/1208.4714",
+  "found_by": "Claude",
+  "lean_by": "Claude",
+  "label": "lean",
+  "checked": "2026-12-31",
+  "rank": 0.1108,
+  "new": "fairly sure"
+}

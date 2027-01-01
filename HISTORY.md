@@ -10,6 +10,9 @@ file.
 
 ## 2026-12-31
 
+- **New partial result: [at least n/2 ordinary lines, for every n ≥ 5000](conjectures/dirac_motzkin_explicit/)** (Dirac 1951, Motzkin 1951). Every set of n ≥ 5000 points in the plane, not all on one line, has at least n/2 lines that pass through exactly two of the points.
+  Green and Tao proved this in 2013 for all n above a constant that they did not compute; the number is what is new. The sizes 26 to 4999 stay open.
+  Checked in Lean from start to finish (statement sha256 `84c3c535b1a601a3`, proof sha256 `332c7b343aae0f8a`, 31 files).
 - **New result: [sorting with nothing but perfect shuffles takes about log² n / log log n steps](conjectures/shuffle_sorting/)** (Knuth, *The Art of Computer Programming*, volume 3, exercise 5.3.4-47). If every step of a sorting network for n = 2^d items is one perfect shuffle followed by boxes on neighbouring registers, the fewest steps are, up to a constant factor, log² n / log log n.
   That so many are needed is a theorem of Plaxton and Suel (1992), who asked to close the gap. New is that so many are enough; the best network known had about (log² n)/2 steps (Batcher 1968). The constant is very large.
   Checked in Lean from start to finish (statement sha256 `71b51969203c4917`, proof sha256 `30000169081caf45`, 29 files).
