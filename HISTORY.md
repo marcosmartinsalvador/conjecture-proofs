@@ -32,6 +32,9 @@ file.
   Checked in Lean from start to finish (statement sha256 `1c79d96a641acbd1`, proof sha256 `9f1d04a5b167d71c`, 6 files).
 - **New partial result: [the dimension of a product of two orders can be almost as small as one factor's](conjectures/product_dimension/)** (Kelly and Trotter 1982; Dong and Wang 2026). For every ε > 0 there are orders of large dimension with dim(P × Q) ≤ (1 + ε) · min(dim P, dim Q). It follows up on Dong and Wang, who were first to disprove the conjecture of Kelly and Trotter.
   Checked in Lean from start to finish (statement sha256 `9f4729bfd3e0f955`, proof sha256 `a956e46b46570065`, 7 files).
+- **New: [job shops with pauses always have schedules of length O(congestion + dilation)](conjectures/preemptive_acyclic_job_shop/)** (Feige and Scheideler 1998; Rothvoß 2012). With C the largest load of a machine and D the longest job, a constant times C + D is always enough if work may be interrupted and no job uses a machine twice.
+  Before, the bound was O(C + D · log log p), p the longest operation. The proof rests on the Komlós theorem of September 2026, which is proved here in Lean too.
+  Checked in Lean from start to finish (statement sha256 `60688ab0809c2903`, proof sha256 `6f6c78cb622e365f`, 13 files).
 - **The Tree Product Conjecture stays on the front page.** It moves up to the last of the 24 places there. The results that no longer fit keep their pages and their rows in [the catalogue](CONTENTS.md#full-resolutions). No result changed.
 
 ## 2026-12-30
