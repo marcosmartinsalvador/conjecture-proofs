@@ -88,7 +88,11 @@ four cases contradict that. If two triangles had any other common point, an edge
 repository on 1 January 2027 (`tools/check_lean.sh polyhedral_genus_half --trusted-ref main --require-sandbox`), printed:
 
 ```
-@@BLOCK@@
+ACCEPTED  slug=polyhedral_genus_half  result : Claim  (Claim as defined in conjectures/polyhedral_genus_half/Statement.lean)
+          axioms: Classical.choice Quot.sound propext   kernel replay: slug files   sandbox: on
+          statement sha256: a24d5c2481895b29   proof sha256: 10a9dc31671130e4   files:Statement Pattern Edges Links Orient Counting Signs Five Key Free Pair Place Transfer Count Proof
+          lean: v4.36.0 (611c117bfaf7)   mathlib: fc4f59e577fe   checker: 3dded3a8023e56e3 (same as main)
+          not checked here: that Claim says what the paper says. That is REVIEW.md.
 ```
 
 The same fingerprints were printed in the repository where the work was done, and `REVIEW.md` in the last line is the review

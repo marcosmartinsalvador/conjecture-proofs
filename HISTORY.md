@@ -3,6 +3,11 @@
 What was added, corrected or reclassified, newest first. Nothing is removed from this
 file.
 
+## 2027-01-01
+
+- **New partial result: [closed surfaces of flat triangles with n vertices and genus about n²/24](conjectures/polyhedral_genus_half/)** (Ziegler 2004). For every m ≥ 2 there is one in R³, without self-intersections, with 12m vertices and genus 6m(m−1) + 1. Before, [about n²/36](conjectures/polyhedral_surface_genus/).
+  Counting allows about n²/12, and the exact maximum stays open. Checked in Lean from start to finish (statement sha256 `a24d5c2481895b29`, proof sha256 `10a9dc31671130e4`, 15 files).
+
 ## 2026-12-31
 
 - **New result: [sorting with nothing but perfect shuffles takes about log² n / log log n steps](conjectures/shuffle_sorting/)** (Knuth, *The Art of Computer Programming*, volume 3, exercise 5.3.4-47). If every step of a sorting network for n = 2^d items is one perfect shuffle followed by boxes on neighbouring registers, the fewest steps are, up to a constant factor, log² n / log log n.

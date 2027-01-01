@@ -11,7 +11,7 @@
   "lean_by": "Claude",
   "label": "lean",
   "checked": "2027-01-01",
-  "rank": 0.15,
+  "rank": 0.1012,
   "new": "fairly sure",
   "row_of": "polyhedral_surface_genus",
   "row_text": "genus about n²/24, a better constant for the exact maximum, which stays open"
