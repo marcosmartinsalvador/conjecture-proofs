@@ -1,0 +1,1 @@
+{'left start truncated': 15777, 'maps': 468, 'pocketed': 136, 'points': 16788, 'tree pairs': 27545, 'true pairs': 16058, ('colours', 1): 1882, ('colours', 2): 1768, ('colours', 3): 94} deepest 8 BAD {}

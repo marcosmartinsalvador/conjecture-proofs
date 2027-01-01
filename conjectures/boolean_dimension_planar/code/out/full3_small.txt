@@ -1,0 +1,1 @@
+{'left start truncated': 22513, 'maps': 2925, 'pocketed': 6403, 'points': 24658, ('colours', 1): 3202, ('colours', 2): 2646, ('colours', 3): 2, ('depth', 0): 210, ('depth', 1): 1594, ('depth', 2): 2150, ('depth', 3): 1219, ('depth', 4): 489, ('depth', 5): 135, ('depth', 6): 41, ('depth', 7): 12} BAD {}

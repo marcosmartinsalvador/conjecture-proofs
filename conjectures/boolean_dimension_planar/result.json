@@ -1,0 +1,18 @@
+{
+  "slug": "boolean_dimension_planar",
+  "title": "Planar posets have bounded Boolean dimension",
+  "name": "Nešetřil and Pudlák's question on planar posets",
+  "kind": "full",
+  "outcome": "Yes, the Boolean dimension is bounded",
+  "summary": "There is a constant d such that every finite poset with a planar cover graph has Boolean dimension at most d. So every planar digraph with n vertices has reachability labels of O(log n) bits.",
+  "asked": "Nešetřil and Pudlák 1989",
+  "source": "H. S. Blake, P. Micek and W. T. Trotter, \"Boolean dimension and dim-boundedness: Planar cover graph with a zero\", arXiv:2206.06942, Problems A and C; first asked by J. Nešetřil and P. Pudlák, \"A note on Boolean dimension of posets\", 1989.",
+  "url": "https://arxiv.org/abs/2206.06942",
+  "found_by": "Claude",
+  "lean_by": "Claude",
+  "label": "written",
+  "machine_checked": false,
+  "checked": "2027-01-01",
+  "rank": 0.01,
+  "new": "fairly sure"
+}
