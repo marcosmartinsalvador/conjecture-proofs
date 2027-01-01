@@ -4,8 +4,8 @@
 6m vertices and genus (m−1)². No such surface with n vertices has genus above (n−3)(n−4)/12, so the right order of the largest genus is n².
 
 **The whole theorem is checked in Lean.** The best known before was about ⅛·n log₂ n (McMullen, Schulz and Wills 1983), and Ziegler asked whether that is best
-possible. The proof starts from an array of triangles that Igor Pak published on 23 December 2026, and joins it into a surface. The exact maximum stays open: it is now
-between about n²/36 and n²/12. The proof was found with Claude, which also wrote the Lean version.
+possible. The proof starts from an array of triangles that Igor Pak published on 23 December 2026, and joins it into a surface. The exact maximum stays open: this page
+puts it between about n²/36 and n²/12, and [a later one](../polyhedral_genus_half/) (1 January 2027) between about n²/24 and n²/12. The proof was found with Claude, which also wrote the Lean version.
 
 **Read:** [written proof](PROOF.md) · [idea of the proof](#idea-of-the-proof) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean)
 
