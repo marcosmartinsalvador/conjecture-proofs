@@ -5,6 +5,7 @@ file.
 
 ## 2027-01-01
 
+- **Front page:** the Tree Product Conjecture for linear growth is back on it, 24th. [Dudeney's round table problem](conjectures/dudeney_round_table/) moves to [the catalogue](CONTENTS.md#full-resolutions), where it is the first after the front page. Nothing about either result has changed.
 - **New full resolution, proved on paper: [planar posets have bounded Boolean dimension](conjectures/boolean_dimension_planar/)** (Nešetřil and Pudlák 1989). A fixed number of linear orders, with a rule for the bits they give, decides x < y in every finite poset with a planar cover graph. So planar digraphs have reachability labels of O(log n) bits; the best known had O(log² n).
   Not checked in Lean. It uses a published theorem of Blake, Micek and Trotter for the case of one minimal element. It is first on the front page, with the mark ‡ for a proof on paper; the Tree Product Conjecture for linear growth keeps its page and its row in [the catalogue](CONTENTS.md#full-resolutions).
 - **New full resolution: [about n²/6 triangles fit on n points in space if any two share at most a corner](conjectures/almost_disjoint_triangles/)** (Kalai 1995; Pak 2026). For every n the largest number lies between n(n − 3)/6 and n(n − 1)/6. So the best constant, asked for by Pak on 23 December 2026, is 1/6; he had 1/12 with a proof.
