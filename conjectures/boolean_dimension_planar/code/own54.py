@@ -1,4 +1,4 @@
-# Section 7 of PROOF.md (the colouring lemma), followed step by step. Every claim is an assert; the colouring is checked edge by edge.
+# PROOF.md, part B (the colouring lemma), followed step by step. Every claim is an assert; the colouring is checked edge by edge.
 # A family is a list of triples (l, m, f); u -> v iff m(u) < l(v) < f(u) < m(v).
 # Usage: python3 own54.py SECONDS SEED SIZE
 import sys,random,time,collections,bisect

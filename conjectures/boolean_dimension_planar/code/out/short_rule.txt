@@ -1,0 +1,4 @@
+('last case', True, (False, True, True, True)) 364
+('last case', True, (True, False, True, True)) 316
+('last case', True, (True, True, True, True)) 1421309
+[99, None]

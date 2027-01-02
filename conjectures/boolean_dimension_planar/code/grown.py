@@ -1,4 +1,4 @@
-# The part W_3 of (C3) in PROOF.md is rare in random families. This grows families that contain many edges u -> w inside W_3:
+# The part W_3 of (B3) in PROOF.md, part B, is rare in random families. This grows families that contain many edges u -> w inside W_3:
 # for every edge, S runs over the components of G without u, w and their neighbours (the largest possible sets S).
 # Usage: python3 grown.py SECONDS SEED SIZE
 from own54 import *

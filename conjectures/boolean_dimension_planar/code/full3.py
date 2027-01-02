@@ -1,4 +1,4 @@
-"""Sections 3 to 6 and 8 of PROOF.md, step by step, on random line forms. Most claims are asserts; the final answer is compared with the truth.
+"""Sections 3 to 6 and 8 of FIRST_PROOF.md, step by step, on random line forms. Most claims are asserts; the final answer is compared with the truth.
 usage: full3.py seconds seed "(mlo,mhi)" "(nlo,nhi)" dang wide"""
 import random,sys,time,collections
 import networkx as nx
