@@ -1,0 +1,17 @@
+{
+  "slug": "subcubic_treewidth_sparsifier",
+  "title": "No linear treewidth or pathwidth sparsifiers of bounded degree",
+  "name": "Amarilli's question on linear treewidth and pathwidth sparsifiers",
+  "kind": "full",
+  "outcome": "Answered: no",
+  "summary": "For every Δ and every c > 0 there is a finite graph G such that every subgraph H of maximum degree at most Δ has tw(H) < tw(G)/c, and the same for pathwidth. So a subgraph of maximum degree 3 cannot always keep a constant fraction of the treewidth, nor of the pathwidth.",
+  "asked": "Amarilli 2017",
+  "source": "A. Amarilli, \"List of open questions\", section \"Linear treewidth and pathwidth sparsifiers\" (last seen open: 2017).",
+  "url": "https://a3nm.net/work/research/questions/#linear-treewidth-and-pathwidth-sparsifiers",
+  "found_by": "Claude",
+  "lean_by": "Claude",
+  "label": "lean",
+  "checked": "2027-01-02",
+  "rank": 0.045,
+  "new": "fairly sure"
+}
