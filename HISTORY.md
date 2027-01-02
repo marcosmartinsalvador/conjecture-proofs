@@ -5,6 +5,8 @@ file.
 
 ## 2027-01-02
 
+- **New full resolution: [no linear treewidth or pathwidth sparsifiers of bounded degree](conjectures/subcubic_treewidth_sparsifier/)** (Amarilli's list of open questions, 2017). Does every graph have a subgraph of maximum degree 3 that keeps a constant fraction of the treewidth? No, and no other bound on the degrees helps. The same for pathwidth. On some graphs of arbitrarily large treewidth k the loss is at least of order √(log k); Chekuri and Chuzhoy (2015) proved that a power of log k is enough.
+  Checked in Lean from start to finish (statement sha256 `e338adfa2506faa9`, proof sha256 `df791ac6b06faca2`, 7 files). It is seventh on the front page. The Tree Product Conjecture for linear growth stays there, 24th; the [stacks and queues question](conjectures/queue_by_stack/) of Heath, Leighton and Rosenberg moves to [the catalogue](CONTENTS.md#full-resolutions), where it is the first after the front page. Nothing about either result has changed.
 - **Now checked in Lean from start to finish: [planar posets have bounded Boolean dimension](conjectures/boolean_dimension_planar/)** (Nešetřil and Pudlák 1989). The mark ‡ on the front page is gone. The bound is now 3922 instead of 17854, and the theorem of Blake, Micek and Trotter that the proof on paper used is proved here too, so nothing is taken from the literature.
   The labels of O(log n) bits for planar digraphs are in the Lean statement as well. The proof is a new, shorter one; the first one stays as `FIRST_PROOF.md` in the same folder. Statement sha256 `2eef465745a08ce4`, proof sha256 `26910d02a4b2929c`, 46 files.
 
