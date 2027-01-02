@@ -81,11 +81,15 @@ somebody else solved a problem first, the page says who.
 **Author.** Marcos Martín Salvador, ORCID
 [0009-0004-0341-8151](https://orcid.org/0009-0004-0341-8151).
 
-**Archived copies.** Thirteen results have a fixed copy on Zenodo (version 1, of 25 December 2026 for
-the first three, 24 December 2026 for the next two, 23 December 2026 for the next three and 5 December 2026 for the others); the pages here are the current versions.
+**Archived copies.** Eighteen results have a fixed copy on Zenodo (version 1); the pages here are the current versions.
 
 | Result | Archived copy |
 |---|---|
+| [Planar posets and Boolean dimension](../conjectures/boolean_dimension_planar/) | [doi:10.5281/zenodo.25907612](https://doi.org/10.5281/zenodo.25907612) |
+| [Triangles in space, any two sharing at most a corner](../conjectures/almost_disjoint_triangles/) | [doi:10.5281/zenodo.25907939](https://doi.org/10.5281/zenodo.25907939) |
+| [The shuffle-exchange conjecture](../conjectures/shuffle_exchange/) | [doi:10.5281/zenodo.25907949](https://doi.org/10.5281/zenodo.25907949) |
+| [Dudeney's round table problem](../conjectures/dudeney_round_table/) | [doi:10.5281/zenodo.25907943](https://doi.org/10.5281/zenodo.25907943) |
+| [The Oberwolfach problem, any number of large tables](../conjectures/oberwolfach_full/) | [doi:10.5281/zenodo.25907945](https://doi.org/10.5281/zenodo.25907945) |
 | [Chess on an endless board](../conjectures/infinite_chess_undecidable/) | [doi:10.5281/zenodo.25661266](https://doi.org/10.5281/zenodo.25661266) |
 | [Pósa's conjecture for every n](../conjectures/posa_square_cycle/) | [doi:10.5281/zenodo.25627983](https://doi.org/10.5281/zenodo.25627983) |
 | [Heawood's empire problem](../conjectures/heawood_empire/) | [doi:10.5281/zenodo.25628071](https://doi.org/10.5281/zenodo.25628071) |

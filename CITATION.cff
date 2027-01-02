@@ -11,6 +11,21 @@ authors:
 repository-code: "https://github.com/marcosmartinsalvador/conjecture-proofs"
 identifiers:
   - type: doi
+    value: 10.5281/zenodo.25907612
+    description: "Archived copy of the result on planar posets and Boolean dimension"
+  - type: doi
+    value: 10.5281/zenodo.25907939
+    description: "Archived copy of the result on almost disjoint triangles in space"
+  - type: doi
+    value: 10.5281/zenodo.25907949
+    description: "Archived copy of the result on the shuffle-exchange conjecture"
+  - type: doi
+    value: 10.5281/zenodo.25907943
+    description: "Archived copy of the result on Dudeney's round table problem"
+  - type: doi
+    value: 10.5281/zenodo.25907945
+    description: "Archived copy of the result on the Oberwolfach problem for any number of large tables"
+  - type: doi
     value: 10.5281/zenodo.25661266
     description: "Archived copy of the result on chess on an endless board"
   - type: doi
