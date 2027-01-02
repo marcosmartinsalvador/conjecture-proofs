@@ -25,22 +25,22 @@ proofs to understand them myself. So far:
 
 | Problem | Asked | Problem | Asked |
 |---|:---:|---|:---:|
-| **1.** [Nešetřil and Pudlák's question on planar posets](conjectures/boolean_dimension_planar/) | 1989 | **13.** [Culberson–Munro's conjecture on Hibbard's deletion in search trees](conjectures/hibbard_deletion/) | 1990 |
-| **2.** [Stanley's question on infinite chess](conjectures/infinite_chess_undecidable/) | 2010 | **14.** [Harary–Kainen–Schwenk's crossing number conjecture for products of cycles](conjectures/torus_grid_crossing/) | 1973 |
-| **3.** [Pósa's conjecture on the square of a Hamiltonian cycle](conjectures/posa_square_cycle/) | 1962 | **15.** [Klarner and Rivest's conjecture on upper bounds for polyominoes](conjectures/polyomino_upper_procedure/) | 1973 |
-| **4.** [Heawood's empire problem on all closed surfaces](conjectures/heawood_empire/) | 1890 | **16.** [Pak–Wilson's polynomial grid conjecture for triangulated polyhedra](conjectures/steinitz_polynomial_grid/) | 2017 |
-| **5.** [Knuth's question on sorting with perfect shuffles](conjectures/shuffle_sorting/) | 1973 | **17.** [The angular resolution question of Formann, Leighton, Welzl and others](conjectures/angular_resolution/) | 1990 |
-| **6.** [Leighton's question on the layout area of planar networks](conjectures/planar_layout_area/) | 1981 | **18.** [Beneš's shuffle-exchange conjecture](conjectures/shuffle_exchange/) † | 1975 |
-| **7.** [Amarilli's question on linear treewidth and pathwidth sparsifiers](conjectures/subcubic_treewidth_sparsifier/) | 2017 | **19.** [Hales–Jewett's tic-tac-toe conjecture](conjectures/hales_jewett_pairing/) † | 1963 |
-| **8.** [Simple symmetric Venn diagrams for every prime number of curves](conjectures/simple_symmetric_venn/) | 2005 | **20.** [Kierstead's on-line chain partitioning question](conjectures/online_chains/) | 1981 |
-| **9.** [Sorting in a fixed number of rounds](conjectures/round_sorting/) | 1981 | **21.** [Knuth–Morris–Pratt's question on the Boyer-Moore automaton](conjectures/boyer_moore_automaton/) | 1977 |
-| **10.** [Finding the median in a fixed number of rounds](conjectures/round_selection/) | 1980 | **22.** [The O(congestion + dilation) question for job shops with pauses](conjectures/preemptive_acyclic_job_shop/) | 1998 |
-| **11.** [Eppinger's conjecture on symmetric deletions in search trees](conjectures/hibbard_deletion_coin/) | 1983 | **23.** [Di Battista–Frati's question on drawing trees in linear area](conjectures/tree_drawing_area/) † | 2014 |
-| **12.** [Ziegler's question on polyhedral surfaces of high genus](conjectures/polyhedral_surface_genus/) | 2004 | **24.** [Tree Product Conjecture for linear growth](conjectures/tree_product_linear_growth/) | 2022 |
+| **1.** [Nešetřil and Pudlák's question on planar posets](conjectures/boolean_dimension_planar/) | 1989 | **13.** [Ziegler's question on polyhedral surfaces of high genus](conjectures/polyhedral_surface_genus/) | 2004 |
+| **2.** [Stanley's question on infinite chess](conjectures/infinite_chess_undecidable/) | 2010 | **14.** [Culberson–Munro's conjecture on Hibbard's deletion in search trees](conjectures/hibbard_deletion/) | 1990 |
+| **3.** [Pósa's conjecture on the square of a Hamiltonian cycle](conjectures/posa_square_cycle/) | 1962 | **15.** [Harary–Kainen–Schwenk's crossing number conjecture for products of cycles](conjectures/torus_grid_crossing/) | 1973 |
+| **4.** [Heawood's empire problem on all closed surfaces](conjectures/heawood_empire/) | 1890 | **16.** [Klarner and Rivest's conjecture on upper bounds for polyominoes](conjectures/polyomino_upper_procedure/) | 1973 |
+| **5.** [Knuth's question on sorting with perfect shuffles](conjectures/shuffle_sorting/) | 1973 | **17.** [Pak–Wilson's polynomial grid conjecture for triangulated polyhedra](conjectures/steinitz_polynomial_grid/) | 2017 |
+| **6.** [Leighton's question on the layout area of planar networks](conjectures/planar_layout_area/) | 1981 | **18.** [The angular resolution question of Formann, Leighton, Welzl and others](conjectures/angular_resolution/) | 1990 |
+| **7.** [Monod's problems on the fixed-point property for cones](conjectures/cone_fixed_point_growth/) | 2017 | **19.** [Beneš's shuffle-exchange conjecture](conjectures/shuffle_exchange/) † | 1975 |
+| **8.** [Amarilli's question on linear treewidth and pathwidth sparsifiers](conjectures/subcubic_treewidth_sparsifier/) | 2017 | **20.** [Hales–Jewett's tic-tac-toe conjecture](conjectures/hales_jewett_pairing/) † | 1963 |
+| **9.** [Simple symmetric Venn diagrams for every prime number of curves](conjectures/simple_symmetric_venn/) | 2005 | **21.** [Kierstead's on-line chain partitioning question](conjectures/online_chains/) | 1981 |
+| **10.** [Sorting in a fixed number of rounds](conjectures/round_sorting/) | 1981 | **22.** [Knuth–Morris–Pratt's question on the Boyer-Moore automaton](conjectures/boyer_moore_automaton/) | 1977 |
+| **11.** [Finding the median in a fixed number of rounds](conjectures/round_selection/) | 1980 | **23.** [The O(congestion + dilation) question for job shops with pauses](conjectures/preemptive_acyclic_job_shop/) | 1998 |
+| **12.** [Eppinger's conjecture on symmetric deletions in search trees](conjectures/hibbard_deletion_coin/) | 1983 | **24.** [Tree Product Conjecture for linear growth](conjectures/tree_product_linear_growth/) | 2022 |
 
 † Others had a part of it, or the search for earlier work has a gap; [the catalogue](CONTENTS.md) says which.
 
-**More:** [18 more full resolutions](CONTENTS.md#full-resolutions) · [30 partial results](CONTENTS.md#partial-results) · [19 results that someone else had first](CONTENTS.md#known-results)
+**More:** [19 more full resolutions](CONTENTS.md#full-resolutions) · [30 partial results](CONTENTS.md#partial-results) · [19 results that someone else had first](CONTENTS.md#known-results)
 
 <!-- END RESULTS -->
 
