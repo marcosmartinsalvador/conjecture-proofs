@@ -13,7 +13,9 @@ were produced by OpenAI's GPT-6.3 Astra, then checked and reviewed with Claude.
 
 **Read:** [what is proved](#what-is-proved) · [idea of the proof](#idea-of-the-proof) · [machine check](#machine-check) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean) · [the construction in words](PROOF.md) · [is it new?](#is-it-new)
 
-**How to cite.** Marcos Martín Salvador, "The Oberwolfach problem for any number of large tables", conjecture-proofs, 22 December 2026, <https://github.com/marcosmartinsalvador/conjecture-proofs/tree/main/conjectures/oberwolfach_full>.
+**Archived copy.** Zenodo, version 1 of 22 December 2026: [doi:10.5281/zenodo.25907945](https://doi.org/10.5281/zenodo.25907945). This page is the current version.
+
+**How to cite.** Marcos Martín Salvador, "The Oberwolfach problem for any number of large tables", conjecture-proofs, 22 December 2026, [doi:10.5281/zenodo.25907945](https://doi.org/10.5281/zenodo.25907945).
 
 | | |
 |---|---|

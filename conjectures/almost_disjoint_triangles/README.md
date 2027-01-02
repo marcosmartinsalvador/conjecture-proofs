@@ -8,7 +8,9 @@ The exact value of T(n) stays open. The proof was found with Claude, which also 
 
 **Read:** [idea of the proof](#idea-of-the-proof) · [the proof in short](PROOF.md) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean)
 
-**How to cite.** Marcos Martín Salvador, "About n²/6 triangles on n points in space, any two sharing at most a corner", conjecture-proofs, 1 January 2027, <https://github.com/marcosmartinsalvador/conjecture-proofs/tree/main/conjectures/almost_disjoint_triangles>.
+**Archived copy.** Zenodo, version 1 of 1 January 2027: [doi:10.5281/zenodo.25907939](https://doi.org/10.5281/zenodo.25907939). This page is the current version.
+
+**How to cite.** Marcos Martín Salvador, "About n²/6 triangles on n points in space, any two sharing at most a corner", conjecture-proofs, 1 January 2027, [doi:10.5281/zenodo.25907939](https://doi.org/10.5281/zenodo.25907939).
 
 | | |
 |---|---|

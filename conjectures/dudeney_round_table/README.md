@@ -12,7 +12,9 @@ ones. The proof and the Lean version were made with Claude.
 
 **Read:** [written proof](PROOF.md) · [idea of the proof](#idea-of-the-proof) · [Lean statement](Statement.lean) · [Lean proof](Proof.lean) · [a program that prints the plans](plan.py)
 
-**How to cite.** Marcos Martín Salvador, "Dudeney's round table problem", conjecture-proofs, 22 December 2026, <https://github.com/marcosmartinsalvador/conjecture-proofs/tree/main/conjectures/dudeney_round_table>.
+**Archived copy.** Zenodo, version 1 of 22 December 2026: [doi:10.5281/zenodo.25907943](https://doi.org/10.5281/zenodo.25907943). This page is the current version.
+
+**How to cite.** Marcos Martín Salvador, "Dudeney's round table problem", conjecture-proofs, 22 December 2026, [doi:10.5281/zenodo.25907943](https://doi.org/10.5281/zenodo.25907943).
 
 | | |
 |---|---|
