@@ -1,4 +1,4 @@
-"""Second, independent test of sections 2 to 8 of PROOF.md, written from the text only.
+"""Second, independent test of sections 2 to 8 of FIRST_PROOF.md, written from the text only.
 Plane maps are rotation systems (counterclockwise lists of edge ids). The line is part of the map. Every drawing that
 the text describes (normal forms, gaps with their strips, rows, arms below the line) is built as a rotation system and its genus is checked."""
 import random,sys,time,collections,itertools

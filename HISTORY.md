@@ -3,6 +3,11 @@
 What was added, corrected or reclassified, newest first. Nothing is removed from this
 file.
 
+## 2027-01-02
+
+- **Now checked in Lean from start to finish: [planar posets have bounded Boolean dimension](conjectures/boolean_dimension_planar/)** (Nešetřil and Pudlák 1989). The mark ‡ on the front page is gone. The bound is now 3922 instead of 17854, and the theorem of Blake, Micek and Trotter that the proof on paper used is proved here too, so nothing is taken from the literature.
+  The labels of O(log n) bits for planar digraphs are in the Lean statement as well. The proof is a new, shorter one; the first one stays as `FIRST_PROOF.md` in the same folder. Statement sha256 `2eef465745a08ce4`, proof sha256 `26910d02a4b2929c`, 46 files.
+
 ## 2027-01-01
 
 - **Front page:** the Tree Product Conjecture for linear growth is back on it, 24th. [Dudeney's round table problem](conjectures/dudeney_round_table/) moves to [the catalogue](CONTENTS.md#full-resolutions), where it is the first after the front page. Nothing about either result has changed.

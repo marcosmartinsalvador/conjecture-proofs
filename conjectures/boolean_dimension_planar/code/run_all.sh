@@ -13,3 +13,7 @@ python3 lem12.py $S 98 6 16 2>&1 | tail -4 | cut -c1-900 > ../out/second_lem12.t
 python3 lem2.py $S 99 2>&1 | tail -4 | cut -c1-900 > ../out/second_lem2.txt &
 python3 l11b.py $S 100 5 40 2>&1 | tail -4 | cut -c1-900 > ../out/second_l11b.txt &
 python3 l11bw3.py $S 101 40 2>&1 | tail -4 | cut -c1-900 > ../out/second_l11bw3.txt & wait
+cd ../short_proof
+python3 rule.py $S 102 2>&1 | tail -4 | cut -c1-900 > ../out/short_rule.txt &
+python3 ax.py $S 103 r 2>&1 | tail -4 | cut -c1-900 > ../out/short_ax.txt &
+python3 arms.py $S 104 2>&1 | tail -4 | cut -c1-900 > ../out/short_arms.txt & wait
