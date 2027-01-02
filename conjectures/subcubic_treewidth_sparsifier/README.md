@@ -89,7 +89,7 @@ What was known:
 - a subgraph of maximum degree 3 with treewidth at least k/polylog(k) always exists (C. Chekuri and J. Chuzhoy, [Degree-3 treewidth sparsifiers](https://arxiv.org/abs/1410.1016), SODA 2015);
 - the hypercube with 2^d vertices has treewidth of order 2^d/√d (Chandran and Kavitha 2006), and it does not have a 3-regular *expander* with more than a constant times 2^d/d edges as a minor (Hogan, Michel, Scott, Tamitegama, Tan and Tsarev, [Tight bounds for hypercube minor-universality](https://arxiv.org/abs/2502.06629), 2025). Together this rules out sparsifiers that are expanders. That paper also counts how often edges cross each coordinate, as step 1 does. The same case follows from a theorem of Rosenthal on a parameter close to treewidth ([Beating treewidth for average-case subgraph isomorphism](https://arxiv.org/abs/1902.06380), 2019). New here is that it holds for every subgraph of bounded degree.
 
-Three queries to Zenodo got no answer, and the discussion of the question on a public forum (2017) could not be opened with the tools used. If you know of earlier work, please [open an issue](../../README.md#corrections).
+Zenodo's own search did not answer, so its records were searched through DataCite. The discussion of the question on a public forum (2017) could not be opened with the tools used. If you know of earlier work, please [open an issue](../../README.md#corrections).
 
 ## Files
 
