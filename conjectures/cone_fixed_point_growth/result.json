@@ -1,0 +1,17 @@
+{
+  "slug": "cone_fixed_point_growth",
+  "title": "Monod's fixed-point property for cones is subexponential growth",
+  "name": "Monod's problems on the fixed-point property for cones",
+  "kind": "full",
+  "outcome": "Answered: there are none",
+  "summary": "A group has the fixed-point property for cones if and only if it is subexponential. So no group of exponential growth has the property, and the product of two groups with the property has it.",
+  "asked": "Monod 2017",
+  "source": "N. Monod, \"Fixed points in convex cones\", Trans. Amer. Math. Soc. Ser. B 4 (2017), 68–93, arXiv:1701.05537, Problems 43 and 44.",
+  "url": "https://arxiv.org/abs/1701.05537",
+  "found_by": "Claude",
+  "lean_by": "Claude",
+  "label": "lean",
+  "checked": "2027-01-02",
+  "rank": 0.042,
+  "new": "fairly sure"
+}
